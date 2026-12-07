@@ -1,0 +1,250 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000001 /* EigonouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000011 /* EigonouApp.swift */; };
+		A00000000000000000000002 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* StudyView.swift */; };
+		A00000000000000000000003 /* Learning.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Learning.swift */; };
+		A00000000000000000000004 /* Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* Content.swift */; };
+		A00000000000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Assets.xcassets */; };
+		A00000000000000000000006 /* samples/sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* samples/sentences.json */; };
+		A00000000000000000000007 /* samples/stories.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* samples/stories.json */; };
+		A00000000000000000000008 /* content/masters/categories.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* content/masters/categories.json */; };
+  A00000000000000000000009 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B; };
+  A0000000000000000000000A /* lesson-sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C; };
+		A0000000000000000000000B /* wikivoyage-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* wikivoyage-lessons.json */; };
+		A0000000000000000000000C /* business-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E /* business-lessons.json */; };
+		A0000000000000000000000D /* TrainingHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* TrainingHistory.swift */; };
+		A0000000000000000000000E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000024 /* HomeView.swift */; };
+		A0000000000000000000000F /* lesson-series.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* lesson-series.json */; };
+		A00000000000000000000050 /* collector-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* collector-lessons.json */; };
+		A00000000000000000000026 /* PracticeTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000027 /* PracticeTabs.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000011 /* EigonouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EigonouApp.swift; sourceTree = "<group>"; };
+		A00000000000000000000012 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
+		A00000000000000000000013 /* Learning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Learning.swift; sourceTree = "<group>"; };
+		A00000000000000000000014 /* Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Content.swift; sourceTree = "<group>"; };
+		A00000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A00000000000000000000016 /* samples/sentences.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = samples/sentences.json; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000017 /* samples/stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = samples/stories.json; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000018 /* content/masters/categories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/masters/categories.json; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000019 /* Eigonou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Eigonou.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0000000000000000000001A /* Eigonou/App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Eigonou/App.xcconfig; sourceTree = SOURCE_ROOT; };
+  A0000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/output/lessons.json; sourceTree = SOURCE_ROOT; };
+  A0000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/output/lesson-sentences.json; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001D /* wikivoyage-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/wikivoyage-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001E /* business-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/business-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001F /* TrainingHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHistory.swift; sourceTree = "<group>"; };
+		A00000000000000000000024 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A00000000000000000000025 /* lesson-series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-series.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000051 /* collector-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/collector-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000027 /* PracticeTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeTabs.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000020 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000021 /* Eigonou */,
+				A00000000000000000000022 /* Prototype Content */,
+				A00000000000000000000023 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000021 /* Eigonou */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000011 /* EigonouApp.swift */,
+				A00000000000000000000024 /* HomeView.swift */,
+				A00000000000000000000027 /* PracticeTabs.swift */,
+				A00000000000000000000012 /* StudyView.swift */,
+				A00000000000000000000013 /* Learning.swift */,
+				A0000000000000000000001F /* TrainingHistory.swift */,
+				A00000000000000000000014 /* Content.swift */,
+				A00000000000000000000015 /* Assets.xcassets */,
+				A0000000000000000000001A /* Eigonou/App.xcconfig */,
+			);
+			path = Eigonou;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000022 /* Prototype Content */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000016 /* samples/sentences.json */,
+				A00000000000000000000017 /* samples/stories.json */,
+				A00000000000000000000018 /* content/masters/categories.json */,
+				A0000000000000000000001B /* lessons.json */,
+				A0000000000000000000001C /* lesson-sentences.json */,
+				A0000000000000000000001D /* wikivoyage-lessons.json */,
+				A0000000000000000000001E /* business-lessons.json */,
+				A00000000000000000000025 /* lesson-series.json */,
+				A00000000000000000000051 /* collector-lessons.json */,
+			);
+			name = "Prototype Content";
+			sourceTree = "<group>";
+		};
+		A00000000000000000000023 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000019 /* Eigonou.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000030 /* Eigonou */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000041 /* Build configuration list for PBXNativeTarget "Eigonou" */;
+			buildPhases = (
+				A00000000000000000000031 /* Sources */,
+				A00000000000000000000032 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Eigonou;
+			productName = Eigonou;
+			productReference = A00000000000000000000019 /* Eigonou.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000033 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = A00000000000000000000040 /* Build configuration list for PBXProject "Eigonou" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000020;
+			productRefGroup = A00000000000000000000023 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000030 /* Eigonou */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000005 /* Assets.xcassets in Resources */,
+				A00000000000000000000006 /* samples/sentences.json in Resources */,
+				A00000000000000000000007 /* samples/stories.json in Resources */,
+				A00000000000000000000008 /* content/masters/categories.json in Resources */,
+				A00000000000000000000009 /* lessons.json in Resources */,
+				A0000000000000000000000A /* lesson-sentences.json in Resources */,
+				A0000000000000000000000B /* wikivoyage-lessons.json in Resources */,
+				A0000000000000000000000C /* business-lessons.json in Resources */,
+				A0000000000000000000000F /* lesson-series.json in Resources */,
+				A00000000000000000000050 /* collector-lessons.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000001 /* EigonouApp.swift in Sources */,
+				A00000000000000000000002 /* StudyView.swift in Sources */,
+				A0000000000000000000000E /* HomeView.swift in Sources */,
+				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
+				A00000000000000000000003 /* Learning.swift in Sources */,
+				A0000000000000000000000D /* TrainingHistory.swift in Sources */,
+				A00000000000000000000004 /* Content.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000044 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 74W8EZLDMC;
+			};
+			name = Debug;
+		};
+		A00000000000000000000045 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 74W8EZLDMC;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000040 /* Build configuration list for PBXProject "Eigonou" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000042 /* Debug */,
+				A00000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000041 /* Build configuration list for PBXNativeTarget "Eigonou" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000044 /* Debug */,
+				A00000000000000000000045 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000033 /* Project object */;
+}

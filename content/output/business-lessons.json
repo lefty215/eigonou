@@ -1,0 +1,778 @@
+{
+  "sources": [
+    {
+      "id": "ir-asics-fy2025",
+      "publisher": "ASICS",
+      "title": "2025年12月期 決算説明資料",
+      "section": "通期・カテゴリー別売上高",
+      "url": "https://assets.asics.com/system/media_libraries/25706/file.pdf",
+      "references": [
+        {
+          "title": "カテゴリー別売上高構成比と事業の内容",
+          "url": "https://corp.asics.com/jp/investor_relations/quick_look"
+        }
+      ]
+    },
+    {
+      "id": "ir-palantir-q3-2026",
+      "publisher": "Palantir",
+      "title": "Q3 2026 Business Update",
+      "section": "2026年第3四半期・米国売上",
+      "url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf#page=17"
+    },
+    {
+      "id": "ir-nvidia-fy2026-q4",
+      "publisher": "NVIDIA",
+      "title": "FY2026 第4四半期決算",
+      "section": "2026年1月25日終了・事業別売上",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+      "references": [
+        {
+          "title": "GPUの技術解説（NVIDIA CUDA Programming Guide）",
+          "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "business-asics",
+      "title": "アシックスはどんな人に靴を売っている？",
+      "sourceID": "ir-asics-fy2025",
+      "sentenceIDs": [
+        "business-asics-01",
+        "business-asics-02",
+        "business-asics-03",
+        "business-asics-04",
+        "business-asics-05",
+        "business-asics-06"
+      ],
+      "questions": [
+        {
+          "id": "business-asics-q1",
+          "pattern": "integration",
+          "question": "2025年のアシックスの売上で最も大きく、全体の約45％を占めた事業は？",
+          "choices": [
+            "ランニング事業",
+            "テニスやバレーボール向けの事業",
+            "日常向けのスポーツスタイル事業"
+          ],
+          "correctAnswer": 0,
+          "explanation": "2025年の売上の約45％はランニング事業で、商品区分の中で最も大きい割合でした。",
+          "evidenceSentenceIDs": [
+            "business-asics-02",
+            "business-asics-03"
+          ]
+        },
+        {
+          "id": "business-asics-q2",
+          "pattern": "integration",
+          "question": "本文が、日常向けの靴と競技向けの靴を並べて紹介した理由は？",
+          "choices": [
+            "スポーツスタイルの方がランニング事業より売上が大きかったと示すため",
+            "同じ会社が、異なる用途に合わせて商品を作っていると示すため",
+            "どの靴も同じ競技で使えると示すため"
+          ],
+          "correctAnswer": 1,
+          "explanation": "ランニングや球技で使う靴と日常向けの靴を比べ、買う人の目的が異なることを示しています。",
+          "evidenceSentenceIDs": [
+            "business-asics-01",
+            "business-asics-04",
+            "business-asics-05",
+            "business-asics-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-palantir",
+      "title": "パランティアは誰から売上を得ている？",
+      "sourceID": "ir-palantir-q3-2026",
+      "sentenceIDs": [
+        "business-palantir-01",
+        "business-palantir-02",
+        "business-palantir-03",
+        "business-palantir-04",
+        "business-palantir-05",
+        "business-palantir-06",
+        "business-palantir-07"
+      ],
+      "questions": [
+        {
+          "id": "business-palantir-q1",
+          "pattern": "integration",
+          "question": "2025年から2026年の同じ四半期を比べると、米国内の売上の順位はどう変わった？",
+          "choices": [
+            "民間向けが初めから大きく、2026年には政府向けが追い越した",
+            "政府向けが初めから大きく、2026年も順位は変わらなかった",
+            "2025年は政府向けが大きく、2026年は民間向けが上回った"
+          ],
+          "correctAnswer": 2,
+          "explanation": "2025年は政府向けの方が大きく、2026年は民間向けの約9.84億ドルが政府向けの約9.53億ドルを上回りました。",
+          "evidenceSentenceIDs": [
+            "business-palantir-04",
+            "business-palantir-05",
+            "business-palantir-06"
+          ]
+        },
+        {
+          "id": "business-palantir-q2",
+          "pattern": "integration",
+          "question": "順位が入れ替わったとき、政府向けの売上はどうなっていた？",
+          "choices": [
+            "政府向けも伸びたが、民間向けの伸びがより速かった",
+            "政府向けが減り、民間向けは変わらなかった",
+            "政府向けだけが伸びた"
+          ],
+          "correctAnswer": 0,
+          "explanation": "本文の最後で、両方とも伸びたものの、民間向けの伸びの方が速かったと述べています。",
+          "evidenceSentenceIDs": [
+            "business-palantir-05",
+            "business-palantir-06",
+            "business-palantir-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia",
+      "title": "NVIDIAはゲーム以外のどこで売上を得ている？",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "sentenceIDs": [
+        "business-nvidia-01",
+        "business-nvidia-02",
+        "business-nvidia-03",
+        "business-nvidia-04",
+        "business-nvidia-05",
+        "business-nvidia-06",
+        "business-nvidia-07"
+      ],
+      "questions": [
+        {
+          "id": "business-nvidia-q1",
+          "pattern": "integration",
+          "question": "GPUはもともと何に使われ、本文ではデータセンターで何に使えると説明している？",
+          "choices": [
+            "AIの答えを出すために始まり、その後にゲーム画面だけに使われた",
+            "画面の画像を描くために始まり、AIのプログラムを動かすことにも使える",
+            "データを保管するために始まり、画像を描く用途には使われない"
+          ],
+          "correctAnswer": 1,
+          "explanation": "GPUの最初の用途として画像描画が紹介され、その後、データセンターでAIのプログラムを動かす例が出てきます。",
+          "evidenceSentenceIDs": [
+            "business-nvidia-02",
+            "business-nvidia-03",
+            "business-nvidia-04",
+            "business-nvidia-05"
+          ]
+        },
+        {
+          "id": "business-nvidia-q2",
+          "pattern": "integration",
+          "question": "本文で比較した四半期には、どちらの事業の売上が大きかった？",
+          "choices": [
+            "両方とも約37億ドルで同じだった",
+            "ゲーム向け事業がデータセンター事業より大きかった",
+            "データセンター事業がゲーム向け事業より大きかった"
+          ],
+          "correctAnswer": 2,
+          "explanation": "同じ四半期で、データセンター事業は623億ドル、ゲーム向け事業は37億ドルでした。",
+          "evidenceSentenceIDs": [
+            "business-nvidia-06",
+            "business-nvidia-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "business-asics-01",
+      "text": "ASICS sells shoes for people with different needs.",
+      "translation": "アシックスは、さまざまな用途の靴を販売しています。",
+      "chunks": [
+        "ASICS sells shoes",
+        "for people with different needs."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "for",
+        "with"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "with different needs が people を説明します。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "ASICS",
+          "meaning": "アシックス。日本のスポーツ用品会社。"
+        }
+      ]
+    },
+    {
+      "id": "business-asics-02",
+      "text": "In 2025, its running business brought in about 45 percent of all its sales.",
+      "translation": "2025年は、ランニング事業が全売上高のおよそ45％を占めました。",
+      "chunks": [
+        "In 2025,",
+        "its running business",
+        "brought in about 45 percent",
+        "of all its sales."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in",
+        "of"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "brought in はここでは「売上をもたらした」。45 percent は全売上高に対する割合です。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false
+    },
+    {
+      "id": "business-asics-03",
+      "text": "That was the largest part of the company's sales.",
+      "translation": "それが、同社の売上高で最も大きい部分でした。",
+      "chunks": [
+        "That was",
+        "the largest part",
+        "of the company's sales."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "of"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "That は前の文のランニング事業の売上を指します。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false
+    },
+    {
+      "id": "business-asics-04",
+      "text": "The company also makes shoes for sports such as tennis and volleyball.",
+      "translation": "アシックスは、テニスやバレーボールなどのスポーツ向けにも靴を作っています。",
+      "chunks": [
+        "The company also makes shoes",
+        "for sports such as tennis",
+        "and volleyball."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [
+        "make"
+      ],
+      "prepositions": [
+        "for"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "such as は例を挙げる表現です。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "volleyball",
+          "meaning": "バレーボール。ネット越しにボールを打ち合う競技。"
+        }
+      ]
+    },
+    {
+      "id": "business-asics-05",
+      "text": "Under the name SportStyle, ASICS offers shoes for people to wear every day.",
+      "translation": "アシックスはスポーツスタイルという名前で、日常向けの靴も販売しています。",
+      "chunks": [
+        "Under the name SportStyle,",
+        "ASICS offers shoes",
+        "for people to wear every day."
+      ],
+      "level": 4,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "for"
+      ],
+      "grammar": [
+        "infinitive"
+      ],
+      "explanation": "Under the name ... は「〜という名前で」。for people to wear every day が靴の用途を示します。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "SportStyle",
+          "meaning": "アシックスが日常向けの製品を展開する商品区分。"
+        }
+      ]
+    },
+    {
+      "id": "business-asics-06",
+      "text": "The shoes may all come from the same company, but people buy them for different reasons.",
+      "translation": "どれも同じ会社の靴でも、買う人の目的はそれぞれ違います。",
+      "chunks": [
+        "The shoes may all come",
+        "from the same company,",
+        "but people buy them",
+        "for different reasons."
+      ],
+      "level": 5,
+      "genres": [
+        "business"
+      ],
+      "verbs": [
+        "come"
+      ],
+      "prepositions": [
+        "from",
+        "for"
+      ],
+      "grammar": [
+        "coordination"
+      ],
+      "explanation": "but の前では共通点、後ろでは違いを述べています。",
+      "sourceID": "ir-asics-fy2025",
+      "standalone": false
+    },
+    {
+      "id": "business-palantir-01",
+      "text": "Palantir sells software to businesses and government agencies.",
+      "translation": "パランティアは企業や政府機関にソフトウェアを販売しています。",
+      "chunks": [
+        "Palantir sells software",
+        "to businesses",
+        "and government agencies."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "to"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "to の後ろに売り先が来ます。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "Palantir",
+          "meaning": "パランティア。企業や政府機関などを顧客とする米国のソフトウェア会社。"
+        },
+        {
+          "term": "software",
+          "meaning": "コンピューターで動くプログラム。この文ではパランティアが提供する業務向け製品。"
+        }
+      ]
+    },
+    {
+      "id": "business-palantir-02",
+      "text": "In a company report, revenue is the money a company records from selling goods or services.",
+      "translation": "企業の報告書で revenue とは、商品やサービスの販売による売上として記録する金額です。",
+      "chunks": [
+        "In a company report,",
+        "revenue is the money",
+        "a company records",
+        "from selling goods or services."
+      ],
+      "level": 8,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in",
+        "from"
+      ],
+      "grammar": [
+        "relative_clause"
+      ],
+      "explanation": "the money の後ろが、どんなお金なのかを説明しています。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "revenue",
+          "meaning": "売上高。商品やサービスの販売などから得た収益として計上する金額。"
+        }
+      ]
+    },
+    {
+      "id": "business-palantir-03",
+      "text": "Palantir reports its US revenue in two groups: commercial and government.",
+      "translation": "パランティアは米国での売上を、民間向けと政府向けの二つに分けて報告します。",
+      "chunks": [
+        "Palantir reports its US revenue",
+        "in two groups:",
+        "commercial and government."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "コロンの後ろで two groups の中身を示しています。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "US",
+          "meaning": "United States（米国）の略。この文の US revenue は米国内の売上高。"
+        },
+        {
+          "term": "commercial",
+          "meaning": "この決算資料では、政府部門に対する民間部門の区分。"
+        }
+      ]
+    },
+    {
+      "id": "business-palantir-04",
+      "text": "In the third quarter of 2025, the US government group brought in more revenue than the US commercial group.",
+      "translation": "2025年第3四半期には、米国内の政府向け売上が民間向け売上を上回りました。",
+      "chunks": [
+        "In the third quarter of 2025,",
+        "the US government group",
+        "brought in more revenue",
+        "than the US commercial group."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in",
+        "of"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "third quarter は「第3四半期」。more ... than ... で二つの売上を比べています。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false
+    },
+    {
+      "id": "business-palantir-05",
+      "text": "In the same quarter of 2026, their order changed.",
+      "translation": "2026年の同じ四半期には、二つの順位が入れ替わりました。",
+      "chunks": [
+        "In the same quarter of 2026,",
+        "their order changed."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in",
+        "of"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "their order は、先ほど比べた政府向けと民間向けの売上の大小関係です。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false
+    },
+    {
+      "id": "business-palantir-06",
+      "text": "The company reported $984 million from US commercial customers, and $953 million from US government customers.",
+      "translation": "同社の報告では、米国内の民間顧客からの売上が9億8,400万ドル、政府顧客からの売上が9億5,300万ドルでした。",
+      "chunks": [
+        "The company reported",
+        "$984 million",
+        "from US commercial customers,",
+        "and $953 million",
+        "from US government customers."
+      ],
+      "level": 5,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "from"
+      ],
+      "grammar": [
+        "coordination"
+      ],
+      "explanation": "reported に二つの金額が続きます。それぞれの from の後ろに売上の相手が来ます。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false
+    },
+    {
+      "id": "business-palantir-07",
+      "text": "Both groups grew, but the commercial group grew faster and moved ahead.",
+      "translation": "両方の売上は伸びましたが、民間向けがより速く伸び、政府向けを追い越しました。",
+      "chunks": [
+        "Both groups grew,",
+        "but the commercial group grew faster",
+        "and moved ahead."
+      ],
+      "level": 5,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [],
+      "grammar": [
+        "coordination"
+      ],
+      "explanation": "moved ahead はここでは「順位で前に出た」の意味です。",
+      "sourceID": "ir-palantir-q3-2026",
+      "standalone": false
+    },
+    {
+      "id": "business-nvidia-01",
+      "text": "NVIDIA makes chips that can do many small jobs at the same time.",
+      "translation": "NVIDIAは、小さな処理を同時にたくさん行えるチップを作っています。",
+      "chunks": [
+        "NVIDIA makes chips",
+        "that can do many small jobs",
+        "at the same time."
+      ],
+      "level": 8,
+      "genres": [
+        "business"
+      ],
+      "verbs": [
+        "make",
+        "do"
+      ],
+      "prepositions": [
+        "at"
+      ],
+      "grammar": [
+        "relative_clause"
+      ],
+      "explanation": "that 以下が chips にできることを説明しています。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "NVIDIA",
+          "meaning": "エヌビディア。コンピューター用チップなどを手がける企業。"
+        },
+        {
+          "term": "chips",
+          "meaning": "チップ。電子回路を小さな部品にまとめたもの。ここではコンピューターの処理を担う部品です。"
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia-02",
+      "text": "One kind is called a GPU, and it was first used to draw images on computer screens.",
+      "translation": "その一種がGPUで、当初はコンピューターの画面に画像を描くために使われました。",
+      "chunks": [
+        "One kind is called a GPU,",
+        "and it was first used",
+        "to draw images",
+        "on computer screens."
+      ],
+      "level": 5,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "on"
+      ],
+      "grammar": [
+        "coordination"
+      ],
+      "explanation": "to draw images が was first used の用途です。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "GPU",
+          "meaning": "画像処理など、多数の計算を並行して進めるのが得意なチップ。"
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia-03",
+      "text": "In games, a GPU can draw each new image as the player moves through the game world.",
+      "translation": "ゲームでは、プレイヤーがゲームの世界を動くのに合わせ、GPUが次々に新しい画像を描けます。",
+      "chunks": [
+        "In games,",
+        "a GPU can draw each new image",
+        "as the player moves",
+        "through the game world."
+      ],
+      "level": 7,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in"
+      ],
+      "grammar": [
+        "adverbial_clause"
+      ],
+      "explanation": "as は「〜するのに合わせて」。ゲーム内の動きに応じて画面が変わります。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false
+    },
+    {
+      "id": "business-nvidia-04",
+      "text": "A data center can use many of these chips to run AI programs.",
+      "translation": "データセンターでは、こうしたチップを多く使ってAIのプログラムを動かせます。",
+      "chunks": [
+        "A data center",
+        "can use many of these chips",
+        "to run AI programs."
+      ],
+      "level": 4,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "of"
+      ],
+      "grammar": [
+        "infinitive"
+      ],
+      "explanation": "these chips は前の文までに出たGPUを指します。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "data center",
+          "meaning": "データを扱うために多数のコンピューターを置く施設。"
+        },
+        {
+          "term": "AI",
+          "meaning": "人工知能。ここでは学習したモデルを使って処理するコンピューターの仕組み。"
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia-05",
+      "text": "When an AI model uses what it has learned to answer a question, that step is called inference.",
+      "translation": "AIモデルが学習した内容を使って質問に答える段階を、推論と呼びます。",
+      "chunks": [
+        "When an AI model",
+        "uses what it has learned",
+        "to answer a question,",
+        "that step is called inference."
+      ],
+      "level": 10,
+      "genres": [
+        "business"
+      ],
+      "verbs": [
+        "have"
+      ],
+      "prepositions": [],
+      "grammar": [
+        "adverbial_clause",
+        "noun_clause"
+      ],
+      "explanation": "what it has learned は「それが学習したこと」です。that step がその処理を受けています。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "inference",
+          "meaning": "推論。学習済みのAIモデルを使い、新しい入力に対して答えや予測を出す処理。"
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia-06",
+      "text": "In the quarter that ended in January 2026, NVIDIA reported $62.3 billion in Data Center revenue.",
+      "translation": "2026年1月に終わった四半期に、NVIDIAはデータセンター事業の売上高を623億ドルと報告しました。",
+      "chunks": [
+        "In the quarter",
+        "that ended in January 2026,",
+        "NVIDIA reported $62.3 billion",
+        "in Data Center revenue."
+      ],
+      "level": 9,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in"
+      ],
+      "grammar": [
+        "relative_clause"
+      ],
+      "explanation": "that ended ... が quarter にかかります。in Data Center revenue は金額の対象です。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "revenue",
+          "meaning": "売上高。ここではNVIDIAがデータセンター事業で計上した金額。"
+        }
+      ]
+    },
+    {
+      "id": "business-nvidia-07",
+      "text": "In the same quarter, its Gaming revenue was $3.7 billion.",
+      "translation": "同じ四半期のゲーム向け事業の売上高は37億ドルでした。",
+      "chunks": [
+        "In the same quarter,",
+        "its Gaming revenue",
+        "was $3.7 billion."
+      ],
+      "level": 2,
+      "genres": [
+        "business"
+      ],
+      "verbs": [],
+      "prepositions": [
+        "in"
+      ],
+      "grammar": [
+        "prepositional_phrase"
+      ],
+      "explanation": "the same quarter は直前の文の四半期です。二つの数字は同じ期間で比べられます。",
+      "sourceID": "ir-nvidia-fy2026-q4",
+      "standalone": false,
+      "vocabulary": [
+        {
+          "term": "Gaming",
+          "meaning": "NVIDIAの決算でゲーム向けの製品などをまとめる市場区分。"
+        }
+      ]
+    }
+  ]
+}

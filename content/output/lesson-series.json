@@ -1,0 +1,129 @@
+[
+  {
+    "id": "travel-english",
+    "title": "旅先の英会話",
+    "summary": "空港から帰り道まで、旅先で起きる出来事を英語で追う。",
+    "genreID": "travel",
+    "cover": "travel-english",
+    "lessonIDs": [
+      "airport-gate",
+      "seat-swap",
+      "missing-luggage",
+      "airport-to-town",
+      "station-ticket",
+      "hotel-bag",
+      "booking-name",
+      "room-too-hot",
+      "early-hotel-exit",
+      "left-jacket",
+      "wrong-exit",
+      "missing-bus",
+      "passed-station",
+      "rainy-plans",
+      "hill-view",
+      "unknown-dish",
+      "food-allergy",
+      "wrong-order",
+      "market-sweets",
+      "exchange-size",
+      "museum-choice",
+      "old-building",
+      "temple-photo",
+      "street-festival",
+      "old-town-photo",
+      "low-phone-battery",
+      "at-the-pharmacy",
+      "wallet-on-train",
+      "delayed-flight",
+      "return-to-shop"
+    ]
+  },
+  {
+    "id": "japan-travel",
+    "title": "日本の街を歩く",
+    "summary": "白川郷の屋根や宮島の鳥居から、土地ごとの暮らしを知る。",
+    "genreID": "travel",
+    "cover": "japan-travel",
+    "lessonIDs": [
+      "guide-shirakawa-roofs",
+      "guide-miyajima-tides",
+      "guide-himeji-white-castle",
+      "guide-nara-deer",
+      "guide-nikko-monkeys",
+      "guide-kanazawa-snow-ropes",
+      "guide-hakone-view",
+      "guide-beppu-hells",
+      "guide-kurashiki-warehouse",
+      "guide-tottori-wind",
+      "guide-uji-coin",
+      "guide-kobe-port",
+      "guide-onomichi-stone-path"
+    ]
+  },
+  {
+    "id": "sports-business",
+    "title": "スポーツ用品のビジネス",
+    "summary": "アシックスがどんな人に靴を届けているかを読む。",
+    "genreID": "business",
+    "cover": "sports-business",
+    "lessonIDs": [
+      "business-asics"
+    ]
+  },
+  {
+    "id": "technology-business",
+    "title": "テクノロジー企業の商売",
+    "summary": "NVIDIAとパランティアがどこで売上を得ているかを読む。",
+    "genreID": "business",
+    "cover": "technology-business",
+    "lessonIDs": [
+      "business-nvidia",
+      "business-palantir"
+    ]
+  },
+  {
+    "id": "sf-movies",
+    "title": "SF映画の世界",
+    "summary": "初期のSFから、宇宙・人工知能・ホラーまで。映画が描いてきた世界を読む。",
+    "genreID": "entertainment",
+    "cover": "sf-movies",
+    "lessonIDs": [
+      "sf-movie-what-is-sf",
+      "sf-movie-early-works",
+      "sf-movie-lost-world-metropolis",
+      "sf-movie-books",
+      "sf-movie-space-odyssey",
+      "sf-movie-genres"
+    ]
+  },
+  {
+    "id": "computer-science-intro",
+    "title": "コンピューター科学の入口",
+    "summary": "最短経路から画像認識まで、コンピューターが問題を解く仕組みを読む。",
+    "genreID": "technology",
+    "cover": "computer-science-intro",
+    "lessonIDs": [
+      "computer-science-intro-001",
+      "computer-science-intro-004",
+      "computer-science-intro-008",
+      "computer-science-intro-047",
+      "computer-science-intro-064",
+      "computer-science-intro-071",
+      "computer-science-intro-081"
+    ]
+  },
+  {
+    "id": "higher-education-intro",
+    "title": "大学で何を学ぶか",
+    "summary": "進学と学位の仕組みから、研究、地域とのつながり、奨学金までを読む。",
+    "genreID": "education",
+    "cover": "higher-education-intro",
+    "lessonIDs": [
+      "higher-education-intro-001",
+      "higher-education-intro-005",
+      "higher-education-intro-009",
+      "higher-education-intro-014",
+      "higher-education-intro-016"
+    ]
+  }
+]

@@ -1,0 +1,888 @@
+[
+  {
+    "id": "airport-gate",
+    "title": "空港で搭乗口が変わる",
+    "sentenceIDs": [
+      "travel-01-01",
+      "travel-01-02",
+      "travel-01-03",
+      "travel-01-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-01-quiz",
+        "pattern": "cause-and-effect",
+        "question": "なぜ主人公は20番搭乗口へ向かった？",
+        "choices": [
+          "12番搭乗口が混んでいたから",
+          "案内板で便の搭乗口が変わったと知ったから",
+          "20番搭乗口で荷物を受け取るため"
+        ],
+        "correctAnswer": 1,
+        "explanation": "最初は12番に向かいましたが、案内板が20番を示したので移動しました。",
+        "evidenceSentenceIDs": [
+          "travel-01-01",
+          "travel-01-02",
+          "travel-01-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seat-swap",
+    "title": "機内で席を替わってほしいと頼まれる",
+    "sentenceIDs": [
+      "travel-02-01",
+      "travel-02-02",
+      "travel-02-03",
+      "travel-02-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-02-quiz",
+        "pattern": "integration",
+        "question": "席を替えることで、どうなった？",
+        "choices": [
+          "女性は息子の隣に座れた。主人公も窓側のままだった",
+          "女性は窓側に座れたが、息子から離れた",
+          "主人公は通路側に移り、女性は席を替えなかった"
+        ],
+        "correctAnswer": 0,
+        "explanation": "息子は主人公の隣にいて、女性の席も窓側でした。席を替えると両方の目的がかないます。",
+        "evidenceSentenceIDs": [
+          "travel-02-02",
+          "travel-02-03",
+          "travel-02-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "missing-luggage",
+    "title": "預けた荷物が出てこない",
+    "sentenceIDs": [
+      "travel-03-01",
+      "travel-03-02",
+      "travel-03-03",
+      "travel-03-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-03-quiz",
+        "pattern": "integration",
+        "question": "係員はどんな荷物をどこで見つけた？",
+        "choices": [
+          "小さな青い荷物を別の便の荷物の中で見つけた",
+          "小さな青い荷物をベルトに載っているところで見つけた",
+          "大きな黒い荷物を別の便の荷物の中で見つけた"
+        ],
+        "correctAnswer": 0,
+        "explanation": "荷物の大きさと色は3文目、見つかった場所は4文目にあります。",
+        "evidenceSentenceIDs": [
+          "travel-03-02",
+          "travel-03-03",
+          "travel-03-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airport-to-town",
+    "title": "空港から街へ出る",
+    "sentenceIDs": [
+      "travel-04-01",
+      "travel-04-02",
+      "travel-04-03",
+      "travel-04-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-04-quiz",
+        "pattern": "inference",
+        "question": "なぜ主人公はバスを選んだと考えられる？",
+        "choices": [
+          "電車より速く、友人を待たせずに済むから",
+          "電車の切符が売り切れていたから",
+          "時間に余裕があり、費用を抑えられるから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "バスは安く、主人公は友人との待ち合わせまで急ぐ必要がありませんでした。",
+        "evidenceSentenceIDs": [
+          "travel-04-02",
+          "travel-04-03",
+          "travel-04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "station-ticket",
+    "title": "初めての街で切符を買う",
+    "sentenceIDs": [
+      "TK01",
+      "TK02",
+      "TK03",
+      "TK04",
+      "TK05"
+    ],
+    "questions": [
+      {
+        "id": "TKQ01",
+        "pattern": "integration",
+        "question": "主人公は、どうやって切符を買った？",
+        "choices": [
+          "券売機でカードを使った",
+          "女性にお金を借りた",
+          "教えてもらった窓口で現金を使った"
+        ],
+        "correctAnswer": 2,
+        "explanation": "券売機ではカードしか使えませんでした。主人公は女性に場所を教えてもらい、窓口で現金で支払いました。",
+        "evidenceSentenceIDs": [
+          "TK02",
+          "TK03",
+          "TK04",
+          "TK05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel-bag",
+    "title": "チェックイン前に荷物を預ける",
+    "sentenceIDs": [
+      "HV01",
+      "HV02",
+      "HV03",
+      "HV04",
+      "HV05"
+    ],
+    "questions": [
+      {
+        "id": "HVQ01",
+        "pattern": "integration",
+        "question": "主人公は、部屋の準備ができるまでどうした？",
+        "choices": [
+          "荷物を持ったまま昼食に出かけた",
+          "荷物をホテルに預けて昼食に出かけた",
+          "荷物を預けられなかったのでホテルで待った"
+        ],
+        "correctAnswer": 1,
+        "explanation": "フロントで荷物を預けられるか聞き、男性が「いいですよ」と答えたので、昼食に出かけました。",
+        "evidenceSentenceIDs": [
+          "HV04",
+          "HV05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "booking-name",
+    "title": "予約した名前が見つからない",
+    "sentenceIDs": [
+      "travel-07-01",
+      "travel-07-02",
+      "travel-07-03",
+      "travel-07-04",
+      "travel-07-05"
+    ],
+    "questions": [
+      {
+        "id": "travel-07-quiz",
+        "pattern": "cause-and-effect",
+        "question": "なぜ最初は予約が見つからなかった？",
+        "choices": [
+          "予約には姉の名前が使われていたから",
+          "主人公が別のホテルに来たから",
+          "予約メールに日付が書いていなかったから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "最初は主人公の名前を検索し、その後に予約者である姉の名前で見つけました。",
+        "evidenceSentenceIDs": [
+          "travel-07-01",
+          "travel-07-02",
+          "travel-07-04",
+          "travel-07-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "room-too-hot",
+    "title": "部屋のエアコンが動かない",
+    "sentenceIDs": [
+      "travel-08-01",
+      "travel-08-02",
+      "travel-08-03",
+      "travel-08-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-08-quiz",
+        "pattern": "sequence",
+        "question": "エアコンをつけても部屋が涼しくならず、主人公はどうした？",
+        "choices": [
+          "その場で窓を開けて朝まで待った",
+          "フロントに伝え、別の部屋を用意してもらった",
+          "荷物をまとめて別のホテルを探した"
+        ],
+        "correctAnswer": 1,
+        "explanation": "主人公がフロントに問題を伝えると、その晩の別室を用意してくれました。",
+        "evidenceSentenceIDs": [
+          "travel-08-02",
+          "travel-08-03",
+          "travel-08-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "early-hotel-exit",
+    "title": "朝早くホテルを出る",
+    "sentenceIDs": [
+      "travel-09-01",
+      "travel-09-02",
+      "travel-09-03",
+      "travel-09-04",
+      "travel-09-05"
+    ],
+    "questions": [
+      {
+        "id": "travel-09-quiz",
+        "pattern": "integration",
+        "question": "主人公がホテルの外で朝食を買ったのはなぜ？",
+        "choices": [
+          "朝食の料金が高かったから",
+          "朝食の時間より先にホテルを出る必要があったから",
+          "店の方が駅より遅く開いたから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "出発は6時、ホテルの朝食は7時からです。5時に開く店なら出発後に立ち寄れます。",
+        "evidenceSentenceIDs": [
+          "travel-09-01",
+          "travel-09-02",
+          "travel-09-04",
+          "travel-09-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "left-jacket",
+    "title": "チェックアウト後に忘れ物に気づく",
+    "sentenceIDs": [
+      "travel-10-01",
+      "travel-10-02",
+      "travel-10-03",
+      "travel-10-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-10-quiz",
+        "pattern": "integration",
+        "question": "主人公がホテルに電話して伝えたことは？",
+        "choices": [
+          "上着を駅の椅子に置き忘れたこと",
+          "上着がホテルのフロントにあること",
+          "上着をホテルの椅子に置き忘れたこと"
+        ],
+        "correctAnswer": 2,
+        "explanation": "駅で気づき、ホテルへ電話して椅子の上に置いたと伝えました。フロントはその後の預かり場所です。",
+        "evidenceSentenceIDs": [
+          "travel-10-01",
+          "travel-10-02",
+          "travel-10-03",
+          "travel-10-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wrong-exit",
+    "title": "駅の出口を間違える",
+    "sentenceIDs": [
+      "travel-11-01",
+      "travel-11-02",
+      "travel-11-03",
+      "travel-11-04",
+      "travel-11-05"
+    ],
+    "questions": [
+      {
+        "id": "travel-11-quiz",
+        "pattern": "inference",
+        "question": "地図に出ていた公園が見えなかったのはなぜ？",
+        "choices": [
+          "地図に古い公園が載っていたから",
+          "主人公がもう一方の出口から出ていたから",
+          "主人公が地図と違う駅で降りたから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "男性の説明で、公園は同じ駅の別の出口のそばだと分かります。",
+        "evidenceSentenceIDs": [
+          "travel-11-01",
+          "travel-11-02",
+          "travel-11-04",
+          "travel-11-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "missing-bus",
+    "title": "乗りたいバスが来ない",
+    "sentenceIDs": [
+      "travel-12-01",
+      "travel-12-02",
+      "travel-12-03",
+      "travel-12-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-12-quiz",
+        "pattern": "sequence",
+        "question": "8番のバスが運休だと知って、どうやって博物館へ向かった？",
+        "choices": [
+          "8番を待ち続け、来たバスに乗った",
+          "別のバス停まで歩き、8番に乗った",
+          "3番に乗り、残りは歩いた"
+        ],
+        "correctAnswer": 2,
+        "explanation": "掲示で8番の運休を知り、地図を調べて3番に乗り、最後は歩きました。",
+        "evidenceSentenceIDs": [
+          "travel-12-02",
+          "travel-12-03",
+          "travel-12-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "passed-station",
+    "title": "目的の駅を通り過ぎる",
+    "sentenceIDs": [
+      "travel-13-01",
+      "travel-13-02",
+      "travel-13-03",
+      "travel-13-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-13-quiz",
+        "pattern": "sequence",
+        "question": "目的の駅を通り過ぎたあと、主人公はどうした？",
+        "choices": [
+          "次の駅で降り、反対方向の電車に乗った",
+          "乗ったまま、同じ電車が引き返すのを待った",
+          "次の駅から別の目的地へ向かった"
+        ],
+        "correctAnswer": 0,
+        "explanation": "駅名に気づいた時点で電車は動き出していて、次の駅から電車で戻りました。",
+        "evidenceSentenceIDs": [
+          "travel-13-02",
+          "travel-13-03",
+          "travel-13-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rainy-plans",
+    "title": "雨が降り出して予定を変える",
+    "sentenceIDs": [
+      "travel-14-01",
+      "travel-14-02",
+      "travel-14-03",
+      "travel-14-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-14-quiz",
+        "pattern": "cause-and-effect",
+        "question": "どうして主人公は博物館で午後を過ごした？",
+        "choices": [
+          "公園より博物館の方が遠かったから",
+          "公園へ向かう途中で雨が降り、近くに博物館があったから",
+          "公園を見終え、もともとの予定どおり博物館へ行ったから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "最初の行き先は公園でした。着く前に雨が降り、近くで見つけた博物館に入りました。",
+        "evidenceSentenceIDs": [
+          "travel-14-01",
+          "travel-14-02",
+          "travel-14-03",
+          "travel-14-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hill-view",
+    "title": "坂の多い街で展望台を目指す",
+    "sentenceIDs": [
+      "travel-15-01",
+      "travel-15-02",
+      "travel-15-03",
+      "travel-15-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-15-quiz",
+        "pattern": "cause-and-effect",
+        "question": "遠回りの道を選んだ理由は？",
+        "choices": [
+          "近道は通行止めだったから",
+          "展望台が近道の先になかったから",
+          "父は足が痛く、遠回りの道の方が歩きやすかったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "近道はまっすぐ登る道で、足が痛い父には遠回りの道の方が楽でした。",
+        "evidenceSentenceIDs": [
+          "travel-15-02",
+          "travel-15-03",
+          "travel-15-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unknown-dish",
+    "title": "メニューで知らない料理を見つける",
+    "sentenceIDs": [
+      "travel-16-01",
+      "travel-16-02",
+      "travel-16-03",
+      "travel-16-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-16-quiz",
+        "pattern": "cause-and-effect",
+        "question": "何を知って、主人公はその料理を注文した？",
+        "choices": [
+          "魚をレモンと一緒に調理した料理だと知った",
+          "レモンだけを使ったデザートだと知った",
+          "店員が初めて作る料理だと知った"
+        ],
+        "correctAnswer": 0,
+        "explanation": "店員から魚料理だと聞き、魚が好きな主人公は注文を決めました。",
+        "evidenceSentenceIDs": [
+          "travel-16-02",
+          "travel-16-03",
+          "travel-16-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "food-allergy",
+    "title": "アレルギーがある食材を伝える",
+    "sentenceIDs": [
+      "travel-17-01",
+      "travel-17-02",
+      "travel-17-03",
+      "travel-17-04",
+      "travel-17-05"
+    ],
+    "questions": [
+      {
+        "id": "travel-17-quiz",
+        "pattern": "integration",
+        "question": "確認した結果、主人公は何を注文した？",
+        "choices": [
+          "牛乳を使わずに作り直したスープ",
+          "最初に聞いたスープ",
+          "店員が紹介した、牛乳を含まない別の料理"
+        ],
+        "correctAnswer": 2,
+        "explanation": "スープには牛乳が入っていると分かり、店員が示した別の料理を注文しました。",
+        "evidenceSentenceIDs": [
+          "travel-17-02",
+          "travel-17-03",
+          "travel-17-04",
+          "travel-17-05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wrong-order",
+    "title": "注文と違う料理が来る",
+    "sentenceIDs": [
+      "travel-18-01",
+      "travel-18-02",
+      "travel-18-03",
+      "travel-18-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-18-quiz",
+        "pattern": "integration",
+        "question": "店員が最初に持ってきたものと、最後に持ってきたものは？",
+        "choices": [
+          "最初は鶏肉とご飯、最後は魚とサラダ",
+          "最初は魚とサラダ、最後は鶏肉とご飯",
+          "最初は魚とご飯、最後は鶏肉とサラダ"
+        ],
+        "correctAnswer": 1,
+        "explanation": "注文は鶏肉とご飯でしたが、最初に魚とサラダが届きました。確認後に注文どおりの料理が来ました。",
+        "evidenceSentenceIDs": [
+          "travel-18-01",
+          "travel-18-02",
+          "travel-18-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market-sweets",
+    "title": "市場で地元のお菓子を買う",
+    "sentenceIDs": [
+      "travel-19-01",
+      "travel-19-02",
+      "travel-19-03",
+      "travel-19-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-19-quiz",
+        "pattern": "sequence",
+        "question": "主人公はどうやって買うお菓子を決めた？",
+        "choices": [
+          "売り場で聞き、もらったレモンケーキを食べてから選んだ",
+          "先に箱を買い、家族に渡してから味を聞いた",
+          "市場を歩き、一番値段の安い箱を選んだ"
+        ],
+        "correctAnswer": 0,
+        "explanation": "女性におすすめを聞き、試食して気に入ったので、家族用に買いました。",
+        "evidenceSentenceIDs": [
+          "travel-19-02",
+          "travel-19-03",
+          "travel-19-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exchange-size",
+    "title": "お土産のサイズを交換する",
+    "sentenceIDs": [
+      "travel-20-01",
+      "travel-20-02",
+      "travel-20-03",
+      "travel-20-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-20-quiz",
+        "pattern": "integration",
+        "question": "店に戻った主人公は、何をどうした？",
+        "choices": [
+          "シャツとレシートを持っていき、小さいサイズに交換した",
+          "シャツとレシートを持っていき、大きいサイズに交換した",
+          "レシートだけを持っていき、同じサイズをもう一枚買った"
+        ],
+        "correctAnswer": 1,
+        "explanation": "小さすぎると分かり、品物とレシートを持参して大きいものに替えました。",
+        "evidenceSentenceIDs": [
+          "travel-20-02",
+          "travel-20-03",
+          "travel-20-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "museum-choice",
+    "title": "博物館で一つの展示を選ぶ",
+    "sentenceIDs": [
+      "travel-21-01",
+      "travel-21-02",
+      "travel-21-03",
+      "travel-21-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-21-quiz",
+        "pattern": "inference",
+        "question": "船好きの友人がいたのに、鳥の展示へ先に行ったのはなぜ？",
+        "choices": [
+          "鳥の展示だけが無料だったから",
+          "友人が船の展示をすでに見ていたから",
+          "滞在時間が短く、鳥の展示が入口に近かったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "30分しかなく、船の展示は別の階、鳥の展示は入口の近くでした。",
+        "evidenceSentenceIDs": [
+          "travel-21-01",
+          "travel-21-03",
+          "travel-21-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "old-building",
+    "title": "古い建物が残る理由を知る",
+    "sentenceIDs": [
+      "travel-22-01",
+      "travel-22-02",
+      "travel-22-03",
+      "travel-22-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-22-quiz",
+        "pattern": "main-idea",
+        "question": "昔の建物について、ガイドの話から何が分かる？",
+        "choices": [
+          "昔は船を置く場所で、町の歴史を伝える建物として残っている",
+          "昔は川の博物館で、今は船を置く場所になっている",
+          "川の近くにあるが、船や町の歴史とは関係がない"
+        ],
+        "correctAnswer": 0,
+        "explanation": "昔は船を保管し、町の人が歴史の一部として残しました。今は川のことを学ぶために訪れる人がいます。",
+        "evidenceSentenceIDs": [
+          "travel-22-01",
+          "travel-22-02",
+          "travel-22-03",
+          "travel-22-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temple-photo",
+    "title": "寺院で写真を撮る前に確認する",
+    "sentenceIDs": [
+      "travel-23-01",
+      "travel-23-02",
+      "travel-23-03",
+      "travel-23-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-23-quiz",
+        "pattern": "integration",
+        "question": "主人公がスマホをしまった理由は？",
+        "choices": [
+          "庭でも撮影できないと言われたから",
+          "屋内は禁止で、庭に出てから撮れると分かったから",
+          "撮影するつもりだったが、電池が切れたから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "表示で屋内撮影は禁止と分かり、係員には庭の撮影が可能かを確認しました。",
+        "evidenceSentenceIDs": [
+          "travel-23-02",
+          "travel-23-03",
+          "travel-23-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "street-festival",
+    "title": "地元のお祭りに出会う",
+    "sentenceIDs": [
+      "travel-24-01",
+      "travel-24-02",
+      "travel-24-03",
+      "travel-24-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-24-quiz",
+        "pattern": "integration",
+        "question": "大通りが閉まっていた理由と、主人公たちが見物した場所は？",
+        "choices": [
+          "工事があり、広場から見物した",
+          "お祭りがあり、店内から見物した",
+          "お祭りがあり、店の外の階段から見物した"
+        ],
+        "correctAnswer": 2,
+        "explanation": "通りはお祭りで閉鎖されていて、店主が店の外の階段を案内しました。",
+        "evidenceSentenceIDs": [
+          "travel-24-01",
+          "travel-24-02",
+          "travel-24-03",
+          "travel-24-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "old-town-photo",
+    "title": "同じ街を描いた古い写真を見る",
+    "sentenceIDs": [
+      "travel-25-01",
+      "travel-25-02",
+      "travel-25-03",
+      "travel-25-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-25-quiz",
+        "pattern": "integration",
+        "question": "古い写真と今の広場を比べて分かった変化は？",
+        "choices": [
+          "木のあった場所に時計が立っていた",
+          "時計が広場からなくなり、木が植えられていた",
+          "木も時計も同じ場所にあった"
+        ],
+        "correctAnswer": 0,
+        "explanation": "写真には木がありましたが、今はその場所に時計があります。",
+        "evidenceSentenceIDs": [
+          "travel-25-02",
+          "travel-25-03",
+          "travel-25-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "low-phone-battery",
+    "title": "スマホの電池が切れそうになる",
+    "sentenceIDs": [
+      "travel-26-01",
+      "travel-26-02",
+      "travel-26-03",
+      "travel-26-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-26-quiz",
+        "pattern": "cause-and-effect",
+        "question": "なぜ通りの名前を書き留めた？",
+        "choices": [
+          "あとで旅行の日記を書くため",
+          "スマホの電池が切れてもホテルへ戻れるようにするため",
+          "ホテルの名前を思い出せなくなったため"
+        ],
+        "correctAnswer": 1,
+        "explanation": "電池が少なくても道が分かるように書き留め、そのメモを使ってホテルへ戻りました。",
+        "evidenceSentenceIDs": [
+          "travel-26-01",
+          "travel-26-02",
+          "travel-26-03",
+          "travel-26-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "at-the-pharmacy",
+    "title": "旅先の薬局で症状を伝える",
+    "sentenceIDs": [
+      "travel-27-01",
+      "travel-27-02",
+      "travel-27-03",
+      "travel-27-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-27-quiz",
+        "pattern": "fact",
+        "question": "薬剤師に聞かれ、主人公は何と答えた？",
+        "choices": [
+          "昨夜から熱があった",
+          "数日前からせきが出ていた",
+          "その日の朝にのどの痛みを感じ始めた"
+        ],
+        "correctAnswer": 2,
+        "explanation": "薬剤師は痛みが始まった時間を聞き、主人公はその日の朝だと答えました。",
+        "evidenceSentenceIDs": [
+          "travel-27-01",
+          "travel-27-03",
+          "travel-27-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wallet-on-train",
+    "title": "電車に財布を置き忘れる",
+    "sentenceIDs": [
+      "travel-28-01",
+      "travel-28-02",
+      "travel-28-03",
+      "travel-28-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-28-quiz",
+        "pattern": "integration",
+        "question": "係員に何を伝えたことで、探す車両が分かった？",
+        "choices": [
+          "10時の電車の最後尾の車両に乗っていたこと",
+          "最後の駅で降りてポケットを調べたこと",
+          "次の電車の先頭車両に乗る予定だったこと"
+        ],
+        "correctAnswer": 0,
+        "explanation": "主人公は置いた場所を思い出し、便の時間と乗っていた車両を係員に伝えました。",
+        "evidenceSentenceIDs": [
+          "travel-28-02",
+          "travel-28-03",
+          "travel-28-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delayed-flight",
+    "title": "帰りの便が遅れる",
+    "sentenceIDs": [
+      "travel-29-01",
+      "travel-29-02",
+      "travel-29-03",
+      "travel-29-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-29-quiz",
+        "pattern": "cause-and-effect",
+        "question": "なぜ主人公は兄に迎えを頼んだ？",
+        "choices": [
+          "兄も同じ便に乗ることになったから",
+          "飛行機が遅れ、着いた頃には終電が出たあとになるから",
+          "兄に会うため、到着空港を変更したから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "便の遅れで、到着より先に終電が出る見込みになったからです。",
+        "evidenceSentenceIDs": [
+          "travel-29-01",
+          "travel-29-02",
+          "travel-29-03",
+          "travel-29-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "return-to-shop",
+    "title": "旅の最終日にもう一度あの店へ行く",
+    "sentenceIDs": [
+      "travel-30-01",
+      "travel-30-02",
+      "travel-30-03",
+      "travel-30-04"
+    ],
+    "questions": [
+      {
+        "id": "travel-30-quiz",
+        "pattern": "integration",
+        "question": "店主と主人公には、旅の最後にどんな共通点が見つかった？",
+        "choices": [
+          "二人とも旅の初日にその店を初めて訪れていた",
+          "二人とも通りで踊った",
+          "二人とも同じお祭りの場にいた"
+        ],
+        "correctAnswer": 2,
+        "explanation": "主人公がお祭りの話をすると、店主もそこにいたと答えました。",
+        "evidenceSentenceIDs": [
+          "travel-30-02",
+          "travel-30-03",
+          "travel-30-04"
+        ]
+      }
+    ]
+  }
+]

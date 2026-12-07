@@ -1,0 +1,793 @@
+import SwiftUI
+
+let paper = Color(red: 1, green: 0.976, blue: 0.906)
+let yellow = Color(red: 1, green: 0.816, blue: 0)
+let muted = Color(red: 0.94, green: 0.90, blue: 0.81)
+let ink = Color(red: 0.094, green: 0.133, blue: 0.208)
+private let underlineColor = Color(red: 0.57, green: 0.34, blue: 0)
+
+struct StudyView: View {
+    let repository: ContentRepository
+    private let history = TrainingHistoryRepository()
+    let mode: TrainingMode
+    @AppStorage("readingStage") private var stage: ReadingStage = .cumulative
+    @State private var lessonID: String?
+    @AppStorage("lessonID") private var lastLessonID: String?
+    @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
+    @AppStorage("lastSeriesID") private var lastSeriesID: String?
+    @AppStorage("completedLessonID") private var completedLessonID: String?
+    @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
+    @State private var sentenceIndex = 0
+    @State private var readingStartChunk: Int?
+    @State private var previousReadingSentence: Sentence?
+    @State private var exercise = UUID()
+    @State private var showingQuiz = false
+    @State private var explanation: Sentence?
+    @State private var completedReadingStages: Set<ReadingStage> = []
+    @State private var highestReadingLevel = 0
+    let series: LessonSeries?
+    let category: Category?
+    let onHome: () -> Void
+
+    private var matchingLessons: [Lesson] {
+        if let series { return repository.lessons(in: series) }
+        if let category { return repository.lessons(matching: category) }
+        return repository.lessons
+    }
+    private var lessonIndex: Int? { matchingLessons.firstIndex { $0.id == lessonID } }
+    private var lesson: Lesson? { lessonID.flatMap { repository.lesson(id: $0) } }
+    private var nextLesson: Lesson? { lessonIndex.flatMap { matchingLessons[safe: $0 + 1] } }
+    private var favoriteLessonIDs: Set<String> {
+        (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
+    }
+
+    private var sentences: [Sentence] {
+        if let lesson { return repository.sentences(in: lesson) }
+        return repository.standaloneSentences(for: category)
+    }
+
+    init(repository: ContentRepository, initialLesson: Lesson? = nil, series: LessonSeries? = nil,
+         category: Category? = nil, mode: TrainingMode = .reading, onHome: @escaping () -> Void) {
+        self.repository = repository
+        self.series = series
+        self.category = category
+        self.mode = mode
+        self.onHome = onHome
+        _lessonID = State(initialValue: initialLesson?.id)
+    }
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            studyScrollView {
+                proxy.scrollTo("lesson-review", anchor: .top)
+            }
+            .onChange(of: lesson?.id) {
+                proxy.scrollTo("study-top", anchor: .top)
+            }
+        }
+        .toolbar(.hidden, for: .tabBar)
+        .toolbar(.visible, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: onHome) {
+                    Label("ホームに戻る", systemImage: "house")
+                        .labelStyle(.iconOnly)
+                }
+            }
+        }
+    }
+
+    private func studyScrollView(onReview: @escaping () -> Void) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                if let lesson {
+                    lessonHeader(lesson).id("study-top")
+                }
+                if showingQuiz, let lesson {
+                    LessonQuiz(
+                        questions: lesson.questions,
+                        sentences: sentences,
+                        source: repository.source(for: lesson),
+                        isFavorite: favoriteLessonIDs.contains(lesson.id),
+                        onToggleFavorite: { toggleFavorite(lesson.id) },
+                        restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
+                        onRestart: restart,
+                        onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
+                        onReview: onReview,
+                        onRecord: { result, feedback in
+                            try recordTraining(lesson: lesson, result: result, feedback: feedback)
+                        }
+                    )
+                    .id(exercise)
+                } else if let sentence = sentences[safe: sentenceIndex] {
+                    Group {
+                        switch mode {
+                        case .reading:
+                            ReadingExercise(
+                                sentence: sentence,
+                                stage: stage,
+                                after: previousReadingSentence,
+                                startingAtChunk: readingStartChunk,
+                                skipSharedPrefix: lesson == nil,
+                                paused: explanation != nil
+                            ) {
+                                advance(levelUp: true)
+                            } header: { level in
+                                readingHeader(level: level, chunkCount: sentence.chunks.count)
+                            }
+                        case .writing:
+                            VStack(spacing: 14) {
+                                HStack {
+                                    lessonPosition
+                                    Spacer()
+                                    writingDifficultyPicker(currentLevel: sentence.level)
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                WritingExercise(sentence: sentence, nextTitle: writingNextTitle,
+                                                onExplain: { explanation = sentence }) { advance() }
+                            }
+                        }
+                    }
+                    .id(exercise)
+                } else {
+                    ContentUnavailableView(
+                        "該当する練習問題がありません",
+                        systemImage: "text.magnifyingglass"
+                    )
+                }
+                if let previousReadingSentence, mode == .reading, !showingQuiz {
+                    StudyButton("前の文の解説") { explanation = previousReadingSentence }
+                }
+            }
+            .frame(maxWidth: 560)
+            .padding(18)
+            .frame(maxWidth: .infinity)
+        }
+        .foregroundStyle(ink)
+        .background(paper.ignoresSafeArea())
+        .preferredColorScheme(.light)
+        .onAppear { rememberLesson() }
+        .sheet(item: $explanation) { sentence in
+            NavigationStack {
+                ScrollView {
+                    SentenceExplanation(sentence: sentence)
+                        .padding(20)
+                }
+                .navigationTitle("解説")
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("閉じる") { explanation = nil }
+                    }
+                }
+            }
+        }
+    }
+
+    private func lessonHeader(_ lesson: Lesson) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let series {
+                Text(series.title).font(.caption.weight(.semibold))
+            }
+            if let lessonIndex {
+                Text("レッスン \(lessonIndex + 1)").font(.caption)
+            }
+            Text(lesson.title)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private var writingNextTitle: String {
+        guard lesson != nil, sentenceIndex == sentences.count - 1 else { return "Next" }
+        return "確認テストへ"
+    }
+
+    private func readingHeader(level: Int, chunkCount: Int) -> some View {
+        HStack {
+            Menu {
+                ForEach(ReadingStage.allCases) { item in
+                    Button(item.label) {
+                        guard stage != item else { return }
+                        stage = item
+                        showSentence(at: sentenceIndex, startingAtChunk: level - 1)
+                    }
+                }
+            } label: {
+                Label(stage.label, systemImage: "chevron.down")
+                    .frame(minHeight: 44)
+            }
+            .tint(ink)
+            Spacer()
+            lessonPosition
+            if lesson != nil { Spacer() }
+            Menu {
+                Picker("Level", selection: Binding(
+                    get: { level },
+                    set: { newLevel in
+                        guard level != newLevel else { return }
+                        showSentence(at: sentenceIndex, startingAtChunk: newLevel - 1)
+                    }
+                )) {
+                    ForEach(1...chunkCount, id: \.self) { item in
+                        Text("Level \(item)").tag(item)
+                    }
+                }
+            } label: {
+                Label("Level \(level)", systemImage: "chevron.down")
+                    .frame(minHeight: 44)
+            }
+            .tint(ink)
+        }
+        .font(.subheadline.weight(.semibold))
+    }
+
+    @ViewBuilder
+    private var lessonPosition: some View {
+        if lesson != nil {
+            Text("\(sentenceIndex + 1) / \(sentences.count)")
+                .monospacedDigit()
+        }
+    }
+
+    private func writingDifficultyPicker(currentLevel: Int) -> some View {
+        Menu {
+            Picker("難易度", selection: Binding(
+                get: { currentLevel },
+                set: { level in
+                    guard currentLevel != level,
+                          let index = sentences.firstIndex(where: { $0.level == level }) else { return }
+                    showSentence(at: index)
+                }
+            )) {
+                ForEach(Set(sentences.map(\.level)).sorted(), id: \.self) { level in
+                    Text("難易度 \(level)").tag(level)
+                }
+            }
+        } label: {
+            Label("難易度 \(currentLevel)", systemImage: "chevron.down")
+                .frame(minHeight: 44)
+        }
+        .tint(ink)
+    }
+
+    private func toggleFavorite(_ id: String) {
+        var ids = favoriteLessonIDs
+        if ids.remove(id) == nil {
+            ids.insert(id)
+        }
+        if let data = try? JSONEncoder().encode(ids) {
+            storedFavorites = data
+        }
+    }
+
+    private func openLesson(_ id: String) {
+        guard lessonID != id else { return }
+        lessonID = id
+        rememberLesson()
+        restart()
+    }
+
+    private func rememberLesson() {
+        guard let lessonID else { return }
+        lastLessonID = lessonID
+        lastSeriesID = series?.id
+        lastPracticeMode = mode
+    }
+
+    private func restart() {
+        resetReadingConditions()
+        showSentence(at: 0)
+    }
+
+    private func resetReadingConditions() {
+        completedReadingStages = []
+        highestReadingLevel = 0
+    }
+
+    private func recordTraining(lesson: Lesson, result: QuizResult, feedback: DifficultyFeedback?) throws {
+        let items = repository.sentences(in: lesson)
+        let reading: TrainingAttempt.ReadingConditions? = mode == .reading ? .init(
+            stages: ReadingStage.allCases.filter { completedReadingStages.contains($0) },
+            highestChunkLevel: highestReadingLevel,
+            automaticPace: completedReadingStages.contains(.timed) ? .standard : nil
+        ) : nil
+        try history.save(TrainingAttempt(
+            id: exercise,
+            lessonID: lesson.id,
+            mode: mode,
+            sentenceCount: items.count,
+            chunkCount: items.reduce(0) { $0 + $1.chunks.count },
+            highestSyntaxDifficulty: items.map(\.level).max() ?? 1,
+            reading: reading,
+            quiz: result,
+            feedback: feedback
+        ))
+        if feedback != nil { completedLessonID = lesson.id }
+    }
+
+    private func showSentence(at index: Int, startingAtChunk: Int? = nil) {
+        sentenceIndex = index
+        readingStartChunk = startingAtChunk
+        previousReadingSentence = nil
+        showingQuiz = false
+        exercise = UUID()
+    }
+
+    private func advance(levelUp: Bool = false) {
+        let items = sentences
+        guard let current = items[safe: sentenceIndex] else { return }
+        readingStartChunk = nil
+        previousReadingSentence = levelUp ? current : nil
+        if lesson != nil {
+            if levelUp {
+                completedReadingStages.insert(stage)
+                highestReadingLevel = max(highestReadingLevel, current.chunks.count)
+            }
+            if sentenceIndex == items.count - 1 {
+                showingQuiz = true
+            } else {
+                sentenceIndex += 1
+            }
+        } else if levelUp {
+            if let higher = items.firstIndex(where: { $0.level > current.level }) {
+                sentenceIndex = higher
+            } else if let firstAtLevel = items.firstIndex(where: { $0.level == current.level }) {
+                let next = sentenceIndex + 1
+                sentenceIndex = items[safe: next]?.level == current.level ? next : firstAtLevel
+            }
+        } else {
+            sentenceIndex = (sentenceIndex + 1) % items.count
+        }
+        exercise = UUID()
+    }
+}
+
+private struct ReadingExercise<Header: View>: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var session: ReadingSession
+    let paused: Bool
+    let onNext: () -> Void
+    let header: (Int) -> Header
+
+    init(sentence: Sentence, stage: ReadingStage, after previous: Sentence?, startingAtChunk: Int?,
+         skipSharedPrefix: Bool, paused: Bool, onNext: @escaping () -> Void,
+         @ViewBuilder header: @escaping (Int) -> Header) {
+        _session = State(initialValue: ReadingSession(sentence: sentence, stage: stage, after: previous,
+                                                      startingAtChunk: startingAtChunk, skipSharedPrefix: skipSharedPrefix))
+        self.paused = paused
+        self.onNext = onNext
+        self.header = header
+    }
+
+    private var isTimerRunning: Bool {
+        !paused && scenePhase == .active && session.stage == .timed && session.phase == .reading
+    }
+
+    var body: some View {
+        VStack(spacing: 14) {
+            header(session.level)
+            Group {
+                switch session.phase {
+                case .ready:
+                    Text("英文をチャンクごとに自動表示します。")
+                        .font(.title3)
+                case .reading, .judging:
+                    if session.visibleChunks.isEmpty {
+                        Text("英文の意味をつかめましたか？")
+                            .font(.title3)
+                    } else {
+                        ReadingWords(chunks: session.visibleChunks, firstNewWordIndex: session.firstNewWordIndex)
+                    }
+                case .explanation:
+                    SentenceExplanation(sentence: session.sentence)
+                }
+            }
+            .studyCard(alignment: .topLeading)
+
+            switch session.phase {
+            case .ready:
+                StudyButton("Start", highlighted: true) { session.startTimedReading() }
+            case .reading:
+                if session.stage != .timed {
+                    StudyButton("Next", highlighted: true) {
+                        session.advance(automatically: false)
+                    }
+                }
+            case .judging:
+                HStack {
+                    StudyButton("× Not sure") { session.showExplanation() }
+                        .accessibilityHint("この文の訳と解説を表示")
+                    StudyButton("○ Got it!", highlighted: true, action: onNext)
+                }
+            case .explanation:
+                StudyButton("Try again", highlighted: true) {
+                    session = ReadingSession(sentence: session.sentence, stage: session.stage)
+                }
+            }
+        }
+        .task(id: isTimerRunning) {
+            guard isTimerRunning else { return }
+            while session.phase == .reading {
+                do {
+                    try await Task.sleep(for: .seconds(session.automaticDisplaySeconds))
+                    try Task.checkCancellation()
+                } catch {
+                    return
+                }
+                guard isTimerRunning else { return }
+                session.advance(automatically: true)
+            }
+        }
+    }
+}
+
+private struct ReadingWords: View {
+    let chunks: [String]
+    let firstNewWordIndex: Int?
+    @ScaledMetric(relativeTo: .title) private var wordSpacing = 7.0
+    @ScaledMetric(relativeTo: .title) private var lineSpacing = 5.0
+
+    var body: some View {
+        let words = chunks.flatMap { $0.split(whereSeparator: \.isWhitespace) }
+        WordRow(horizontalSpacing: wordSpacing, verticalSpacing: lineSpacing) {
+            ForEach(words.indices, id: \.self) { index in
+                Text(String(words[index]))
+                    .underline(index >= (firstNewWordIndex ?? words.count), color: underlineColor)
+                    .font(.title.weight(.semibold))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(chunks.joined(separator: " ")))
+    }
+}
+
+private struct WritingExercise: View {
+    @State private var session: WritingSession
+    let nextTitle: String
+    let onExplain: () -> Void
+    let onNext: () -> Void
+
+    init(sentence: Sentence, nextTitle: String, onExplain: @escaping () -> Void, onNext: @escaping () -> Void) {
+        _session = State(initialValue: WritingSession(sentence: sentence))
+        self.nextTitle = nextTitle
+        self.onExplain = onExplain
+        self.onNext = onNext
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(session.sentence.translation)
+                .font(.title2.weight(.semibold))
+                .studyCard()
+            WordRow {
+                ForEach(session.selected) { word in
+                    chip(word, selected: true) { session.remove(word) }
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            .padding(8)
+            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .accessibilityLabel("解答欄")
+
+            WordRow {
+                ForEach(session.available) { word in
+                    chip(word, selected: false) { session.select(word) }
+                }
+            }
+
+            if let result = session.result {
+                Text(result ? "正解！" : "語順をもう一度確認しましょう。")
+                    .font(.subheadline.weight(.semibold))
+            }
+
+            if session.result == true {
+                StudyButton(nextTitle, highlighted: true, action: onNext)
+            } else {
+                HStack {
+                    StudyButton("Reset") { session.reset() }
+                        .disabled(session.selected.isEmpty)
+                    StudyButton("Check", highlighted: true) { session.check() }
+                        .disabled(!session.canCheck)
+                }
+            }
+            if session.result != nil {
+                StudyButton("解説を見る", action: onExplain)
+            }
+        }
+    }
+
+    private func chip(_ word: WritingSession.Word, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(word.text)
+                .font(.body.weight(.semibold))
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
+                .background(selected ? yellow : muted, in: RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(.plain)
+        .disabled(session.result == true)
+        .accessibilityHint(selected ? "単語を戻す" : "解答に追加する")
+    }
+}
+
+private struct SentenceExplanation: View {
+    let sentence: Sentence
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(sentence.text).font(.title3.weight(.semibold))
+            Text(sentence.translation)
+            Text(sentence.explanation)
+            if let vocabulary = sentence.vocabulary, !vocabulary.isEmpty {
+                Divider()
+                ForEach(vocabulary) { entry in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(entry.term).font(.headline)
+                        Text(entry.meaning)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct LessonQuiz: View {
+    let questions: [Question]
+    let sentences: [Sentence]
+    let source: LessonSource?
+    let isFavorite: Bool
+    let onToggleFavorite: () -> Void
+    let restartTitle: String
+    let onRestart: () -> Void
+    let onNextLesson: (() -> Void)?
+    let onReview: () -> Void
+    let onRecord: (QuizResult, DifficultyFeedback?) throws -> Void
+    @State private var index = 0
+    @State private var selectedChoice: Int?
+    @State private var correctCount = 0
+    @State private var result: QuizResult?
+    @State private var feeling: PerceivedDifficulty?
+    @State private var reasons: Set<DifficultyAxis> = []
+    @State private var quizWasEasy = false
+    @State private var feedbackSaved = false
+    @State private var saveFailed = false
+
+    var body: some View {
+        let question = questions[index]
+        VStack(alignment: .leading, spacing: 12) {
+            Text("確認テスト").font(.title2.weight(.bold))
+            Text(question.question).font(.headline)
+            ForEach(question.choices.indices, id: \.self) { choice in
+                StudyButton(question.choices[choice], highlighted: selectedChoice == choice) {
+                    answer(choice, for: question)
+                }
+                .allowsHitTesting(selectedChoice == nil)
+            }
+            if let selectedChoice {
+                Text(selectedChoice == question.correctAnswer ? "正解！" : "正解は「\(question.choices[question.correctAnswer])」です。")
+                    .font(.headline)
+                Text(question.explanation)
+                if let result {
+                    Text("\(result.correctCount) / \(result.questionCount) 問正解")
+                        .font(.headline)
+                    if feedbackSaved {
+                        lessonReview
+                        StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加", action: onToggleFavorite)
+                    }
+                    if let source {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Link(source.creditTitle, destination: source.url)
+                            if let license = source.license, let licenseURL = source.licenseURL {
+                                Link("教材用に再構成 · \(license)", destination: licenseURL)
+                            }
+                            ForEach(source.references ?? []) { reference in
+                                Link(reference.title, destination: reference.url)
+                            }
+                        }
+                        .font(.footnote)
+                        .tint(ink)
+                    }
+                    if feedbackSaved {
+                        if let onNextLesson {
+                            StudyButton("次のレッスン", highlighted: true, action: onNextLesson)
+                        }
+                        StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
+                    } else {
+                        feedbackForm
+                    }
+                } else {
+                    StudyButton("次の問題", highlighted: true) {
+                        index += 1
+                        self.selectedChoice = nil
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+        .onChange(of: feedbackSaved) { _, saved in
+            if saved { onReview() }
+        }
+    }
+
+    private var lessonReview: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Divider()
+            Text("レッスン全文")
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+            Text(sentences.map(\.text).joined(separator: " "))
+                .font(.title3)
+                .lineSpacing(5)
+            DisclosureGroup("日本語訳") {
+                Text(sentences.map(\.translation).joined(separator: "\n"))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 8)
+            }
+            .tint(ink)
+        }
+        .id("lesson-review")
+    }
+
+    @ViewBuilder
+    private var feedbackForm: some View {
+        Divider()
+        if let feeling, feeling != .justRight {
+            Text(feeling == .tooHard ? "どこが難しかったですか？" : "どこが簡単でしたか？")
+                .font(.headline)
+            Text("当てはまるものを選べます（複数可）")
+                .font(.subheadline)
+            ForEach(DifficultyAxis.allCases, id: \.self) { axis in
+                let selected = reasons.contains(axis)
+                StudyButton(axis.label(for: feeling), highlighted: selected) {
+                    if selected {
+                        reasons.remove(axis)
+                    } else {
+                        reasons.insert(axis)
+                    }
+                }
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+            if feeling == .tooEasy {
+                StudyButton("確認テストの問題が簡単だった", highlighted: quizWasEasy) {
+                    quizWasEasy.toggle()
+                }
+                .accessibilityAddTraits(quizWasEasy ? .isSelected : [])
+            }
+            StudyButton("続ける", highlighted: true) { saveFeedback(feeling) }
+            Button("回答を選び直す") {
+                self.feeling = nil
+                reasons = []
+                quizWasEasy = false
+            }
+            .frame(minHeight: 44)
+        } else {
+            Text("How was it?").font(.headline)
+            ForEach(PerceivedDifficulty.allCases, id: \.self) { choice in
+                StudyButton(choice.label) {
+                    if choice == .justRight {
+                        saveFeedback(choice)
+                    } else {
+                        feeling = choice
+                    }
+                }
+            }
+        }
+        if saveFailed {
+            Text("学習履歴を保存できませんでした。もう一度お試しください。")
+                .font(.footnote)
+        }
+    }
+
+    private func answer(_ choice: Int, for question: Question) {
+        guard selectedChoice == nil else { return }
+        selectedChoice = choice
+        if choice == question.correctAnswer { correctCount += 1 }
+        if index == questions.count - 1 {
+            let finalResult = QuizResult(correctCount: correctCount, questionCount: questions.count, completedAt: .now)
+            result = finalResult
+            persist(finalResult, feedback: nil)
+        }
+    }
+
+    private func saveFeedback(_ feeling: PerceivedDifficulty) {
+        guard let result else { return }
+        let feedback = DifficultyFeedback(
+            feeling: feeling,
+            reasons: DifficultyAxis.allCases.filter { reasons.contains($0) },
+            quizWasEasy: feeling == .tooEasy ? quizWasEasy : nil
+        )
+        persist(result, feedback: feedback)
+        feedbackSaved = !saveFailed
+    }
+
+    private func persist(_ result: QuizResult, feedback: DifficultyFeedback?) {
+        do {
+            try onRecord(result, feedback)
+            saveFailed = false
+        } catch {
+            saveFailed = true
+        }
+    }
+}
+
+private struct StudyButton: View {
+    @Environment(\.isEnabled) private var isEnabled
+    let title: String
+    let highlighted: Bool
+    let action: () -> Void
+
+    init(_ title: String, highlighted: Bool = false, action: @escaping () -> Void) {
+        self.title = title
+        self.highlighted = highlighted
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.body.weight(.semibold))
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(highlighted ? yellow : .white, in: RoundedRectangle(cornerRadius: 12))
+                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(muted) }
+                .opacity(isEnabled ? 1 : 0.5)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct WordRow: Layout {
+    var horizontalSpacing: CGFloat = 8
+    var verticalSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        positions(width: proposal.width ?? .infinity, subviews: subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let layout = positions(width: bounds.width, subviews: subviews)
+        for (view, frame) in zip(subviews, layout.frames) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                       proposal: ProposedViewSize(frame.size))
+        }
+    }
+
+    private func positions(width: CGFloat, subviews: Subviews) -> (size: CGSize, frames: [CGRect]) {
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+        var frames: [CGRect] = []
+        for view in subviews {
+            let size = view.sizeThatFits(ProposedViewSize(width: width.isFinite ? width : nil, height: nil))
+            if x > 0, x + size.width > width {
+                x = 0
+                y += rowHeight + verticalSpacing
+                rowHeight = 0
+            }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            usedWidth = max(usedWidth, x + size.width)
+            x += size.width + horizontalSpacing
+            rowHeight = max(rowHeight, size.height)
+        }
+        return (CGSize(width: usedWidth, height: y + rowHeight), frames)
+    }
+}
+
+private extension View {
+    func studyCard(alignment: Alignment = .leading) -> some View {
+        frame(maxWidth: .infinity, minHeight: 150, alignment: alignment)
+            .padding(20)
+            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+private extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}

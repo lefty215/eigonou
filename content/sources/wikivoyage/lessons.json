@@ -1,0 +1,1465 @@
+[
+  {
+    "id": "guide-shirakawa-roofs",
+    "sourceID": "wv-shirakawa-go-4971948",
+    "title": "白川郷の屋根はなぜ急なのか",
+    "sentences": [
+      {
+        "id": "guide-shirakawa-roofs-01",
+        "chunks": [
+          "Think of two hands",
+          "held together",
+          "in prayer."
+        ],
+        "translation": "祈りのときに合わせた両手を思い浮かべてください。",
+        "level": 12,
+        "verbs": [],
+        "prepositions": [
+          "of",
+          "in"
+        ],
+        "grammar": [
+          "participle"
+        ],
+        "explanation": "held together 以下が two hands を説明します。"
+      },
+      {
+        "id": "guide-shirakawa-roofs-02",
+        "chunks": [
+          "Some old houses",
+          "in Shirakawa-go",
+          "have roofs",
+          "with that shape."
+        ],
+        "translation": "白川郷の古い家の中には、その形をした屋根があります。",
+        "level": 2,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "in",
+          "with"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "that shape は前の文の「両手を合わせた形」を指します。"
+      },
+      {
+        "id": "guide-shirakawa-roofs-03",
+        "chunks": [
+          "The sides of these roofs",
+          "are steep,",
+          "so snow can slide off",
+          "in winter."
+        ],
+        "translation": "こうした屋根は傾きが急なので、冬には雪が滑り落ちます。",
+        "level": 5,
+        "verbs": [],
+        "prepositions": [
+          "of",
+          "in"
+        ],
+        "grammar": [
+          "coordination",
+          "modal"
+        ],
+        "explanation": "so の前が理由、後ろが結果です。slide off は表面から滑り落ちることです。"
+      },
+      {
+        "id": "guide-shirakawa-roofs-04",
+        "chunks": [
+          "In the past,",
+          "people raised silkworms",
+          "in the large space",
+          "just below the roof."
+        ],
+        "translation": "昔、人々は屋根のすぐ下の広い空間でカイコを育てました。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "silkworms はカイコ。just below the roof は広い空間がある場所を説明します。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-shirakawa-roofs-quiz",
+        "pattern": "integration",
+        "question": "この屋根の形は冬にどう役立ち、屋根の下は何に使われた？",
+        "choices": [
+          "雪を滑り落ちやすくし、下ではカイコを育てた",
+          "屋根に雪を残し、下に雪を保管した",
+          "雪を滑り落ちやすくし、下では木材を保管した"
+        ],
+        "correctAnswer": 0,
+        "explanation": "傾きが急で雪が滑り落ちやすいことは3文目、屋根の下でカイコを育てたことは4文目にあります。",
+        "evidenceSentenceIDs": [
+          "guide-shirakawa-roofs-03",
+          "guide-shirakawa-roofs-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-miyajima-tides",
+    "sourceID": "wv-miyajima-5411298",
+    "title": "宮島の鳥居はなぜ浮いて見えるのか",
+    "sentences": [
+      {
+        "id": "guide-miyajima-tides-01",
+        "chunks": [
+          "At Miyajima,",
+          "a gate stands in the bay",
+          "in front of Itsukushima Shrine."
+        ],
+        "translation": "宮島では、厳島神社の前の入り江に鳥居が立っています。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "in",
+          "of"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "in front of は「〜の前に」。gate はこの場面では鳥居です。"
+      },
+      {
+        "id": "guide-miyajima-tides-02",
+        "chunks": [
+          "When the water rises,",
+          "it covers the ground",
+          "around the gate."
+        ],
+        "translation": "海面が上がると、鳥居の周りの地面が水で覆われます。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "adverbial_clause"
+        ],
+        "explanation": "When の節が条件を示します。it は前に出た the water です。"
+      },
+      {
+        "id": "guide-miyajima-tides-03",
+        "chunks": [
+          "From a distance,",
+          "the gate can look",
+          "as if it were floating."
+        ],
+        "translation": "離れたところから見ると、鳥居が浮いているように見えます。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "from"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "modal"
+        ],
+        "explanation": "as if it were floating は「まるで浮いているかのように」です。"
+      },
+      {
+        "id": "guide-miyajima-tides-04",
+        "chunks": [
+          "When the water goes down,",
+          "the mud around the gate",
+          "comes into view again."
+        ],
+        "translation": "海面が下がると、鳥居の周りの泥が再び見えてきます。",
+        "level": 7,
+        "verbs": [
+          "go",
+          "come"
+        ],
+        "prepositions": [],
+        "grammar": [
+          "adverbial_clause"
+        ],
+        "explanation": "comes into view は「見えてくる」。again で、前は見えていたと分かります。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-miyajima-tides-quiz",
+        "pattern": "integration",
+        "question": "同じ鳥居が、時間によって違って見えるのはなぜ？",
+        "choices": [
+          "鳥居が船に乗って移動するから",
+          "潮の満ち引きで鳥居の足元が水に隠れたり現れたりするから",
+          "見物する場所によって鳥居の色が変わるから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "海面が上がると周りが水に覆われ、浮いているように見えます。海面が下がると、同じ鳥居の周りの泥が見えます。",
+        "evidenceSentenceIDs": [
+          "guide-miyajima-tides-02",
+          "guide-miyajima-tides-03",
+          "guide-miyajima-tides-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-himeji-white-castle",
+    "sourceID": "wv-himeji-5435893",
+    "title": "姫路の街で白い城を見上げる",
+    "sentences": [
+      {
+        "id": "guide-himeji-white-castle-01",
+        "chunks": [
+          "In Himeji,",
+          "a white castle rises",
+          "above the buildings",
+          "around it."
+        ],
+        "translation": "姫路では、周囲の建物より高く白い城がそびえています。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "rises above ... は建物が「〜より高くそびえる」という描写です。"
+      },
+      {
+        "id": "guide-himeji-white-castle-02",
+        "chunks": [
+          "People also call it",
+          "White Egret Castle."
+        ],
+        "translation": "その城は白鷺城とも呼ばれます。",
+        "level": 1,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "object_complement"
+        ],
+        "explanation": "call it ... は「それを〜と呼ぶ」。White Egret Castle が城の別名です。"
+      },
+      {
+        "id": "guide-himeji-white-castle-03",
+        "chunks": [
+          "The castle has stood",
+          "through wars",
+          "and earthquakes."
+        ],
+        "translation": "その城は戦いや地震を経て、今も建っています。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "present_perfect",
+          "prepositional_phrase"
+        ],
+        "explanation": "has stood は過去から今に至る状態を表します。through はその期間に起きた出来事を示します。"
+      },
+      {
+        "id": "guide-himeji-white-castle-04",
+        "chunks": [
+          "Although people have repaired it,",
+          "much of the castle",
+          "still looks",
+          "as it did long ago."
+        ],
+        "translation": "修復されてきましたが、城の多くは今も昔の姿をとどめています。",
+        "level": 7,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "of"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "present_perfect"
+        ],
+        "explanation": "Although は「〜ではあるが」。as it did の did は looked の繰り返しを避けています。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-himeji-white-castle-quiz",
+        "pattern": "integration",
+        "question": "本文が伝える白鷺城の姿として、最も合うのは？",
+        "choices": [
+          "戦いや地震のたびに取り壊され、今は新しい建物だけが残る",
+          "街の周辺にある建物の一つで、高さも周囲とほぼ同じだ",
+          "現代の街の建物より高くそびえ、修復を経ても昔の姿が多く残る"
+        ],
+        "correctAnswer": 2,
+        "explanation": "1文目は周囲の建物より高い姿、3・4文目は戦いや地震を経て昔の姿を残していることを説明しています。",
+        "evidenceSentenceIDs": [
+          "guide-himeji-white-castle-01",
+          "guide-himeji-white-castle-03",
+          "guide-himeji-white-castle-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-nara-deer",
+    "sourceID": "wv-nara-5412288",
+    "title": "奈良の鹿が大切にされてきた理由",
+    "sentences": [
+      {
+        "id": "guide-nara-deer-01",
+        "chunks": [
+          "In Nara Park,",
+          "deer live",
+          "near old temples and shrines."
+        ],
+        "translation": "奈良公園では、古い寺や神社の近くに鹿が暮らしています。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "near 以下で、鹿が暮らす場所を具体的に示します。"
+      },
+      {
+        "id": "guide-nara-deer-02",
+        "chunks": [
+          "A local story tells",
+          "of a god",
+          "who came to Kasuga Shrine",
+          "on a white deer."
+        ],
+        "translation": "地元の言い伝えでは、神が白い鹿に乗って春日大社にやって来ました。",
+        "level": 9,
+        "verbs": [
+          "come"
+        ],
+        "prepositions": [
+          "of",
+          "to",
+          "on"
+        ],
+        "grammar": [
+          "relative_clause"
+        ],
+        "explanation": "who came ... が a god を説明します。A local story tells of ... は言い伝えを紹介する表現です。"
+      },
+      {
+        "id": "guide-nara-deer-03",
+        "chunks": [
+          "The deer came to be seen",
+          "as messengers of the god."
+        ],
+        "translation": "鹿はその神の使いと見なされるようになりました。",
+        "level": 4,
+        "verbs": [
+          "come"
+        ],
+        "prepositions": [
+          "of"
+        ],
+        "grammar": [
+          "infinitive",
+          "passive"
+        ],
+        "explanation": "came to be seen as ... は「〜と見なされるようになった」です。"
+      },
+      {
+        "id": "guide-nara-deer-04",
+        "chunks": [
+          "That belief helps explain",
+          "why people have protected the deer",
+          "for so long."
+        ],
+        "translation": "その信仰は、人々が長い間鹿を守ってきた理由の一つです。",
+        "level": 11,
+        "verbs": [],
+        "prepositions": [
+          "for"
+        ],
+        "grammar": [
+          "embedded_question",
+          "present_perfect"
+        ],
+        "explanation": "That belief は鹿を神の使いと見る考えです。why 以下が説明している内容です。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-nara-deer-quiz",
+        "pattern": "integration",
+        "question": "奈良の鹿を守ってきた背景として、本文が挙げているものは？",
+        "choices": [
+          "鹿が寺の建物を守るために育てられたこと",
+          "神が白い鹿に乗って来たという言い伝えと、鹿を神の使いと見る信仰",
+          "観光客が来るようになって初めて鹿が放されたこと"
+        ],
+        "correctAnswer": 1,
+        "explanation": "白い鹿に乗った神の話があり、鹿はその神の使いとされてきました。",
+        "evidenceSentenceIDs": [
+          "guide-nara-deer-02",
+          "guide-nara-deer-03",
+          "guide-nara-deer-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-nikko-monkeys",
+    "sourceID": "wv-nikko-5412628",
+    "title": "日光の三猿は何を表しているのか",
+    "sentences": [
+      {
+        "id": "guide-nikko-monkeys-01",
+        "chunks": [
+          "At Tōshōgū in Nikko,",
+          "three monkeys are shown",
+          "on the wall of a stable."
+        ],
+        "translation": "日光東照宮では、馬小屋の壁に三匹の猿が描かれています。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "in",
+          "on",
+          "of"
+        ],
+        "grammar": [
+          "passive",
+          "prepositional_phrase"
+        ],
+        "explanation": "are shown は受け身で、ここでは「描かれている」という意味です。"
+      },
+      {
+        "id": "guide-nikko-monkeys-02",
+        "chunks": [
+          "One covers its eyes,",
+          "another covers its ears,",
+          "and the third covers its mouth."
+        ],
+        "translation": "一匹は目を、別の一匹は耳を、三匹目は口を覆っています。",
+        "level": 5,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "coordination"
+        ],
+        "explanation": "one、another、the third を使い、三匹を順番に区別しています。"
+      },
+      {
+        "id": "guide-nikko-monkeys-03",
+        "chunks": [
+          "This carving is one",
+          "in a series",
+          "about the lives of monkeys."
+        ],
+        "translation": "この彫刻は、猿の一生を描いた連作の一つです。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "in",
+          "about",
+          "of"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "one は this carving を受け、連作を構成する一つの彫刻だと示します。"
+      },
+      {
+        "id": "guide-nikko-monkeys-04",
+        "chunks": [
+          "The three monkeys show a lesson",
+          "about what to avoid:",
+          "seeing evil, hearing evil,",
+          "and speaking evil."
+        ],
+        "translation": "三猿が示す教えは、悪いことを見ず、聞かず、言わないことです。",
+        "level": 11,
+        "verbs": [],
+        "prepositions": [
+          "about"
+        ],
+        "grammar": [
+          "embedded_question",
+          "gerund"
+        ],
+        "explanation": "what to avoid は「何を避けるべきか」。後ろの三つの動作がその中身です。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-nikko-monkeys-quiz",
+        "pattern": "integration",
+        "question": "口を覆っている猿が表す行いは？",
+        "choices": [
+          "悪いものが見えないようにする",
+          "悪いことばが耳に入らないようにする",
+          "悪いことを口にしない"
+        ],
+        "correctAnswer": 2,
+        "explanation": "目・耳・口の動作は、見る・聞く・言うことに対応します。口を覆うのは、言うことを控える動作です。",
+        "evidenceSentenceIDs": [
+          "guide-nikko-monkeys-02",
+          "guide-nikko-monkeys-03",
+          "guide-nikko-monkeys-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-kanazawa-snow-ropes",
+    "sourceID": "wv-kanazawa-5436241",
+    "title": "金沢で冬の木に縄を張る理由",
+    "sentences": [
+      {
+        "id": "guide-kanazawa-snow-ropes-01",
+        "chunks": [
+          "In winter,",
+          "snow can be heavy",
+          "in Kanazawa."
+        ],
+        "translation": "冬の金沢では、雪が重くなることがあります。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "modal"
+        ],
+        "explanation": "can be は「〜になることがある」。場所と季節は二つの in のまとまりで示します。"
+      },
+      {
+        "id": "guide-kanazawa-snow-ropes-02",
+        "chunks": [
+          "Look up at a tree,",
+          "and you may see ropes",
+          "running down from a tall pole."
+        ],
+        "translation": "木を見上げると、高い柱から下に伸びる縄が見えることがあります。",
+        "level": 12,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "from"
+        ],
+        "grammar": [
+          "coordination",
+          "participle"
+        ],
+        "explanation": "running down from ... は縄がどこからどの方向に伸びているかを示します。"
+      },
+      {
+        "id": "guide-kanazawa-snow-ropes-03",
+        "chunks": [
+          "The ropes are tied",
+          "to the branches",
+          "of the tree."
+        ],
+        "translation": "縄は木の枝に結ばれています。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "to",
+          "of"
+        ],
+        "grammar": [
+          "passive",
+          "prepositional_phrase"
+        ],
+        "explanation": "are tied to ... は「〜に結ばれている」です。"
+      },
+      {
+        "id": "guide-kanazawa-snow-ropes-04",
+        "chunks": [
+          "When snow builds up,",
+          "the ropes help the branches",
+          "carry its weight."
+        ],
+        "translation": "雪が積もったとき、縄が枝を支えて、雪の重さに耐えられるようにします。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "adverbial_clause",
+          "infinitive"
+        ],
+        "explanation": "its weight は雪の重さです。help the branches carry ... の carry は「支える」です。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-kanazawa-snow-ropes-quiz",
+        "pattern": "integration",
+        "question": "高い柱から枝に縄を張るのはなぜ？",
+        "choices": [
+          "枝が積もった雪の重さに耐えやすくするため",
+          "枝に積もった雪をすぐに払い落とすため",
+          "枝の間に雪が入らないよう、縄で覆うため"
+        ],
+        "correctAnswer": 0,
+        "explanation": "柱から枝に張った縄が枝を支えます。雪を取り除く仕組みではなく、重さを支える仕組みです。",
+        "evidenceSentenceIDs": [
+          "guide-kanazawa-snow-ropes-02",
+          "guide-kanazawa-snow-ropes-03",
+          "guide-kanazawa-snow-ropes-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-hakone-view",
+    "sourceID": "wv-hakone-5403565",
+    "title": "芦ノ湖に来ても富士山が見えないことがある",
+    "sentences": [
+      {
+        "id": "guide-hakone-view-01",
+        "chunks": [
+          "Lake Ashi in Hakone",
+          "is known for its views",
+          "of Mount Fuji."
+        ],
+        "translation": "箱根の芦ノ湖は、富士山を望む景色で知られています。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "in",
+          "for",
+          "of"
+        ],
+        "grammar": [
+          "passive",
+          "prepositional_phrase"
+        ],
+        "explanation": "is known for ... は「〜で知られている」。of Mount Fuji が views の対象を示します。"
+      },
+      {
+        "id": "guide-hakone-view-02",
+        "chunks": [
+          "Boats made to look like pirate ships",
+          "cross the lake."
+        ],
+        "translation": "海賊船のような外観に作られた船が、湖を横切ります。",
+        "level": 12,
+        "verbs": [
+          "make"
+        ],
+        "prepositions": [],
+        "grammar": [
+          "participle"
+        ],
+        "explanation": "made to look like ... は boats の説明で、見た目を述べています。"
+      },
+      {
+        "id": "guide-hakone-view-03",
+        "chunks": [
+          "Even if you take one of those boats,",
+          "you may not see the mountain",
+          "on a cloudy day."
+        ],
+        "translation": "その船に乗っても、曇った日には富士山が見えないことがあります。",
+        "level": 7,
+        "verbs": [
+          "take"
+        ],
+        "prepositions": [
+          "of",
+          "on"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "modal"
+        ],
+        "explanation": "Even if は「たとえ〜しても」。the mountain は1文目の富士山です。"
+      },
+      {
+        "id": "guide-hakone-view-04",
+        "chunks": [
+          "When the sky is clear,",
+          "the mountain can be part",
+          "of the view from the lake."
+        ],
+        "translation": "空が晴れていれば、湖から見える風景に富士山が現れることがあります。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "of",
+          "from"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "modal"
+        ],
+        "explanation": "When 以下が空の条件です。from the lake は景色を見る場所を示します。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-hakone-view-quiz",
+        "pattern": "integration",
+        "question": "芦ノ湖で富士山が見えるかどうかを、本文は何と結びつけている？",
+        "choices": [
+          "船が海賊船の形をしているかどうか",
+          "湖のどちら側から船に乗ったか",
+          "空が晴れているかどうか"
+        ],
+        "correctAnswer": 2,
+        "explanation": "海賊船風の船に乗っても、曇っていれば見えないことがあります。本文が挙げる条件は空の様子です。",
+        "evidenceSentenceIDs": [
+          "guide-hakone-view-02",
+          "guide-hakone-view-03",
+          "guide-hakone-view-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-beppu-hells",
+    "sourceID": "wv-beppu-5394903",
+    "title": "別府で「地獄」を見に行く理由",
+    "sentences": [
+      {
+        "id": "guide-beppu-hells-01",
+        "chunks": [
+          "In Beppu,",
+          "several hot springs",
+          "are known as the Hells."
+        ],
+        "translation": "別府には「地獄」と呼ばれる温泉がいくつもあります。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "passive"
+        ],
+        "explanation": "are known as ... は「〜として知られている」という表現です。"
+      },
+      {
+        "id": "guide-beppu-hells-02",
+        "chunks": [
+          "One pool called the Sea Hell",
+          "has blue-green water",
+          "with steam rising from it."
+        ],
+        "translation": "海地獄と呼ばれる池には青緑色のお湯があり、湯気が立っています。",
+        "level": 12,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "with",
+          "from"
+        ],
+        "grammar": [
+          "participle"
+        ],
+        "explanation": "called the Sea Hell が pool を説明し、with 以下で湯気が立つ様子を加えています。"
+      },
+      {
+        "id": "guide-beppu-hells-03",
+        "chunks": [
+          "At another site,",
+          "hot water shoots up",
+          "from the ground."
+        ],
+        "translation": "別の場所では、地面から熱いお湯が噴き上がります。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "from"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "another site は海地獄とは別の場所です。shoots up は勢いよく噴き上がる動きを表します。"
+      },
+      {
+        "id": "guide-beppu-hells-04",
+        "chunks": [
+          "People visit these springs",
+          "to see what the hot water does,",
+          "since it is too hot for a bath."
+        ],
+        "translation": "湯が熱すぎて入浴できないので、人々は湯の様子を見るために訪れます。",
+        "level": 10,
+        "verbs": [
+          "do"
+        ],
+        "prepositions": [
+          "for"
+        ],
+        "grammar": [
+          "infinitive",
+          "embedded_question",
+          "adverbial_clause"
+        ],
+        "explanation": "to see は訪れる目的。since 以下は入浴しない理由です。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-beppu-hells-quiz",
+        "pattern": "integration",
+        "question": "本文で紹介された二つの「地獄」では、何が見られる？",
+        "choices": [
+          "湯気が立つ青緑の池と、地面から噴き上がる湯",
+          "入浴できる青緑の池と、冷たい水が流れる川",
+          "地面から噴き上がる水と、湯気の出ない青緑の池"
+        ],
+        "correctAnswer": 0,
+        "explanation": "海地獄では青緑の池から湯気が立ち、別の場所では熱い湯が噴き上がります。どちらも見学の対象です。",
+        "evidenceSentenceIDs": [
+          "guide-beppu-hells-02",
+          "guide-beppu-hells-03",
+          "guide-beppu-hells-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-kurashiki-warehouse",
+    "sourceID": "wv-kurashiki-5430580",
+    "title": "倉敷で米蔵の中に入る",
+    "sentences": [
+      {
+        "id": "guide-kurashiki-warehouse-01",
+        "chunks": [
+          "The old part of Kurashiki",
+          "has buildings",
+          "that once held goods."
+        ],
+        "translation": "倉敷の古い町並みには、かつて品物を保管した建物があります。",
+        "level": 8,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "of"
+        ],
+        "grammar": [
+          "relative_clause"
+        ],
+        "explanation": "that once held goods が、どんな buildings かを説明します。"
+      },
+      {
+        "id": "guide-kurashiki-warehouse-02",
+        "chunks": [
+          "One of those buildings",
+          "was used",
+          "to store rice."
+        ],
+        "translation": "そのうちの一つは、米を保管するために使われていました。",
+        "level": 4,
+        "verbs": [],
+        "prepositions": [
+          "of"
+        ],
+        "grammar": [
+          "passive",
+          "infinitive"
+        ],
+        "explanation": "was used to ... は「〜するために使われた」。those buildings は前の文に出た建物です。"
+      },
+      {
+        "id": "guide-kurashiki-warehouse-03",
+        "chunks": [
+          "The building now holds a museum",
+          "with objects from many places."
+        ],
+        "translation": "その建物には今、さまざまな土地の品を収めた博物館が入っています。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "with",
+          "from"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "now が昔の用途との対比を作ります。from many places は展示品の出どころを示します。"
+      },
+      {
+        "id": "guide-kurashiki-warehouse-04",
+        "chunks": [
+          "A visit lets you see both",
+          "what the museum shows",
+          "and the old building that holds it."
+        ],
+        "translation": "訪れると、博物館の展示と、それを収める古い建物の両方を見られます。",
+        "level": 10,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "embedded_question",
+          "relative_clause"
+        ],
+        "explanation": "both が、展示されている物と博物館が入っている建物の二つを結びます。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-kurashiki-warehouse-quiz",
+        "pattern": "integration",
+        "question": "倉敷のこの建物には、昔と今で何が入っていた？",
+        "choices": [
+          "昔は展示品、今は米",
+          "昔は米、今は博物館の展示品",
+          "昔は織物、今は米"
+        ],
+        "correctAnswer": 1,
+        "explanation": "米の保管に使われた建物が博物館になり、現在は中の展示と建物を見学できます。",
+        "evidenceSentenceIDs": [
+          "guide-kurashiki-warehouse-02",
+          "guide-kurashiki-warehouse-03",
+          "guide-kurashiki-warehouse-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-tottori-wind",
+    "sourceID": "wv-tottori-5432515",
+    "title": "鳥取砂丘の風の模様はいつ見えるか",
+    "sentences": [
+      {
+        "id": "guide-tottori-wind-01",
+        "chunks": [
+          "At the Tottori Sand Dunes,",
+          "the wind leaves small patterns",
+          "in the sand."
+        ],
+        "translation": "鳥取砂丘では、風が砂に細かな模様を残します。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "leaves ... in the sand は「砂に〜を残す」です。"
+      },
+      {
+        "id": "guide-tottori-wind-02",
+        "chunks": [
+          "You can see those marks",
+          "if you arrive early",
+          "in the morning."
+        ],
+        "translation": "朝早く着けば、その跡を見ることができます。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "modal"
+        ],
+        "explanation": "those marks は風が作った模様を指します。if 以下が見られる条件です。"
+      },
+      {
+        "id": "guide-tottori-wind-03",
+        "chunks": [
+          "Later in the day,",
+          "people walk across the dunes",
+          "and leave their own prints."
+        ],
+        "translation": "時間がたつと、人々が砂丘を歩いて、自分たちの足跡を残します。",
+        "level": 5,
+        "verbs": [],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "coordination",
+          "prepositional_phrase"
+        ],
+        "explanation": "their own prints は風の模様と区別した、歩いた人の足跡です。"
+      },
+      {
+        "id": "guide-tottori-wind-04",
+        "chunks": [
+          "Where many people have walked,",
+          "the marks left by the wind",
+          "can be hard to see."
+        ],
+        "translation": "人がたくさん歩いた場所では、風の跡が見えにくくなります。",
+        "level": 10,
+        "verbs": [],
+        "prepositions": [
+          "by"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "participle"
+        ],
+        "explanation": "Where 以下が場所を示します。left by the wind は marks を説明します。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-tottori-wind-quiz",
+        "pattern": "integration",
+        "question": "風の模様を見るなら、なぜ朝早い方がよい？",
+        "choices": [
+          "昼になると風が必ず止まるから",
+          "人が歩いた足跡で、風の模様が隠れる前だから",
+          "日が昇ると砂の色が変わるから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "模様を作るのは風です。人が歩き始めると、足跡でその模様が見えにくくなります。",
+        "evidenceSentenceIDs": [
+          "guide-tottori-wind-01",
+          "guide-tottori-wind-02",
+          "guide-tottori-wind-03",
+          "guide-tottori-wind-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-uji-coin",
+    "sourceID": "wv-uji-5420812",
+    "title": "宇治の鳳凰堂を10円玉で見つける",
+    "sentences": [
+      {
+        "id": "guide-uji-coin-01",
+        "chunks": [
+          "In Uji,",
+          "Byōdō-in Temple",
+          "has a building called the Phoenix Hall."
+        ],
+        "translation": "宇治の平等院には、鳳凰堂という建物があります。",
+        "level": 12,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "participle"
+        ],
+        "explanation": "called the Phoenix Hall が a building の名前を補っています。"
+      },
+      {
+        "id": "guide-uji-coin-02",
+        "chunks": [
+          "A fire once damaged",
+          "much of the temple,",
+          "but the hall survived."
+        ],
+        "translation": "かつて火事で寺の多くが被害を受けましたが、鳳凰堂は残りました。",
+        "level": 5,
+        "verbs": [],
+        "prepositions": [
+          "of"
+        ],
+        "grammar": [
+          "coordination"
+        ],
+        "explanation": "but が寺全体の被害と、鳳凰堂が残ったことを対比します。"
+      },
+      {
+        "id": "guide-uji-coin-03",
+        "chunks": [
+          "A pond around the hall",
+          "helped protect it",
+          "when the fire spread."
+        ],
+        "translation": "火が広がったとき、鳳凰堂の周りの池が建物を守るのに役立ちました。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [],
+        "grammar": [
+          "adverbial_clause"
+        ],
+        "explanation": "it は鳳凰堂。when 以下は池が役立ったときの状況です。"
+      },
+      {
+        "id": "guide-uji-coin-04",
+        "chunks": [
+          "You can see the same hall",
+          "on a ten-yen coin",
+          "before you visit Uji."
+        ],
+        "translation": "宇治を訪れる前に、10円玉で同じ鳳凰堂を見ることができます。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "on"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "modal"
+        ],
+        "explanation": "the same hall は火事を免れた鳳凰堂。on は硬貨の表面を示します。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-uji-coin-quiz",
+        "pattern": "integration",
+        "question": "宇治の鳳凰堂について、本文の説明に合うのは？",
+        "choices": [
+          "火事のあとに池のそばへ新たに建てられ、硬貨に描かれた",
+          "火事で失われたので、硬貨の絵でしか見られない",
+          "火事を免れた建物で、10円玉にも描かれている"
+        ],
+        "correctAnswer": 2,
+        "explanation": "鳳凰堂は火事を免れ、今も建物を見られます。10円玉の絵も同じ建物です。",
+        "evidenceSentenceIDs": [
+          "guide-uji-coin-02",
+          "guide-uji-coin-03",
+          "guide-uji-coin-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-kobe-port",
+    "sourceID": "wv-kobe-5444937",
+    "title": "神戸の街に外国の文化が残る理由",
+    "sentences": [
+      {
+        "id": "guide-kobe-port-01",
+        "chunks": [
+          "Kobe opened its port",
+          "to foreign ships",
+          "in 1868."
+        ],
+        "translation": "神戸は1868年に外国の船に港を開きました。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "to",
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "to foreign ships は、何を受け入れるために港を開いたかを示します。"
+      },
+      {
+        "id": "guide-kobe-port-02",
+        "chunks": [
+          "Japan was opening",
+          "to the wider world",
+          "at the time."
+        ],
+        "translation": "当時、日本は世界との交流を広げつつありました。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "to",
+          "at"
+        ],
+        "grammar": [
+          "progressive",
+          "prepositional_phrase"
+        ],
+        "explanation": "at the time は直前の1868年ごろを指します。was opening はその時期の動きです。"
+      },
+      {
+        "id": "guide-kobe-port-03",
+        "chunks": [
+          "Today,",
+          "there are signs of that history",
+          "in the streets of Kobe."
+        ],
+        "translation": "現在も神戸の通りには、その歴史の跡が見られます。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "of",
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "that history は、神戸が港を開いて海外との交流が広がった時代を指します。"
+      },
+      {
+        "id": "guide-kobe-port-04",
+        "chunks": [
+          "The city has buildings",
+          "in European styles",
+          "as well as a Chinatown."
+        ],
+        "translation": "街には欧風の建物があり、中華街もあります。",
+        "level": 2,
+        "verbs": [
+          "have"
+        ],
+        "prepositions": [
+          "in"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "as well as は「〜に加えて」。欧風の建物と中華街を、歴史の跡の例として挙げています。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-kobe-port-quiz",
+        "pattern": "integration",
+        "question": "欧風の建物や中華街を、本文はどんな歴史と結びつけている？",
+        "choices": [
+          "港が開かれ、外国との交流が広がった歴史",
+          "震災のあと、港を街の外へ移した歴史",
+          "外国の船が入れず、海外風の街を後から再現した歴史"
+        ],
+        "correctAnswer": 0,
+        "explanation": "外国に港を開いた時代を説明したうえで、現在の欧風の建物や中華街を例に挙げています。",
+        "evidenceSentenceIDs": [
+          "guide-kobe-port-01",
+          "guide-kobe-port-02",
+          "guide-kobe-port-03",
+          "guide-kobe-port-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guide-onomichi-stone-path",
+    "sourceID": "wv-onomichi-5437400",
+    "title": "尾道の坂道で石に刻まれたことばを読む",
+    "sentences": [
+      {
+        "id": "guide-onomichi-stone-path-01",
+        "chunks": [
+          "In Onomichi,",
+          "the Path of Literature",
+          "starts in a park",
+          "on a hill."
+        ],
+        "translation": "尾道の文学のこみちは、丘の上の公園から始まります。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "in",
+          "of",
+          "on"
+        ],
+        "grammar": [
+          "prepositional_phrase"
+        ],
+        "explanation": "starts in a park が出発点、on a hill が公園の位置を示します。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-05",
+        "chunks": [
+          "From Senkōji Park,",
+          "you can look out over",
+          "the Seto Inland Sea",
+          "and the shipyards below."
+        ],
+        "translation": "千光寺公園からは、瀬戸内海と眼下の造船所を見渡せます。",
+        "level": 3,
+        "verbs": [],
+        "prepositions": [
+          "from"
+        ],
+        "grammar": [
+          "modal",
+          "prepositional_phrase"
+        ],
+        "explanation": "look out over ... は高い場所から〜を見渡す表現です。below は公園より低い場所を示します。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-02",
+        "chunks": [
+          "As you walk down the path,",
+          "you pass stones",
+          "with words cut into them."
+        ],
+        "translation": "坂道を下ると、ことばが刻まれた石のそばを通ります。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "with"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "participle"
+        ],
+        "explanation": "words cut into them は「そこに刻まれたことば」。them は石を指します。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-06",
+        "chunks": [
+          "There are twenty-four stones",
+          "along the path,",
+          "and the words on them",
+          "are in Japanese."
+        ],
+        "translation": "道沿いには24個の石があり、刻まれたことばは日本語です。",
+        "level": 5,
+        "verbs": [],
+        "prepositions": [
+          "on",
+          "in"
+        ],
+        "grammar": [
+          "coordination",
+          "prepositional_phrase"
+        ],
+        "explanation": "the words on them の them は stones を指します。in Japanese はことばの言語を表します。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-03",
+        "chunks": [
+          "The words come from writers",
+          "who had ties to the town."
+        ],
+        "translation": "そのことばは、尾道にゆかりのある作家たちのものです。",
+        "level": 8,
+        "verbs": [
+          "come",
+          "have"
+        ],
+        "prepositions": [
+          "from",
+          "to"
+        ],
+        "grammar": [
+          "relative_clause"
+        ],
+        "explanation": "who had ties to the town が writers を説明します。ties は土地とのつながりです。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-07",
+        "chunks": [
+          "About halfway down the hill,",
+          "the path passes Senkōji,",
+          "the largest temple",
+          "on this hill."
+        ],
+        "translation": "坂を半分ほど下ると、この丘で一番大きい寺、千光寺のそばを通ります。",
+        "level": 2,
+        "verbs": [],
+        "prepositions": [
+          "on"
+        ],
+        "grammar": [
+          "apposition",
+          "prepositional_phrase"
+        ],
+        "explanation": "the largest temple 以下は Senkōji の補足です。halfway down は下る道の中ほどを示します。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-04",
+        "chunks": [
+          "At the foot of the hill,",
+          "the path joins a route",
+          "that links old temples."
+        ],
+        "translation": "丘のふもとで、小道は古い寺を結ぶ散策路につながります。",
+        "level": 8,
+        "verbs": [],
+        "prepositions": [
+          "at",
+          "of"
+        ],
+        "grammar": [
+          "relative_clause",
+          "prepositional_phrase"
+        ],
+        "explanation": "that links old temples が a route を説明します。道を下った先の話です。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-08",
+        "chunks": [
+          "This second route",
+          "goes from east to west",
+          "and connects twenty-five temples."
+        ],
+        "translation": "この二つ目の散策路は東西に延び、25の寺を結んでいます。",
+        "level": 5,
+        "verbs": [
+          "go"
+        ],
+        "prepositions": [
+          "from",
+          "to"
+        ],
+        "grammar": [
+          "coordination",
+          "prepositional_phrase"
+        ],
+        "explanation": "This second route は、ふもとで文学のこみちと合流する寺巡りの道です。"
+      },
+      {
+        "id": "guide-onomichi-stone-path-09",
+        "chunks": [
+          "If you start the temple walk",
+          "at its western end,",
+          "you pass through a stone gate",
+          "at Jikōji."
+        ],
+        "translation": "寺巡りを西側から始めると、持光寺の石門を通ります。",
+        "level": 7,
+        "verbs": [],
+        "prepositions": [
+          "at"
+        ],
+        "grammar": [
+          "adverbial_clause",
+          "prepositional_phrase"
+        ],
+        "explanation": "If 以下は出発する場所の条件です。its western end の its は寺巡りの道を指します。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "guide-onomichi-stone-path-quiz",
+        "pattern": "integration",
+        "question": "尾道の文学のこみちを丘の上から歩くと、どんな順になる？",
+        "choices": [
+          "古い寺を結ぶ道へ出たあと、丘の上で作家のことばを読む",
+          "作家のことばを刻んだ石を見ながら下り、その先で寺を結ぶ道に出る",
+          "丘の上で作家の家に入り、その先は港だけを歩く"
+        ],
+        "correctAnswer": 1,
+        "explanation": "公園から下る途中に作家のことばを刻んだ石があり、ふもとで寺を結ぶ道に合流します。",
+        "evidenceSentenceIDs": [
+          "guide-onomichi-stone-path-01",
+          "guide-onomichi-stone-path-02",
+          "guide-onomichi-stone-path-03",
+          "guide-onomichi-stone-path-04"
+        ]
+      },
+      {
+        "id": "guide-onomichi-stone-path-routes",
+        "pattern": "integration",
+        "question": "本文に出てくる二つの散策路について、正しい組み合わせは？",
+        "choices": [
+          "文学のこみちは25の寺を結び、寺巡りの道には24個の石がある",
+          "文学のこみちも寺巡りの道も、持光寺の石門から始まる",
+          "文学のこみちには24個の石があり、ふもとで25の寺を結ぶ道に合流する"
+        ],
+        "correctAnswer": 2,
+        "explanation": "24個の石があるのは文学のこみちです。25の寺を結ぶ東西の道には、丘のふもとで合流します。",
+        "evidenceSentenceIDs": [
+          "guide-onomichi-stone-path-06",
+          "guide-onomichi-stone-path-04",
+          "guide-onomichi-stone-path-08"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,3108 @@
+[
+  {
+    "id": "travel-01-01",
+    "text": "I went to Gate 12 for my flight.",
+    "translation": "自分の便に乗るため、12番搭乗口へ行きました。",
+    "chunks": [
+      "I went to Gate 12",
+      "for my flight."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [
+      "to",
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "to は向かった先、for は目的を表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-01-02",
+    "text": "The board said my flight was now at Gate 20.",
+    "translation": "案内板には、自分の便が20番搭乗口に変更されたと出ていました。",
+    "chunks": [
+      "The board said",
+      "my flight was now at Gate 20."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "said に続く文は案内板が伝える内容です。now が現在の搭乗口を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-01-03",
+    "text": "I had ten minutes before the gate closed.",
+    "translation": "搭乗口が閉まるまであと10分ありました。",
+    "chunks": [
+      "I had ten minutes",
+      "before the gate closed."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "before 以下は10分後に起きることを表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-01-04",
+    "text": "I followed the signs and got to the new gate in time.",
+    "translation": "案内表示に従い、時間内に新しい搭乗口へ着きました。",
+    "chunks": [
+      "I followed the signs",
+      "and got to the new gate",
+      "in time."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "follow",
+      "get"
+    ],
+    "prepositions": [
+      "to",
+      "in"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "in time は「間に合って」。and が二つの行動を順番につなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-02-01",
+    "text": "I sat by the window.",
+    "translation": "窓のそばに座りました。",
+    "chunks": [
+      "I sat",
+      "by the window."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "sit"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "by the window は「窓のそばに」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-02-02",
+    "text": "A woman asked if I could switch seats with her.",
+    "translation": "女性が、自分と席を替われるか聞きました。",
+    "chunks": [
+      "A woman asked",
+      "if I could switch seats with her."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask"
+    ],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "asked if ... で「〜かどうか尋ねた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-02-03",
+    "text": "Her son was in the seat next to mine.",
+    "translation": "女性の息子は私の隣の席にいました。",
+    "chunks": [
+      "Her son was in the seat",
+      "next to mine."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be"
+    ],
+    "prepositions": [
+      "in",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "mine は my seat のこと。next to は「〜の隣」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-02-04",
+    "text": "Her seat was also by a window, so I agreed to switch.",
+    "translation": "女性の席も窓のそばだったので、替わることにしました。",
+    "chunks": [
+      "Her seat was also by a window,",
+      "so I agreed to switch."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "agree"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "so の前が理由、後ろがそれを受けた行動です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-03-01",
+    "text": "I waited for my bag after the flight.",
+    "translation": "飛行機を降りたあと、荷物が出てくるのを待ちました。",
+    "chunks": [
+      "I waited for my bag",
+      "after the flight."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "wait"
+    ],
+    "prepositions": [
+      "for",
+      "after"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "wait for は人や物を「待つ」という表現です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-03-02",
+    "text": "The belt stopped, but my bag did not come out.",
+    "translation": "ベルトが止まりましたが、荷物は出てきませんでした。",
+    "chunks": [
+      "The belt stopped,",
+      "but my bag did not come out."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "stop",
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "but は、ベルトが止まっても荷物を受け取れなかったことを対比します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-03-03",
+    "text": "I told a worker that my bag was small and blue.",
+    "translation": "係員に、荷物は小さくて青いと伝えました。",
+    "chunks": [
+      "I told a worker",
+      "that my bag was small and blue."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "that 以下は係員に伝えた荷物の特徴です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-03-04",
+    "text": "She found it with some bags from another flight.",
+    "translation": "係員は別の便の荷物と一緒になっていたそれを見つけました。",
+    "chunks": [
+      "She found it",
+      "with some bags from another flight."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find"
+    ],
+    "prepositions": [
+      "with",
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "it は主人公の荷物。from は荷物がどの便のものかを示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-04-01",
+    "text": "I looked at the prices for the train and the bus.",
+    "translation": "電車とバスの運賃を確認しました。",
+    "chunks": [
+      "I looked at the prices",
+      "for the train and the bus."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "look"
+    ],
+    "prepositions": [
+      "at",
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "look at は「〜を見る」。for は運賃の対象を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-04-02",
+    "text": "The train was faster, but the bus cost less.",
+    "translation": "電車の方が速かったのですが、バスの方が安かったです。",
+    "chunks": [
+      "The train was faster,",
+      "but the bus cost less."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "cost"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "comparative"
+    ],
+    "explanation": "cost less は「費用が少なくて済む」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-04-03",
+    "text": "I had plenty of time before I had to meet my friend.",
+    "translation": "友人と会うまでには時間に余裕がありました。",
+    "chunks": [
+      "I had plenty of time",
+      "before I had to meet my friend."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have",
+      "meet"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "before 以下は、時間の余裕がいつまであるかを示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-04-04",
+    "text": "I took the bus into town.",
+    "translation": "バスで街に向かいました。",
+    "chunks": [
+      "I took the bus",
+      "into town."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "into"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "take the bus は「バスに乗る」。into town は街へ向かうことです。",
+    "standalone": false
+  },
+  {
+    "id": "TK01",
+    "text": "I went to the station to buy a ticket.",
+    "translation": "切符を買いに駅へ行きました。",
+    "chunks": [
+      "I went to the station",
+      "to buy a ticket."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "buy"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "1つ目の to は行き先を、to buy は駅に行った目的を示します。",
+    "standalone": false
+  },
+  {
+    "id": "TK02",
+    "text": "The machine only took cards.",
+    "translation": "券売機ではカードしか使えませんでした。",
+    "chunks": [
+      "The machine",
+      "only took cards."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "take cards は「カードで支払える」という意味です。only は支払い方法をカードに限定します。",
+    "standalone": false
+  },
+  {
+    "id": "TK03",
+    "text": "I only had cash, so I asked for help.",
+    "translation": "現金しか持っていなかったので、助けを求めました。",
+    "chunks": [
+      "I only had cash,",
+      "so I asked for help."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have",
+      "ask"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "so の前に理由、後ろに取った行動が来ます。asked for help は「助けを求めた」です。",
+    "standalone": false
+  },
+  {
+    "id": "TK04",
+    "text": "A woman showed me where to buy a ticket.",
+    "translation": "女性が切符を買える場所を教えてくれました。",
+    "chunks": [
+      "A woman showed me",
+      "where to buy a ticket."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "show",
+      "buy"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "where to buy a ticket は「どこで切符を買えるか」。showed me の後に、教えてくれた内容が来ます。",
+    "standalone": false
+  },
+  {
+    "id": "TK05",
+    "text": "I paid in cash at the ticket office.",
+    "translation": "切符売り場の窓口で現金で支払いました。",
+    "chunks": [
+      "I paid in cash",
+      "at the ticket office."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "pay"
+    ],
+    "prepositions": [
+      "in",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in cash は支払い方法、at the ticket office は支払った場所を示します。",
+    "standalone": false
+  },
+  {
+    "id": "HV01",
+    "text": "I got to the hotel at noon.",
+    "translation": "正午にホテルに着きました。",
+    "chunks": [
+      "I got to the hotel",
+      "at noon."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "get"
+    ],
+    "prepositions": [
+      "to",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "get to は「〜に着く」。at noon は到着した時刻を示します。",
+    "standalone": false
+  },
+  {
+    "id": "HV02",
+    "text": "My room wasn’t ready yet.",
+    "translation": "部屋はまだ準備ができていませんでした。",
+    "chunks": [
+      "My room",
+      "wasn’t ready yet."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "negation"
+    ],
+    "explanation": "wasn’t ... yet は「まだ〜ではなかった」。ホテルに着いた時点では部屋を使えませんでした。",
+    "standalone": false
+  },
+  {
+    "id": "HV03",
+    "text": "I wanted to go out, but my bag was heavy.",
+    "translation": "出かけたかったのですが、荷物が重かったです。",
+    "chunks": [
+      "I wanted to go out,",
+      "but my bag was heavy."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "go",
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "infinitive"
+    ],
+    "explanation": "but が「出かけたい気持ち」と「荷物が重いという事情」をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "HV04",
+    "text": "I asked the man at the desk if I could leave my bag there.",
+    "translation": "フロントの男性に、荷物をそこに預けられるか聞きました。",
+    "chunks": [
+      "I asked the man at the desk",
+      "if I could leave my bag there."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "leave"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "asked ... if I could ... は「〜してもいいか聞いた」。there はホテルのフロントを指します。",
+    "standalone": false
+  },
+  {
+    "id": "HV05",
+    "text": "He said yes, so I went out for lunch.",
+    "translation": "男性がいいですよと言ってくれたので、昼食に出かけました。",
+    "chunks": [
+      "He said yes,",
+      "so I went out for lunch."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "go"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "He said yes は直前の質問への返事です。so の後ろで、その結果どうしたかを伝えています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-07-01",
+    "text": "I gave my name to the man at the front desk.",
+    "translation": "フロントの男性に名前を伝えました。",
+    "chunks": [
+      "I gave my name",
+      "to the man at the front desk."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "to",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "gave A to B は「AをBに伝えた、渡した」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-07-02",
+    "text": "He could not find a room under my name.",
+    "translation": "男性は私の名前で予約されている部屋を見つけられませんでした。",
+    "chunks": [
+      "He could not find a room",
+      "under my name."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find"
+    ],
+    "prepositions": [
+      "under"
+    ],
+    "grammar": [
+      "modal"
+    ],
+    "explanation": "under my name は「私の名前で登録された」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-07-03",
+    "text": "I showed him the email about my booking.",
+    "translation": "予約のメールを男性に見せました。",
+    "chunks": [
+      "I showed him",
+      "the email about my booking."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "show"
+    ],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "showed him the email は「彼にメールを見せた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-07-04",
+    "text": "My sister had made the booking, and her name was on it.",
+    "translation": "姉が予約していて、予約には姉の名前が載っていました。",
+    "chunks": [
+      "My sister had made the booking,",
+      "and her name was on it."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "make",
+      "be"
+    ],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "coordination",
+      "perfect"
+    ],
+    "explanation": "had made は、その場より前に予約を済ませていたことを表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-07-05",
+    "text": "He found our room when he looked up her name.",
+    "translation": "姉の名前を調べると、男性は私たちの部屋を見つけました。",
+    "chunks": [
+      "He found our room",
+      "when he looked up her name."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find",
+      "look"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "when 以下は部屋を見つけたときの行動です。look up は「調べる」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-08-01",
+    "text": "My hotel room was hot when I came back.",
+    "translation": "ホテルへ戻ると、部屋は暑かったです。",
+    "chunks": [
+      "My hotel room was hot",
+      "when I came back."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "when I came back は「戻ってきたとき」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-08-02",
+    "text": "I turned on the air conditioner, but nothing changed.",
+    "translation": "エアコンをつけましたが、何も変わりませんでした。",
+    "chunks": [
+      "I turned on the air conditioner,",
+      "but nothing changed."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "turn",
+      "change"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "turn on の on は機器をつける表現の一部です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-08-03",
+    "text": "I went to the front desk and told them about the problem.",
+    "translation": "フロントへ行き、故障のことを伝えました。",
+    "chunks": [
+      "I went to the front desk",
+      "and told them about the problem."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "tell"
+    ],
+    "prepositions": [
+      "to",
+      "about"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "told them about ... は「その人たちに〜のことを伝えた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-08-04",
+    "text": "They gave me another room for the night.",
+    "translation": "その晩は別の部屋を用意してくれました。",
+    "chunks": [
+      "They gave me another room",
+      "for the night."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "for the night は「その晩のために、今夜だけ」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-09-01",
+    "text": "I had to leave at six in the morning.",
+    "translation": "朝6時に出発しなければなりませんでした。",
+    "chunks": [
+      "I had to leave",
+      "at six in the morning."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have",
+      "leave"
+    ],
+    "prepositions": [
+      "at",
+      "in"
+    ],
+    "grammar": [
+      "modal",
+      "prepositional_phrase"
+    ],
+    "explanation": "had to は「〜しなければならなかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-09-02",
+    "text": "Breakfast at the hotel did not start until seven.",
+    "translation": "ホテルの朝食は7時まで始まりませんでした。",
+    "chunks": [
+      "Breakfast at the hotel",
+      "did not start until seven."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "start"
+    ],
+    "prepositions": [
+      "at",
+      "until"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "not ... until seven は「7時になって初めて〜する」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-09-03",
+    "text": "I asked the woman at the desk where I could buy some food.",
+    "translation": "フロントの女性に、どこで食べ物を買えるか聞きました。",
+    "chunks": [
+      "I asked the woman at the desk",
+      "where I could buy some food."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "buy"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "where I could buy ... は「どこで買えるか」という質問の内容です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-09-04",
+    "text": "She told me about a shop that opened at five.",
+    "translation": "女性は5時に開く店を教えてくれました。",
+    "chunks": [
+      "She told me about a shop",
+      "that opened at five."
+    ],
+    "level": 8,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "open"
+    ],
+    "prepositions": [
+      "about",
+      "at"
+    ],
+    "grammar": [
+      "relative_clause"
+    ],
+    "explanation": "that opened at five が a shop を説明します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-09-05",
+    "text": "I bought breakfast there on my way to the station.",
+    "translation": "駅へ向かう途中、その店で朝食を買いました。",
+    "chunks": [
+      "I bought breakfast there",
+      "on my way to the station."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "buy"
+    ],
+    "prepositions": [
+      "on",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on my way to ... は「〜へ向かう途中で」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-10-01",
+    "text": "I got to the station after I left the hotel.",
+    "translation": "ホテルを出たあと、駅に着きました。",
+    "chunks": [
+      "I got to the station",
+      "after I left the hotel."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "get",
+      "leave"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "after 以下に先に起きた出来事が来ます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-10-02",
+    "text": "I wanted my jacket, but it was not in my bag.",
+    "translation": "上着が必要でしたが、かばんの中にありませんでした。",
+    "chunks": [
+      "I wanted my jacket,",
+      "but it was not in my bag."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "be"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "it は jacket を指します。but の後ろで上着がないと分かります。",
+    "standalone": false
+  },
+  {
+    "id": "travel-10-03",
+    "text": "I called the hotel and said I had left it on a chair.",
+    "translation": "ホテルに電話して、椅子の上に置いてきたと伝えました。",
+    "chunks": [
+      "I called the hotel",
+      "and said I had left it on a chair."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "call",
+      "say",
+      "leave"
+    ],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "noun_clause",
+      "perfect"
+    ],
+    "explanation": "had left は電話するより前に置き忘れたことを示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-10-04",
+    "text": "A worker found it and kept it at the desk for me.",
+    "translation": "係員が上着を見つけ、フロントで預かってくれました。",
+    "chunks": [
+      "A worker found it",
+      "and kept it at the desk for me."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find",
+      "keep"
+    ],
+    "prepositions": [
+      "at",
+      "for"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "kept it at the desk は「フロントに置いておいてくれた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-11-01",
+    "text": "I came out of the station and opened my map.",
+    "translation": "駅を出て地図を開きました。",
+    "chunks": [
+      "I came out of the station",
+      "and opened my map."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "come",
+      "open"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "come out of ... は「〜から出る」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-11-02",
+    "text": "The map showed a park, but I could only see shops.",
+    "translation": "地図には公園がありましたが、目に入るのは店ばかりでした。",
+    "chunks": [
+      "The map showed a park,",
+      "but I could only see shops."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "show",
+      "see"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "modal"
+    ],
+    "explanation": "could only see の only は「見えたもの」を限定します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-11-03",
+    "text": "I asked a man if I was near the park.",
+    "translation": "男性に、公園の近くにいるのか尋ねました。",
+    "chunks": [
+      "I asked a man",
+      "if I was near the park."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "if I was near ... は尋ねた内容です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-11-04",
+    "text": "He said the park was by the other exit.",
+    "translation": "男性は、公園はもう一方の出口のそばだと言いました。",
+    "chunks": [
+      "He said the park was",
+      "by the other exit."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "be"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "the other exit は二つある出口のうち「もう一方」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-11-05",
+    "text": "I went back into the station and came out on the right side.",
+    "translation": "駅の中へ戻り、正しい側の出口から出ました。",
+    "chunks": [
+      "I went back into the station",
+      "and came out on the right side."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "come"
+    ],
+    "prepositions": [
+      "into",
+      "on"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "right side の right はここでは「正しい」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-12-01",
+    "text": "I waited for the number 8 bus for twenty minutes.",
+    "translation": "8番のバスを20分待ちました。",
+    "chunks": [
+      "I waited for the number 8 bus",
+      "for twenty minutes."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "wait"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "最初の for は待つ対象、後の for は待った時間を表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-12-02",
+    "text": "A notice said the bus was not running that day.",
+    "translation": "掲示には、その日はバスが運行していないと書かれていました。",
+    "chunks": [
+      "A notice said",
+      "the bus was not running that day."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "run"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "was not running はここでは「運行していなかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-12-03",
+    "text": "I checked the map for another bus to the museum.",
+    "translation": "博物館へ行く別のバスがないか地図で調べました。",
+    "chunks": [
+      "I checked the map",
+      "for another bus to the museum."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "check"
+    ],
+    "prepositions": [
+      "for",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "for another bus は、何を探していたかを示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-12-04",
+    "text": "I took the number 3 bus and walked the last part of the way.",
+    "translation": "3番のバスに乗り、残りの道のりは歩きました。",
+    "chunks": [
+      "I took the number 3 bus",
+      "and walked the last part of the way."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take",
+      "walk"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "the last part of the way は「道のりの最後の部分」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-13-01",
+    "text": "I was looking out the window when the train stopped.",
+    "translation": "電車が停まったとき、窓の外を見ていました。",
+    "chunks": [
+      "I was looking out the window",
+      "when the train stopped."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "look",
+      "stop"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "was looking はそのとき続いていた行動です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-13-02",
+    "text": "I saw the station name just as the doors closed.",
+    "translation": "ドアが閉まるちょうどそのときに駅名が見えました。",
+    "chunks": [
+      "I saw the station name",
+      "just as the doors closed."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "see",
+      "close"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "just as は「ちょうど〜したとき」を表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-13-03",
+    "text": "It was my stop, but the train was already moving.",
+    "translation": "降りる駅でしたが、電車はもう動いていました。",
+    "chunks": [
+      "It was my stop,",
+      "but the train was already moving."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "move"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "my stop は「自分が降りる駅」です。already は「すでに」を表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-13-04",
+    "text": "I got off at the next station and took a train back.",
+    "translation": "次の駅で降り、電車で引き返しました。",
+    "chunks": [
+      "I got off at the next station",
+      "and took a train back."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "get",
+      "take"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "got off は「降りた」。back で元の方向へ戻ったと分かります。",
+    "standalone": false
+  },
+  {
+    "id": "travel-14-01",
+    "text": "I was on my way to the park.",
+    "translation": "公園へ向かう途中でした。",
+    "chunks": [
+      "I was on my way",
+      "to the park."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be"
+    ],
+    "prepositions": [
+      "on",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on my way to ... は「〜へ向かう途中」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-14-02",
+    "text": "It started to rain before I got there.",
+    "translation": "公園に着く前に雨が降り始めました。",
+    "chunks": [
+      "It started to rain",
+      "before I got there."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "start",
+      "get"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause",
+      "infinitive"
+    ],
+    "explanation": "there は公園。before 以下で雨が降り始めた時点が分かります。",
+    "standalone": false
+  },
+  {
+    "id": "travel-14-03",
+    "text": "I saw a small museum across the street.",
+    "translation": "通りの向こうに小さな博物館が見えました。",
+    "chunks": [
+      "I saw a small museum",
+      "across the street."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "see"
+    ],
+    "prepositions": [
+      "across"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "across the street は「通りを渡った向こう側」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-14-04",
+    "text": "I went inside and spent the afternoon there.",
+    "translation": "中に入り、午後はそこで過ごしました。",
+    "chunks": [
+      "I went inside",
+      "and spent the afternoon there."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "spend"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "inside は博物館の中。there も同じ場所を指します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-15-01",
+    "text": "We wanted to see the town from the top of the hill.",
+    "translation": "丘の上から街を見たいと思いました。",
+    "chunks": [
+      "We wanted to see the town",
+      "from the top of the hill."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "see"
+    ],
+    "prepositions": [
+      "from",
+      "of"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "from は景色を見る場所を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-15-02",
+    "text": "The short path went straight up the hill.",
+    "translation": "近道は丘をまっすぐ登る道でした。",
+    "chunks": [
+      "The short path",
+      "went straight up the hill."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [
+      "up"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "straight up は「まっすぐ上へ」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-15-03",
+    "text": "My father had a sore foot, so we took the longer road.",
+    "translation": "父は足が痛かったので、私たちは遠回りの道を選びました。",
+    "chunks": [
+      "My father had a sore foot,",
+      "so we took the longer road."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have",
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "comparative"
+    ],
+    "explanation": "so は足が痛いことと、選んだ道をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-15-04",
+    "text": "It took more time, but the walk was easier.",
+    "translation": "時間は余計にかかりましたが、歩きやすかったです。",
+    "chunks": [
+      "It took more time,",
+      "but the walk was easier."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take",
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "comparative"
+    ],
+    "explanation": "It took more time は「より時間がかかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-16-01",
+    "text": "I saw a dish on the menu that I did not know.",
+    "translation": "メニューに、知らない料理がありました。",
+    "chunks": [
+      "I saw a dish on the menu",
+      "that I did not know."
+    ],
+    "level": 8,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "see",
+      "know"
+    ],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "relative_clause"
+    ],
+    "explanation": "that I did not know が dish の説明です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-16-02",
+    "text": "I asked the server what was in it.",
+    "translation": "店員に、何が入っているのか聞きました。",
+    "chunks": [
+      "I asked the server",
+      "what was in it."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "be"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "what was in it は聞いた内容で、it はその料理です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-16-03",
+    "text": "She said it was fish cooked with lemon.",
+    "translation": "レモンと一緒に調理した魚だと教えてくれました。",
+    "chunks": [
+      "She said it was fish",
+      "cooked with lemon."
+    ],
+    "level": 12,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "cook"
+    ],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "noun_clause",
+      "participle"
+    ],
+    "explanation": "cooked with lemon が fish を説明します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-16-04",
+    "text": "I like fish, so I ordered it.",
+    "translation": "魚が好きなので、その料理を注文しました。",
+    "chunks": [
+      "I like fish,",
+      "so I ordered it."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "like",
+      "order"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "so の後ろに、魚が好きだから取った行動が来ます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-17-01",
+    "text": "I told the server about my milk allergy.",
+    "translation": "店員に牛乳アレルギーがあることを伝えました。",
+    "chunks": [
+      "I told the server",
+      "about my milk allergy."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell"
+    ],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "tell someone about ... は「人に〜について伝える」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-17-02",
+    "text": "I asked her if the soup had any milk in it.",
+    "translation": "スープに牛乳が入っているか尋ねました。",
+    "chunks": [
+      "I asked her",
+      "if the soup had any milk in it."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "have"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "if 以下は質問の内容。it はスープを指します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-17-03",
+    "text": "She checked with the cook and said it had milk in it.",
+    "translation": "店員は料理人に確認し、牛乳が入っていると言いました。",
+    "chunks": [
+      "She checked with the cook",
+      "and said it had milk in it."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "check",
+      "say",
+      "have"
+    ],
+    "prepositions": [
+      "with",
+      "in"
+    ],
+    "grammar": [
+      "coordination",
+      "noun_clause"
+    ],
+    "explanation": "checked with は「〜に確認した」。返事は料理人への確認を踏まえています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-17-04",
+    "text": "She showed me a different dish with no milk in it.",
+    "translation": "店員は牛乳を含まない別の料理を示しました。",
+    "chunks": [
+      "She showed me a different dish",
+      "with no milk in it."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "show"
+    ],
+    "prepositions": [
+      "with",
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with no milk in it が a different dish の特徴を伝えます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-17-05",
+    "text": "I ordered the other dish instead of the soup.",
+    "translation": "スープの代わりに、もう一方の料理を注文しました。",
+    "chunks": [
+      "I ordered the other dish",
+      "instead of the soup."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "order"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "instead of ... は「〜の代わりに」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-18-01",
+    "text": "I ordered chicken with rice.",
+    "translation": "鶏肉とご飯を注文しました。",
+    "chunks": [
+      "I ordered chicken",
+      "with rice."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "order"
+    ],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with rice は「ご飯付きで」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-18-02",
+    "text": "The server brought me fish with a salad.",
+    "translation": "店員は魚とサラダを持ってきました。",
+    "chunks": [
+      "The server brought me fish",
+      "with a salad."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "bring"
+    ],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "brought me ... は「私に〜を持ってきた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-18-03",
+    "text": "I told him what I had ordered.",
+    "translation": "自分が注文していたものを店員に伝えました。",
+    "chunks": [
+      "I told him",
+      "what I had ordered."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "order"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "embedded_question",
+      "perfect"
+    ],
+    "explanation": "what I had ordered は「私が注文していたもの」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-18-04",
+    "text": "He checked the order and brought the chicken and rice.",
+    "translation": "店員は注文を確認し、鶏肉とご飯を持ってきました。",
+    "chunks": [
+      "He checked the order",
+      "and brought the chicken and rice."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "check",
+      "bring"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が注文を確認したあとにした行動をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-19-01",
+    "text": "I wanted to buy some sweets at the market.",
+    "translation": "市場でお菓子を買いたいと思いました。",
+    "chunks": [
+      "I wanted to buy some sweets",
+      "at the market."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "buy"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "wanted to buy は「買いたかった」、at は買い物の場所です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-19-02",
+    "text": "I asked the woman at a stand which ones she liked best.",
+    "translation": "売り場の女性に、どれが一番好きか聞きました。",
+    "chunks": [
+      "I asked the woman at a stand",
+      "which ones she liked best."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "like"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "which ones は並んでいるお菓子の「どれ」を指します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-19-03",
+    "text": "She gave me a small piece of a lemon cake.",
+    "translation": "女性はレモンケーキを少し試食させてくれました。",
+    "chunks": [
+      "She gave me a small piece",
+      "of a lemon cake."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "a small piece of ... は「〜の小さな一切れ」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-19-04",
+    "text": "I liked it and bought a box for my family.",
+    "translation": "おいしかったので、家族のために一箱買いました。",
+    "chunks": [
+      "I liked it",
+      "and bought a box for my family."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "like",
+      "buy"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "it は試食したレモンケーキ。for は買った相手を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-20-01",
+    "text": "I bought a shirt for my brother.",
+    "translation": "兄にシャツを買いました。",
+    "chunks": [
+      "I bought a shirt",
+      "for my brother."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "buy"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "for my brother は「兄のために」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-20-02",
+    "text": "At the hotel, I saw that it was too small.",
+    "translation": "ホテルで、大きさが小さすぎることに気づきました。",
+    "chunks": [
+      "At the hotel,",
+      "I saw that it was too small."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "see",
+      "be"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "saw that ... はこの場合「〜だと気づいた」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-20-03",
+    "text": "I took the shirt and the receipt back to the shop.",
+    "translation": "シャツとレシートを持って店に戻りました。",
+    "chunks": [
+      "I took the shirt and the receipt",
+      "back to the shop."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "took ... back to ... は「〜を持って元の場所へ戻った」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-20-04",
+    "text": "The man at the shop gave me a larger one.",
+    "translation": "店の男性が、もっと大きいものに替えてくれました。",
+    "chunks": [
+      "The man at the shop",
+      "gave me a larger one."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase",
+      "comparative"
+    ],
+    "explanation": "one は shirt の代わりです。larger がサイズを比較しています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-21-01",
+    "text": "We had only half an hour at the museum.",
+    "translation": "博物館にいられるのは30分だけでした。",
+    "chunks": [
+      "We had only half an hour",
+      "at the museum."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "only が使える時間を30分に限っています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-21-02",
+    "text": "The guide listed a show about boats and one about birds.",
+    "translation": "ガイドには船の展示と鳥の展示が載っていました。",
+    "chunks": [
+      "The guide listed a show about boats",
+      "and one about birds."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "list"
+    ],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "one は二つ目の show を表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-21-03",
+    "text": "My friend liked boats, but that show was on another floor.",
+    "translation": "友人は船が好きでしたが、その展示は別の階にありました。",
+    "chunks": [
+      "My friend liked boats,",
+      "but that show was on another floor."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "like",
+      "be"
+    ],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "that show は直前に話題にした船の展示です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-21-04",
+    "text": "The bird show was near the door, so we went there first.",
+    "translation": "鳥の展示は入口の近くにあったので、まずそちらに行きました。",
+    "chunks": [
+      "The bird show was near the door,",
+      "so we went there first."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "there は鳥の展示の場所。so が近さと選択をつなげます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-22-01",
+    "text": "I saw an old building by the river.",
+    "translation": "川のそばに古い建物がありました。",
+    "chunks": [
+      "I saw an old building",
+      "by the river."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "see"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "by the river は「川のそばに」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-22-02",
+    "text": "Our guide said it was once a place to keep boats.",
+    "translation": "ガイドは、昔は船を置く場所だったと話しました。",
+    "chunks": [
+      "Our guide said",
+      "it was once a place to keep boats."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "be",
+      "keep"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause",
+      "infinitive"
+    ],
+    "explanation": "once は「かつて」。to keep boats が場所の用途を説明します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-22-03",
+    "text": "The people in town wanted to keep it because it was part of their history.",
+    "translation": "町の人々は歴史の一部だと考えて、その建物を残したいと思いました。",
+    "chunks": [
+      "The people in town wanted to keep it",
+      "because it was part of their history."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "keep",
+      "be"
+    ],
+    "prepositions": [
+      "in",
+      "of"
+    ],
+    "grammar": [
+      "adverbial_clause",
+      "infinitive"
+    ],
+    "explanation": "because 以下に建物を残したい理由が来ます。",
+    "standalone": false
+  },
+  {
+    "id": "travel-22-04",
+    "text": "Today people visit it to learn about the river.",
+    "translation": "今は、川について学ぶために人々が訪れます。",
+    "chunks": [
+      "Today people visit it",
+      "to learn about the river."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "visit",
+      "learn"
+    ],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "to learn ... は訪れる目的です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-23-01",
+    "text": "I took out my phone inside the temple.",
+    "translation": "寺院の中でスマホを取り出しました。",
+    "chunks": [
+      "I took out my phone",
+      "inside the temple."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "inside"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "took out は「取り出した」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-23-02",
+    "text": "I wanted a photo, but a sign said no photos inside.",
+    "translation": "写真を撮りたかったのですが、表示に「屋内撮影禁止」とありました。",
+    "chunks": [
+      "I wanted a photo,",
+      "but a sign said no photos inside."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "want",
+      "say"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "noun_clause"
+    ],
+    "explanation": "no photos inside は掲示の文言で、屋内での撮影を禁じています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-23-03",
+    "text": "I asked a worker if photos were allowed in the garden.",
+    "translation": "庭での撮影は許可されているか係員に尋ねました。",
+    "chunks": [
+      "I asked a worker",
+      "if photos were allowed in the garden."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "allow"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "noun_clause",
+      "passive"
+    ],
+    "explanation": "were allowed は「許可されていた」という受け身です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-23-04",
+    "text": "He said yes, so I put my phone away until I got outside.",
+    "translation": "係員がいいと言ったので、外に出るまではスマホをしまいました。",
+    "chunks": [
+      "He said yes,",
+      "so I put my phone away",
+      "until I got outside."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "put",
+      "get"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "adverbial_clause"
+    ],
+    "explanation": "until 以下で、スマホをしまっていた時間の終わりを示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-24-01",
+    "text": "We found the main street closed when we came into town.",
+    "translation": "街に来ると、大通りが閉鎖されていました。",
+    "chunks": [
+      "We found the main street closed",
+      "when we came into town."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find",
+      "come"
+    ],
+    "prepositions": [
+      "into"
+    ],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "found ... closed は「〜が閉まっていると分かった」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-24-02",
+    "text": "A shop owner told us there was a festival that day.",
+    "translation": "店の人が、今日はお祭りがあると教えてくれました。",
+    "chunks": [
+      "A shop owner told us",
+      "there was a festival that day."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "there was a festival が教えてくれた内容です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-24-03",
+    "text": "He said we could watch from the steps outside his shop.",
+    "translation": "店の外の階段から見られると言われました。",
+    "chunks": [
+      "He said we could watch",
+      "from the steps outside his shop."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "watch"
+    ],
+    "prepositions": [
+      "from",
+      "outside"
+    ],
+    "grammar": [
+      "noun_clause",
+      "modal"
+    ],
+    "explanation": "from は見る場所を表します。his shop は話している人の店です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-24-04",
+    "text": "We sat on the steps and watched people dance down the street.",
+    "translation": "階段に座って、人々が通りを踊りながら進むのを見ました。",
+    "chunks": [
+      "We sat on the steps",
+      "and watched people dance down the street."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "sit",
+      "watch",
+      "dance"
+    ],
+    "prepositions": [
+      "on",
+      "down"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "watched people dance は「人々が踊るのを見た」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-25-01",
+    "text": "I found an old photo of the town square.",
+    "translation": "町の広場の古い写真を見つけました。",
+    "chunks": [
+      "I found an old photo",
+      "of the town square."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "find"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "a photo of ... は「〜が写っている写真」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-25-02",
+    "text": "A tall tree stood in the middle of the photo.",
+    "translation": "写真の中央には高い木が立っていました。",
+    "chunks": [
+      "A tall tree stood",
+      "in the middle of the photo."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "stand"
+    ],
+    "prepositions": [
+      "in",
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in the middle of ... は「〜の真ん中に」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-25-03",
+    "text": "I went to the square, and the tree was gone.",
+    "translation": "広場へ行ってみると、その木はなくなっていました。",
+    "chunks": [
+      "I went to the square,",
+      "and the tree was gone."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "be"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "was gone は「もうそこにない」という状態です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-25-04",
+    "text": "There was a clock where the tree had stood.",
+    "translation": "木があった場所には時計がありました。",
+    "chunks": [
+      "There was a clock",
+      "where the tree had stood."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "stand"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause",
+      "perfect"
+    ],
+    "explanation": "where 以下が場所を示し、had stood は過去に木が立っていたことを表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-26-01",
+    "text": "My phone was low on power while I was out in town.",
+    "translation": "街に出ている間にスマホの電池が残り少なくなりました。",
+    "chunks": [
+      "My phone was low on power",
+      "while I was out in town."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be"
+    ],
+    "prepositions": [
+      "on",
+      "in"
+    ],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "low on power は「電池の残量が少ない」という意味です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-26-02",
+    "text": "I still needed the map to get back to my hotel.",
+    "translation": "ホテルへ戻るには、まだ地図が必要でした。",
+    "chunks": [
+      "I still needed the map",
+      "to get back to my hotel."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "need",
+      "get"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "to get back ... は地図を使う目的で、二つ目の to は行き先です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-26-03",
+    "text": "I wrote down the street names before my phone turned off.",
+    "translation": "スマホの電源が落ちる前に通りの名前を書き留めました。",
+    "chunks": [
+      "I wrote down the street names",
+      "before my phone turned off."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "write",
+      "turn"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "wrote down は「書き留めた」。before 以下でいつ書いたかが分かります。",
+    "standalone": false
+  },
+  {
+    "id": "travel-26-04",
+    "text": "I used my notes to find the hotel.",
+    "translation": "メモを使ってホテルを見つけました。",
+    "chunks": [
+      "I used my notes",
+      "to find the hotel."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "use",
+      "find"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "to find the hotel はメモを使った目的です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-27-01",
+    "text": "I had a sore throat when I woke up.",
+    "translation": "目を覚ますと、のどが痛みました。",
+    "chunks": [
+      "I had a sore throat",
+      "when I woke up."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have",
+      "wake"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "had a sore throat は「のどが痛かった」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-27-02",
+    "text": "I went to a pharmacy near my hotel.",
+    "translation": "ホテル近くの薬局へ行きました。",
+    "chunks": [
+      "I went to a pharmacy",
+      "near my hotel."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [
+      "to",
+      "near"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "near my hotel が薬局の場所を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-27-03",
+    "text": "The pharmacist asked when the pain had started.",
+    "translation": "薬剤師に、いつ痛み始めたか聞かれました。",
+    "chunks": [
+      "The pharmacist asked",
+      "when the pain had started."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "start"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "embedded_question",
+      "perfect"
+    ],
+    "explanation": "when 以下は質問の内容。had started は話している時点より前を示します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-27-04",
+    "text": "I said I first felt it that morning.",
+    "translation": "その日の朝に初めて痛みを感じたと答えました。",
+    "chunks": [
+      "I said I first felt it",
+      "that morning."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "say",
+      "feel"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "it は痛みを指します。that morning は到着日などではなく、その日の朝です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-28-01",
+    "text": "I got off the train and reached for my wallet.",
+    "translation": "電車を降り、財布を取ろうと手を伸ばしました。",
+    "chunks": [
+      "I got off the train",
+      "and reached for my wallet."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "get",
+      "reach"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "reached for ... は「〜を取ろうと手を伸ばした」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-28-02",
+    "text": "It was not in my pocket, and I remembered leaving it on a seat.",
+    "translation": "ポケットになく、座席に置いたままだったと思い出しました。",
+    "chunks": [
+      "It was not in my pocket,",
+      "and I remembered leaving it on a seat."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be",
+      "remember",
+      "leave"
+    ],
+    "prepositions": [
+      "in",
+      "on"
+    ],
+    "grammar": [
+      "coordination",
+      "gerund"
+    ],
+    "explanation": "remembered leaving ... は「〜を置いたことを思い出した」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-28-03",
+    "text": "I told a worker I had been in the last car of the ten o’clock train.",
+    "translation": "係員に、10時の電車の最後尾の車両にいたと伝えました。",
+    "chunks": [
+      "I told a worker",
+      "I had been in the last car",
+      "of the ten o’clock train."
+    ],
+    "level": 10,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "be"
+    ],
+    "prepositions": [
+      "in",
+      "of"
+    ],
+    "grammar": [
+      "noun_clause",
+      "perfect"
+    ],
+    "explanation": "had been は係員と話すより前にいたことを示し、car は電車の車両です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-28-04",
+    "text": "She called the next station to ask someone to look for it.",
+    "translation": "係員は次の駅に電話し、財布を探してほしいと頼みました。",
+    "chunks": [
+      "She called the next station",
+      "to ask someone to look for it."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "call",
+      "ask",
+      "look"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "to ask は電話した目的。it は財布を指します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-29-01",
+    "text": "My flight home was two hours late.",
+    "translation": "帰りの便が2時間遅れました。",
+    "chunks": [
+      "My flight home",
+      "was two hours late."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adjective"
+    ],
+    "explanation": "two hours が、どのくらい遅れたかを表します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-29-02",
+    "text": "When I checked the train times, I saw that the last train left at ten.",
+    "translation": "電車の時間を確認すると、終電は10時に出ると分かりました。",
+    "chunks": [
+      "When I checked the train times,",
+      "I saw that the last train left at ten."
+    ],
+    "level": 10,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "check",
+      "see",
+      "leave"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "adverbial_clause",
+      "noun_clause"
+    ],
+    "explanation": "When 以下は確認した時点、that 以下は分かった内容です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-29-03",
+    "text": "My flight would land after the last train left.",
+    "translation": "飛行機の到着は終電が出たあとになる見込みでした。",
+    "chunks": [
+      "My flight would land",
+      "after the last train left."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "land",
+      "leave"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause",
+      "modal"
+    ],
+    "explanation": "would land はその時点での到着見込み。after で前後が分かります。",
+    "standalone": false
+  },
+  {
+    "id": "travel-29-04",
+    "text": "I asked my brother to pick me up at the airport.",
+    "translation": "空港へ迎えに来てくれるよう兄に頼みました。",
+    "chunks": [
+      "I asked my brother",
+      "to pick me up at the airport."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "pick"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "ask someone to ... は「人に〜してほしいと頼む」。pick me up は「私を迎えに来る」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-30-01",
+    "text": "On my last day, I went back to the shop I had visited on my first day.",
+    "translation": "最終日に、初日に訪れた店へもう一度行きました。",
+    "chunks": [
+      "On my last day,",
+      "I went back to the shop",
+      "I had visited on my first day."
+    ],
+    "level": 8,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go",
+      "visit"
+    ],
+    "prepositions": [
+      "on",
+      "to"
+    ],
+    "grammar": [
+      "relative_clause",
+      "perfect"
+    ],
+    "explanation": "I had visited ... が shop を説明し、初日の出来事を振り返っています。",
+    "standalone": false
+  },
+  {
+    "id": "travel-30-02",
+    "text": "The owner asked me what I liked most about my trip.",
+    "translation": "店主に、旅で一番よかったことは何か聞かれました。",
+    "chunks": [
+      "The owner asked me",
+      "what I liked most about my trip."
+    ],
+    "level": 11,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "ask",
+      "like"
+    ],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "what I liked most が「一番好きだったこと」です。",
+    "standalone": false
+  },
+  {
+    "id": "travel-30-03",
+    "text": "I told him about the festival and the people who danced in the street.",
+    "translation": "お祭りと、通りで踊っていた人たちのことを話しました。",
+    "chunks": [
+      "I told him about the festival",
+      "and the people who danced in the street."
+    ],
+    "level": 8,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "dance"
+    ],
+    "prepositions": [
+      "about",
+      "in"
+    ],
+    "grammar": [
+      "relative_clause"
+    ],
+    "explanation": "who danced in the street が people を説明します。",
+    "standalone": false
+  },
+  {
+    "id": "travel-30-04",
+    "text": "He smiled and said he had been there too.",
+    "translation": "店主は笑って、自分もそこにいたと言いました。",
+    "chunks": [
+      "He smiled",
+      "and said he had been there too."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "smile",
+      "say",
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "noun_clause",
+      "perfect"
+    ],
+    "explanation": "there はお祭りの場。too で店主も同じ場所にいたことが分かります。",
+    "standalone": false
+  }
+]

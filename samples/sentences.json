@@ -1,0 +1,348 @@
+[
+  {
+    "id": "S001",
+    "text": "I have a pen.",
+    "translation": "ペンを持っています。",
+    "chunks": [
+      "I have a pen."
+    ],
+    "level": 1,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "haveは所有を表す。",
+    "standalone": true
+  },
+  {
+    "id": "S002",
+    "text": "I have a pen in my bag.",
+    "translation": "かばんにペンが入っています。",
+    "chunks": [
+      "I have a pen",
+      "in my bag."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in my bagは場所を表す。",
+    "standalone": true
+  },
+  {
+    "id": "S003",
+    "text": "I have a pen that my father gave me.",
+    "translation": "父からもらったペンを持っています。",
+    "chunks": [
+      "I have a pen",
+      "that my father gave me."
+    ],
+    "level": 3,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have",
+      "give"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "relative_clause"
+    ],
+    "explanation": "that以下がpenを修飾する。",
+    "standalone": true
+  },
+  {
+    "id": "S004",
+    "text": "I have a pen that my father gave me when I was a student.",
+    "translation": "学生の頃に父からもらったペンを持っています。",
+    "chunks": [
+      "I have a pen",
+      "that my father gave me",
+      "when I was a student."
+    ],
+    "level": 4,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have",
+      "give",
+      "be"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "relative_clause",
+      "time_clause"
+    ],
+    "explanation": "when以下が時を表す。",
+    "standalone": true
+  },
+  {
+    "id": "S005",
+    "text": "I have a pen that I thought I had lost.",
+    "translation": "なくしたと思っていたペンを持っています。",
+    "chunks": [
+      "I have a pen",
+      "that I thought",
+      "I had lost."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have",
+      "think",
+      "lose"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "embedded_clause"
+    ],
+    "explanation": "I thoughtの内容にI had lostが続く。",
+    "standalone": true
+  },
+  {
+    "id": "S006",
+    "text": "I have a pen that my father gave me before I moved to Tokyo, where I studied English.",
+    "translation": "英語を学んだ東京へ引っ越す前に父からもらったペンを持っています。",
+    "chunks": [
+      "I have a pen",
+      "that my father gave me",
+      "before I moved to Tokyo,",
+      "where I studied English."
+    ],
+    "level": 6,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have",
+      "give",
+      "move",
+      "study"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "relative_clause",
+      "time_clause"
+    ],
+    "explanation": "where以下はTokyoについて補足する。",
+    "standalone": true
+  },
+  {
+    "id": "S007",
+    "text": "I have a pen that my father told me he had bought at a shop that no longer exists.",
+    "translation": "父が今はもうない店で買ったと言っていたペンを持っています。",
+    "chunks": [
+      "I have a pen",
+      "that my father told me",
+      "he had bought",
+      "at a shop",
+      "that no longer exists."
+    ],
+    "level": 7,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have",
+      "tell",
+      "buy",
+      "exist"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "nested_clause"
+    ],
+    "explanation": "最後のthat節はshopを修飾する。",
+    "standalone": true
+  },
+  {
+    "id": "S008",
+    "text": "I took a picture of a temple in Kyoto.",
+    "translation": "京都で寺の写真を撮りました。",
+    "chunks": [
+      "I took a picture",
+      "of a temple",
+      "in Kyoto."
+    ],
+    "level": 2,
+    "genres": [
+      "travel",
+      "culture"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "of",
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "take a pictureで写真を撮る。",
+    "standalone": true
+  },
+  {
+    "id": "T001",
+    "text": "Last Saturday, I took an early train to Kyoto.",
+    "translation": "先週土曜日、早い電車で京都へ行った。",
+    "chunks": [
+      "Last Saturday,",
+      "I took an early train",
+      "to Kyoto."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  },
+  {
+    "id": "T002",
+    "text": "I had no particular plans for the day.",
+    "translation": "その日は特に予定がなかった。",
+    "chunks": [
+      "I had no particular plans",
+      "for the day."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  },
+  {
+    "id": "T003",
+    "text": "When I arrived, it was raining.",
+    "translation": "着いたとき雨が降っていた。",
+    "chunks": [
+      "When I arrived,",
+      "it was raining."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "arrive",
+      "rain"
+    ],
+    "prepositions": [],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  },
+  {
+    "id": "T004",
+    "text": "So I decided to have breakfast at a small café near the station.",
+    "translation": "そこで駅近くの小さなカフェで朝食を取ることにした。",
+    "chunks": [
+      "So I decided",
+      "to have breakfast",
+      "at a small café",
+      "near the station."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "decide",
+      "have"
+    ],
+    "prepositions": [
+      "at",
+      "near"
+    ],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  },
+  {
+    "id": "T005",
+    "text": "An elderly man was sitting by the window, reading a book.",
+    "translation": "年配の男性が窓辺で本を読んでいた。",
+    "chunks": [
+      "An elderly man",
+      "was sitting by the window,",
+      "reading a book."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "sit",
+      "read"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  },
+  {
+    "id": "T006",
+    "text": "He told me that he had once lived in my hometown.",
+    "translation": "彼は以前私の故郷に住んでいたと話した。",
+    "chunks": [
+      "He told me",
+      "that he had once lived",
+      "in my hometown."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "tell",
+      "live"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [],
+    "explanation": "意味のまとまりごとに前から理解する。",
+    "standalone": false
+  }
+]

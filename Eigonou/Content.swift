@@ -1,0 +1,261 @@
+import Foundation
+
+struct Sentence: Decodable, Identifiable, Equatable {
+    let id: String
+    let text: String
+    let translation: String
+    let chunks: [String]
+    let level: Int
+    let genres: [String]
+    let verbs: [String]
+    let prepositions: [String]
+    let usages: [String]?
+    let grammar: [String]
+    let explanation: String
+    let acceptedAnswers: [String]?
+    let sourceID: String?
+    let standalone: Bool
+    let vocabulary: [VocabularyNote]?
+
+    func includes(_ category: Category) -> Bool {
+        switch category.axis {
+        case .genre: genres.contains(category.id)
+        case .verb: verbs.contains(category.id)
+        case .preposition: prepositions.contains(category.id)
+        }
+    }
+}
+
+struct VocabularyNote: Decodable, Equatable, Identifiable {
+    let term: String
+    let meaning: String
+
+    var id: String { term }
+}
+
+struct Story: Decodable, Identifiable {
+    let id: String
+    let title: String
+    let sentenceIDs: [String]
+    let level: Int
+    let genres: [String]
+    let kind: String?
+    let sourceIDs: [String]?
+    let questions: [Question]
+}
+
+struct Lesson: Decodable, Identifiable {
+    let id: String
+    let title: String
+    let sentenceIDs: [String]
+    let questions: [Question]
+    let sourceID: String?
+}
+
+struct LessonSeries: Decodable, Identifiable {
+    let id: String
+    let title: String
+    let summary: String
+    let genreID: String
+    let cover: String
+    let lessonIDs: [String]
+}
+
+enum LessonDifficulty: String, CaseIterable {
+    case beginner = "初級"
+    case intermediate = "中級"
+    case advanced = "上級"
+
+    init(syntaxLevel: Int) {
+        switch syntaxLevel {
+        case ...5: self = .beginner
+        case ...10: self = .intermediate
+        default: self = .advanced
+        }
+    }
+}
+
+struct LessonSource: Decodable {
+    struct Reference: Decodable, Identifiable {
+        let title: String
+        let url: URL
+
+        var id: URL { url }
+    }
+
+    let id: String
+    let title: String
+    let publisher: String?
+    let section: String
+    let url: URL
+    let license: String?
+    let licenseURL: URL?
+    let references: [Reference]?
+
+    var creditTitle: String {
+        if let publisher { return "出典　\(publisher)「\(title)」\(section)" }
+        return "出典　Wikivoyage「\(title)」\(section)節"
+    }
+}
+
+private struct SourcedLessons: Decodable {
+    let sources: [LessonSource]
+    let lessons: [Lesson]
+    let sentences: [Sentence]
+}
+
+struct Question: Decodable, Identifiable {
+    let id: String
+    let pattern: String?
+    let question: String
+    let choices: [String]
+    let correctAnswer: Int
+    let explanation: String
+    let evidenceSentenceIDs: [String]?
+}
+
+enum Axis: String, Codable, CaseIterable {
+    case genre, verb, preposition
+
+    var label: String { rawValue.capitalized }
+}
+
+struct Category: Decodable, Identifiable, Equatable {
+    let id: String
+    let axis: Axis
+    let label: String
+    let icon: String?
+    let japaneseLabel: String?
+    let colorHex: String?
+}
+
+struct ContentRepository {
+    let sentences: [Sentence]
+    let stories: [Story]
+    let categories: [Category]
+    let lessons: [Lesson]
+    let series: [LessonSeries]
+    private let lessonsByID: [String: Lesson]
+    private let lessonSentences: [String: Sentence]
+    private let lessonSources: [String: LessonSource]
+
+    enum Error: Swift.Error {
+        case missingResource(String)
+        case invalidContent
+    }
+
+    init(bundle: Bundle = .main) throws {
+        func load<T: Decodable>(_ name: String) throws -> T {
+            guard let url = bundle.url(forResource: name, withExtension: "json") else {
+                throw Error.missingResource(name)
+            }
+            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+        }
+
+        let sentences: [Sentence] = try load("sentences")
+        let stories: [Story] = try load("stories")
+        let categories: [Category] = try load("categories")
+        let baseLessons: [Lesson] = try load("lessons")
+        let series: [LessonSeries] = try load("lesson-series")
+        let baseLessonSentences: [Sentence] = try load("lesson-sentences")
+        let guides: SourcedLessons = try load("wikivoyage-lessons")
+        let business: SourcedLessons = try load("business-lessons")
+        let collector: SourcedLessons = try load("collector-lessons")
+        let sourcedLessons = [guides, business, collector]
+        let lessons = baseLessons + sourcedLessons.flatMap(\.lessons)
+        let lessonSentences = baseLessonSentences + sourcedLessons.flatMap(\.sentences)
+        let sources = sourcedLessons.flatMap(\.sources)
+        let sentenceIDs = Set(sentences.map(\.id))
+        let lessonSentenceIDs = Set(lessonSentences.map(\.id))
+        let sourceIDs = Set(sources.map(\.id))
+        let questions = stories.flatMap(\.questions) + lessons.flatMap(\.questions)
+        let categoryKeys = categories.map { "\($0.axis.rawValue):\($0.id)" }
+        let lessonIDs = Set(lessons.map(\.id))
+        let genreIDs = Set(categories.filter { $0.axis == .genre }.map(\.id))
+        guard sentences.contains(where: \.standalone),
+              sentenceIDs.count == sentences.count,
+              lessonSentenceIDs.count == lessonSentences.count,
+              sourceIDs.count == sources.count,
+              sentenceIDs.isDisjoint(with: lessonSentenceIDs),
+              lessonIDs.count == lessons.count,
+              Set(series.map(\.id)).count == series.count,
+              series.allSatisfy({ series in
+                  let references = Set(series.lessonIDs)
+                  return !references.isEmpty && references.count == series.lessonIDs.count &&
+                      references.isSubset(of: lessonIDs) && genreIDs.contains(series.genreID)
+              }),
+              Set(sentences.map { Self.normalizedSpacing($0.text) }).count == sentences.count,
+              Set(stories.map(\.id)).count == stories.count,
+              Set(questions.map(\.id)).count == questions.count,
+              Set(categoryKeys).count == categories.count,
+              (sentences + lessonSentences).allSatisfy({
+                  (1...15).contains($0.level) && !$0.chunks.isEmpty &&
+                  ($0.sourceID.map(sourceIDs.contains) ?? true) &&
+                  $0.chunks.allSatisfy { !Self.normalizedSpacing($0).isEmpty } &&
+                  Self.normalizedSpacing($0.chunks.joined(separator: " ")) == Self.normalizedSpacing($0.text)
+              }),
+              questions.allSatisfy({
+                  $0.choices.count >= 2 && Set($0.choices).count == $0.choices.count &&
+                  $0.choices.indices.contains($0.correctAnswer)
+              }),
+              lessons.allSatisfy({ lesson in
+                  !lesson.sentenceIDs.isEmpty && !lesson.questions.isEmpty &&
+                  (lesson.sourceID.map(sourceIDs.contains) ?? true) &&
+                  Set(lesson.sentenceIDs).isSubset(of: lessonSentenceIDs) &&
+                  lesson.questions.allSatisfy {
+                      Set($0.evidenceSentenceIDs ?? []).isSubset(of: Set(lesson.sentenceIDs))
+                  }
+              }),
+              stories.allSatisfy({ story in
+                  (1...15).contains(story.level) && !story.sentenceIDs.isEmpty &&
+                  Set(story.sentenceIDs).isSubset(of: sentenceIDs) && !story.questions.isEmpty &&
+                  story.questions.allSatisfy {
+                      Set($0.evidenceSentenceIDs ?? []).isSubset(of: Set(story.sentenceIDs))
+                  }
+              }) else {
+            throw Error.invalidContent
+        }
+        self.sentences = sentences
+        self.stories = stories
+        self.categories = categories
+        self.lessons = lessons
+        self.series = series
+        self.lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
+        self.lessonSentences = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, $0) })
+        self.lessonSources = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0) })
+    }
+
+    func sentences(in lesson: Lesson) -> [Sentence] {
+        lesson.sentenceIDs.compactMap { lessonSentences[$0] }
+    }
+
+    func lesson(id: String) -> Lesson? { lessonsByID[id] }
+
+    func lessons(in series: LessonSeries) -> [Lesson] {
+        series.lessonIDs.compactMap { lessonsByID[$0] }
+    }
+
+    func difficulty(of lesson: Lesson) -> LessonDifficulty {
+        LessonDifficulty(syntaxLevel: sentences(in: lesson).map(\.level).max() ?? 1)
+    }
+
+    func source(for lesson: Lesson) -> LessonSource? {
+        lesson.sourceID.flatMap { lessonSources[$0] }
+    }
+
+    func lessons(matching category: Category) -> [Lesson] {
+        return lessons.filter { lesson in
+            lesson.sentenceIDs.contains { lessonSentences[$0]?.includes(category) == true }
+        }
+    }
+
+    func standaloneSentences(for category: Category?) -> [Sentence] {
+        sentences
+            .filter { $0.standalone && (category.map($0.includes) ?? true) }
+            .sorted { ($0.level, $0.id) < ($1.level, $1.id) }
+    }
+
+    private static func normalizedSpacing(_ text: String) -> String {
+        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+}

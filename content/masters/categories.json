@@ -1,0 +1,222 @@
+[
+  {
+    "id": "daily",
+    "label": "Daily",
+    "axis": "genre",
+    "icon": "house",
+    "japaneseLabel": "日常",
+    "colorHex": "46643C"
+  },
+  {
+    "id": "business",
+    "label": "Business",
+    "axis": "genre",
+    "icon": "briefcase",
+    "japaneseLabel": "経営",
+    "colorHex": "253E65"
+  },
+  {
+    "id": "story",
+    "label": "Story",
+    "axis": "genre",
+    "icon": "book",
+    "japaneseLabel": "物語",
+    "colorHex": "763F67"
+  },
+  {
+    "id": "travel",
+    "label": "Travel",
+    "axis": "genre",
+    "icon": "airplane",
+    "japaneseLabel": "旅行",
+    "colorHex": "14548B"
+  },
+  {
+    "id": "culture",
+    "label": "Culture",
+    "axis": "genre",
+    "icon": "globe",
+    "japaneseLabel": "文化・暮らし",
+    "colorHex": "986018"
+  },
+  {
+    "id": "history",
+    "label": "History",
+    "axis": "genre",
+    "icon": "building.columns",
+    "japaneseLabel": "歴史",
+    "colorHex": "8B4933"
+  },
+  {
+    "id": "science",
+    "label": "Science",
+    "axis": "genre",
+    "icon": "flask",
+    "japaneseLabel": "科学",
+    "colorHex": "1E6A67"
+  },
+  {
+    "id": "technology",
+    "label": "Technology",
+    "axis": "genre",
+    "icon": "cpu",
+    "japaneseLabel": "技術",
+    "colorHex": "4D4F94"
+  },
+  {
+    "id": "education",
+    "label": "Education",
+    "axis": "genre",
+    "icon": "graduationcap",
+    "japaneseLabel": "教育",
+    "colorHex": "615B23"
+  },
+  {
+    "id": "entertainment",
+    "label": "Entertainment",
+    "axis": "genre",
+    "icon": "film",
+    "japaneseLabel": "娯楽・スポーツ",
+    "colorHex": "9A4261"
+  },
+  {
+    "id": "food",
+    "label": "Food",
+    "axis": "genre",
+    "icon": "fork.knife",
+    "japaneseLabel": "食事",
+    "colorHex": "A04428"
+  },
+  {
+    "id": "agriculture",
+    "label": "Agriculture",
+    "axis": "genre",
+    "icon": "leaf",
+    "japaneseLabel": "農業",
+    "colorHex": "3D6834"
+  },
+  {
+    "id": "art",
+    "label": "Art",
+    "axis": "genre",
+    "icon": "paintpalette",
+    "japaneseLabel": "芸術",
+    "colorHex": "733E88"
+  },
+  {
+    "id": "theory",
+    "label": "Theory",
+    "axis": "genre",
+    "icon": "lightbulb",
+    "japaneseLabel": "理論・法則",
+    "colorHex": "555877"
+  },
+  {
+    "id": "humor",
+    "label": "Humor",
+    "axis": "genre",
+    "icon": "face.smiling",
+    "japaneseLabel": "ジョーク",
+    "colorHex": "9E442F"
+  },
+  {
+    "id": "have",
+    "label": "have",
+    "axis": "verb"
+  },
+  {
+    "id": "take",
+    "label": "take",
+    "axis": "verb"
+  },
+  {
+    "id": "make",
+    "label": "make",
+    "axis": "verb"
+  },
+  {
+    "id": "get",
+    "label": "get",
+    "axis": "verb"
+  },
+  {
+    "id": "give",
+    "label": "give",
+    "axis": "verb"
+  },
+  {
+    "id": "go",
+    "label": "go",
+    "axis": "verb"
+  },
+  {
+    "id": "come",
+    "label": "come",
+    "axis": "verb"
+  },
+  {
+    "id": "put",
+    "label": "put",
+    "axis": "verb"
+  },
+  {
+    "id": "keep",
+    "label": "keep",
+    "axis": "verb"
+  },
+  {
+    "id": "do",
+    "label": "do",
+    "axis": "verb"
+  },
+  {
+    "id": "in",
+    "label": "in",
+    "axis": "preposition"
+  },
+  {
+    "id": "on",
+    "label": "on",
+    "axis": "preposition"
+  },
+  {
+    "id": "at",
+    "label": "at",
+    "axis": "preposition"
+  },
+  {
+    "id": "to",
+    "label": "to",
+    "axis": "preposition"
+  },
+  {
+    "id": "for",
+    "label": "for",
+    "axis": "preposition"
+  },
+  {
+    "id": "of",
+    "label": "of",
+    "axis": "preposition"
+  },
+  {
+    "id": "with",
+    "label": "with",
+    "axis": "preposition"
+  },
+  {
+    "id": "by",
+    "label": "by",
+    "axis": "preposition"
+  },
+  {
+    "id": "from",
+    "label": "from",
+    "axis": "preposition"
+  },
+  {
+    "id": "about",
+    "label": "about",
+    "axis": "preposition"
+  }
+]
