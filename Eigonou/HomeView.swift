@@ -380,6 +380,14 @@ struct HomeView: View {
         NavigationStack {
             Form {
                 LabeledContent("自動で読む", value: "単語数に応じる（最低2秒）")
+                Section("基本語彙の出典") {
+                    Link("New General Service List 1.2",
+                         destination: URL(string: "https://www.newgeneralservicelist.com/new-general-service-list")!)
+                    Text("Charles Browne, Brent Culligan, Joseph Phillips")
+                        .font(.footnote)
+                    Link("CC BY-SA 4.0",
+                         destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/")!)
+                }
             }
             .navigationTitle("設定")
             .toolbar { Button("閉じる") { showingSettings = false } }

@@ -71,6 +71,18 @@ launchctl kickstart "gui/$(id -u)/jp.eigonou.collector-receiver"
 
 このM4では対話実行での受信は成功した。launchdからはmacOSのファイルプロバイダへのアクセス制御により拒否された。権限を確認する場合は、macOSの「プライバシーとセキュリティ → ファイルとフォルダ」で、ログ上の実行元であるXcodeのGoogle Driveへのアクセスを確認し、`kickstart` と `status.json` で再検証する。
 
+## M4で短いレッスンの候補を一括作成する
+
+`tools/plan_collector_lessons.py` に受信済みの記事パックと、対応する固定版原文の受信先を渡すと、節ごとに短い分割案を作る。試験では2〜5単位を使い、前の文脈への依存が疑われる位置を避ける。関連記事の節と単独では分割できない単位には理由を記録する。
+
+```sh
+python3 -B tools/plan_collector_lessons.py \
+  --pack "$article_pack" --root "$verified_raw_root" \
+  --output .build/stage3/lesson-plan.json
+```
+
+`review_list` に確認印の付いた案の文IDと理由を出す。印のない案も確認前の候補として扱う。受信した123記事の試験では、対象2,501単位を、候補602本に含む2,379単位、関連記事89単位、単独で保留した33単位に記録した。初回は170本に確認印が付き、同じ入力で再実行した出力は一致した。冠詞の異常な連続を検出するルールを追加した後は171本に印が付き、残る431本は確認印なし。印のない案にも英文の破損や話題の切り替わりがあり、採用判定と採用にかかる時間は未検証。
+
 ## M4のOllamaで和訳・注釈・確認テストの草案を作る
 
 `tools/prepare_collector_lessons.py` は、受信済みの記事パックを入力に、M4のOllamaへループバック接続する。既定のモデルは `gemma3:4b`。以下は記事内のレッスンを文書IDとレッスンIDで指定する例。複数の `--lesson` を渡せる。同じ出力先で再開すると、検証済みの和訳と設問を工程ごとに再利用する。
@@ -85,7 +97,53 @@ python3 -B tools/prepare_collector_lessons.py \
 
 出力先の `progress.json` で進捗を、各レッスンの `draft.json` でレビュー用の草案を確認できる。文IDの一致、日本語の有無、注釈の英語が本文にあること、選択肢の重複、正解番号、根拠IDの範囲を検証する。英文は受信したまま保持する。和訳の忠実さや正解の一意性、原文の固定リビジョンとの照合は教材レビューで扱う。
 
+一括分割の結果を使うには `--plan` と `--next` を指定する。確認印が付いた候補は分割結果の `review_list` に残る。草案を作った候補と生成検査で保留になった候補は、同じ出力先での次回の一括実行から外れる。草案の採用とアプリへの登録は別工程。分割案を変更した場合は新しい出力先を指定する。
+
+```sh
+python3 -B tools/prepare_collector_lessons.py \
+  --pack "$article_pack" --plan .build/stage3/lesson-plan.json \
+  --output .build/stage4-planned --next 5
+```
+
 語彙注釈の英日が逆の場合は、入れ替えた英語が本文の語句と一致した時だけ補正する。設問は正解と誤答を別々に生成し、正解の位置はプログラムが割り当てる。設問が保留になった場合は `--reuse-translations` を使い、同じ記事パック・モデル・語彙マスターで作った和訳を再利用できる。
+
+### クイズなしの読み物を生成する
+
+`--reading-only` を指定すると、和訳と語彙注釈を保存した時点で草案が完成し、`question` は `null` になる。従来モードと出力先を分ける。記事パック・分割案・モデル・語彙マスターが一致する場合は、`--reuse-translations` で従来モードの和訳を再利用できる。
+
+保存済みのDeepL和訳を使う場合は、`--reading-only --deepl-translations <JSON>` を指定する。JSONの `lessons` は `文書ID:レッスンID` をキーとし、各レッスンに `source`、`section`、`units`（各文の `id`、`english`、`deepl`）を持つ。出典・節名・文ID・英文を照合した後、和訳をそのまま草案に保存し、Ollamaで語彙注釈を生成する。処理はローカルで完結する。採用前に訳と注釈の意味を確認する。
+
+「不明」だけの語彙注釈は除外し、検査記録に残す。保存済みの10本・41文を再処理し、追加のAPI呼び出しなしで3件を除外した。内容を再確認した結果、アプリ登録前の候補は4本から5本になった。訳や注釈の意味のずれは、この検査では判定できない。
+
+iOSの辞書を使う読み物は `--reading-only --deepl-translations <JSON> --dictionary-only` で作れる。和訳を照合して保存し、新しい語彙注釈の生成を省略する。M1から引き継いだ注釈がある場合は保持する。
+
+`tools/translate_collector_readings.py` に加工パック、原文スナップショット、分割案と対象IDの一覧（`--selection` のJSONに `lessons` 配列）を渡すと、照合済みの英文と見出しをDeepLで和訳する。APIキーはmacOSのキーチェーンの `Eigonou DeepL API` から読む。レッスンごとに `--output` に保存し、再開時は保存済みの訳を再送しない。`--dry-run` では入力の照合までを行う。
+
+まとめて翻訳する場合は `--batch-lessons 8 --check-budget` を使う。同じ記事内のレッスンをまとめて送り、事前にDeepLの残り文字数を確認する。短時間の呼び出し制限が返ったときは間隔を空けて再試行する。
+
+他の翻訳APIを使う場合は `--provider google` または `--provider azure` を指定する。DeepLの制限時だけ切り替える場合は `--provider deepl --fallback google` のように指定する。Google Cloud Translation Basicのキーはキーチェーンの `Eigonou Google Translation API`、Azure Translatorのキーは `Eigonou Azure Translator API` から読む。AzureでGlobal以外のリージョンを選んだ場合は `--azure-region` も指定する。翻訳元のAPIはレッスンごとに記録し、再開時は保存済みの訳をそのまま使う。和訳入力は `--translations` で指定できる。旧オプションの `--deepl-translations` も利用できる。
+
+`tools/register_collector_readings.py` に受信済みの加工パック（`--pack`）、原文スナップショットのルート（`--raw`）、分割案、保存済みの和訳、草案フォルダを渡す。`--selection` のJSONにシリーズの表示情報と、`文書ID:先頭文ID` ごとのシリーズ、題名、暫定の構文Level、必要なら保留理由を指定する。原文の版・ハッシュ、本文の順序、チャンク、保存済みの訳、出典・ライセンスを照合し、保留以外を `--output` の同梱JSONに登録する。`--report` に登録・保留の結果を保存する。同じ入力を再実行しても追加は重複しない。形式検査では和訳の意味までは判定できない。
+
+重要語や固有名詞の訳を固定する試験では `--translation-glossary <JSON>` を指定する。JSONの `article_digest` に入力の `articles_sha256` を、`terms` に文書IDごとの「英文中の語句 → 指定訳」を入れる。対象語句がある文の訳に指定訳が含まれなければ、その出力を保留する。用語集が異なる実行は別の出力先を使う。この検査では周囲の訳の意味までは確認できない。
+
+`--translation-batch-size 1` で、前後の文を参考情報として渡しながら、1文ずつ翻訳できる。既定は一度に最大6文。文数が異なる試験結果は別の出力先に保存する。
+
+### 一括分割から作った草案の品質検査（試験）
+
+`tools/review_collector_drafts.py` に草案フォルダと同じ分割案を指定する。本文と出典の一致、和訳の有無、設問の形式と参照先をプログラムで検査する。Ollamaは生成時の正解番号を受け取らず、選択肢ごとに本文の根拠を調べる。和訳は別の問い合わせで点検する。
+
+```sh
+python3 -B tools/review_collector_drafts.py \
+  --drafts .build/stage4-planned --plan .build/stage3/lesson-plan.json \
+  --output .build/stage5-review
+```
+
+結果は `review.json` に記録する。意味検査で印が付かなかった場合も試験中はレビュー待ちとする。設問解説の妥当性、語彙注釈の意味、英文の事実関係や学習上の適性はこの試験の判定対象外。
+
+2026-12-07の4草案では形式検査は全件通過。意図的に英文、根拠ID、正解番号を変えた試験では拒否した。Ollamaの検査は約121秒。2件は設問レビューの出力検査で保留し、残り2件はいずれも設問・訳に確認印が付いた。設問と正解が噛み合わない案を止めた一方、原文にあるカードの指定を「原文にない」と指摘する誤判定も確認した。自動採用の基準と採用率は未検証。
+
+`tools/triage_collector_drafts.py --drafts <草案出力先> --review <review.json> --output <判定結果JSON>` は、直近の生成バッチを通過候補・保留・形式不合格に振り分け、理由と通過候補の英語語数を記録する。生成や意味検査を再実行せず、検査が済んでいない草案や要確認の印が付いた草案は保留する。試験の5候補は全件保留で、通過候補は0本だった。
 
 ### M1で解説を付けて残した難語の試験形式
 

@@ -70,8 +70,11 @@ struct TrainingAttempt: Codable {
     let chunkCount: Int
     let highestSyntaxDifficulty: Int
     let reading: ReadingConditions?
-    let quiz: QuizResult
+    let quiz: QuizResult?
+    let finishedAt: Date?
     let feedback: DifficultyFeedback?
+
+    var completedAt: Date? { quiz?.completedAt ?? finishedAt }
 }
 
 struct TrainingHistoryRepository {
@@ -98,9 +101,11 @@ struct TrainingHistoryRepository {
         ).filter { $0.pathExtension == "json" }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let attempts = files.compactMap { file in
-            try? decoder.decode(TrainingAttempt.self, from: Data(contentsOf: file))
-        }.sorted { $0.quiz.completedAt > $1.quiz.completedAt }
+        let attempts = files.compactMap { file -> TrainingAttempt? in
+            guard let attempt = try? decoder.decode(TrainingAttempt.self, from: Data(contentsOf: file)),
+                  attempt.completedAt != nil else { return nil }
+            return attempt
+        }.sorted { ($0.completedAt ?? .distantPast) > ($1.completedAt ?? .distantPast) }
         return (attempts, files.count - attempts.count)
     }
 

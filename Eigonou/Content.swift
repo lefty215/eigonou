@@ -130,6 +130,12 @@ struct Category: Decodable, Identifiable, Equatable {
 }
 
 struct ContentRepository {
+    private struct VocabularyMaster: Decodable {
+        let lemmas: [String]
+        let supplementaryLemmas: [String]
+    }
+
+    let basicVocabulary: Set<String>
     let sentences: [Sentence]
     let stories: [Story]
     let categories: [Category]
@@ -155,6 +161,7 @@ struct ContentRepository {
         let sentences: [Sentence] = try load("sentences")
         let stories: [Story] = try load("stories")
         let categories: [Category] = try load("categories")
+        let vocabulary: VocabularyMaster = try load("vocabulary")
         let baseLessons: [Lesson] = try load("lessons")
         let series: [LessonSeries] = try load("lesson-series")
         let baseLessonSentences: [Sentence] = try load("lesson-sentences")
@@ -199,7 +206,7 @@ struct ContentRepository {
                   $0.choices.indices.contains($0.correctAnswer)
               }),
               lessons.allSatisfy({ lesson in
-                  !lesson.sentenceIDs.isEmpty && !lesson.questions.isEmpty &&
+                  !lesson.sentenceIDs.isEmpty &&
                   (lesson.sourceID.map(sourceIDs.contains) ?? true) &&
                   Set(lesson.sentenceIDs).isSubset(of: lessonSentenceIDs) &&
                   lesson.questions.allSatisfy {
@@ -218,6 +225,7 @@ struct ContentRepository {
         self.sentences = sentences
         self.stories = stories
         self.categories = categories
+        self.basicVocabulary = Set((vocabulary.lemmas + vocabulary.supplementaryLemmas).map { $0.lowercased() })
         self.lessons = lessons
         self.series = series
         self.lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })

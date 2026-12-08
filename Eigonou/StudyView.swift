@@ -1,4 +1,6 @@
 import SwiftUI
+import NaturalLanguage
+import UIKit
 
 let paper = Color(red: 1, green: 0.976, blue: 0.906)
 let yellow = Color(red: 1, green: 0.816, blue: 0)
@@ -21,7 +23,8 @@ struct StudyView: View {
     @State private var readingStartChunk: Int?
     @State private var previousReadingSentence: Sentence?
     @State private var exercise = UUID()
-    @State private var showingQuiz = false
+    @State private var showingCompletion = false
+    @State private var completionSaveFailed = false
     @State private var explanation: Sentence?
     @State private var completedReadingStages: Set<ReadingStage> = []
     @State private var highestReadingLevel = 0
@@ -84,22 +87,40 @@ struct StudyView: View {
                 if let lesson {
                     lessonHeader(lesson).id("study-top")
                 }
-                if showingQuiz, let lesson {
-                    LessonQuiz(
-                        questions: lesson.questions,
-                        sentences: sentences,
-                        source: repository.source(for: lesson),
-                        isFavorite: favoriteLessonIDs.contains(lesson.id),
-                        onToggleFavorite: { toggleFavorite(lesson.id) },
-                        restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
-                        onRestart: restart,
-                        onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
-                        onReview: onReview,
-                        onRecord: { result, feedback in
-                            try recordTraining(lesson: lesson, result: result, feedback: feedback)
-                        }
-                    )
-                    .id(exercise)
+                if showingCompletion, let lesson {
+                    if lesson.questions.isEmpty {
+                        LessonReadingResult(
+                            title: mode == .reading ? "読了" : "練習完了",
+                            sentences: sentences,
+                            vocabulary: repository.basicVocabulary,
+                            source: repository.source(for: lesson),
+                            isFavorite: favoriteLessonIDs.contains(lesson.id),
+                            onToggleFavorite: { toggleFavorite(lesson.id) },
+                            restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
+                            onRestart: restart,
+                            onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
+                            retrySave: completionSaveFailed ? { recordCompletion(lesson) } : nil
+                        )
+                        .id("lesson-review")
+                        .onAppear(perform: onReview)
+                    } else {
+                        LessonQuiz(
+                            questions: lesson.questions,
+                            sentences: sentences,
+                            vocabulary: repository.basicVocabulary,
+                            source: repository.source(for: lesson),
+                            isFavorite: favoriteLessonIDs.contains(lesson.id),
+                            onToggleFavorite: { toggleFavorite(lesson.id) },
+                            restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
+                            onRestart: restart,
+                            onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
+                            onReview: onReview,
+                            onRecord: { result, feedback in
+                                try recordTraining(lesson: lesson, result: result, feedback: feedback)
+                            }
+                        )
+                        .id(exercise)
+                    }
                 } else if let sentence = sentences[safe: sentenceIndex] {
                     Group {
                         switch mode {
@@ -136,7 +157,7 @@ struct StudyView: View {
                         systemImage: "text.magnifyingglass"
                     )
                 }
-                if let previousReadingSentence, mode == .reading, !showingQuiz {
+                if let previousReadingSentence, mode == .reading, !showingCompletion {
                     StudyButton("前の文の解説") { explanation = previousReadingSentence }
                 }
             }
@@ -182,8 +203,8 @@ struct StudyView: View {
     }
 
     private var writingNextTitle: String {
-        guard lesson != nil, sentenceIndex == sentences.count - 1 else { return "Next" }
-        return "確認テストへ"
+        guard let lesson, sentenceIndex == sentences.count - 1 else { return "Next" }
+        return lesson.questions.isEmpty ? "練習を終える" : "確認テストへ"
     }
 
     private func readingHeader(level: Int, chunkCount: Int) -> some View {
@@ -288,7 +309,7 @@ struct StudyView: View {
         highestReadingLevel = 0
     }
 
-    private func recordTraining(lesson: Lesson, result: QuizResult, feedback: DifficultyFeedback?) throws {
+    private func recordTraining(lesson: Lesson, result: QuizResult?, feedback: DifficultyFeedback?) throws {
         let items = repository.sentences(in: lesson)
         let reading: TrainingAttempt.ReadingConditions? = mode == .reading ? .init(
             stages: ReadingStage.allCases.filter { completedReadingStages.contains($0) },
@@ -304,16 +325,27 @@ struct StudyView: View {
             highestSyntaxDifficulty: items.map(\.level).max() ?? 1,
             reading: reading,
             quiz: result,
+            finishedAt: result == nil ? .now : nil,
             feedback: feedback
         ))
-        if feedback != nil { completedLessonID = lesson.id }
+        if result == nil || feedback != nil { completedLessonID = lesson.id }
+    }
+
+    private func recordCompletion(_ lesson: Lesson) {
+        do {
+            try recordTraining(lesson: lesson, result: nil, feedback: nil)
+            completionSaveFailed = false
+        } catch {
+            completionSaveFailed = true
+        }
     }
 
     private func showSentence(at index: Int, startingAtChunk: Int? = nil) {
         sentenceIndex = index
         readingStartChunk = startingAtChunk
         previousReadingSentence = nil
-        showingQuiz = false
+        showingCompletion = false
+        completionSaveFailed = false
         exercise = UUID()
     }
 
@@ -322,13 +354,16 @@ struct StudyView: View {
         guard let current = items[safe: sentenceIndex] else { return }
         readingStartChunk = nil
         previousReadingSentence = levelUp ? current : nil
-        if lesson != nil {
+        if let lesson {
             if levelUp {
                 completedReadingStages.insert(stage)
                 highestReadingLevel = max(highestReadingLevel, current.chunks.count)
             }
             if sentenceIndex == items.count - 1 {
-                showingQuiz = true
+                exercise = UUID()
+                if lesson.questions.isEmpty { recordCompletion(lesson) }
+                showingCompletion = true
+                return
             } else {
                 sentenceIndex += 1
             }
@@ -516,12 +551,13 @@ private struct WritingExercise: View {
 
 private struct SentenceExplanation: View {
     let sentence: Sentence
+    var englishText: AttributedString? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(sentence.text).font(.title3.weight(.semibold))
+            Text(englishText ?? AttributedString(sentence.text)).font(.title3.weight(.semibold))
             Text(sentence.translation)
-            Text(sentence.explanation)
+            if !sentence.explanation.isEmpty { Text(sentence.explanation) }
             if let vocabulary = sentence.vocabulary, !vocabulary.isEmpty {
                 Divider()
                 ForEach(vocabulary) { entry in
@@ -536,9 +572,162 @@ private struct SentenceExplanation: View {
     }
 }
 
+struct ReadingDictionaryText {
+    private static let commonForms = [
+        "am": "be", "are": "be", "is": "be", "was": "be", "were": "be", "been": "be",
+        "has": "have", "had": "have", "does": "do", "did": "do", "done": "do",
+        "me": "i", "my": "i", "him": "he", "his": "he", "her": "she", "its": "it",
+        "us": "we", "our": "we", "them": "they", "their": "they",
+    ]
+
+    private static func isBasic(_ word: String, lemma: String, vocabulary: Set<String>) -> Bool {
+        if vocabulary.contains(word) || vocabulary.contains(lemma) { return true }
+        if let base = commonForms[word] { return vocabulary.contains(base) }
+        // Some devices do not have English lemma data available.
+        guard word == lemma, word.count > 3 else { return false }
+        if word.hasSuffix("s"), !word.hasSuffix("ss"), vocabulary.contains(String(word.dropLast())) {
+            return true
+        }
+        if word.hasSuffix("ing") {
+            let stem = String(word.dropLast(3))
+            return vocabulary.contains(stem) || vocabulary.contains(stem + "e")
+        }
+        return false
+    }
+
+    static func make(_ english: String, vocabulary: Set<String>) -> AttributedString {
+        let tagger = NLTagger(tagSchemes: [.lemma])
+        tagger.string = english
+        let bounds = english.startIndex..<english.endIndex
+        tagger.setLanguage(.english, range: bounds)
+        var text = AttributedString()
+        var start = english.startIndex
+        tagger.enumerateTags(in: bounds, unit: .word, scheme: .lemma,
+                             options: [.omitWhitespace, .omitPunctuation, .omitOther]) { tag, range in
+            text.append(AttributedString(String(english[start..<range.lowerBound])))
+            let word = String(english[range])
+            let lemma = tag?.rawValue.lowercased() ?? word.lowercased()
+            var token = AttributedString(word)
+            if word.unicodeScalars.contains(where: CharacterSet.letters.contains),
+               !isBasic(word.lowercased(), lemma: lemma, vocabulary: vocabulary) {
+                var lookup = URLComponents()
+                lookup.scheme = "eigonou-dictionary"
+                lookup.queryItems = [URLQueryItem(name: "word", value: word),
+                                     URLQueryItem(name: "lemma", value: lemma)]
+                token.link = lookup.url
+                token.underlineStyle = .single
+            }
+            text.append(token)
+            start = range.upperBound
+            return true
+        }
+        text.append(AttributedString(String(english[start...])))
+        return text
+    }
+}
+
+private struct ReadingDictionary: ViewModifier {
+    private struct Lookup: Identifiable {
+        let term: String
+        var id: String { term }
+    }
+
+    @State private var lookup: Lookup?
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.openURL, OpenURLAction { url in
+                guard url.scheme == "eigonou-dictionary" else { return .systemAction }
+                let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+                guard let word = items?.first(where: { $0.name == "word" })?.value else { return .discarded }
+                let lemma = items?.first(where: { $0.name == "lemma" })?.value ?? word
+                let term = UIReferenceLibraryViewController.dictionaryHasDefinition(forTerm: word) ? word : lemma
+                lookup = Lookup(term: term)
+                return .handled
+            })
+            .sheet(item: $lookup) { lookup in
+                DictionaryDefinition(term: lookup.term)
+            }
+    }
+}
+
+private struct DictionaryDefinition: UIViewControllerRepresentable {
+    let term: String
+
+    func makeUIViewController(context: Context) -> UIReferenceLibraryViewController {
+        UIReferenceLibraryViewController(term: term)
+    }
+
+    func updateUIViewController(_ controller: UIReferenceLibraryViewController, context: Context) {}
+}
+
+private struct LessonReadingResult: View {
+    let title: String
+    let sentences: [Sentence]
+    let vocabulary: Set<String>
+    let source: LessonSource?
+    let isFavorite: Bool
+    let onToggleFavorite: () -> Void
+    let restartTitle: String
+    let onRestart: () -> Void
+    let onNextLesson: (() -> Void)?
+    let retrySave: (() -> Void)?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.title2.weight(.bold))
+                .accessibilityAddTraits(.isHeader)
+            DisclosureGroup("英文・日本語訳") {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("下線のある英単語をタップして辞書で調べられます。")
+                        .font(.footnote)
+                    ForEach(sentences) { sentence in
+                        SentenceExplanation(sentence: sentence, englishText: ReadingDictionaryText.make(
+                            sentence.text, vocabulary: vocabulary
+                        ))
+                    }
+                }
+                .padding(.top, 8)
+            }
+            .tint(ink)
+            .modifier(ReadingDictionary())
+            if let source { LessonSourceCredit(source: source) }
+            if let retrySave {
+                Text("学習履歴を保存できませんでした。").font(.footnote)
+                StudyButton("保存をやり直す", action: retrySave)
+            }
+            StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加", action: onToggleFavorite)
+            if let onNextLesson { StudyButton("次のレッスン", highlighted: true, action: onNextLesson) }
+            StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
+        }
+        .padding(18)
+        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+private struct LessonSourceCredit: View {
+    let source: LessonSource
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Link(source.creditTitle, destination: source.url)
+            if let license = source.license, let licenseURL = source.licenseURL {
+                Link("教材用に再構成 · \(license)", destination: licenseURL)
+            }
+            ForEach(source.references ?? []) { reference in
+                Link(reference.title, destination: reference.url)
+            }
+        }
+        .font(.footnote)
+        .tint(ink)
+    }
+}
+
 private struct LessonQuiz: View {
     let questions: [Question]
     let sentences: [Sentence]
+    let vocabulary: Set<String>
     let source: LessonSource?
     let isFavorite: Bool
     let onToggleFavorite: () -> Void
@@ -579,19 +768,7 @@ private struct LessonQuiz: View {
                         lessonReview
                         StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加", action: onToggleFavorite)
                     }
-                    if let source {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Link(source.creditTitle, destination: source.url)
-                            if let license = source.license, let licenseURL = source.licenseURL {
-                                Link("教材用に再構成 · \(license)", destination: licenseURL)
-                            }
-                            ForEach(source.references ?? []) { reference in
-                                Link(reference.title, destination: reference.url)
-                            }
-                        }
-                        .font(.footnote)
-                        .tint(ink)
-                    }
+                    if let source { LessonSourceCredit(source: source) }
                     if feedbackSaved {
                         if let onNextLesson {
                             StudyButton("次のレッスン", highlighted: true, action: onNextLesson)
@@ -621,9 +798,11 @@ private struct LessonQuiz: View {
             Text("レッスン全文")
                 .font(.title2.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
-            Text(sentences.map(\.text).joined(separator: " "))
+            Text(ReadingDictionaryText.make(sentences.map(\.text).joined(separator: " "), vocabulary: vocabulary))
                 .font(.title3)
                 .lineSpacing(5)
+            Text("下線のある英単語をタップして辞書で調べられます。")
+                .font(.footnote)
             DisclosureGroup("日本語訳") {
                 Text(sentences.map(\.translation).joined(separator: "\n"))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -631,6 +810,7 @@ private struct LessonQuiz: View {
             }
             .tint(ink)
         }
+        .modifier(ReadingDictionary())
         .id("lesson-review")
     }
 

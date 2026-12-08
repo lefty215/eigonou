@@ -8,7 +8,7 @@ Story: id, title, sentenceIDs:[String]（順序保持）, level, genres, kind（
 Question: id, pattern（Question Pattern MasterのID）, question, choices:[String], correctAnswer:Int（0始まり）, explanation, evidenceSentenceIDs:[String]（根拠文、案）。
 Progress: contentID, mode, stage, level, attempts, correctCount, lastStudiedAt（ISO8601）。Readingの○は自己申告なので客観的正答とは別の指標にする案。Writing/物語問題は客観判定。進捗のキーとレベル管理単位は要決定。
 
-レッスンの学習履歴は、教材データと別に端末のApplication Supportへ保存する。確認テスト終了時に教材ID、モード、日時、正答数と設問数、教材の文数・チャンク数・構文難易度の最大値を記録する。Readingの場合は完了した文で使用した読み方、到達したチャンク位置の最大値、自動表示を使った場合の表示時間の算出条件も記録する。体感難易度と理由の回答は同じ履歴に追記する。正答率は正答数を設問数で割って求める。
+レッスンの学習履歴は、教材データと別に端末のApplication Supportへ保存する。完了時に教材ID、モード、日時、教材の文数・チャンク数・構文難易度の最大値を記録する。確認テスト付きの教材では正答数と設問数も保存する。Readingの場合は完了した文で使用した読み方、到達したチャンク位置の最大値、自動表示を使った場合の表示時間の算出条件も記録する。体感難易度と理由の回答は同じ履歴に追記する。正答率は確認テストを受けた記録を対象に、正答数を設問数で割って求める。
 Source（同梱用の出典情報、案）: id, title, url, license, retrievedAt。素材の原文は同梱しない。
 ## 開発用マスター（content/masters、アプリ同梱は必須ではない）
 levels, vocabulary(NGSL), vocabulary_extra, categories, verb_usages, preposition_usages, question_patterns, chunk_rules, 素材マスター（sources）。各項目はdocs/09。

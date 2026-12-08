@@ -153,10 +153,11 @@ struct AnalyticsView: View {
     @State private var unreadableCount = 0
     @State private var loadFailed = false
 
-    private var answeredQuestions: Int { attempts.reduce(0) { $0 + $1.quiz.questionCount } }
+    private var quizResults: [QuizResult] { attempts.compactMap(\.quiz) }
+    private var answeredQuestions: Int { quizResults.reduce(0) { $0 + $1.questionCount } }
     private var accuracy: Double {
         guard answeredQuestions > 0 else { return 0 }
-        return Double(attempts.reduce(0) { $0 + $1.quiz.correctCount }) / Double(answeredQuestions)
+        return Double(quizResults.reduce(0) { $0 + $1.correctCount }) / Double(answeredQuestions)
     }
     private var feedback: [DifficultyFeedback] { attempts.compactMap(\.feedback) }
 
@@ -172,7 +173,7 @@ struct AnalyticsView: View {
                     Button("再読み込み", action: reload)
                 } else if attempts.isEmpty {
                     ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
-                                           description: Text("確認テストに答えると、レッスンの記録がここに表示されます。"))
+                                           description: Text("レッスンを終えると、記録がここに表示されます。"))
                 } else {
                     statisticsCard
                     if !feedback.isEmpty { difficultyCard }
@@ -183,8 +184,14 @@ struct AnalyticsView: View {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(repository.lesson(id: attempt.lessonID)?.title ?? attempt.lessonID)
                                 .font(.subheadline.weight(.bold))
-                            Text("\(attempt.mode.rawValue)・\(attempt.quiz.correctCount)/\(attempt.quiz.questionCount)問正解")
-                            Text(attempt.quiz.completedAt, format: .dateTime.month().day().hour().minute())
+                            if let quiz = attempt.quiz {
+                                Text("\(attempt.mode.rawValue)・\(quiz.correctCount)/\(quiz.questionCount)問正解")
+                            } else {
+                                Text(attempt.mode == .reading ? "読了" : "練習完了")
+                            }
+                            if let completedAt = attempt.completedAt {
+                                Text(completedAt, format: .dateTime.month().day().hour().minute())
+                            }
                         }
                         .font(.subheadline)
                         .padding(12)
@@ -210,9 +217,11 @@ struct AnalyticsView: View {
     private var statisticsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             LabeledContent("完了したレッスン", value: "\(Set(attempts.map(\.lessonID)).count)")
-            LabeledContent("確認テストの回数", value: "\(attempts.count)")
-            LabeledContent("確認テストの正答率") {
-                Text(accuracy, format: .percent.precision(.fractionLength(0)))
+            LabeledContent("確認テストの回数", value: "\(quizResults.count)")
+            if answeredQuestions > 0 {
+                LabeledContent("確認テストの正答率") {
+                    Text(accuracy, format: .percent.precision(.fractionLength(0)))
+                }
             }
         }
         .padding(15)
