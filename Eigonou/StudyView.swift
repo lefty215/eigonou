@@ -158,7 +158,7 @@ struct StudyView: View {
                                 HStack {
                                     lessonPosition
                                     Spacer()
-                                    writingDifficultyPicker(currentLevel: sentence.level)
+                                    writingLevelPicker(currentLevel: sentence.level)
                                 }
                                 .font(.subheadline.weight(.semibold))
                                 WritingExercise(sentence: sentence, nextTitle: writingNextTitle,
@@ -270,9 +270,9 @@ struct StudyView: View {
         }
     }
 
-    private func writingDifficultyPicker(currentLevel: Int) -> some View {
+    private func writingLevelPicker(currentLevel: Int) -> some View {
         Menu {
-            Picker("難易度", selection: Binding(
+            Picker("Level", selection: Binding(
                 get: { currentLevel },
                 set: { level in
                     guard currentLevel != level,
@@ -281,11 +281,11 @@ struct StudyView: View {
                 }
             )) {
                 ForEach(Set(sentences.map(\.level)).sorted(), id: \.self) { level in
-                    Text("難易度 \(level)").tag(level)
+                    Text("Level \(level)").tag(level)
                 }
             }
         } label: {
-            Label("難易度 \(currentLevel)", systemImage: "chevron.down")
+            Label("Level \(currentLevel)", systemImage: "chevron.down")
                 .frame(minHeight: 44)
         }
         .tint(ink)

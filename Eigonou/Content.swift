@@ -61,20 +61,6 @@ struct LessonSeries: Decodable, Identifiable {
     let lessonIDs: [String]
 }
 
-enum LessonDifficulty: String, CaseIterable {
-    case beginner = "初級"
-    case intermediate = "中級"
-    case advanced = "上級"
-
-    init(syntaxLevel: Int) {
-        switch syntaxLevel {
-        case ...5: self = .beginner
-        case ...10: self = .intermediate
-        default: self = .advanced
-        }
-    }
-}
-
 struct LessonSource: Decodable {
     struct Reference: Decodable, Identifiable {
         let title: String
@@ -241,10 +227,6 @@ struct ContentRepository {
 
     func lessons(in series: LessonSeries) -> [Lesson] {
         series.lessonIDs.compactMap { lessonsByID[$0] }
-    }
-
-    func difficulty(of lesson: Lesson) -> LessonDifficulty {
-        LessonDifficulty(syntaxLevel: sentences(in: lesson).map(\.level).max() ?? 1)
     }
 
     func source(for lesson: Lesson) -> LessonSource? {

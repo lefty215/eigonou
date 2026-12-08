@@ -11,7 +11,6 @@ struct HomeView: View {
     @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var genreID: String?
-    @State private var difficulty: LessonDifficulty?
     @State private var showingFavorites = false
     @State private var showingSettings = false
     @State private var showingGenres = false
@@ -24,10 +23,7 @@ struct HomeView: View {
 
     private var genres: [Category] { repository.categories.filter { $0.axis == .genre } }
     private var visibleSeries: [LessonSeries] {
-        repository.series.filter { series in
-            (genreID == nil || series.genreID == genreID) &&
-                (difficulty.map { difficulties(in: series).contains($0) } ?? true)
-        }
+        repository.series.filter { genreID == nil || $0.genreID == genreID }
     }
     private var favoriteLessonIDs: Set<String> {
         (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
@@ -87,8 +83,7 @@ struct HomeView: View {
                 switch destination {
                 case .series(let id):
                     if let series = repository.series.first(where: { $0.id == id }) {
-                        SeriesView(series: series, repository: repository, genre: genreLabel(series.genreID),
-                                   initialDifficulty: difficulty) { lesson, mode in
+                        SeriesView(series: series, repository: repository, genre: genreLabel(series.genreID)) { lesson, mode in
                             open(lesson, in: series, mode: mode)
                         }
                     }
@@ -202,29 +197,14 @@ struct HomeView: View {
     }
 
     private var genreActions: some View {
-        HStack(spacing: 8) {
-            Button {
-                showingGenres = true
-            } label: {
-                Text("ジャンル一覧")
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            Menu {
-                Button("指定なし") { difficulty = nil }
-                ForEach(LessonDifficulty.allCases, id: \.self) { band in
-                    Button(band.rawValue) { difficulty = band }
-                }
-            } label: {
-                Label(difficulty?.rawValue ?? "難易度",
-                      systemImage: difficulty == nil ? "line.3.horizontal.decrease" : "checkmark")
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityLabel("難易度で絞り込み")
-            .accessibilityValue(difficulty?.rawValue ?? "指定なし")
+        Button {
+            showingGenres = true
+        } label: {
+            Text("ジャンル一覧")
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .font(.subheadline.weight(.semibold))
         .fixedSize(horizontal: true, vertical: false)
     }
@@ -272,9 +252,7 @@ struct HomeView: View {
                     LinearGradient(
                         stops: [
                             .init(color: .black.opacity(0.67), location: 0),
-                            .init(color: .clear, location: 0.38),
-                            .init(color: .clear, location: 0.58),
-                            .init(color: .black.opacity(0.78), location: 1)
+                            .init(color: .clear, location: 0.38)
                         ],
                         startPoint: .top,
                         endPoint: .bottom
@@ -290,12 +268,6 @@ struct HomeView: View {
                             .accessibilityLabel(genreLabel(series.genreID))
                             .padding(11)
                     }
-                }
-                .overlay(alignment: .bottomLeading) {
-                    Text(difficulties(in: series).map(\.rawValue).joined(separator: "・"))
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(.white)
-                        .padding(11)
                 }
             VStack(alignment: .leading, spacing: 6) {
                 Text(series.title)
@@ -330,11 +302,6 @@ struct HomeView: View {
         return Color(red: Double((rgb >> 16) & 255) / 255,
                      green: Double((rgb >> 8) & 255) / 255,
                      blue: Double(rgb & 255) / 255)
-    }
-
-    private func difficulties(in series: LessonSeries) -> [LessonDifficulty] {
-        let bands = Set(repository.lessons(in: series).map { repository.difficulty(of: $0) })
-        return LessonDifficulty.allCases.filter { bands.contains($0) }
     }
 
     private func headerButton(_ label: String, icon: String, action: @escaping () -> Void) -> some View {
@@ -406,16 +373,7 @@ private struct SeriesView: View {
     let genre: String
     let onOpen: (Lesson, TrainingMode) -> Void
     @State private var mode: TrainingMode = .reading
-    @State private var difficulty: LessonDifficulty?
-
-    init(series: LessonSeries, repository: ContentRepository, genre: String, initialDifficulty: LessonDifficulty?,
-         onOpen: @escaping (Lesson, TrainingMode) -> Void) {
-        self.series = series
-        self.repository = repository
-        self.genre = genre
-        self.onOpen = onOpen
-        _difficulty = State(initialValue: initialDifficulty)
-    }
+    @State private var completedIDs: [TrainingMode: Set<String>] = [:]
 
     private var lessons: [Lesson] { repository.lessons(in: series) }
 
@@ -432,48 +390,18 @@ private struct SeriesView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(series.summary)
                     .font(.body)
+                Text("クリア状況").font(.subheadline.weight(.semibold))
                 PracticeModePicker(mode: $mode)
-                Picker("教材の難易度", selection: $difficulty) {
-                    Text("指定なし").tag(nil as LessonDifficulty?)
-                    ForEach(LessonDifficulty.allCases, id: \.self) { band in
-                        Text(band.rawValue).tag(Optional(band))
-                    }
-                }
-                .pickerStyle(.menu)
-                let visible = Array(lessons.enumerated()).filter { item in
-                    difficulty.map { repository.difficulty(of: item.element) == $0 } ?? true
-                }
-                if visible.isEmpty {
-                    ContentUnavailableView("この難易度のレッスンはありません", systemImage: "books.vertical")
-                }
-                LazyVStack(spacing: 8) {
-                    ForEach(visible, id: \.element.id) { index, lesson in
-                        Button {
-                            onOpen(lesson, mode)
-                        } label: {
-                            HStack(spacing: 12) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("レッスン \(index + 1)・\(repository.difficulty(of: lesson).rawValue)")
-                                        .font(.caption)
-                                        .foregroundStyle(ink.opacity(0.75))
-                                    Text(lesson.title)
-                                        .font(.headline)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                            }
-                            .padding(12)
-                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 12))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
+                LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode, onOpen: onOpen)
             }
             .frame(maxWidth: 560)
             .padding(18)
             .frame(maxWidth: .infinity)
+        }
+        .onAppear {
+            if let loaded = try? TrainingHistoryRepository().completedLessonIDsByMode() {
+                completedIDs = loaded
+            }
         }
         .background(paper.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)

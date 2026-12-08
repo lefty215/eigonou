@@ -13,6 +13,78 @@ struct PracticeModePicker: View {
     }
 }
 
+struct LessonPracticeList: View {
+    let lessons: [Lesson]
+    let completedIDs: [TrainingMode: Set<String>]
+    let listMode: TrainingMode
+    let onOpen: (Lesson, TrainingMode) -> Void
+
+    var body: some View {
+        let numbered = Array(lessons.enumerated())
+        let cleared = completedIDs[listMode, default: []]
+        let completed = numbered.filter { cleared.contains($0.element.id) }
+        LazyVStack(alignment: .leading, spacing: 8) {
+            ForEach(numbered.filter { !cleared.contains($0.element.id) }, id: \.element.id) { index, lesson in
+                row(lesson, number: index + 1)
+            }
+            if !completed.isEmpty {
+                Text("クリア済み")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, 8)
+                ForEach(completed, id: \.element.id) { index, lesson in
+                    row(lesson, number: index + 1)
+                }
+            }
+        }
+    }
+
+    private func row(_ lesson: Lesson, number: Int) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("レッスン \(number)")
+                .font(.caption)
+                .foregroundStyle(ink.opacity(0.75))
+            Text(lesson.title).font(.headline)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { modeButtons(for: lesson) }
+                VStack(alignment: .leading, spacing: 8) { modeButtons(for: lesson) }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func modeButtons(for lesson: Lesson) -> some View {
+        ForEach(TrainingMode.allCases, id: \.self) { mode in
+            let isCleared = completedIDs[mode, default: []].contains(lesson.id)
+            Button {
+                onOpen(lesson, mode)
+            } label: {
+                HStack(spacing: 6) {
+                    if isCleared {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                            .accessibilityHidden(true)
+                    }
+                    Text(mode.rawValue)
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: true, vertical: false)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.horizontal, 10)
+                .background(mode == listMode ? yellow : muted, in: RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(lesson.title)、\(mode.rawValue)")
+            .accessibilityValue(isCleared ? "クリア済み" : "未クリア")
+        }
+    }
+}
+
 struct TrainingView: View {
     let repository: ContentRepository
     let onHome: () -> Void
@@ -20,6 +92,7 @@ struct TrainingView: View {
     @State private var mode: TrainingMode = .reading
     @State private var axis: Axis = .genre
     @State private var categoryIDs: [Axis: String] = [:]
+    @State private var completedIDs: [TrainingMode: Set<String>] = [:]
 
     private struct Destination: Hashable {
         let mode: TrainingMode
@@ -59,6 +132,7 @@ struct TrainingView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(paper.ignoresSafeArea())
+            .onAppear(perform: reloadCompletedLessons)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { target in
                 let category = repository.categories.first { $0.axis == target.axis && $0.id == target.categoryID }
@@ -70,6 +144,12 @@ struct TrainingView: View {
             }
         }
         .foregroundStyle(ink)
+    }
+
+    private func reloadCompletedLessons() {
+        if let loaded = try? TrainingHistoryRepository().completedLessonIDsByMode() {
+            completedIDs = loaded
+        }
     }
 
     private var categoryPicker: some View {
@@ -122,22 +202,8 @@ struct TrainingView: View {
             Text("レッスン")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-            LazyVStack(spacing: 8) {
-                ForEach(lessons) { lesson in
-                    NavigationLink(value: Destination(mode: mode, axis: axis, categoryID: category.id, lessonID: lesson.id)) {
-                        HStack {
-                            Text(lesson.title)
-                                .font(.subheadline.weight(.semibold))
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption.weight(.semibold))
-                        }
-                        .padding(12)
-                        .frame(minHeight: 44)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 12))
-                    }
-                    .buttonStyle(.plain)
-                }
+            LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode) { lesson, practiceMode in
+                path.append(Destination(mode: practiceMode, axis: axis, categoryID: category.id, lessonID: lesson.id))
             }
         }
         if sentences.isEmpty && lessons.isEmpty {

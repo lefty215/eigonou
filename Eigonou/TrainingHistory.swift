@@ -182,6 +182,12 @@ struct TrainingHistoryRepository {
         return (attempts, files.count - attempts.count)
     }
 
+    func completedLessonIDsByMode() throws -> [TrainingMode: Set<String>] {
+        try load().attempts.reduce(into: [:]) { ids, attempt in
+            ids[attempt.mode, default: []].insert(attempt.lessonID)
+        }
+    }
+
     func loadWriting() throws -> (attempts: [WritingAttempt], unreadableCount: Int) {
         let files = try historyFiles(in: historyDirectory().appendingPathComponent("Writing", isDirectory: true))
         let decoder = JSONDecoder()
