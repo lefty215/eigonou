@@ -9,6 +9,7 @@ let ink = Color(red: 0.094, green: 0.133, blue: 0.208)
 private let underlineColor = Color(red: 0.57, green: 0.34, blue: 0)
 
 struct StudyView: View {
+    @Environment(AdminSession.self) private var admin
     let repository: ContentRepository
     private let history = TrainingHistoryRepository()
     let mode: TrainingMode
@@ -26,6 +27,7 @@ struct StudyView: View {
     @State private var showingCompletion = false
     @State private var completionSaveFailed = false
     @State private var explanation: Sentence?
+    @State private var correction: Sentence?
     @State private var completedReadingStages: Set<ReadingStage> = []
     @State private var highestReadingLevel = 0
     let series: LessonSeries?
@@ -78,6 +80,20 @@ struct StudyView: View {
                         .labelStyle(.iconOnly)
                 }
             }
+            if admin.isAdmin, mode == .reading, !showingCompletion,
+               lesson != nil, let sentence = sentences[safe: sentenceIndex] {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        correction = sentence
+                    } label: {
+                        Label("教材を修正", systemImage: "pencil")
+                            .labelStyle(.iconOnly)
+                    }
+                }
+            }
+        }
+        .sheet(item: $correction) { sentence in
+            if let lesson { AdminCorrectionSheet(lesson: lesson, sentence: sentence) }
         }
     }
 
@@ -131,7 +147,7 @@ struct StudyView: View {
                                 after: previousReadingSentence,
                                 startingAtChunk: readingStartChunk,
                                 skipSharedPrefix: lesson == nil,
-                                paused: explanation != nil
+                                paused: explanation != nil || correction != nil
                             ) {
                                 advance(levelUp: true)
                             } header: { level in

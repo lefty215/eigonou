@@ -380,6 +380,7 @@ struct HomeView: View {
         NavigationStack {
             Form {
                 LabeledContent("自動で読む", value: "単語数に応じる（最低2秒）")
+                AdminLoginSection()
                 Section("基本語彙の出典") {
                     Link("New General Service List 1.2",
                          destination: URL(string: "https://www.newgeneralservicelist.com/new-general-service-list")!)

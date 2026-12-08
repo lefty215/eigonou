@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct EigonouApp: App {
     private let content = Result { try ContentRepository() }
+    @State private var admin = AdminSession()
     @State private var homePath: [HomeView.Destination] = []
     @State private var selectedTab: AppTab = .home
 
@@ -27,6 +28,8 @@ struct EigonouApp: App {
                 }
                 .tint(ink)
                 .preferredColorScheme(.light)
+                .environment(admin)
+                .task { await admin.restore() }
             case .failure:
                 ContentUnavailableView("教材を読み込めません", systemImage: "exclamationmark.triangle")
             }

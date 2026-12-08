@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'A9LoxkkoXEMxq8iUboTwybd6sn42';
+    }
+
+    match /adminAccess/{uid} {
+      allow get: if isAdmin() && uid == request.auth.uid;
+    }
+
+    match /materialCorrections/{id} {
+      function validCorrection(d) {
+        let fields = ['editorUid', 'lessonId', 'sentenceId', 'contentVersion', 'sourceId', 'english',
+                      'beforeChunks', 'afterChunks', 'kind', 'reason', 'status', 'createdAt'];
+        return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+          && d.editorUid == request.auth.uid
+          && d.lessonId is string && d.lessonId.size() > 0 && d.lessonId.size() <= 256
+          && d.sentenceId is string && d.sentenceId.size() > 0 && d.sentenceId.size() <= 256
+          && d.contentVersion is string && d.contentVersion.matches('^[0-9a-f]{64}$')
+          && d.sourceId is string && d.sourceId.size() <= 256
+          && d.english is string && d.english.size() > 0 && d.english.size() <= 5000
+          && d.beforeChunks is list && d.beforeChunks.size() > 0 && d.beforeChunks.size() <= 256
+          && d.afterChunks is list && d.afterChunks.size() <= 256
+          && d.reason is string && d.reason.size() <= 500
+          && d.status == 'pending' && d.createdAt == request.time
+          && ((d.kind == 'flag' && d.afterChunks.size() == 0)
+            || (d.kind == 'chunks' && d.afterChunks.size() > 0 && d.afterChunks.join('') == d.english));
+      }
+
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && id.matches('^[0-9A-Fa-f-]{36}$') && validCorrection(request.resource.data);
+    }
+  }
+}

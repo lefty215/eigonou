@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A00000000000000000000052 /* vocabulary.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000053 /* vocabulary.json */; };
 		A00000000000000000000001 /* EigonouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000011 /* EigonouApp.swift */; };
 		A00000000000000000000002 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* StudyView.swift */; };
 		A00000000000000000000003 /* Learning.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Learning.swift */; };
@@ -16,19 +15,24 @@
 		A00000000000000000000006 /* samples/sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* samples/sentences.json */; };
 		A00000000000000000000007 /* samples/stories.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* samples/stories.json */; };
 		A00000000000000000000008 /* content/masters/categories.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* content/masters/categories.json */; };
-  A00000000000000000000009 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B; };
-  A0000000000000000000000A /* lesson-sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C; };
-		A0000000000000000000000B /* wikivoyage-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* wikivoyage-lessons.json */; };
-		A0000000000000000000000C /* business-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E /* business-lessons.json */; };
+		A00000000000000000000009 /* content/output/lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B /* content/output/lessons.json */; };
+		A0000000000000000000000A /* content/output/lesson-sentences.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C /* content/output/lesson-sentences.json */; };
+		A0000000000000000000000B /* content/output/wikivoyage-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D /* content/output/wikivoyage-lessons.json */; };
+		A0000000000000000000000C /* content/output/business-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E /* content/output/business-lessons.json */; };
 		A0000000000000000000000D /* TrainingHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* TrainingHistory.swift */; };
 		A0000000000000000000000E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000024 /* HomeView.swift */; };
-		A0000000000000000000000F /* lesson-series.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* lesson-series.json */; };
-		A00000000000000000000050 /* collector-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* collector-lessons.json */; };
+		A0000000000000000000000F /* content/output/lesson-series.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* content/output/lesson-series.json */; };
 		A00000000000000000000026 /* PracticeTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000027 /* PracticeTabs.swift */; };
+		A00000000000000000000050 /* content/output/collector-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* content/output/collector-lessons.json */; };
+		A00000000000000000000052 /* content/masters/vocabulary.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000053 /* content/masters/vocabulary.json */; };
+		A00000000000000000000054 /* FirebaseConfig in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000055 /* FirebaseConfig */; };
+		A00000000000000000000060 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000065 /* FirebaseAuth */; };
+		A00000000000000000000061 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000066 /* FirebaseFirestore */; };
+		A00000000000000000000067 /* AdminEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000068 /* AdminEditing.swift */; };
+		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A00000000000000000000053 /* vocabulary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/masters/vocabulary.json; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000011 /* EigonouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EigonouApp.swift; sourceTree = "<group>"; };
 		A00000000000000000000012 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
 		A00000000000000000000013 /* Learning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Learning.swift; sourceTree = "<group>"; };
@@ -39,16 +43,32 @@
 		A00000000000000000000018 /* content/masters/categories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/masters/categories.json; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000019 /* Eigonou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Eigonou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0000000000000000000001A /* Eigonou/App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Eigonou/App.xcconfig; sourceTree = SOURCE_ROOT; };
-  A0000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/output/lessons.json; sourceTree = SOURCE_ROOT; };
-  A0000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/output/lesson-sentences.json; sourceTree = SOURCE_ROOT; };
-		A0000000000000000000001D /* wikivoyage-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/wikivoyage-lessons.json"; sourceTree = SOURCE_ROOT; };
-		A0000000000000000000001E /* business-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/business-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001B /* content/output/lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/output/lessons.json; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001C /* content/output/lesson-sentences.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-sentences.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001D /* content/output/wikivoyage-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/wikivoyage-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000001E /* content/output/business-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/business-lessons.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000001F /* TrainingHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHistory.swift; sourceTree = "<group>"; };
 		A00000000000000000000024 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		A00000000000000000000025 /* lesson-series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-series.json"; sourceTree = SOURCE_ROOT; };
-		A00000000000000000000051 /* collector-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/collector-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000025 /* content/output/lesson-series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-series.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000027 /* PracticeTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeTabs.swift; sourceTree = "<group>"; };
+		A00000000000000000000051 /* content/output/collector-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/collector-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000053 /* content/masters/vocabulary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/masters/vocabulary.json; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000055 /* FirebaseConfig */ = {isa = PBXFileReference; lastKnownFileType = folder; path = FirebaseConfig; sourceTree = "<group>"; };
+		A00000000000000000000068 /* AdminEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminEditing.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000063 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */,
+				A00000000000000000000060 /* FirebaseAuth in Frameworks */,
+				A00000000000000000000061 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		A00000000000000000000020 = {
@@ -57,6 +77,7 @@
 				A00000000000000000000021 /* Eigonou */,
 				A00000000000000000000022 /* Prototype Content */,
 				A00000000000000000000023 /* Products */,
+				D1C2BFCE30C7C4DF00E7F6B0 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -64,6 +85,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000011 /* EigonouApp.swift */,
+				A00000000000000000000068 /* AdminEditing.swift */,
 				A00000000000000000000024 /* HomeView.swift */,
 				A00000000000000000000027 /* PracticeTabs.swift */,
 				A00000000000000000000012 /* StudyView.swift */,
@@ -71,6 +93,7 @@
 				A0000000000000000000001F /* TrainingHistory.swift */,
 				A00000000000000000000014 /* Content.swift */,
 				A00000000000000000000015 /* Assets.xcassets */,
+				A00000000000000000000055 /* FirebaseConfig */,
 				A0000000000000000000001A /* Eigonou/App.xcconfig */,
 			);
 			path = Eigonou;
@@ -82,12 +105,12 @@
 				A00000000000000000000016 /* samples/sentences.json */,
 				A00000000000000000000017 /* samples/stories.json */,
 				A00000000000000000000018 /* content/masters/categories.json */,
-				A0000000000000000000001B /* lessons.json */,
-				A0000000000000000000001C /* lesson-sentences.json */,
-				A0000000000000000000001D /* wikivoyage-lessons.json */,
-				A0000000000000000000001E /* business-lessons.json */,
-				A00000000000000000000025 /* lesson-series.json */,
-				A00000000000000000000051 /* collector-lessons.json */,
+				A0000000000000000000001B /* content/output/lessons.json */,
+				A0000000000000000000001C /* content/output/lesson-sentences.json */,
+				A0000000000000000000001D /* content/output/wikivoyage-lessons.json */,
+				A0000000000000000000001E /* content/output/business-lessons.json */,
+				A00000000000000000000025 /* content/output/lesson-series.json */,
+				A00000000000000000000051 /* content/output/collector-lessons.json */,
 			);
 			name = "Prototype Content";
 			sourceTree = "<group>";
@@ -100,6 +123,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		D1C2BFCE30C7C4DF00E7F6B0 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000053 /* content/masters/vocabulary.json */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -108,6 +139,7 @@
 			buildConfigurationList = A00000000000000000000041 /* Build configuration list for PBXNativeTarget "Eigonou" */;
 			buildPhases = (
 				A00000000000000000000031 /* Sources */,
+				A00000000000000000000063 /* Frameworks */,
 				A00000000000000000000032 /* Resources */,
 			);
 			buildRules = (
@@ -115,6 +147,11 @@
 			dependencies = (
 			);
 			name = Eigonou;
+			packageProductDependencies = (
+				D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */,
+				A00000000000000000000065 /* FirebaseAuth */,
+				A00000000000000000000066 /* FirebaseFirestore */,
+			);
 			productName = Eigonou;
 			productReference = A00000000000000000000019 /* Eigonou.app */;
 			productType = "com.apple.product-type.application";
@@ -137,6 +174,10 @@
 				Base,
 			);
 			mainGroup = A00000000000000000000020;
+			packageReferences = (
+				D1C2BFCF30C8117000E7F6B0 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				A00000000000000000000064 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = A00000000000000000000023 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -155,13 +196,14 @@
 				A00000000000000000000006 /* samples/sentences.json in Resources */,
 				A00000000000000000000007 /* samples/stories.json in Resources */,
 				A00000000000000000000008 /* content/masters/categories.json in Resources */,
-				A00000000000000000000009 /* lessons.json in Resources */,
-				A0000000000000000000000A /* lesson-sentences.json in Resources */,
-				A0000000000000000000000B /* wikivoyage-lessons.json in Resources */,
-				A0000000000000000000000C /* business-lessons.json in Resources */,
-				A0000000000000000000000F /* lesson-series.json in Resources */,
-				A00000000000000000000050 /* collector-lessons.json in Resources */,
-				A00000000000000000000052 /* vocabulary.json in Resources */,
+				A00000000000000000000009 /* content/output/lessons.json in Resources */,
+				A0000000000000000000000A /* content/output/lesson-sentences.json in Resources */,
+				A0000000000000000000000B /* content/output/wikivoyage-lessons.json in Resources */,
+				A0000000000000000000000C /* content/output/business-lessons.json in Resources */,
+				A0000000000000000000000F /* content/output/lesson-series.json in Resources */,
+				A00000000000000000000050 /* content/output/collector-lessons.json in Resources */,
+				A00000000000000000000052 /* content/masters/vocabulary.json in Resources */,
+				A00000000000000000000054 /* FirebaseConfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -173,6 +215,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00000000000000000000001 /* EigonouApp.swift in Sources */,
+				A00000000000000000000067 /* AdminEditing.swift in Sources */,
 				A00000000000000000000002 /* StudyView.swift in Sources */,
 				A0000000000000000000000E /* HomeView.swift in Sources */,
 				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
@@ -191,6 +234,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -214,6 +258,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -222,6 +267,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;
@@ -248,6 +294,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A00000000000000000000064 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+		D1C2BFCF30C8117000E7F6B0 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A00000000000000000000065 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000064 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		A00000000000000000000066 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000064 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D1C2BFCF30C8117000E7F6B0 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A00000000000000000000033 /* Project object */;
 }
