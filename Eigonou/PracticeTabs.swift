@@ -150,8 +150,11 @@ struct AnalyticsView: View {
     let repository: ContentRepository
     private let history = TrainingHistoryRepository()
     @State private var attempts: [TrainingAttempt] = []
+    @State private var writingAttempts: [WritingAttempt] = []
     @State private var unreadableCount = 0
+    @State private var unreadableWritingCount = 0
     @State private var loadFailed = false
+    @State private var writingLoadFailed = false
 
     private var quizResults: [QuizResult] { attempts.compactMap(\.quiz) }
     private var answeredQuestions: Int { quizResults.reduce(0) { $0 + $1.questionCount } }
@@ -171,12 +174,20 @@ struct AnalyticsView: View {
                 if loadFailed {
                     ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
                     Button("再読み込み", action: reload)
-                } else if attempts.isEmpty {
+                } else if attempts.isEmpty && writingAttempts.isEmpty && !writingLoadFailed {
                     ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
                                            description: Text("レッスンを終えると、記録がここに表示されます。"))
-                } else {
+                } else if !attempts.isEmpty {
                     statisticsCard
                     if !feedback.isEmpty { difficultyCard }
+                }
+                if writingLoadFailed {
+                    Text("Writingの記録を読み込めませんでした。")
+                    Button("再読み込み", action: reload)
+                } else if !writingAttempts.isEmpty {
+                    writingCard
+                }
+                if !loadFailed && !attempts.isEmpty {
                     Text("最近のレッスン")
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
@@ -199,8 +210,8 @@ struct AnalyticsView: View {
                         .background(.white, in: RoundedRectangle(cornerRadius: 12))
                     }
                 }
-                if unreadableCount > 0 {
-                    Text("\(unreadableCount)件の記録を読み込めませんでした。")
+                if unreadableCount + unreadableWritingCount > 0 {
+                    Text("\(unreadableCount + unreadableWritingCount)件の記録を読み込めませんでした。")
                         .font(.footnote)
                 }
             }
@@ -239,6 +250,40 @@ struct AnalyticsView: View {
         .background(.white, in: RoundedRectangle(cornerRadius: 14))
     }
 
+    private var writingCard: some View {
+        let stats = WritingStatistics(attempts: writingAttempts)
+        let groups = Dictionary(grouping: writingAttempts, by: \.wordCount)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Writing").font(.headline).accessibilityAddTraits(.isHeader)
+            LabeledContent("最終確認の正答率", value: percent(stats.finalAccuracy))
+            LabeledContent("初回完成正答率", value: percent(stats.firstFinalAccuracy))
+            LabeledContent("途中確認なしの初回正答率", value: percent(stats.unassistedFirstAccuracy))
+            LabeledContent("平均回答時間", value: average(stats.averageCompletionSeconds, unit: "秒"))
+            LabeledContent("平均途中確認回数", value: average(stats.averagePartialChecks, unit: "回"))
+            DisclosureGroup("語数別の回答時間と途中確認") {
+                ForEach(groups.keys.sorted(), id: \.self) { wordCount in
+                    let group = WritingStatistics(attempts: groups[wordCount, default: []])
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("\(wordCount)語・\(group.attempts.count)問").font(.subheadline.weight(.semibold))
+                        LabeledContent("平均回答時間", value: average(group.averageCompletionSeconds, unit: "秒"))
+                        LabeledContent("平均途中確認回数", value: average(group.averagePartialChecks, unit: "回"))
+                    }
+                    .padding(.vertical, 5)
+                }
+            }
+        }
+        .padding(15)
+        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func percent(_ value: Double?) -> String {
+        value?.formatted(.percent.precision(.fractionLength(0))) ?? "—"
+    }
+
+    private func average(_ value: Double?, unit: String) -> String {
+        value.map { $0.formatted(.number.precision(.fractionLength(1))) + unit } ?? "—"
+    }
+
     private func reload() {
         do {
             let loaded = try history.load()
@@ -247,6 +292,14 @@ struct AnalyticsView: View {
             loadFailed = false
         } catch {
             loadFailed = true
+        }
+        do {
+            let loaded = try history.loadWriting()
+            writingAttempts = loaded.attempts
+            unreadableWritingCount = loaded.unreadableCount
+            writingLoadFailed = false
+        } catch {
+            writingLoadFailed = true
         }
     }
 }

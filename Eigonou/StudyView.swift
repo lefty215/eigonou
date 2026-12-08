@@ -498,6 +498,8 @@ private struct ReadingWords: View {
 
 private struct WritingExercise: View {
     @State private var session: WritingSession
+    @State private var saveFailed = false
+    private let history = TrainingHistoryRepository()
     let nextTitle: String
     let onExplain: () -> Void
     let onNext: () -> Void
@@ -515,8 +517,18 @@ private struct WritingExercise: View {
                 .font(.title2.weight(.semibold))
                 .studyCard()
             WordRow {
-                ForEach(session.selected) { word in
-                    chip(word, selected: true) { session.remove(word) }
+                ForEach(Array(session.selected.enumerated()), id: \.element.id) { index, word in
+                    chip(word, position: index + 1) { session.remove(word) }
+                        .contextMenu {
+                            if !session.attempt.isSolved {
+                                if index > 0 {
+                                    Button("前へ移動", systemImage: "arrow.left") { session.move(word, by: -1) }
+                                }
+                                if index + 1 < session.selected.count {
+                                    Button("後ろへ移動", systemImage: "arrow.right") { session.move(word, by: 1) }
+                                }
+                            }
+                        }
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
@@ -526,42 +538,75 @@ private struct WritingExercise: View {
 
             WordRow {
                 ForEach(session.available) { word in
-                    chip(word, selected: false) { session.select(word) }
+                    chip(word) { session.select(word) }
                 }
             }
 
-            if let result = session.result {
-                Text(result ? "正解！" : "語順をもう一度確認しましょう。")
+            if let feedback = session.feedback {
+                Group {
+                    if let position = feedback.check.firstMistakePosition {
+                        Text("\(position)語目から語順を見直してください。")
+                    } else {
+                        Text(feedback.isFinal ? "正解！" : "ここまで正しい語順です。")
+                    }
+                }
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityAddTraits(.updatesFrequently)
             }
 
-            if session.result == true {
+            if session.attempt.isSolved {
                 StudyButton(nextTitle, highlighted: true, action: onNext)
             } else {
                 HStack {
                     StudyButton("Reset") { session.reset() }
                         .disabled(session.selected.isEmpty)
-                    StudyButton("Check", highlighted: true) { session.check() }
+                    StudyButton("Check", highlighted: true) {
+                        session.check()
+                        saveAttempt()
+                    }
                         .disabled(!session.canCheck)
                 }
             }
-            if session.result != nil {
+            if session.feedback?.isFinal == true {
                 StudyButton("解説を見る", action: onExplain)
+            }
+            if saveFailed {
+                Text("学習記録を保存できませんでした。")
+                    .font(.footnote)
+                Button("もう一度保存", action: saveAttempt)
             }
         }
     }
 
-    private func chip(_ word: WritingSession.Word, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+    private func chip(_ word: WritingSession.Word, position: Int? = nil, action: @escaping () -> Void) -> some View {
+        let selected = position != nil
+        let mark = position.flatMap { position -> Bool? in
+            guard let feedback = session.feedback else { return nil }
+            guard let mistake = feedback.check.firstMistakePosition else { return true }
+            return position <= mistake ? position < mistake : nil
+        }
+        let background = mark.map { $0 ? Color.green.opacity(0.28) : Color.red.opacity(0.28) }
+            ?? (selected ? yellow : muted)
+        return Button(action: action) {
             Text(word.text)
                 .font(.body.weight(.semibold))
                 .padding(.horizontal, 12)
                 .frame(minWidth: 44, minHeight: 44)
-                .background(selected ? yellow : muted, in: RoundedRectangle(cornerRadius: 8))
+                .background(background, in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
-        .disabled(session.result == true)
+        .disabled(session.attempt.isSolved)
+        .accessibilityValue(mark.map { $0 ? "語順が正しい" : "最初に誤った単語" } ?? "")
         .accessibilityHint(selected ? "単語を戻す" : "解答に追加する")
+    }
+
+    private func saveAttempt() {
+        do {
+            try history.save(session.attempt)
+            saveFailed = false
+        } catch {
+            saveFailed = true
+        }
     }
 }
 

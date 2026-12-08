@@ -77,6 +77,74 @@ struct TrainingAttempt: Codable {
     var completedAt: Date? { quiz?.completedAt ?? finishedAt }
 }
 
+struct WritingAttempt: Codable {
+    struct Check: Codable, Equatable {
+        let placedWordCount: Int
+        let firstMistakePosition: Int?
+
+        var isCorrect: Bool { firstMistakePosition == nil }
+    }
+
+    let id: UUID
+    let sentenceID: String
+    let wordCount: Int
+    private(set) var partialChecks: [Check] = []
+    private(set) var finalCheckCount = 0
+    private(set) var completionSeconds: Double?
+
+    init(sentenceID: String, wordCount: Int) {
+        id = UUID()
+        self.sentenceID = sentenceID
+        self.wordCount = wordCount
+    }
+
+    var isSolved: Bool { completionSeconds != nil }
+    var firstFinalCorrect: Bool { isSolved && finalCheckCount == 1 }
+    var unassistedFirstCorrect: Bool { firstFinalCorrect && partialChecks.isEmpty }
+
+    mutating func record(_ check: Check, isFinal: Bool, elapsedSeconds: Double) {
+        if isFinal {
+            finalCheckCount += 1
+            if check.isCorrect { completionSeconds = elapsedSeconds }
+        } else {
+            partialChecks.append(check)
+        }
+    }
+}
+
+struct WritingStatistics {
+    let attempts: [WritingAttempt]
+
+    var finalAccuracy: Double? {
+        let checks = attempts.reduce(0) { $0 + $1.finalCheckCount }
+        return Self.ratio(attempts.count(where: \.isSolved), checks)
+    }
+
+    var firstFinalAccuracy: Double? {
+        Self.ratio(attempts.count(where: \.firstFinalCorrect), finalAttemptCount)
+    }
+
+    var unassistedFirstAccuracy: Double? {
+        Self.ratio(attempts.count(where: \.unassistedFirstCorrect), finalAttemptCount)
+    }
+
+    var averageCompletionSeconds: Double? {
+        let times = attempts.compactMap(\.completionSeconds)
+        return times.isEmpty ? nil : times.reduce(0, +) / Double(times.count)
+    }
+
+    var averagePartialChecks: Double? {
+        Self.ratio(attempts.reduce(0) { $0 + $1.partialChecks.count }, attempts.count)
+    }
+
+    private var finalAttemptCount: Int { attempts.count { $0.finalCheckCount > 0 } }
+
+    private static func ratio(_ numerator: Int, _ denominator: Int) -> Double? {
+        guard denominator > 0 else { return nil }
+        return Double(numerator) / Double(denominator)
+    }
+}
+
 struct TrainingHistoryRepository {
     private let directory: URL?
 
@@ -86,19 +154,24 @@ struct TrainingHistoryRepository {
 
     func save(_ attempt: TrainingAttempt) throws {
         let folder = try historyDirectory()
+        try save(attempt, id: attempt.id, in: folder)
+    }
+
+    func save(_ attempt: WritingAttempt) throws {
+        let folder = try historyDirectory().appendingPathComponent("Writing", isDirectory: true)
+        try save(attempt, id: attempt.id, in: folder)
+    }
+
+    private func save<T: Encodable>(_ attempt: T, id: UUID, in folder: URL) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
-        let file = folder.appendingPathComponent(attempt.id.uuidString).appendingPathExtension("json")
+        let file = folder.appendingPathComponent(id.uuidString).appendingPathExtension("json")
         try encoder.encode(attempt).write(to: file, options: .atomic)
     }
 
     func load() throws -> (attempts: [TrainingAttempt], unreadableCount: Int) {
-        let folder = try historyDirectory()
-        guard FileManager.default.fileExists(atPath: folder.path) else { return ([], 0) }
-        let files = try FileManager.default.contentsOfDirectory(
-            at: folder, includingPropertiesForKeys: nil, options: .skipsHiddenFiles
-        ).filter { $0.pathExtension == "json" }
+        let files = try historyFiles(in: historyDirectory())
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         let attempts = files.compactMap { file -> TrainingAttempt? in
@@ -107,6 +180,22 @@ struct TrainingHistoryRepository {
             return attempt
         }.sorted { ($0.completedAt ?? .distantPast) > ($1.completedAt ?? .distantPast) }
         return (attempts, files.count - attempts.count)
+    }
+
+    func loadWriting() throws -> (attempts: [WritingAttempt], unreadableCount: Int) {
+        let files = try historyFiles(in: historyDirectory().appendingPathComponent("Writing", isDirectory: true))
+        let decoder = JSONDecoder()
+        let attempts = files.compactMap { file in
+            try? decoder.decode(WritingAttempt.self, from: Data(contentsOf: file))
+        }
+        return (attempts, files.count - attempts.count)
+    }
+
+    private func historyFiles(in folder: URL) throws -> [URL] {
+        guard FileManager.default.fileExists(atPath: folder.path) else { return [] }
+        return try FileManager.default.contentsOfDirectory(
+            at: folder, includingPropertiesForKeys: nil, options: .skipsHiddenFiles
+        ).filter { $0.pathExtension == "json" }
     }
 
     private func historyDirectory() throws -> URL {

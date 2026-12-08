@@ -130,16 +130,31 @@ struct WritingSession {
         let text: String
     }
 
+    struct Feedback {
+        let check: WritingAttempt.Check
+        let isFinal: Bool
+    }
+
     let sentence: Sentence
     let words: [Word]
+    private let answers: [[String]]
+    private let startedAt = ContinuousClock.now
     private(set) var selected: [Word] = []
-    private(set) var result: Bool?
+    private(set) var feedback: Feedback?
+    private(set) var attempt: WritingAttempt
 
     init(sentence: Sentence) {
         self.sentence = sentence
         let original = sentence.text.split(whereSeparator: \.isWhitespace).enumerated().map {
             Word(id: $0.offset, text: Self.trimPunctuation(String($0.element)))
         }
+        let expected = original.map { $0.text.lowercased() }
+        let expectedWords = expected.sorted()
+        let alternatives = (sentence.acceptedAnswers ?? []).map {
+            $0.split(whereSeparator: \.isWhitespace).map { Self.trimPunctuation(String($0)).lowercased() }
+        }.filter { $0.sorted() == expectedWords }
+        answers = [expected] + alternatives
+        attempt = WritingAttempt(sentenceID: sentence.id, wordCount: original.count)
         let shuffled = original.shuffled()
         if shuffled == original, original.count > 1 {
             words = Array(shuffled.dropFirst()) + [shuffled[0]]
@@ -149,31 +164,47 @@ struct WritingSession {
     }
 
     var available: [Word] { words.filter { !selected.contains($0) } }
-    var canCheck: Bool { selected.count == words.count && !words.isEmpty }
+    var canCheck: Bool { !selected.isEmpty && !attempt.isSolved }
 
     mutating func select(_ word: Word) {
-        guard available.contains(word), result != true else { return }
+        guard available.contains(word), !attempt.isSolved else { return }
         selected.append(word)
-        result = nil
+        feedback = nil
     }
 
     mutating func remove(_ word: Word) {
-        guard result != true else { return }
-        selected.removeAll { $0.id == word.id }
-        result = nil
+        guard !attempt.isSolved, let index = selected.firstIndex(of: word) else { return }
+        selected.remove(at: index)
+        feedback = nil
+    }
+
+    mutating func move(_ word: Word, by offset: Int) {
+        guard !attempt.isSolved, let index = selected.firstIndex(of: word),
+              selected.indices.contains(index + offset), offset != 0 else { return }
+        selected.remove(at: index)
+        selected.insert(word, at: index + offset)
+        feedback = nil
     }
 
     mutating func reset() {
+        guard !attempt.isSolved else { return }
         selected.removeAll()
-        result = nil
+        feedback = nil
     }
 
     mutating func check() {
         guard canCheck else { return }
-        let answer = selected.map { $0.text.lowercased() }
-        result = ([sentence.text] + (sentence.acceptedAnswers ?? [])).contains {
-            $0.split(whereSeparator: \.isWhitespace).map { Self.trimPunctuation(String($0)).lowercased() } == answer
+        let placed = selected.map { $0.text.lowercased() }
+        let matchingCount = answers.reduce(0) { longest, answer in
+            max(longest, zip(placed, answer).prefix { $0.0 == $0.1 }.count)
         }
+        let check = WritingAttempt.Check(placedWordCount: placed.count,
+                                         firstMistakePosition: matchingCount < placed.count ? matchingCount + 1 : nil)
+        let isFinal = selected.count == words.count
+        let elapsed = startedAt.duration(to: .now).components
+        attempt.record(check, isFinal: isFinal,
+                       elapsedSeconds: Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18)
+        feedback = Feedback(check: check, isFinal: isFinal)
     }
 
     private static func trimPunctuation(_ word: String) -> String {
