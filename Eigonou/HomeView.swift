@@ -9,9 +9,11 @@ struct HomeView: View {
     @AppStorage("completedLessonID") private var completedLessonID: String?
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
     @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
-    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.catalog
+    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.oldest
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var genreID: String?
+    @State private var completionFilter = SeriesCompletionFilter.all
+    @State private var completedIDs: [TrainingMode: Set<String>]?
     @State private var showingFavorites = false
     @State private var showingSettings = false
     @State private var showingGenres = false
@@ -24,7 +26,13 @@ struct HomeView: View {
 
     private var genres: [Category] { repository.categories.filter { $0.axis == .genre } }
     private var visibleSeries: [LessonSeries] {
-        seriesSortOrder.sorted(repository.series.filter { genreID == nil || $0.genreID == genreID })
+        let matches = repository.series.filter { series in
+            guard genreID == nil || series.genreID == genreID else { return false }
+            if completionFilter == .all { return true }
+            guard let completedIDs else { return false }
+            return completionFilter.includes(series.lessonIDs, completed: completedIDs)
+        }
+        return seriesSortOrder.sorted(matches)
     }
     private var favoriteLessonIDs: Set<String> {
         (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
@@ -58,7 +66,9 @@ struct HomeView: View {
                     quickTraining
                     genrePicker
 
-                    if visibleSeries.isEmpty {
+                    if completionFilter != .all && completedIDs == nil {
+                        ContentUnavailableView("学習履歴を読み込めませんでした", systemImage: "exclamationmark.triangle")
+                    } else if visibleSeries.isEmpty {
                         ContentUnavailableView("条件に合うシリーズがありません", systemImage: "books.vertical")
                     } else {
                         LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
@@ -79,6 +89,7 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(paper.ignoresSafeArea())
+            .onAppear { completedIDs = try? TrainingHistoryRepository().completedLessonIDsByMode() }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
@@ -141,12 +152,12 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 9) {
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    genreHeading.fixedSize(horizontal: true, vertical: false)
-                    Spacer()
+                    seriesHeading.fixedSize(horizontal: true, vertical: false)
+                    Spacer(minLength: 0)
                     genreActions
                 }
                 VStack(alignment: .leading, spacing: 0) {
-                    genreHeading
+                    seriesHeading
                     genreActions
                 }
             }
@@ -191,21 +202,23 @@ struct HomeView: View {
         }
     }
 
-    private var genreHeading: some View {
-        Text("シリーズを探す")
+    private var seriesHeading: some View {
+        Text("記事")
             .font(.title3.bold())
             .accessibilityAddTraits(.isHeader)
     }
 
     private var genreActions: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 seriesSortMenu
                 genreListButton
+                completionFilterMenu
             }
             VStack(alignment: .leading, spacing: 0) {
                 seriesSortMenu
                 genreListButton
+                completionFilterMenu
             }
         }
         .font(.subheadline.weight(.semibold))
@@ -225,6 +238,26 @@ struct HomeView: View {
                 .fixedSize(horizontal: true, vertical: false)
         }
         .accessibilityValue(seriesSortOrder.rawValue)
+    }
+
+    private var completionFilterMenu: some View {
+        Menu {
+            Picker("クリア状況", selection: $completionFilter) {
+                ForEach(SeriesCompletionFilter.allCases, id: \.self) { filter in
+                    Text(filter.rawValue).tag(filter)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Image(systemName: completionFilter == .all
+                  ? "line.3.horizontal.decrease.circle"
+                  : "line.3.horizontal.decrease.circle.fill")
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel("クリア状況")
+        .accessibilityValue(completionFilter.rawValue)
     }
 
     private var genreListButton: some View {

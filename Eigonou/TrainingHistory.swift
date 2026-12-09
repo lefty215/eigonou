@@ -5,6 +5,28 @@ enum TrainingMode: String, Codable, CaseIterable {
     case writing = "Writing"
 }
 
+enum SeriesCompletionFilter: String, CaseIterable {
+    case all = "すべて"
+    case readingIncomplete = "Reading 未クリア"
+    case readingComplete = "Reading クリア済み"
+    case writingIncomplete = "Writing 未クリア"
+    case writingComplete = "Writing クリア済み"
+
+    func includes(_ lessonIDs: [String], completed: [TrainingMode: Set<String>]) -> Bool {
+        let mode: TrainingMode
+        let showCleared: Bool
+        switch self {
+        case .all: return true
+        case .readingIncomplete: (mode, showCleared) = (.reading, false)
+        case .readingComplete: (mode, showCleared) = (.reading, true)
+        case .writingIncomplete: (mode, showCleared) = (.writing, false)
+        case .writingComplete: (mode, showCleared) = (.writing, true)
+        }
+        let completedInMode = completed[mode, default: []]
+        return lessonIDs.allSatisfy(completedInMode.contains) == showCleared
+    }
+}
+
 enum PerceivedDifficulty: String, Codable, CaseIterable {
     case tooEasy
     case justRight

@@ -63,17 +63,17 @@ struct LessonSeries: Decodable, Identifiable {
 }
 
 enum SeriesSortOrder: String, CaseIterable {
-    case catalog = "標準順"
     case newest = "新着順"
+    case oldest = "古い順"
     case mostLessons = "レッスンが多い順"
     case fewestLessons = "レッスンが少ない順"
 
     func sorted(_ series: [LessonSeries]) -> [LessonSeries] {
         switch self {
-        case .catalog:
-            series
         case .newest:
             series.sorted { ($0.latestLessonAddedAt ?? .distantPast) > ($1.latestLessonAddedAt ?? .distantPast) }
+        case .oldest:
+            series.sorted { ($0.latestLessonAddedAt ?? .distantFuture) < ($1.latestLessonAddedAt ?? .distantFuture) }
         case .mostLessons:
             series.sorted { $0.lessonIDs.count > $1.lessonIDs.count }
         case .fewestLessons:
