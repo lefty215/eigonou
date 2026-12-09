@@ -10,7 +10,7 @@ TrainingではReading・WritingとGenre・Verb・Prepositionを選び、対象�
 確定した方向性：薄いクリームイエロー背景、最上段に英語脳（左）と歯車（右）、次段Reading/Writing、その下にGenre/Verb/Prepositionと円形横スクロールの選択肢、Stage/Level、学習領域、操作ボタン。広告枠は下部案。ボトムタブは不要という案。
 配色案：背景 #FFF9E7、選択 #FFD000、文字 #182235、カード #FFFFFF、非選択 #F0E7CE、円の背景 #FFFDF5、境界 #E6DCC2。
 円形カテゴリはGenreならアイコンと英語・日本語ラベル、Verb/Prepositionなら単語そのもの。表示内容はCategory Master（docs/09）から読み込む。円56〜65pt、余白16pt、カード角丸16pt程度は試作値。英語学習領域は大きな文字、十分な行間。Dynamic Type、VoiceOver、44pt以上の操作領域、Safe Areaを考慮。
-ボタン：○ Got it!（黄色）、× Not sure（白）。Check / Reset / Try again / Next / Explanation / Complete! / Advertisement は候補。Stage4結果画面は再読と次ステージの2操作。日本語問題は日本語で表示。
+ボタン：○ Got it!（黄色）、× Not sure（白）。Check / Reset / Try again / Next / Explanation / Complete! / Advertisement は候補。レッスン結果画面では「英文・日本語訳を見る」を先に置き、次のレッスン、再練習、お気に入り、出典を続ける。日本語問題は日本語で表示。
 素材の出典はアプリ内に表示できる。転載・翻案に必要な表示は適用ライセンスに従う。表示場所と見た目は未定（解説・Stage 4結果画面・設定内クレジット一覧などが候補）。
 Writingは日本語出題、解答領域、全単語チップ、Reset/Check。選択済みチップを戻せる。
 assets/UI_reference/mockup.html は静的レイアウト参考（実装ではない）。AppIcon.png は採用方向の原画像。白い角と丸みが既に描かれているため、App Store提出用のフルブリード1024px版は別途調整・確認する。原本は変更しない。

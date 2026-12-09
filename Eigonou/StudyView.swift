@@ -739,31 +739,87 @@ private struct LessonReadingResult: View {
             Text(title)
                 .font(.title2.weight(.bold))
                 .accessibilityAddTraits(.isHeader)
-            DisclosureGroup("英文・日本語訳") {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("下線のある英単語をタップして辞書で調べられます。")
-                        .font(.footnote)
-                    ForEach(sentences) { sentence in
-                        SentenceExplanation(sentence: sentence, englishText: ReadingDictionaryText.make(
-                            sentence.text, vocabulary: vocabulary
-                        ))
-                    }
-                }
-                .padding(.top, 8)
-            }
-            .tint(ink)
-            .modifier(ReadingDictionary())
-            if let source { LessonSourceCredit(source: source) }
+            LessonReviewButton(sentences: sentences, vocabulary: vocabulary)
             if let retrySave {
                 Text("学習履歴を保存できませんでした。").font(.footnote)
                 StudyButton("保存をやり直す", action: retrySave)
             }
-            StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加", action: onToggleFavorite)
             if let onNextLesson { StudyButton("次のレッスン", highlighted: true, action: onNextLesson) }
             StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
+            StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加",
+                        systemImage: isFavorite ? "bookmark.fill" : "bookmark", action: onToggleFavorite)
+            if let source {
+                Divider().padding(.vertical, 6)
+                LessonSourceCredit(source: source)
+            }
         }
         .padding(18)
         .background(.white, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+private struct LessonReviewButton: View {
+    let sentences: [Sentence]
+    let vocabulary: Set<String>
+    @State private var showingReview = false
+
+    var body: some View {
+        Button {
+            showingReview = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "book")
+                    .font(.title3)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("英文・日本語訳を見る").font(.headline)
+                    Text("読んだ内容を確認する")
+                        .font(.subheadline)
+                        .foregroundStyle(ink.opacity(0.72))
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(muted) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("英文・日本語訳を見る")
+        .sheet(isPresented: $showingReview) {
+            NavigationStack {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 16) {
+                        Text("下線のある英単語をタップして辞書で調べられます。")
+                            .font(.footnote)
+                        ForEach(sentences) { sentence in
+                            SentenceExplanation(sentence: sentence, englishText: ReadingDictionaryText.make(
+                                sentence.text, vocabulary: vocabulary
+                            ))
+                            .padding(14)
+                            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
+                    .frame(maxWidth: 560)
+                    .padding(18)
+                    .frame(maxWidth: .infinity)
+                }
+                .background(paper.ignoresSafeArea())
+                .foregroundStyle(ink)
+                .tint(ink)
+                .navigationTitle("英文・日本語訳")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("閉じる") { showingReview = false }
+                    }
+                }
+                .modifier(ReadingDictionary())
+            }
+        }
     }
 }
 
@@ -771,13 +827,20 @@ private struct LessonSourceCredit: View {
     let source: LessonSource
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 8) {
             Link(source.creditTitle, destination: source.url)
-            if let license = source.license, let licenseURL = source.licenseURL {
-                Link("教材用に再構成 · \(license)", destination: licenseURL)
-            }
-            ForEach(source.references ?? []) { reference in
-                Link(reference.title, destination: reference.url)
+            DisclosureGroup("出典・ライセンス詳細") {
+                VStack(alignment: .leading, spacing: 8) {
+                    if !source.section.isEmpty { Text(source.section) }
+                    if let license = source.license, let licenseURL = source.licenseURL {
+                        Link("教材用に再構成 · \(license)", destination: licenseURL)
+                    }
+                    ForEach(source.references ?? []) { reference in
+                        Link(reference.title, destination: reference.url)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 6)
             }
         }
         .font(.footnote)
@@ -826,16 +889,19 @@ private struct LessonQuiz: View {
                     Text("\(result.correctCount) / \(result.questionCount) 問正解")
                         .font(.headline)
                     if feedbackSaved {
-                        lessonReview
-                        StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加", action: onToggleFavorite)
-                    }
-                    if let source { LessonSourceCredit(source: source) }
-                    if feedbackSaved {
+                        LessonReviewButton(sentences: sentences, vocabulary: vocabulary).id("lesson-review")
                         if let onNextLesson {
                             StudyButton("次のレッスン", highlighted: true, action: onNextLesson)
                         }
                         StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
+                        StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加",
+                                    systemImage: isFavorite ? "bookmark.fill" : "bookmark", action: onToggleFavorite)
+                        if let source {
+                            Divider().padding(.vertical, 6)
+                            LessonSourceCredit(source: source)
+                        }
                     } else {
+                        if let source { LessonSourceCredit(source: source) }
                         feedbackForm
                     }
                 } else {
@@ -851,28 +917,6 @@ private struct LessonQuiz: View {
         .onChange(of: feedbackSaved) { _, saved in
             if saved { onReview() }
         }
-    }
-
-    private var lessonReview: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Divider()
-            Text("レッスン全文")
-                .font(.title2.weight(.bold))
-                .accessibilityAddTraits(.isHeader)
-            Text(ReadingDictionaryText.make(sentences.map(\.text).joined(separator: " "), vocabulary: vocabulary))
-                .font(.title3)
-                .lineSpacing(5)
-            Text("下線のある英単語をタップして辞書で調べられます。")
-                .font(.footnote)
-            DisclosureGroup("日本語訳") {
-                Text(sentences.map(\.translation).joined(separator: "\n"))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 8)
-            }
-            .tint(ink)
-        }
-        .modifier(ReadingDictionary())
-        .id("lesson-review")
     }
 
     @ViewBuilder
@@ -961,17 +1005,22 @@ private struct StudyButton: View {
     @Environment(\.isEnabled) private var isEnabled
     let title: String
     let highlighted: Bool
+    let systemImage: String?
     let action: () -> Void
 
-    init(_ title: String, highlighted: Bool = false, action: @escaping () -> Void) {
+    init(_ title: String, highlighted: Bool = false, systemImage: String? = nil, action: @escaping () -> Void) {
         self.title = title
         self.highlighted = highlighted
+        self.systemImage = systemImage
         self.action = action
     }
 
     var body: some View {
         Button(action: action) {
-            Text(title)
+            Group {
+                if let systemImage { Label(title, systemImage: systemImage) }
+                else { Text(title) }
+            }
                 .font(.body.weight(.semibold))
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, minHeight: 48)

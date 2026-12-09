@@ -88,27 +88,106 @@ struct WritingAttempt: Codable {
     let id: UUID
     let sentenceID: String
     let wordCount: Int
+    let startedAt: Date?
+    private(set) var lastCheckedAt: Date?
     private(set) var partialChecks: [Check] = []
     private(set) var finalCheckCount = 0
     private(set) var completionSeconds: Double?
 
-    init(sentenceID: String, wordCount: Int) {
+    init(sentenceID: String, wordCount: Int, startedAt: Date = .now) {
         id = UUID()
         self.sentenceID = sentenceID
         self.wordCount = wordCount
+        self.startedAt = startedAt
     }
 
     var isSolved: Bool { completionSeconds != nil }
     var firstFinalCorrect: Bool { isSolved && finalCheckCount == 1 }
     var unassistedFirstCorrect: Bool { firstFinalCorrect && partialChecks.isEmpty }
 
-    mutating func record(_ check: Check, isFinal: Bool, elapsedSeconds: Double) {
+    mutating func record(_ check: Check, isFinal: Bool, elapsedSeconds: Double, at date: Date = .now) {
+        lastCheckedAt = date
         if isFinal {
             finalCheckCount += 1
             if check.isCorrect { completionSeconds = elapsedSeconds }
         } else {
             partialChecks.append(check)
         }
+    }
+}
+
+enum AnalyticsPeriod: String, CaseIterable, Identifiable {
+    case week = "7日間"
+    case month = "30日間"
+    case quarter = "90日間"
+    case all = "全期間"
+
+    var id: Self { self }
+
+    var dayCount: Int? {
+        switch self {
+        case .week: 7
+        case .month: 30
+        case .quarter: 90
+        case .all: nil
+        }
+    }
+}
+
+struct DailyTrainingHistory {
+    struct Day: Identifiable {
+        let date: Date
+        var readingLessons = 0
+        var readingSentences = 0
+        var readingQuizCorrect = 0
+        var readingQuizQuestions = 0
+        var writing: [WritingAttempt] = []
+
+        var id: Date { date }
+        var writingStatistics: WritingStatistics { WritingStatistics(attempts: writing) }
+        var readingQuizAccuracy: Double? {
+            guard readingQuizQuestions > 0 else { return nil }
+            return Double(readingQuizCorrect) / Double(readingQuizQuestions)
+        }
+    }
+
+    let days: [Day]
+
+    init(lessons: [TrainingAttempt], writing: [WritingAttempt], period: AnalyticsPeriod,
+         now: Date = .now, calendar: Calendar = .current) {
+        let today = calendar.startOfDay(for: now)
+        var grouped: [Date: Day] = [:]
+        for attempt in lessons where attempt.mode == .reading {
+            guard let completedAt = attempt.completedAt, completedAt <= now else { continue }
+            let date = calendar.startOfDay(for: completedAt)
+            var day = grouped[date, default: Day(date: date)]
+            day.readingLessons += 1
+            day.readingSentences += attempt.sentenceCount
+            day.readingQuizCorrect += attempt.quiz?.correctCount ?? 0
+            day.readingQuizQuestions += attempt.quiz?.questionCount ?? 0
+            grouped[date] = day
+        }
+        for attempt in writing {
+            guard let startedAt = attempt.startedAt, startedAt <= now else { continue }
+            let date = calendar.startOfDay(for: startedAt)
+            grouped[date, default: Day(date: date)].writing.append(attempt)
+        }
+
+        let start: Date
+        if let count = period.dayCount {
+            let date = calendar.date(byAdding: .day, value: 1 - count, to: today) ?? today
+            start = calendar.startOfDay(for: date)
+        } else {
+            start = grouped.keys.min() ?? today
+        }
+        var cursor = start
+        var result: [Day] = []
+        while cursor <= today {
+            result.append(grouped[cursor, default: Day(date: cursor)])
+            guard let nextDay = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
+            cursor = calendar.startOfDay(for: nextDay)
+        }
+        days = result
     }
 }
 
@@ -191,6 +270,7 @@ struct TrainingHistoryRepository {
     func loadWriting() throws -> (attempts: [WritingAttempt], unreadableCount: Int) {
         let files = try historyFiles(in: historyDirectory().appendingPathComponent("Writing", isDirectory: true))
         let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
         let attempts = files.compactMap { file in
             try? decoder.decode(WritingAttempt.self, from: Data(contentsOf: file))
         }

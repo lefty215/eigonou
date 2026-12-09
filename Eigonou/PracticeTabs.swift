@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 struct PracticeModePicker: View {
@@ -237,6 +238,9 @@ struct AnalyticsView: View {
                     .font(.largeTitle.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
 
+                DailyAnalyticsCard(lessons: attempts, writing: writingAttempts,
+                                   readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed)
+
                 if loadFailed {
                     ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
                     Button("再読み込み", action: reload)
@@ -367,5 +371,159 @@ struct AnalyticsView: View {
         } catch {
             writingLoadFailed = true
         }
+    }
+}
+
+private struct DailyAnalyticsCard: View {
+    let lessons: [TrainingAttempt]
+    let writing: [WritingAttempt]
+    let readingLoadFailed: Bool
+    let writingLoadFailed: Bool
+    @State private var period: AnalyticsPeriod = .week
+    @State private var mode: TrainingMode = .reading
+    @State private var readingMetric: Metric = .readingSentences
+    @State private var writingMetric: Metric = .writingQuestions
+
+    private enum Metric: String, Identifiable {
+        case readingLessons = "読了レッスン数"
+        case readingSentences = "読了したレッスンの英文数"
+        case readingQuizAccuracy = "確認テスト正答率"
+        case writingQuestions = "取り組んだ問題数"
+        case writingSolved = "完成した英文数"
+        case writingWords = "完成した英文の語数"
+        case writingFinalAccuracy = "最終確認の正答率"
+        case writingFirstAccuracy = "初回完成正答率"
+        case writingSeconds = "平均回答時間"
+        case writingPartialChecks = "平均途中確認回数"
+        case writingUnassistedAccuracy = "途中確認なしの初回正答率"
+
+        var id: Self { self }
+        var isVolume: Bool {
+            switch self {
+            case .readingLessons, .readingSentences, .writingQuestions, .writingSolved, .writingWords: true
+            default: false
+            }
+        }
+        var isPercentage: Bool {
+            self == .readingQuizAccuracy || self == .writingFinalAccuracy || self == .writingFirstAccuracy
+                || self == .writingUnassistedAccuracy
+        }
+
+        func value(for day: DailyTrainingHistory.Day) -> Double? {
+            switch self {
+            case .readingLessons: Double(day.readingLessons)
+            case .readingSentences: Double(day.readingSentences)
+            case .readingQuizAccuracy: day.readingQuizAccuracy
+            case .writingQuestions: Double(day.writing.count)
+            case .writingSolved: Double(day.writing.count(where: \.isSolved))
+            case .writingWords: Double(day.writing.reduce(0) { $0 + ($1.isSolved ? $1.wordCount : 0) })
+            case .writingFinalAccuracy: day.writingStatistics.finalAccuracy
+            case .writingFirstAccuracy: day.writingStatistics.firstFinalAccuracy
+            case .writingSeconds: day.writingStatistics.averageCompletionSeconds
+            case .writingPartialChecks: day.writingStatistics.averagePartialChecks
+            case .writingUnassistedAccuracy: day.writingStatistics.unassistedFirstAccuracy
+            }
+        }
+
+        func format(_ value: Double) -> String {
+            if isPercentage { return value.formatted(.percent.precision(.fractionLength(0))) }
+            if self == .writingSeconds { return value.formatted(.number.precision(.fractionLength(1))) + "秒" }
+            if self == .writingPartialChecks { return value.formatted(.number.precision(.fractionLength(1))) + "回" }
+            return value.formatted(.number.precision(.fractionLength(0)))
+        }
+    }
+
+    private struct Point: Identifiable {
+        let date: Date
+        let value: Double
+        let segment: Int
+        var id: Date { date }
+    }
+
+    var body: some View {
+        let metric = mode == .reading ? readingMetric : writingMetric
+        let choices: [Metric] = mode == .reading
+            ? [.readingSentences, .readingLessons, .readingQuizAccuracy]
+            : [.writingQuestions, .writingSolved, .writingWords, .writingFinalAccuracy, .writingFirstAccuracy, .writingSeconds,
+               .writingPartialChecks, .writingUnassistedAccuracy]
+        let calendar = Calendar.current
+        let days = DailyTrainingHistory(lessons: lessons, writing: writing, period: period, calendar: calendar).days
+        VStack(alignment: .leading, spacing: 12) {
+            Text("日別の推移").font(.headline).accessibilityAddTraits(.isHeader)
+            PracticeModePicker(mode: $mode)
+            Picker("表示期間", selection: $period) {
+                ForEach(AnalyticsPeriod.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Picker("指標", selection: mode == .reading ? $readingMetric : $writingMetric) {
+                ForEach(choices) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.menu)
+            .tint(ink)
+
+            if mode == .reading ? readingLoadFailed : writingLoadFailed {
+                Text("学習記録を読み込めませんでした。").font(.subheadline)
+            } else {
+                let points = points(for: metric, days: days)
+                if let first = days.first?.date, let last = days.last?.date, !points.isEmpty {
+                    let end = calendar.date(byAdding: .day, value: 1, to: last) ?? last
+                    chart(points: points, metric: metric, range: first...end)
+                    if metric.isVolume {
+                        LabeledContent("期間の合計", value: metric.format(points.reduce(0) { $0 + $1.value }))
+                            .font(.subheadline)
+                    }
+                } else {
+                    Text("この期間は未計測です。").font(.subheadline)
+                }
+                if mode == .writing && writing.contains(where: { $0.startedAt == nil }) {
+                    Text("日時のない過去の記録は累積実績で確認できます。")
+                        .font(.footnote)
+                        .foregroundStyle(ink.opacity(0.72))
+                }
+            }
+        }
+        .padding(15)
+        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func points(for metric: Metric, days: [DailyTrainingHistory.Day]) -> [Point] {
+        var segment = 0
+        return days.compactMap { day in
+            guard let value = metric.value(for: day) else {
+                segment += 1
+                return nil
+            }
+            return Point(date: day.date, value: value, segment: segment)
+        }
+    }
+
+    private func chart(points: [Point], metric: Metric, range: ClosedRange<Date>) -> some View {
+        Chart(points) { point in
+            if metric.isVolume {
+                BarMark(x: .value("学習日", point.date, unit: .day), y: .value(metric.rawValue, point.value))
+                    .foregroundStyle(yellow)
+            } else {
+                LineMark(x: .value("学習日", point.date, unit: .day), y: .value(metric.rawValue, point.value),
+                         series: .value("連続区間", point.segment))
+                    .foregroundStyle(ink)
+                PointMark(x: .value("学習日", point.date, unit: .day), y: .value(metric.rawValue, point.value))
+                    .foregroundStyle(ink)
+            }
+        }
+        .chartXScale(domain: range)
+        .chartYScale(domain: 0...(metric.isPercentage ? 1 : max(1, (points.map(\.value).max() ?? 0) * 1.10)))
+        .chartXAxis {
+            AxisMarks(values: .automatic(desiredCount: 5)) { _ in
+                AxisGridLine()
+                AxisValueLabel(format: .dateTime.month().day())
+            }
+        }
+        .chartYAxis {
+            AxisMarks { axis in
+                AxisGridLine()
+                if let value = axis.as(Double.self) { AxisValueLabel { Text(metric.format(value)) } }
+            }
+        }
+        .frame(height: 180)
     }
 }

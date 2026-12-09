@@ -79,8 +79,7 @@ struct LessonSource: Decodable {
     let references: [Reference]?
 
     var creditTitle: String {
-        if let publisher { return "出典　\(publisher)「\(title)」\(section)" }
-        return "出典　Wikivoyage「\(title)」\(section)節"
+        "出典：\(publisher ?? "Wikivoyage")「\(title)」"
     }
 }
 
