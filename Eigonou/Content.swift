@@ -248,3 +248,36 @@ struct ContentRepository {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 }
+
+enum SubjectKind: String, Codable, CaseIterable {
+    case inanimate, it, there, gerund
+}
+
+struct SubjectQuestion: Decodable, Identifiable {
+    let id: String
+    let kind: SubjectKind
+    let prompt: String
+    let cue: String
+    let choices: [String]
+    let correctAnswer: Int
+    let sentence: String
+    let explanation: String
+}
+
+extension ContentRepository {
+    static func loadSubjectQuestions(bundle: Bundle = .main) throws -> [SubjectQuestion] {
+        guard let url = bundle.url(forResource: "subject-questions", withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        let questions = try JSONDecoder().decode([SubjectQuestion].self, from: Data(contentsOf: url))
+        guard !questions.isEmpty, Set(questions.map(\.id)).count == questions.count,
+              questions.allSatisfy({ question in
+                  question.choices.count == 4 && Set(question.choices).count == 4
+                      && question.choices.indices.contains(question.correctAnswer)
+                      && question.sentence.hasPrefix(question.choices[question.correctAnswer] + " ")
+              }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        return questions
+    }
+}

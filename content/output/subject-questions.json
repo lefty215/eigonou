@@ -1,0 +1,182 @@
+[
+  {
+    "id": "subject-inanimate-01",
+    "kind": "inanimate",
+    "prompt": "このアプリのおかげで時間を節約できる。",
+    "cue": "時間の節約に役立つものから始める。",
+    "choices": [
+      "The time",
+      "This app",
+      "The bus",
+      "The work"
+    ],
+    "correctAnswer": 1,
+    "sentence": "This app saves me time.",
+    "explanation": "役に立つものを主語にして、何を節約できるかを続けます。"
+  },
+  {
+    "id": "subject-inanimate-02",
+    "kind": "inanimate",
+    "prompt": "雨のせいで外出できなかった。",
+    "cue": "外出を妨げた原因から始める。",
+    "choices": [
+      "The park",
+      "The trip",
+      "My house",
+      "The rain"
+    ],
+    "correctAnswer": 3,
+    "sentence": "The rain kept me from going out.",
+    "explanation": "外出を妨げた雨を主語にして、kept me from でできなかったことを続けます。"
+  },
+  {
+    "id": "subject-inanimate-03",
+    "kind": "inanimate",
+    "prompt": "その知らせを聞いてうれしくなった。",
+    "cue": "気持ちを変えたきっかけから始める。",
+    "choices": [
+      "The news",
+      "My smile",
+      "The time",
+      "My plan"
+    ],
+    "correctAnswer": 0,
+    "sentence": "The news made me happy.",
+    "explanation": "うれしい気持ちを引き起こした知らせを主語にします。"
+  },
+  {
+    "id": "subject-it-01",
+    "kind": "it",
+    "prompt": "駅まで歩いて10分かかる。",
+    "cue": "歩く人を指定せず、「10分かかる」と話を始める。",
+    "choices": [
+      "I",
+      "The train",
+      "It",
+      "You"
+    ],
+    "correctAnswer": 2,
+    "sentence": "It takes ten minutes to walk to the station.",
+    "explanation": "It takes で始め、時間と何にかかる時間かを順に伝えます。"
+  },
+  {
+    "id": "subject-it-02",
+    "kind": "it",
+    "prompt": "一緒に料理を作るのは楽しかった。",
+    "cue": "何をしたかより先に、その感想を伝える。",
+    "choices": [
+      "It",
+      "The meal",
+      "There",
+      "The kitchen"
+    ],
+    "correctAnswer": 0,
+    "sentence": "It was fun to cook together.",
+    "explanation": "It was fun で感想を先に示し、to cook together で何が楽しかったかを続けます。"
+  },
+  {
+    "id": "subject-it-03",
+    "kind": "it",
+    "prompt": "ここからだと海が見えにくい。",
+    "cue": "見る人を指定せず、見えにくさを伝える。",
+    "choices": [
+      "We",
+      "The sky",
+      "You",
+      "It"
+    ],
+    "correctAnswer": 3,
+    "sentence": "It is hard to see the sea from here.",
+    "explanation": "It is hard で難しさを先に示し、to see で何が難しいかを続けます。"
+  },
+  {
+    "id": "subject-there-01",
+    "kind": "there",
+    "prompt": "もっと良い方法がある。",
+    "cue": "誰が持っているかに触れず、良い方法が存在することを伝える。",
+    "choices": [
+      "We",
+      "There",
+      "It",
+      "They"
+    ],
+    "correctAnswer": 1,
+    "sentence": "There is a better way.",
+    "explanation": "There is で始めて、何があるかを後に置きます。"
+  },
+  {
+    "id": "subject-there-02",
+    "kind": "there",
+    "prompt": "近くに公園が二つある。",
+    "cue": "誰の所有かに触れず、公園があることを伝える。",
+    "choices": [
+      "They",
+      "It",
+      "We",
+      "There"
+    ],
+    "correctAnswer": 3,
+    "sentence": "There are two parks nearby.",
+    "explanation": "There are の後に、存在する二つの公園を置きます。"
+  },
+  {
+    "id": "subject-there-03",
+    "kind": "there",
+    "prompt": "昨日は授業がなかった。",
+    "cue": "誰が授業を受けるかに触れず、授業の有無を伝える。",
+    "choices": [
+      "There",
+      "We",
+      "It",
+      "You"
+    ],
+    "correctAnswer": 0,
+    "sentence": "There was no class yesterday.",
+    "explanation": "There was no の後に、なかったものを置きます。"
+  },
+  {
+    "id": "subject-gerund-01",
+    "kind": "gerund",
+    "prompt": "夕食後に歩くとよく眠れる。",
+    "cue": "よく眠るのに役立つ習慣を文頭に置く。",
+    "choices": [
+      "Sleeping well",
+      "Eating dinner",
+      "Walking after dinner",
+      "Going to bed"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Walking after dinner helps me sleep well.",
+    "explanation": "Walking から始め、役に立つ行動全体を主語にします。"
+  },
+  {
+    "id": "subject-gerund-02",
+    "kind": "gerund",
+    "prompt": "自分で料理を作るとお金を節約できる。",
+    "cue": "節約につながる行動を文頭に置く。",
+    "choices": [
+      "Cooking for yourself",
+      "Saving money",
+      "Eating out",
+      "Buying lunch"
+    ],
+    "correctAnswer": 0,
+    "sentence": "Cooking for yourself saves you money.",
+    "explanation": "Cooking for yourself が、節約につながる行動を表す主語です。"
+  },
+  {
+    "id": "subject-gerund-03",
+    "kind": "gerund",
+    "prompt": "友達と英語を練習すると楽しい。",
+    "cue": "楽しいと感じる行動を文頭に置く。",
+    "choices": [
+      "Making friends",
+      "Finding a class",
+      "Reading alone",
+      "Practicing English with friends"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Practicing English with friends is fun.",
+    "explanation": "Practicing から with friends までが、楽しいと感じる行動を表す主語です。"
+  }
+]

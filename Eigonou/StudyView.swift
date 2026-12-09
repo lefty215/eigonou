@@ -1001,7 +1001,7 @@ private struct LessonQuiz: View {
     }
 }
 
-private struct StudyButton: View {
+struct StudyButton: View {
     @Environment(\.isEnabled) private var isEnabled
     let title: String
     let highlighted: Bool

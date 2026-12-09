@@ -116,6 +116,16 @@ struct WritingAttempt: Codable {
     }
 }
 
+struct SubjectAttempt: Codable {
+    let id: UUID
+    let questionID: String
+    let kind: SubjectKind
+    let selectedAnswer: Int
+    let isCorrect: Bool
+    let answeredAt: Date
+    let responseSeconds: Double
+}
+
 enum AnalyticsPeriod: String, CaseIterable, Identifiable {
     case week = "7日間"
     case month = "30日間"
@@ -142,6 +152,25 @@ struct DailyTrainingHistory {
         var readingQuizCorrect = 0
         var readingQuizQuestions = 0
         var writing: [WritingAttempt] = []
+        var subject: [SubjectAttempt] = []
+
+        var subjectAccuracy: Double? {
+            guard !subject.isEmpty else { return nil }
+            return Double(subject.count(where: \.isCorrect)) / Double(subject.count)
+        }
+
+        var subjectAverageSeconds: Double? {
+            guard !subject.isEmpty else { return nil }
+            return subject.reduce(0) { $0 + $1.responseSeconds } / Double(subject.count)
+        }
+
+
+        var subjectMedianSeconds: Double? {
+            let times = subject.map(\.responseSeconds).sorted()
+            guard !times.isEmpty else { return nil }
+            let middle = times.count / 2
+            return times.count.isMultiple(of: 2) ? (times[middle - 1] + times[middle]) / 2 : times[middle]
+        }
 
         var id: Date { date }
         var writingStatistics: WritingStatistics { WritingStatistics(attempts: writing) }
@@ -153,7 +182,7 @@ struct DailyTrainingHistory {
 
     let days: [Day]
 
-    init(lessons: [TrainingAttempt], writing: [WritingAttempt], period: AnalyticsPeriod,
+    init(lessons: [TrainingAttempt], writing: [WritingAttempt], subject: [SubjectAttempt] = [], period: AnalyticsPeriod,
          now: Date = .now, calendar: Calendar = .current) {
         let today = calendar.startOfDay(for: now)
         var grouped: [Date: Day] = [:]
@@ -171,6 +200,11 @@ struct DailyTrainingHistory {
             guard let startedAt = attempt.startedAt, startedAt <= now else { continue }
             let date = calendar.startOfDay(for: startedAt)
             grouped[date, default: Day(date: date)].writing.append(attempt)
+        }
+
+        for attempt in subject where attempt.answeredAt <= now {
+            let date = calendar.startOfDay(for: attempt.answeredAt)
+            grouped[date, default: Day(date: date)].subject.append(attempt)
         }
 
         let start: Date
@@ -241,6 +275,11 @@ struct TrainingHistoryRepository {
         try save(attempt, id: attempt.id, in: folder)
     }
 
+    func save(_ attempt: SubjectAttempt) throws {
+        let folder = try historyDirectory().appendingPathComponent("Subject", isDirectory: true)
+        try save(attempt, id: attempt.id, in: folder)
+    }
+
     private func save<T: Encodable>(_ attempt: T, id: UUID, in folder: URL) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let encoder = JSONEncoder()
@@ -273,6 +312,16 @@ struct TrainingHistoryRepository {
         decoder.dateDecodingStrategy = .iso8601
         let attempts = files.compactMap { file in
             try? decoder.decode(WritingAttempt.self, from: Data(contentsOf: file))
+        }
+        return (attempts, files.count - attempts.count)
+    }
+
+    func loadSubject() throws -> (attempts: [SubjectAttempt], unreadableCount: Int) {
+        let files = try historyFiles(in: historyDirectory().appendingPathComponent("Subject", isDirectory: true))
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let attempts = files.compactMap { file in
+            try? decoder.decode(SubjectAttempt.self, from: Data(contentsOf: file))
         }
         return (attempts, files.count - attempts.count)
     }

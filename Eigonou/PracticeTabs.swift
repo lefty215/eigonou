@@ -14,6 +14,25 @@ struct PracticeModePicker: View {
     }
 }
 
+private enum PracticeScope: String, CaseIterable {
+    case reading = "Reading"
+    case writing = "Writing"
+    case subject = "Subject"
+}
+
+private struct PracticeScopePicker: View {
+    @Binding var scope: PracticeScope
+
+    var body: some View {
+        Picker("練習方法", selection: $scope) {
+            ForEach(PracticeScope.allCases, id: \.self) { item in
+                Text(item.rawValue).tag(item)
+            }
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
 struct LessonPracticeList: View {
     let lessons: [Lesson]
     let completedIDs: [TrainingMode: Set<String>]
@@ -89,11 +108,18 @@ struct LessonPracticeList: View {
 struct TrainingView: View {
     let repository: ContentRepository
     let onHome: () -> Void
-    @State private var path: [Destination] = []
+    @State private var path = NavigationPath()
+    @State private var section: Section = .subject
+    @State private var subjectQuestions: [SubjectQuestion] = []
     @State private var mode: TrainingMode = .reading
-    @State private var axis: Axis = .genre
+    @State private var axis: Axis = .verb
     @State private var categoryIDs: [Axis: String] = [:]
     @State private var completedIDs: [TrainingMode: Set<String>] = [:]
+
+    private enum Section: String, CaseIterable {
+        case subject = "Subject"
+        case verb = "Verb"
+    }
 
     private struct Destination: Hashable {
         let mode: TrainingMode
@@ -118,15 +144,25 @@ struct TrainingView: View {
                     Text("Training")
                         .font(.largeTitle.weight(.heavy))
                         .accessibilityAddTraits(.isHeader)
-                    PracticeModePicker(mode: $mode)
-                    Picker("教材の選び方", selection: $axis) {
-                        ForEach(Axis.allCases, id: \.self) { item in
-                            Text(item.label).tag(item)
+                    Picker("トレーニング", selection: $section) {
+                        ForEach(Section.allCases, id: \.self) { item in
+                            Text(item.rawValue).tag(item)
                         }
                     }
                     .pickerStyle(.segmented)
-                    categoryPicker
-                    if let category { lessonChoices(for: category) }
+                    if section == .subject {
+                        SubjectTrainingMenu(questions: subjectQuestions)
+                    } else {
+                        Picker("教材の選び方", selection: $axis) {
+                            ForEach(Axis.allCases, id: \.self) { item in
+                                Text(item.label).tag(item)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        categoryPicker
+                        PracticeModePicker(mode: $mode)
+                        if let category { lessonChoices(for: category) }
+                    }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
                 .padding(18)
@@ -134,14 +170,18 @@ struct TrainingView: View {
             }
             .background(paper.ignoresSafeArea())
             .onAppear(perform: reloadCompletedLessons)
+            .task { subjectQuestions = (try? ContentRepository.loadSubjectQuestions()) ?? [] }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { target in
                 let category = repository.categories.first { $0.axis == target.axis && $0.id == target.categoryID }
                 let lesson = target.lessonID.flatMap { repository.lesson(id: $0) }
                 StudyView(repository: repository, initialLesson: lesson, category: category, mode: target.mode) {
-                    path.removeAll()
+                    path = NavigationPath()
                     onHome()
                 }
+            }
+            .navigationDestination(for: SubjectSelection.self) { selection in
+                SubjectPracticeView(questions: selection.questions(in: subjectQuestions))
             }
         }
         .foregroundStyle(ink)
@@ -218,6 +258,9 @@ struct AnalyticsView: View {
     private let history = TrainingHistoryRepository()
     @State private var attempts: [TrainingAttempt] = []
     @State private var writingAttempts: [WritingAttempt] = []
+    @State private var subjectAttempts: [SubjectAttempt] = []
+    @State private var subjectLoadFailed = false
+    @State private var unreadableSubjectCount = 0
     @State private var unreadableCount = 0
     @State private var unreadableWritingCount = 0
     @State private var loadFailed = false
@@ -238,13 +281,15 @@ struct AnalyticsView: View {
                     .font(.largeTitle.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
 
-                DailyAnalyticsCard(lessons: attempts, writing: writingAttempts,
-                                   readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed)
+                DailyAnalyticsCard(lessons: attempts, writing: writingAttempts, subject: subjectAttempts,
+                                   readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed,
+                                   subjectLoadFailed: subjectLoadFailed)
 
                 if loadFailed {
                     ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
                     Button("再読み込み", action: reload)
-                } else if attempts.isEmpty && writingAttempts.isEmpty && !writingLoadFailed {
+                } else if attempts.isEmpty && writingAttempts.isEmpty && subjectAttempts.isEmpty
+                            && !writingLoadFailed && !subjectLoadFailed {
                     ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
                                            description: Text("レッスンを終えると、記録がここに表示されます。"))
                 } else if !attempts.isEmpty {
@@ -256,6 +301,13 @@ struct AnalyticsView: View {
                     Button("再読み込み", action: reload)
                 } else if !writingAttempts.isEmpty {
                     writingCard
+                }
+                if subjectLoadFailed {
+                    Text("Subjectの記録を読み込めませんでした。")
+                    Button("再読み込み", action: reload)
+                } else if unreadableSubjectCount > 0 {
+                    Text("読み込めなかったSubjectの記録が\(unreadableSubjectCount)件あります。")
+                        .font(.footnote)
                 }
                 if !loadFailed && !attempts.isEmpty {
                     Text("最近のレッスン")
@@ -371,16 +423,28 @@ struct AnalyticsView: View {
         } catch {
             writingLoadFailed = true
         }
+        do {
+            let loaded = try history.loadSubject()
+            subjectAttempts = loaded.attempts
+            unreadableSubjectCount = loaded.unreadableCount
+            subjectLoadFailed = false
+        } catch {
+            subjectLoadFailed = true
+        }
     }
 }
 
 private struct DailyAnalyticsCard: View {
     let lessons: [TrainingAttempt]
     let writing: [WritingAttempt]
+    let subject: [SubjectAttempt]
     let readingLoadFailed: Bool
     let writingLoadFailed: Bool
+    let subjectLoadFailed: Bool
     @State private var period: AnalyticsPeriod = .week
-    @State private var mode: TrainingMode = .reading
+    @State private var scope: PracticeScope = .reading
+    @State private var subjectMetric: Metric = .subjectQuestions
+    @State private var subjectSelection: SubjectSelection = .mixed
     @State private var readingMetric: Metric = .readingSentences
     @State private var writingMetric: Metric = .writingQuestions
 
@@ -396,17 +460,21 @@ private struct DailyAnalyticsCard: View {
         case writingSeconds = "平均回答時間"
         case writingPartialChecks = "平均途中確認回数"
         case writingUnassistedAccuracy = "途中確認なしの初回正答率"
+        case subjectQuestions = "回答した問題数"
+        case subjectAccuracy = "主語選択の正答率"
+        case subjectSeconds = "主語選択の平均回答時間"
+        case subjectMedian = "主語選択の回答時間の中央値"
 
         var id: Self { self }
         var isVolume: Bool {
             switch self {
-            case .readingLessons, .readingSentences, .writingQuestions, .writingSolved, .writingWords: true
+            case .readingLessons, .readingSentences, .writingQuestions, .writingSolved, .writingWords, .subjectQuestions: true
             default: false
             }
         }
         var isPercentage: Bool {
             self == .readingQuizAccuracy || self == .writingFinalAccuracy || self == .writingFirstAccuracy
-                || self == .writingUnassistedAccuracy
+                || self == .writingUnassistedAccuracy || self == .subjectAccuracy
         }
 
         func value(for day: DailyTrainingHistory.Day) -> Double? {
@@ -422,12 +490,16 @@ private struct DailyAnalyticsCard: View {
             case .writingSeconds: day.writingStatistics.averageCompletionSeconds
             case .writingPartialChecks: day.writingStatistics.averagePartialChecks
             case .writingUnassistedAccuracy: day.writingStatistics.unassistedFirstAccuracy
+            case .subjectQuestions: Double(day.subject.count)
+            case .subjectAccuracy: day.subjectAccuracy
+            case .subjectSeconds: day.subjectAverageSeconds
+            case .subjectMedian: day.subjectMedianSeconds
             }
         }
 
         func format(_ value: Double) -> String {
             if isPercentage { return value.formatted(.percent.precision(.fractionLength(0))) }
-            if self == .writingSeconds { return value.formatted(.number.precision(.fractionLength(1))) + "秒" }
+            if self == .writingSeconds || self == .subjectSeconds || self == .subjectMedian { return value.formatted(.number.precision(.fractionLength(1))) + "秒" }
             if self == .writingPartialChecks { return value.formatted(.number.precision(.fractionLength(1))) + "回" }
             return value.formatted(.number.precision(.fractionLength(0)))
         }
@@ -440,28 +512,47 @@ private struct DailyAnalyticsCard: View {
         var id: Date { date }
     }
 
+    private var metrics: (selection: Binding<Metric>, choices: [Metric], loadFailed: Bool) {
+        switch scope {
+        case .reading:
+            ($readingMetric, [.readingSentences, .readingLessons, .readingQuizAccuracy], readingLoadFailed)
+        case .writing:
+            ($writingMetric, [.writingQuestions, .writingSolved, .writingWords, .writingFinalAccuracy,
+                              .writingFirstAccuracy, .writingSeconds, .writingPartialChecks,
+                              .writingUnassistedAccuracy], writingLoadFailed)
+        case .subject:
+            ($subjectMetric, [.subjectQuestions, .subjectAccuracy, .subjectSeconds, .subjectMedian], subjectLoadFailed)
+        }
+    }
+
     var body: some View {
-        let metric = mode == .reading ? readingMetric : writingMetric
-        let choices: [Metric] = mode == .reading
-            ? [.readingSentences, .readingLessons, .readingQuizAccuracy]
-            : [.writingQuestions, .writingSolved, .writingWords, .writingFinalAccuracy, .writingFirstAccuracy, .writingSeconds,
-               .writingPartialChecks, .writingUnassistedAccuracy]
+        let config = metrics
+        let metric = config.selection.wrappedValue
         let calendar = Calendar.current
-        let days = DailyTrainingHistory(lessons: lessons, writing: writing, period: period, calendar: calendar).days
+        let filteredSubject = subjectSelection.kind.map { kind in subject.filter { $0.kind == kind } } ?? subject
+        let days = DailyTrainingHistory(lessons: lessons, writing: writing, subject: filteredSubject,
+                                        period: period, calendar: calendar).days
         VStack(alignment: .leading, spacing: 12) {
             Text("日別の推移").font(.headline).accessibilityAddTraits(.isHeader)
-            PracticeModePicker(mode: $mode)
+            PracticeScopePicker(scope: $scope)
             Picker("表示期間", selection: $period) {
                 ForEach(AnalyticsPeriod.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
-            Picker("指標", selection: mode == .reading ? $readingMetric : $writingMetric) {
-                ForEach(choices) { Text($0.rawValue).tag($0) }
+            if scope == .subject {
+                Picker("主語の種類", selection: $subjectSelection) {
+                    ForEach(SubjectSelection.allCases) { Text($0.subtitle).tag($0) }
+                }
+                .pickerStyle(.menu)
+                .tint(ink)
+            }
+            Picker("指標", selection: config.selection) {
+                ForEach(config.choices) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.menu)
             .tint(ink)
 
-            if mode == .reading ? readingLoadFailed : writingLoadFailed {
+            if config.loadFailed {
                 Text("学習記録を読み込めませんでした。").font(.subheadline)
             } else {
                 let points = points(for: metric, days: days)
@@ -475,7 +566,7 @@ private struct DailyAnalyticsCard: View {
                 } else {
                     Text("この期間は未計測です。").font(.subheadline)
                 }
-                if mode == .writing && writing.contains(where: { $0.startedAt == nil }) {
+                if scope == .writing && writing.contains(where: { $0.startedAt == nil }) {
                     Text("日時のない過去の記録は累積実績で確認できます。")
                         .font(.footnote)
                         .foregroundStyle(ink.opacity(0.72))
