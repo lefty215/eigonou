@@ -36,9 +36,16 @@ enum SubjectSelection: String, CaseIterable, Identifiable {
         }
     }
 
-    func questions(in questions: [SubjectQuestion]) -> [SubjectQuestion] {
-        guard let kind else { return questions }
-        return questions.filter { $0.kind == kind }
+    func isAvailable(in questions: [SubjectQuestion]) -> Bool {
+        questions.contains { kind == nil || $0.kind == kind }
+    }
+
+    func practiceDeck(from questions: [SubjectQuestion]) -> [SubjectQuestion] {
+        guard let kind else { return questions.shuffled() }
+        let focus = questions.filter { $0.kind == kind }.shuffled()
+        let contrast = questions.filter { $0.kind != kind }.shuffled()
+        let contrastSelection = contrast.prefix(10 - min(6, focus.count))
+        return (focus.prefix(10 - contrastSelection.count) + contrastSelection).shuffled()
     }
 }
 
@@ -109,8 +116,12 @@ struct SubjectTrainingMenu: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(selection == item ? .isSelected : [])
-                        .disabled(item.questions(in: questions).isEmpty)
+                        .disabled(!item.isAvailable(in: questions))
                     }
+                }
+                if selection.kind != nil {
+                    Text("選んだ型を中心に、他の型も出題します。")
+                        .font(.subheadline)
                 }
                 NavigationLink(value: selection) {
                     Label("主語を選ぶ", systemImage: "play.circle")
@@ -120,7 +131,7 @@ struct SubjectTrainingMenu: View {
                         .background(yellow, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
-                .disabled(selection.questions(in: questions).isEmpty)
+                .disabled(!selection.isAvailable(in: questions))
             }
         }
     }
@@ -137,6 +148,7 @@ struct SubjectTrainingMenu: View {
 
 struct SubjectPracticeView: View {
     let questions: [SubjectQuestion]
+    let selection: SubjectSelection
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var deck: [SubjectQuestion] = []
@@ -255,7 +267,7 @@ struct SubjectPracticeView: View {
     }
 
     private func start() {
-        deck = questions.shuffled()
+        deck = selection.practiceDeck(from: questions)
         index = 0
         correctCount = 0
         prepareQuestion()

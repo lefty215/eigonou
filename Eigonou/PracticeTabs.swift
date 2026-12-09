@@ -186,7 +186,7 @@ struct TrainingView: View {
                 }
             }
             .navigationDestination(for: SubjectSelection.self) { selection in
-                SubjectPracticeView(questions: selection.questions(in: subjectQuestions))
+                SubjectPracticeView(questions: subjectQuestions, selection: selection)
             }
             .navigationDestination(for: SubjectPerspectiveFormat.self) { format in
                 SubjectPerspectivePracticeView(questions: subjectPerspectiveQuestions, format: format)
