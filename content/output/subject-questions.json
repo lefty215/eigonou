@@ -178,5 +178,1025 @@
     "correctAnswer": 3,
     "sentence": "Practicing English with friends is fun.",
     "explanation": "Practicing から with friends までが、楽しいと感じる行動を表す主語です。"
+  },
+  {
+    "id": "subject-inanimate-04",
+    "kind": "inanimate",
+    "prompt": "この鍵で裏口が開く。",
+    "cue": "裏口を開ける道具を起点にする。",
+    "choices": [
+      "This key",
+      "The front door",
+      "The window",
+      "The wall"
+    ],
+    "correctAnswer": 0,
+    "sentence": "This key opens the back door.",
+    "explanation": "開けるために使う鍵を主語にできます。"
+  },
+  {
+    "id": "subject-inanimate-05",
+    "kind": "inanimate",
+    "prompt": "この薬を飲むと眠くなる。",
+    "cue": "眠気を引き起こすものから始める。",
+    "choices": [
+      "The chair",
+      "This medicine",
+      "The water",
+      "The clock"
+    ],
+    "correctAnswer": 1,
+    "sentence": "This medicine makes me sleepy.",
+    "explanation": "薬を主語にして、makes me sleepy と作用を続けます。"
+  },
+  {
+    "id": "subject-inanimate-06",
+    "kind": "inanimate",
+    "prompt": "この標識を見ると、どこで曲がればいいかわかる。",
+    "cue": "曲がる場所を教えてくれるものを起点にする。",
+    "choices": [
+      "Our map",
+      "The corner",
+      "This sign",
+      "The bus stop"
+    ],
+    "correctAnswer": 2,
+    "sentence": "This sign shows us where to turn.",
+    "explanation": "情報を伝える標識を主語にして shows を使えます。"
+  },
+  {
+    "id": "subject-inanimate-07",
+    "kind": "inanimate",
+    "prompt": "強風で橋を渡れなかった。",
+    "cue": "橋を渡るのを妨げた原因から始める。",
+    "choices": [
+      "The river",
+      "Our car",
+      "The road",
+      "The strong wind"
+    ],
+    "correctAnswer": 3,
+    "sentence": "The strong wind kept us from crossing the bridge.",
+    "explanation": "風を主語にし、kept us from の後にできなかった行動を置きます。"
+  },
+  {
+    "id": "subject-inanimate-08",
+    "kind": "inanimate",
+    "prompt": "このボタンを押すと電気がつく。",
+    "cue": "スイッチの役目をするものから始める。",
+    "choices": [
+      "This button",
+      "The light",
+      "The wall",
+      "The chair"
+    ],
+    "correctAnswer": 0,
+    "sentence": "This button turns on the light.",
+    "explanation": "押すものを主語にして、turns on で起きることを表せます。"
+  },
+  {
+    "id": "subject-inanimate-09",
+    "kind": "inanimate",
+    "prompt": "この曲を聞くと夏休みを思い出す。",
+    "cue": "思い出すきっかけから始める。",
+    "choices": [
+      "The beach",
+      "This song",
+      "The singer",
+      "The holiday"
+    ],
+    "correctAnswer": 1,
+    "sentence": "This song reminds me of summer vacation.",
+    "explanation": "曲を主語にし、reminds me of の後に思い出すものを置きます。"
+  },
+  {
+    "id": "subject-inanimate-10",
+    "kind": "inanimate",
+    "prompt": "その一言で会場が静かになった。",
+    "cue": "会場を静かにしたきっかけを先に置く。",
+    "choices": [
+      "The seats",
+      "The lights",
+      "Those words",
+      "The doors"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Those words silenced the room.",
+    "explanation": "発言を主語にして、その直後に生じた変化を続けます。"
+  },
+  {
+    "id": "subject-inanimate-11",
+    "kind": "inanimate",
+    "prompt": "この地図があれば、道を尋ねずに駅を見つけられる。",
+    "cue": "駅を見つける助けになるものを起点にする。",
+    "choices": [
+      "The ticket",
+      "The train",
+      "The clock",
+      "This map"
+    ],
+    "correctAnswer": 3,
+    "sentence": "This map helps me find the station without asking for directions.",
+    "explanation": "地図を主語にし、helps me の後にできることを置きます。"
+  },
+  {
+    "id": "subject-inanimate-12",
+    "kind": "inanimate",
+    "prompt": "この道を行けば駅に着く。",
+    "cue": "行き先につながるものから始める。",
+    "choices": [
+      "This road",
+      "The station",
+      "Your ticket",
+      "Your bag"
+    ],
+    "correctAnswer": 0,
+    "sentence": "This road takes you to the station.",
+    "explanation": "道を主語にすると、takes you to で行き先を表せます。"
+  },
+  {
+    "id": "subject-inanimate-13",
+    "kind": "inanimate",
+    "prompt": "雪のせいで飛行機が遅れた。",
+    "cue": "遅れの原因を起点にする。",
+    "choices": [
+      "The airport map",
+      "The snow",
+      "The seat",
+      "The ticket"
+    ],
+    "correctAnswer": 1,
+    "sentence": "The snow delayed the flight.",
+    "explanation": "遅れを引き起こした雪を主語にできます。"
+  },
+  {
+    "id": "subject-inanimate-14",
+    "kind": "inanimate",
+    "prompt": "この窓から部屋に朝日が入る。",
+    "cue": "朝日が入ってくる場所を起点にする。",
+    "choices": [
+      "The floor",
+      "The lamp",
+      "This window",
+      "The bed"
+    ],
+    "correctAnswer": 2,
+    "sentence": "This window lets the morning sun into the room.",
+    "explanation": "窓を主語にして、lets で何が通るかを続けます。"
+  },
+  {
+    "id": "subject-inanimate-15",
+    "kind": "inanimate",
+    "prompt": "このカードなら市内のバスに乗れる。",
+    "cue": "バスに乗れるようにしてくれるものから始める。",
+    "choices": [
+      "The driver",
+      "The seat",
+      "The bus stop",
+      "This card"
+    ],
+    "correctAnswer": 3,
+    "sentence": "This card lets you ride the city buses.",
+    "explanation": "カードを主語にし、lets you の後にできることを置きます。"
+  },
+  {
+    "id": "subject-inanimate-16",
+    "kind": "inanimate",
+    "prompt": "大きな物音で赤ちゃんが目を覚ました。",
+    "cue": "赤ちゃんを起こしたものから始める。",
+    "choices": [
+      "The loud noise",
+      "The bed",
+      "The door",
+      "The room"
+    ],
+    "correctAnswer": 0,
+    "sentence": "The loud noise woke the baby up.",
+    "explanation": "目を覚ました人に代えて、きっかけとなった音を主語にできます。"
+  },
+  {
+    "id": "subject-inanimate-17",
+    "kind": "inanimate",
+    "prompt": "その写真を見ると子どもの頃を思い出す。",
+    "cue": "思い出すきっかけになったものを先に置く。",
+    "choices": [
+      "The camera",
+      "The photo",
+      "The album",
+      "The town"
+    ],
+    "correctAnswer": 1,
+    "sentence": "The photo reminds me of my childhood.",
+    "explanation": "写真を主語にして、reminds me of で何を思い出すかを続けます。"
+  },
+  {
+    "id": "subject-inanimate-18",
+    "kind": "inanimate",
+    "prompt": "この席なら舞台が正面から見える。",
+    "cue": "見え方を決める座席を起点にする。",
+    "choices": [
+      "The stage",
+      "The entrance",
+      "This seat",
+      "The ticket"
+    ],
+    "correctAnswer": 2,
+    "sentence": "This seat gives you a clear view of the stage straight ahead.",
+    "explanation": "座席を主語にすると、gives you a view で見え方を伝えられます。"
+  },
+  {
+    "id": "subject-inanimate-19",
+    "kind": "inanimate",
+    "prompt": "冷たい風で指が冷えた。",
+    "cue": "指を冷やしたものを起点にする。",
+    "choices": [
+      "The table",
+      "The sky",
+      "The gloves",
+      "The cold wind"
+    ],
+    "correctAnswer": 3,
+    "sentence": "The cold wind made my fingers cold.",
+    "explanation": "風を主語にして、made の後に何がどうなったかを置きます。"
+  },
+  {
+    "id": "subject-inanimate-20",
+    "kind": "inanimate",
+    "prompt": "この経験で自信がついた。",
+    "cue": "自信をつけるきっかけとなったことから始める。",
+    "choices": [
+      "This experience",
+      "My confidence",
+      "The day",
+      "My desk"
+    ],
+    "correctAnswer": 0,
+    "sentence": "This experience gave me confidence.",
+    "explanation": "経験を主語にして、gave me confidence とその結果を続けます。"
+  },
+  {
+    "id": "subject-it-04",
+    "kind": "it",
+    "prompt": "時間どおりに着くことが大切だ。",
+    "cue": "大切だと先に伝え、何が大切かを後に続ける。",
+    "choices": [
+      "There",
+      "It",
+      "The clock",
+      "The road"
+    ],
+    "correctAnswer": 1,
+    "sentence": "It is important to arrive on time.",
+    "explanation": "It is important の後に、何が大切かを to で続けます。"
+  },
+  {
+    "id": "subject-it-05",
+    "kind": "it",
+    "prompt": "このボタンは簡単に見つかる。",
+    "cue": "見つけやすさを伝えてから、何を見つけるかを続ける。",
+    "choices": [
+      "There",
+      "The light",
+      "It",
+      "The wall"
+    ],
+    "correctAnswer": 2,
+    "sentence": "It is easy to find this button.",
+    "explanation": "It is easy で難易度を先に示し、to find で行動を続けます。"
+  },
+  {
+    "id": "subject-it-06",
+    "kind": "it",
+    "prompt": "古い友人から連絡が来てうれしかった。",
+    "cue": "うれしかったことを先に伝え、何があったかを後で言う。",
+    "choices": [
+      "There",
+      "The phone",
+      "The time",
+      "It"
+    ],
+    "correctAnswer": 3,
+    "sentence": "It was nice to hear from an old friend.",
+    "explanation": "It was nice の後に、うれしかった出来事を to で続けます。"
+  },
+  {
+    "id": "subject-it-07",
+    "kind": "it",
+    "prompt": "毎朝ここに来るのは大変だ。",
+    "cue": "誰かを特定せず、大変さを文の先に出す。",
+    "choices": [
+      "It",
+      "There",
+      "The road",
+      "The clock"
+    ],
+    "correctAnswer": 0,
+    "sentence": "It is hard to come here every morning.",
+    "explanation": "It is hard と先に言い、何が大変かを to come で伝えます。"
+  },
+  {
+    "id": "subject-it-08",
+    "kind": "it",
+    "prompt": "この箱を組み立てるのに数分かかる。",
+    "cue": "組み立てる人を特定せず、時間から話す。",
+    "choices": [
+      "There",
+      "It",
+      "The lid",
+      "The tools"
+    ],
+    "correctAnswer": 1,
+    "sentence": "It takes a few minutes to put this box together.",
+    "explanation": "It takes の後に時間を置き、to でその作業を示します。"
+  },
+  {
+    "id": "subject-it-09",
+    "kind": "it",
+    "prompt": "ここで待っても大丈夫だ。",
+    "cue": "待つ人を特定せず、「大丈夫」と先に伝える。",
+    "choices": [
+      "There",
+      "The bench",
+      "It",
+      "The door"
+    ],
+    "correctAnswer": 2,
+    "sentence": "It is okay to wait here.",
+    "explanation": "It is okay の後に、してもよいことを to で続けます。"
+  },
+  {
+    "id": "subject-it-10",
+    "kind": "it",
+    "prompt": "窓を開けると気持ちがいい。",
+    "cue": "気持ちよさを先に述べ、何をするとそう感じるかを続ける。",
+    "choices": [
+      "There",
+      "The room",
+      "The chair",
+      "It"
+    ],
+    "correctAnswer": 3,
+    "sentence": "It feels good to open the window.",
+    "explanation": "It feels good の後に、気持ちがよくなる行動を続けます。"
+  },
+  {
+    "id": "subject-it-11",
+    "kind": "it",
+    "prompt": "こんな時間に電話するのは失礼だ。",
+    "cue": "失礼だと先に伝え、何をすることかを後に置く。",
+    "choices": [
+      "It",
+      "There",
+      "The hour",
+      "The phone"
+    ],
+    "correctAnswer": 0,
+    "sentence": "It is rude to call at this hour.",
+    "explanation": "It is rude で評価を先に言い、to call でその行動を示します。"
+  },
+  {
+    "id": "subject-it-12",
+    "kind": "it",
+    "prompt": "試験まであと3日だ。",
+    "cue": "何日あるかを、残り物の数ではなく試験までの時間として伝える。",
+    "choices": [
+      "We",
+      "It",
+      "The test room",
+      "The question"
+    ],
+    "correctAnswer": 1,
+    "sentence": "It is three days until the exam.",
+    "explanation": "It is three days と時間を先に言い、until でその先の予定を示します。"
+  },
+  {
+    "id": "subject-it-13",
+    "kind": "it",
+    "prompt": "この量を一度に食べるのは無理だ。",
+    "cue": "誰が食べるかに触れず、無理だと言ってから行動を示す。",
+    "choices": [
+      "There",
+      "The plate",
+      "It",
+      "The table"
+    ],
+    "correctAnswer": 2,
+    "sentence": "It is impossible to eat this much at once.",
+    "explanation": "It is impossible の後に、何が無理かを to で続けます。"
+  },
+  {
+    "id": "subject-it-14",
+    "kind": "it",
+    "prompt": "彼がその話を知っていて驚いた。",
+    "cue": "驚いたと先に言い、その内容を that で続ける。",
+    "choices": [
+      "There",
+      "His desk",
+      "The time",
+      "It"
+    ],
+    "correctAnswer": 3,
+    "sentence": "It was surprising that he knew about it.",
+    "explanation": "It was surprising の後に、that で驚いた事実を置きます。"
+  },
+  {
+    "id": "subject-it-15",
+    "kind": "it",
+    "prompt": "駅に着けば、道を尋ねるのは簡単だ。",
+    "cue": "道を尋ねる人を決めず、簡単さを先に言う。",
+    "choices": [
+      "It",
+      "There",
+      "The ticket",
+      "The bus"
+    ],
+    "correctAnswer": 0,
+    "sentence": "It is easy to ask for directions once you get to the station.",
+    "explanation": "It is easy の後に、簡単な行動を to ask で表します。"
+  },
+  {
+    "id": "subject-it-16",
+    "kind": "it",
+    "prompt": "あなたと話せてよかった。",
+    "cue": "会話への感想を先に言い、何がよかったかを続ける。",
+    "choices": [
+      "There",
+      "It",
+      "The room",
+      "The chair"
+    ],
+    "correctAnswer": 1,
+    "sentence": "It was good to talk with you.",
+    "explanation": "It was good に続けて、よかったことを to talk で伝えます。"
+  },
+  {
+    "id": "subject-it-17",
+    "kind": "it",
+    "prompt": "今すぐ答えを決める必要はない。",
+    "cue": "決める人を特定せず、必要性について先に述べる。",
+    "choices": [
+      "There",
+      "The question",
+      "It",
+      "The desk"
+    ],
+    "correctAnswer": 2,
+    "sentence": "It is not necessary to decide on an answer right now.",
+    "explanation": "It is not necessary と述べてから、to で行動を続けます。"
+  },
+  {
+    "id": "subject-it-18",
+    "kind": "it",
+    "prompt": "その店が閉まっているのは明らかだ。",
+    "cue": "「明らかだ」に続けて、わかった事実を言う。",
+    "choices": [
+      "There",
+      "The street",
+      "The wall",
+      "It"
+    ],
+    "correctAnswer": 3,
+    "sentence": "It is clear that the store is closed.",
+    "explanation": "It is clear の後に、明らかな内容を that で続けます。"
+  },
+  {
+    "id": "subject-it-19",
+    "kind": "it",
+    "prompt": "学校から家まで自転車で15分かかる。",
+    "cue": "誰が自転車に乗るかに触れず、時間を伝える。",
+    "choices": [
+      "It",
+      "There",
+      "The bicycle",
+      "The bag"
+    ],
+    "correctAnswer": 0,
+    "sentence": "It takes fifteen minutes to ride home from school.",
+    "explanation": "It takes で所要時間を言い、to ride から行程を伝えます。"
+  },
+  {
+    "id": "subject-it-20",
+    "kind": "it",
+    "prompt": "ここに名前を書くことが大切だ。",
+    "cue": "大切だと先に言い、何をするのかを続ける。",
+    "choices": [
+      "There",
+      "It",
+      "The pen",
+      "The paper"
+    ],
+    "correctAnswer": 1,
+    "sentence": "It is important to write your name here.",
+    "explanation": "It is important の後に to write を置いて、大切な行動を示します。"
+  },
+  {
+    "id": "subject-there-04",
+    "kind": "there",
+    "prompt": "冷蔵庫に牛乳が少しある。",
+    "cue": "牛乳の持ち主より、冷蔵庫に何があるかを伝える。",
+    "choices": [
+      "It",
+      "The shelf",
+      "There",
+      "The window"
+    ],
+    "correctAnswer": 2,
+    "sentence": "There is some milk in the fridge.",
+    "explanation": "There is で始め、あるものとその場所を続けます。"
+  },
+  {
+    "id": "subject-there-05",
+    "kind": "there",
+    "prompt": "テーブルの下に猫がいる。",
+    "cue": "特定の猫について話し始める前に、猫がいることを伝える。",
+    "choices": [
+      "It",
+      "The chair",
+      "The plate",
+      "There"
+    ],
+    "correctAnswer": 3,
+    "sentence": "There is a cat under the table.",
+    "explanation": "There is の後に、初めて話に出す a cat を置きます。"
+  },
+  {
+    "id": "subject-there-06",
+    "kind": "there",
+    "prompt": "その通りには信号が三つある。",
+    "cue": "通りを描写するときに、最初に何があるかを示す形を使う。",
+    "choices": [
+      "There",
+      "They",
+      "The cars",
+      "The driver"
+    ],
+    "correctAnswer": 0,
+    "sentence": "There are three traffic lights on that street.",
+    "explanation": "There are と言ってから、信号の数と場所を伝えます。"
+  },
+  {
+    "id": "subject-there-07",
+    "kind": "there",
+    "prompt": "かばんの中に何か入っている。",
+    "cue": "何が入っているかはまだわからない。まず、何かがあると伝える。",
+    "choices": [
+      "The floor",
+      "There",
+      "The door",
+      "They"
+    ],
+    "correctAnswer": 1,
+    "sentence": "There is something in the bag.",
+    "explanation": "There is の後ろに something を置いて、何かがあることを伝えます。"
+  },
+  {
+    "id": "subject-there-08",
+    "kind": "there",
+    "prompt": "駅の前に小さな店があった。",
+    "cue": "初めて話題に出す店が、以前そこにあったことを伝える。",
+    "choices": [
+      "It",
+      "They",
+      "There",
+      "The station map"
+    ],
+    "correctAnswer": 2,
+    "sentence": "There was a small store in front of the station.",
+    "explanation": "There was で、過去にあったものを紹介できます。"
+  },
+  {
+    "id": "subject-there-09",
+    "kind": "there",
+    "prompt": "今夜、学校で会議がある。",
+    "cue": "誰が開くかに触れず、会議が予定されていることを伝える。",
+    "choices": [
+      "The students",
+      "The room",
+      "The clock",
+      "There"
+    ],
+    "correctAnswer": 3,
+    "sentence": "There is a meeting at school tonight.",
+    "explanation": "There is を使って、会議があることとその場所・時間を伝えます。"
+  },
+  {
+    "id": "subject-there-10",
+    "kind": "there",
+    "prompt": "箱の中に何も入っていなかった。",
+    "cue": "何もなかったことを、箱の中の存在に注目して伝える。",
+    "choices": [
+      "There",
+      "It",
+      "The table",
+      "The shelf"
+    ],
+    "correctAnswer": 0,
+    "sentence": "There was nothing in the box.",
+    "explanation": "There was nothing で、過去の時点で何もなかったことを表します。"
+  },
+  {
+    "id": "subject-there-11",
+    "kind": "there",
+    "prompt": "まだ間に合うだけの時間がある。",
+    "cue": "誰が時間を持っているかに触れず、時間が足りると伝える。",
+    "choices": [
+      "It",
+      "There",
+      "The clock",
+      "The ticket"
+    ],
+    "correctAnswer": 1,
+    "sentence": "There is still enough time.",
+    "explanation": "There is の後に、足りるだけの時間があることを続けます。"
+  },
+  {
+    "id": "subject-there-12",
+    "kind": "there",
+    "prompt": "窓の外に鳥が何羽かいる。",
+    "cue": "目に入った鳥を、初めて話題に出す。",
+    "choices": [
+      "It",
+      "The glass",
+      "There",
+      "The floor"
+    ],
+    "correctAnswer": 2,
+    "sentence": "There are a few birds outside the window.",
+    "explanation": "There are の後に a few birds を置いて、外にいる鳥を紹介します。"
+  },
+  {
+    "id": "subject-there-13",
+    "kind": "there",
+    "prompt": "今日は空いている部屋が一つもない。",
+    "cue": "空き部屋がゼロだということを伝える。",
+    "choices": [
+      "They",
+      "It",
+      "The desk",
+      "There"
+    ],
+    "correctAnswer": 3,
+    "sentence": "There are no rooms available today.",
+    "explanation": "There are no rooms で空いている部屋が一つもないと伝えられます。"
+  },
+  {
+    "id": "subject-there-14",
+    "kind": "there",
+    "prompt": "入口に荷物が二つ置いてある。",
+    "cue": "荷物の持ち主に触れず、そこに何があるかを伝える。",
+    "choices": [
+      "There",
+      "It",
+      "The gate",
+      "The lights"
+    ],
+    "correctAnswer": 0,
+    "sentence": "There are two bags by the entrance.",
+    "explanation": "There are で始め、荷物の数と場所を続けます。"
+  },
+  {
+    "id": "subject-there-15",
+    "kind": "there",
+    "prompt": "ここでは夜にバスが一本もない。",
+    "cue": "誰がバスに乗るかに触れず、バスの有無を伝える。",
+    "choices": [
+      "The passengers",
+      "There",
+      "The driver",
+      "The street"
+    ],
+    "correctAnswer": 1,
+    "sentence": "There are no buses here at night.",
+    "explanation": "There are no buses で、バスが一本もないことを表します。"
+  },
+  {
+    "id": "subject-there-16",
+    "kind": "there",
+    "prompt": "鍵のそばにメモが一枚あった。",
+    "cue": "誰がメモを書いたかに触れず、そこにあったことを伝える。",
+    "choices": [
+      "It",
+      "The door",
+      "There",
+      "The bag"
+    ],
+    "correctAnswer": 2,
+    "sentence": "There was a note next to the key.",
+    "explanation": "There was の後に、初めて話に出るメモとその場所を置きます。"
+  },
+  {
+    "id": "subject-there-17",
+    "kind": "there",
+    "prompt": "来月、街でお祭りがある。",
+    "cue": "誰が開くかに触れず、来月の予定を伝える。",
+    "choices": [
+      "They",
+      "The street",
+      "The stores",
+      "There"
+    ],
+    "correctAnswer": 3,
+    "sentence": "There will be a festival in town next month.",
+    "explanation": "未来に何かがあることは There will be で表せます。"
+  },
+  {
+    "id": "subject-there-18",
+    "kind": "there",
+    "prompt": "道に落ち葉がたくさんあった。",
+    "cue": "道に何があったかを初めて伝える。",
+    "choices": [
+      "There",
+      "It",
+      "The sky",
+      "The sidewalk"
+    ],
+    "correctAnswer": 0,
+    "sentence": "There were a lot of leaves on the road.",
+    "explanation": "There were で、過去に複数のものがあったと伝えます。"
+  },
+  {
+    "id": "subject-there-19",
+    "kind": "there",
+    "prompt": "この建物には別の出口もある。",
+    "cue": "出口の存在を先に伝え、場所を後に置く。",
+    "choices": [
+      "It",
+      "There",
+      "The wall",
+      "The stairs"
+    ],
+    "correctAnswer": 1,
+    "sentence": "There is another exit in this building.",
+    "explanation": "There is another exit で、別の出口があると伝えます。"
+  },
+  {
+    "id": "subject-there-20",
+    "kind": "there",
+    "prompt": "この部屋にはまだ椅子が数脚ある。",
+    "cue": "誰の椅子かに触れず、椅子が残っていることを伝える。",
+    "choices": [
+      "We",
+      "The floor",
+      "There",
+      "The door"
+    ],
+    "correctAnswer": 2,
+    "sentence": "There are still a few chairs in this room.",
+    "explanation": "There are still の後に、まだあるものを続けます。"
+  },
+  {
+    "id": "subject-gerund-04",
+    "kind": "gerund",
+    "prompt": "早く起きると、朝の時間に余裕ができる。",
+    "cue": "朝の余裕を作る行動を文頭に置く。",
+    "choices": [
+      "Going to bed late",
+      "Eating a big lunch",
+      "Taking an evening walk",
+      "Getting up early"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Getting up early gives you more time in the morning.",
+    "explanation": "Getting up early という行動全体を主語にします。"
+  },
+  {
+    "id": "subject-gerund-05",
+    "kind": "gerund",
+    "prompt": "水を飲むと、暑い日に体を冷やすのに役立つ。",
+    "cue": "暑い日に体を冷やすのに役立つ行動を先に言う。",
+    "choices": [
+      "Drinking water",
+      "Drinking hot tea",
+      "Wearing a thick coat",
+      "Running in the sun"
+    ],
+    "correctAnswer": 0,
+    "sentence": "Drinking water helps you cool down on a hot day.",
+    "explanation": "Drinking water に、どんな助けになるかを続けます。"
+  },
+  {
+    "id": "subject-gerund-06",
+    "kind": "gerund",
+    "prompt": "毎晩本を読むと、気持ちが落ち着く。",
+    "cue": "落ち着くきっかけになる習慣を選ぶ。",
+    "choices": [
+      "Working late",
+      "Reading every night",
+      "Waking up early",
+      "Running every morning"
+    ],
+    "correctAnswer": 1,
+    "sentence": "Reading every night helps me relax.",
+    "explanation": "Reading every night が、落ち着くのに役立つ行動を表します。"
+  },
+  {
+    "id": "subject-gerund-07",
+    "kind": "gerund",
+    "prompt": "バスで行けば、駐車場所を探す手間が省ける。",
+    "cue": "手間を省く移動手段を文頭に置く。",
+    "choices": [
+      "Driving a car",
+      "Finding a parking space",
+      "Taking the bus",
+      "Buying a car"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Taking the bus saves you the trouble of finding a place to park.",
+    "explanation": "Taking the bus が、駐車する必要をなくす行動を表します。"
+  },
+  {
+    "id": "subject-gerund-08",
+    "kind": "gerund",
+    "prompt": "鏡の前で練習すると、話すときに少し緊張しなくなる。",
+    "cue": "緊張を減らす練習方法を先に言う。",
+    "choices": [
+      "Reading a speech silently",
+      "Speaking to a crowd",
+      "Watching a movie",
+      "Practicing in front of a mirror"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Practicing in front of a mirror helps me feel less nervous when I speak.",
+    "explanation": "Practicing から a mirror までで練習方法を表します。"
+  },
+  {
+    "id": "subject-gerund-09",
+    "kind": "gerund",
+    "prompt": "予定を書いておくと、約束を忘れにくい。",
+    "cue": "約束を覚えておくためにすることから始める。",
+    "choices": [
+      "Writing down my plans",
+      "Making more plans",
+      "Buying a calendar",
+      "Changing my appointments"
+    ],
+    "correctAnswer": 0,
+    "sentence": "Writing down my plans helps me remember my appointments.",
+    "explanation": "Writing down my plans を主語にして、何に役立つかを続けます。"
+  },
+  {
+    "id": "subject-gerund-10",
+    "kind": "gerund",
+    "prompt": "野菜を育てるには時間がかかる。",
+    "cue": "時間がかかる作業を先に置く。",
+    "choices": [
+      "Buying vegetables",
+      "Growing vegetables",
+      "Washing fruit",
+      "Making lunch"
+    ],
+    "correctAnswer": 1,
+    "sentence": "Growing vegetables takes time.",
+    "explanation": "Growing vegetables を一つの行動として文頭に置きます。"
+  },
+  {
+    "id": "subject-gerund-11",
+    "kind": "gerund",
+    "prompt": "友達に道を教えるのは簡単だった。",
+    "cue": "簡単だった行動を文頭に置く。",
+    "choices": [
+      "Asking for directions",
+      "Meeting my friend",
+      "Giving my friend directions",
+      "Looking for the station"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Giving my friend directions was easy.",
+    "explanation": "Giving から directions までが、簡単だった行動です。"
+  },
+  {
+    "id": "subject-gerund-12",
+    "kind": "gerund",
+    "prompt": "暗い部屋で読むと目が疲れる。",
+    "cue": "目が疲れる原因になった行動を選ぶ。",
+    "choices": [
+      "Turning a light on",
+      "Closing my eyes",
+      "Reading by a window",
+      "Reading in a dark room"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Reading in a dark room makes my eyes tired.",
+    "explanation": "Reading in a dark room が、目を疲れさせる行動を表します。"
+  },
+  {
+    "id": "subject-gerund-13",
+    "kind": "gerund",
+    "prompt": "朝、犬を散歩させると目が覚める。",
+    "cue": "目を覚ますのに役立つ朝の習慣から始める。",
+    "choices": [
+      "Walking the dog in the morning",
+      "Feeding the cat at night",
+      "Going back to bed",
+      "Reading in bed"
+    ],
+    "correctAnswer": 0,
+    "sentence": "Walking the dog in the morning helps me wake up.",
+    "explanation": "Walking から morning までが、目を覚ます行動です。"
+  },
+  {
+    "id": "subject-gerund-14",
+    "kind": "gerund",
+    "prompt": "野菜を先に切っておくと、夕食作りが楽になる。",
+    "cue": "夕食作りを楽にする準備を先に置く。",
+    "choices": [
+      "Serving dinner",
+      "Cutting the vegetables ahead of time",
+      "Washing the plates",
+      "Buying a new pan"
+    ],
+    "correctAnswer": 1,
+    "sentence": "Cutting the vegetables ahead of time makes it easier to cook dinner.",
+    "explanation": "Cutting から ahead of time までが、役に立つ準備です。"
+  },
+  {
+    "id": "subject-gerund-15",
+    "kind": "gerund",
+    "prompt": "空き瓶を使い直すと、ごみを減らせる。",
+    "cue": "ごみを減らす行動を文頭に置く。",
+    "choices": [
+      "Throwing away empty bottles",
+      "Buying more bottles",
+      "Using empty bottles again",
+      "Opening a new bottle"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Using empty bottles again helps reduce waste.",
+    "explanation": "Using empty bottles again が、ごみを減らす行動です。"
+  },
+  {
+    "id": "subject-gerund-16",
+    "kind": "gerund",
+    "prompt": "毎日短い日記を書くと、自分の気持ちを整理しやすくなる。",
+    "cue": "気持ちを整理するのに役立つ習慣を起点にする。",
+    "choices": [
+      "Reading the news",
+      "Writing a shopping list",
+      "Making a phone call",
+      "Writing a short diary entry every day"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Writing a short diary entry every day helps me sort out my feelings.",
+    "explanation": "Writing から every day までを、一つの習慣として主語にします。"
+  },
+  {
+    "id": "subject-gerund-17",
+    "kind": "gerund",
+    "prompt": "電話で話すほうが、メールを何度も送るより速い。",
+    "cue": "比較のうち、速いほうの行動を文頭に置く。",
+    "choices": [
+      "Talking on the phone",
+      "Sending several emails",
+      "Writing a letter",
+      "Waiting for a reply"
+    ],
+    "correctAnswer": 0,
+    "sentence": "Talking on the phone is faster than sending messages back and forth.",
+    "explanation": "Talking on the phone を起点にして、than の後ろに比較相手を置きます。"
+  },
+  {
+    "id": "subject-gerund-18",
+    "kind": "gerund",
+    "prompt": "子どもたちとゲームをすると、長い雨の日も楽しく過ごせる。",
+    "cue": "雨の日を楽しくする行動を先に置く。",
+    "choices": [
+      "Watching the rain alone",
+      "Playing games with the children",
+      "Putting the games away",
+      "Taking a nap"
+    ],
+    "correctAnswer": 1,
+    "sentence": "Playing games with the children makes a long rainy day more fun.",
+    "explanation": "Playing から the children までが、雨の日を楽しく過ごす行動です。"
+  },
+  {
+    "id": "subject-gerund-19",
+    "kind": "gerund",
+    "prompt": "必要なものを出発前に数えると、忘れ物を防げる。",
+    "cue": "忘れ物を防ぐために出発前にすることを先に置く。",
+    "choices": [
+      "Picking a place to go",
+      "Opening my bag at the station",
+      "Counting what I need before leaving",
+      "Calling a friend after leaving"
+    ],
+    "correctAnswer": 2,
+    "sentence": "Counting what I need before leaving helps me avoid forgetting things.",
+    "explanation": "Counting から before leaving までを、忘れ物を防ぐ行動として置きます。"
+  },
+  {
+    "id": "subject-gerund-20",
+    "kind": "gerund",
+    "prompt": "締め切りの前日に全部やろうとすると、疲れてしまう。",
+    "cue": "疲れの原因になる行動を文頭に置く。",
+    "choices": [
+      "Finishing early",
+      "Taking short breaks",
+      "Asking for help early",
+      "Trying to do everything the day before the deadline"
+    ],
+    "correctAnswer": 3,
+    "sentence": "Trying to do everything the day before the deadline wears me out.",
+    "explanation": "Trying から the deadline までが、疲れを招く行動を表します。"
   }
 ]

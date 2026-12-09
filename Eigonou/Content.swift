@@ -264,6 +264,22 @@ struct SubjectQuestion: Decodable, Identifiable {
     let explanation: String
 }
 
+struct SubjectPerspectiveQuestion: Decodable, Identifiable {
+    struct Option: Decodable, Identifiable {
+        let subject: String
+        let sentence: String?
+
+        var id: String { subject }
+    }
+
+    let id: String
+    let prompt: String
+    let options: [Option]
+
+    var examples: [Option] { options.filter { $0.sentence != nil } }
+    var correctOptionIDs: Set<String> { Set(examples.map(\.id)) }
+}
+
 extension ContentRepository {
     static func loadSubjectQuestions(bundle: Bundle = .main) throws -> [SubjectQuestion] {
         guard let url = bundle.url(forResource: "subject-questions", withExtension: "json") else {
@@ -275,6 +291,25 @@ extension ContentRepository {
                   question.choices.count == 4 && Set(question.choices).count == 4
                       && question.choices.indices.contains(question.correctAnswer)
                       && question.sentence.hasPrefix(question.choices[question.correctAnswer] + " ")
+              }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        return questions
+    }
+
+    static func loadSubjectPerspectiveQuestions(bundle: Bundle = .main) throws -> [SubjectPerspectiveQuestion] {
+        guard let url = bundle.url(forResource: "subject-perspectives", withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        let questions = try JSONDecoder().decode([SubjectPerspectiveQuestion].self, from: Data(contentsOf: url))
+        guard !questions.isEmpty, Set(questions.map(\.id)).count == questions.count,
+              questions.allSatisfy({ question in
+                  let options = question.options
+                  let examples = question.examples
+                  return !question.prompt.isEmpty && Set(options.map(\.id)).count == options.count
+                      && options.allSatisfy { !$0.subject.isEmpty }
+                      && examples.count >= 2 && examples.count < options.count
+                      && examples.allSatisfy { $0.sentence?.hasPrefix($0.subject + " ") == true }
               }) else {
             throw CocoaError(.fileReadCorruptFile)
         }

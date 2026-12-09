@@ -111,6 +111,7 @@ struct TrainingView: View {
     @State private var path = NavigationPath()
     @State private var section: Section = .subject
     @State private var subjectQuestions: [SubjectQuestion] = []
+    @State private var subjectPerspectiveQuestions: [SubjectPerspectiveQuestion] = []
     @State private var mode: TrainingMode = .reading
     @State private var axis: Axis = .verb
     @State private var categoryIDs: [Axis: String] = [:]
@@ -151,7 +152,8 @@ struct TrainingView: View {
                     }
                     .pickerStyle(.segmented)
                     if section == .subject {
-                        SubjectTrainingMenu(questions: subjectQuestions)
+                        SubjectTrainingMenu(questions: subjectQuestions,
+                                            perspectiveQuestionCount: subjectPerspectiveQuestions.count)
                     } else {
                         Picker("教材の選び方", selection: $axis) {
                             ForEach(Axis.allCases, id: \.self) { item in
@@ -170,7 +172,10 @@ struct TrainingView: View {
             }
             .background(paper.ignoresSafeArea())
             .onAppear(perform: reloadCompletedLessons)
-            .task { subjectQuestions = (try? ContentRepository.loadSubjectQuestions()) ?? [] }
+            .task {
+                subjectQuestions = (try? ContentRepository.loadSubjectQuestions()) ?? []
+                subjectPerspectiveQuestions = (try? ContentRepository.loadSubjectPerspectiveQuestions()) ?? []
+            }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { target in
                 let category = repository.categories.first { $0.axis == target.axis && $0.id == target.categoryID }
@@ -182,6 +187,9 @@ struct TrainingView: View {
             }
             .navigationDestination(for: SubjectSelection.self) { selection in
                 SubjectPracticeView(questions: selection.questions(in: subjectQuestions))
+            }
+            .navigationDestination(for: SubjectPerspectiveFormat.self) { format in
+                SubjectPerspectivePracticeView(questions: subjectPerspectiveQuestions, format: format)
             }
         }
         .foregroundStyle(ink)

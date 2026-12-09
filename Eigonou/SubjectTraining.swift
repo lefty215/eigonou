@@ -42,9 +42,25 @@ enum SubjectSelection: String, CaseIterable, Identifiable {
     }
 }
 
+enum SubjectPerspectiveFormat: String, CaseIterable, Identifiable {
+    case multiple = "すべて選ぶ"
+    case recall = "自分で考える"
+
+    var id: Self { self }
+
+    var instruction: String {
+        switch self {
+        case .multiple: "同じ意味を自然に伝えられる主語をすべて選ぶ"
+        case .recall: "同じ意味を伝えられる主語を考え、思いついた数を答える"
+        }
+    }
+}
+
 struct SubjectTrainingMenu: View {
     let questions: [SubjectQuestion]
+    let perspectiveQuestionCount: Int
     @State private var selection: SubjectSelection = .mixed
+    @State private var format: SubjectPerspectiveFormat?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -53,9 +69,27 @@ struct SubjectTrainingMenu: View {
         VStack(alignment: .leading, spacing: 17) {
             VStack(alignment: .leading, spacing: 5) {
                 Text("主語トレーニング").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Text("英文の起点となる主語を瞬時に選ぶ").font(.subheadline)
+                Text(format?.instruction ?? "英文の起点となる主語を瞬時に選ぶ").font(.subheadline)
             }
-            if questions.isEmpty {
+            if dynamicTypeSize.isAccessibilitySize {
+                formatPicker.pickerStyle(.menu)
+            } else {
+                formatPicker.pickerStyle(.segmented)
+            }
+            if let format {
+                if perspectiveQuestionCount == 0 {
+                    ContentUnavailableView("問題を読み込めませんでした", systemImage: "exclamationmark.triangle")
+                } else {
+                    NavigationLink(value: format) {
+                        Label("\(perspectiveQuestionCount)問で練習", systemImage: "play.circle")
+                            .font(.headline)
+                            .padding(.vertical, 12)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                }
+            } else if questions.isEmpty {
                 ContentUnavailableView("問題を読み込めませんでした", systemImage: "exclamationmark.triangle")
             } else {
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -87,6 +121,15 @@ struct SubjectTrainingMenu: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(selection.questions(in: questions).isEmpty)
+            }
+        }
+    }
+
+    private var formatPicker: some View {
+        Picker("練習形式", selection: $format) {
+            Text("1つ選ぶ").tag(nil as SubjectPerspectiveFormat?)
+            ForEach(SubjectPerspectiveFormat.allCases) { item in
+                Text(item.rawValue).tag(Optional(item))
             }
         }
     }
@@ -259,5 +302,159 @@ struct SubjectPracticeView: View {
         } catch {
             saveFailed = true
         }
+    }
+}
+
+struct SubjectPerspectivePracticeView: View {
+    let questions: [SubjectPerspectiveQuestion]
+    let format: SubjectPerspectiveFormat
+    @Environment(\.dismiss) private var dismiss
+    @State private var deck: [SubjectPerspectiveQuestion] = []
+    @State private var index = 0
+    @State private var options: [SubjectPerspectiveQuestion.Option] = []
+    @State private var selectedIDs: Set<String> = []
+    @State private var thoughtCount = 0
+    @State private var submitted = false
+    @State private var total = 0
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if deck.indices.contains(index) {
+                    questionPanel(deck[index])
+                } else if !deck.isEmpty {
+                    Text("練習完了").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                    if format == .multiple {
+                        Text("全問 \(deck.count) 問中、選び漏れ・誤選択なし \(total) 問")
+                    } else {
+                        Text("\(deck.count)問で思いついた主語は計\(total)個")
+                    }
+                    StudyButton("もう一度練習", highlighted: true, action: start)
+                    StudyButton("練習の選択に戻る") { dismiss() }
+                }
+            }
+            .frame(maxWidth: 560, alignment: .leading)
+            .padding(18)
+            .frame(maxWidth: .infinity)
+        }
+        .foregroundStyle(ink)
+        .background(paper.ignoresSafeArea())
+        .toolbar(.visible, for: .navigationBar)
+        .navigationTitle(format.rawValue)
+        .navigationBarTitleDisplayMode(.inline)
+        .task { if deck.isEmpty { start() } }
+    }
+
+    private func questionPanel(_ question: SubjectPerspectiveQuestion) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("\(index + 1) / \(deck.count)").font(.subheadline.monospacedDigit())
+            Text(format.instruction).font(.subheadline)
+            Text(question.prompt).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+
+            if format == .multiple {
+                ForEach(options) { option in
+                    optionRow(option)
+                }
+            } else if !submitted {
+                Stepper(value: $thoughtCount, in: 0...99) {
+                    Text("思いついた主語 \(thoughtCount)個")
+                }
+                .frame(minHeight: 44)
+                .padding(.horizontal, 12)
+                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            }
+
+            if submitted {
+                if format == .recall {
+                    Text("思いついた主語 \(thoughtCount)個").font(.subheadline)
+                    Text("言い方の例").font(.headline).accessibilityAddTraits(.isHeader)
+                    ForEach(question.examples) { example in
+                        if let sentence = example.sentence {
+                            Text(sentence)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(12)
+                                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
+                } else {
+                    Text(selectedIDs == question.correctOptionIDs ? "すべて正解" : "完成英文で答え合わせ")
+                        .font(.headline)
+                }
+                StudyButton(index == deck.count - 1 ? "結果を見る" : "次の問題", highlighted: true) {
+                    index += 1
+                    prepareQuestion()
+                }
+            } else {
+                StudyButton(format == .multiple ? "Check" : "言い方の例を見る", highlighted: true) {
+                    submitted = true
+                    switch format {
+                    case .multiple:
+                        if selectedIDs == question.correctOptionIDs { total += 1 }
+                    case .recall:
+                        total += thoughtCount
+                    }
+                }
+                .disabled(format == .multiple && selectedIDs.isEmpty)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func optionRow(_ option: SubjectPerspectiveQuestion.Option) -> some View {
+        let isSelected = selectedIDs.contains(option.id)
+        if submitted {
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(option.subject).font(.headline)
+                    Spacer()
+                    if option.sentence != nil {
+                        Text(isSelected ? "正解" : "選び漏れ").font(.subheadline)
+                    } else if isSelected {
+                        Text("誤選択").font(.subheadline)
+                    }
+                }
+                if let sentence = option.sentence {
+                    Text(sentence).font(.subheadline)
+                }
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .accessibilityElement(children: .combine)
+        } else {
+            Button {
+                if isSelected {
+                    selectedIDs.remove(option.id)
+                } else {
+                    selectedIDs.insert(option.id)
+                }
+            } label: {
+                HStack {
+                    Text(option.subject).font(.headline)
+                    Spacer()
+                    Image(systemName: isSelected ? "checkmark.square.fill" : "square")
+                        .accessibilityHidden(true)
+                }
+                .padding(12)
+                .frame(minHeight: 48)
+                .background(isSelected ? yellow : .white, in: RoundedRectangle(cornerRadius: 12))
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+        }
+    }
+
+    private func start() {
+        deck = questions.shuffled()
+        index = 0
+        total = 0
+        prepareQuestion()
+    }
+
+    private func prepareQuestion() {
+        options = deck.indices.contains(index) ? deck[index].options.shuffled() : []
+        selectedIDs = []
+        thoughtCount = 0
+        submitted = false
     }
 }

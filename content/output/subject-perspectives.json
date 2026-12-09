@@ -1,0 +1,630 @@
+[
+  {
+    "id": "subject-perspective-01",
+    "prompt": "このアプリのおかげで時間を節約できる。",
+    "options": [
+      {
+        "subject": "This app",
+        "sentence": "This app saves me time."
+      },
+      {
+        "subject": "I",
+        "sentence": "I can save time with this app."
+      },
+      {
+        "subject": "Using this app",
+        "sentence": "Using this app helps me save time."
+      },
+      {
+        "subject": "My password"
+      },
+      {
+        "subject": "The app store"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-02",
+    "prompt": "雨のせいで外出できなかった。",
+    "options": [
+      {
+        "subject": "The rain",
+        "sentence": "The rain kept me from going out."
+      },
+      {
+        "subject": "I",
+        "sentence": "I couldn't go out because of the rain."
+      },
+      {
+        "subject": "My shoes"
+      },
+      {
+        "subject": "The Sun"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-03",
+    "prompt": "駅まで歩いて10分かかる。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It takes ten minutes to walk to the station."
+      },
+      {
+        "subject": "The station",
+        "sentence": "The station is a ten-minute walk away."
+      },
+      {
+        "subject": "Walking to the station",
+        "sentence": "Walking to the station takes ten minutes."
+      },
+      {
+        "subject": "The train"
+      },
+      {
+        "subject": "The ticket"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-04",
+    "prompt": "昨夜は授業がなかった。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There was no class last night."
+      },
+      {
+        "subject": "We",
+        "sentence": "We didn't have class last night."
+      },
+      {
+        "subject": "The classroom door"
+      },
+      {
+        "subject": "Our books"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-05",
+    "prompt": "近くに公園が二つある。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There are two parks nearby."
+      },
+      {
+        "subject": "Two parks",
+        "sentence": "Two parks are located nearby."
+      },
+      {
+        "subject": "The buses"
+      },
+      {
+        "subject": "Two shops"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-06",
+    "prompt": "この写真を見ると子どもの頃を思い出す。",
+    "options": [
+      {
+        "subject": "This photo",
+        "sentence": "This photo reminds me of my childhood."
+      },
+      {
+        "subject": "I",
+        "sentence": "I think of my childhood when I look at this photo."
+      },
+      {
+        "subject": "Looking at this photo",
+        "sentence": "Looking at this photo brings back memories of my childhood."
+      },
+      {
+        "subject": "My camera"
+      },
+      {
+        "subject": "This song"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-07",
+    "prompt": "いっしょに料理をするのは楽しい。",
+    "options": [
+      {
+        "subject": "Cooking together",
+        "sentence": "Cooking together is fun."
+      },
+      {
+        "subject": "It",
+        "sentence": "It is fun to cook together."
+      },
+      {
+        "subject": "We",
+        "sentence": "We have fun when we cook together."
+      },
+      {
+        "subject": "The knife"
+      },
+      {
+        "subject": "The oven"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-08",
+    "prompt": "もっと良い方法がある。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There is a better way."
+      },
+      {
+        "subject": "We",
+        "sentence": "We have a better way to do it."
+      },
+      {
+        "subject": "The door"
+      },
+      {
+        "subject": "The clock"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-09",
+    "prompt": "大きな物音で赤ちゃんが目を覚ました。",
+    "options": [
+      {
+        "subject": "The loud noise",
+        "sentence": "The loud noise woke the baby up."
+      },
+      {
+        "subject": "The baby",
+        "sentence": "The baby woke up because of the loud noise."
+      },
+      {
+        "subject": "The blanket"
+      },
+      {
+        "subject": "The parents"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-10",
+    "prompt": "ここから海を見るのは難しい。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is hard to see the sea from here."
+      },
+      {
+        "subject": "The sea",
+        "sentence": "The sea is hard to see from here."
+      },
+      {
+        "subject": "Seeing the sea from here",
+        "sentence": "Seeing the sea from here is hard."
+      },
+      {
+        "subject": "The sky"
+      },
+      {
+        "subject": "The room"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-11",
+    "prompt": "焼きたてのパンのにおいをかぐと、祖母のことを思い出す。",
+    "options": [
+      {
+        "subject": "The smell of fresh bread",
+        "sentence": "The smell of fresh bread reminds me of my grandmother."
+      },
+      {
+        "subject": "I",
+        "sentence": "I think of my grandmother when I smell fresh bread."
+      },
+      {
+        "subject": "The bakery door"
+      },
+      {
+        "subject": "My shopping bag"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-12",
+    "prompt": "この橋は二つの村を結んでいる。",
+    "options": [
+      {
+        "subject": "This bridge",
+        "sentence": "This bridge connects the two villages."
+      },
+      {
+        "subject": "The two villages",
+        "sentence": "The two villages are connected by this bridge."
+      },
+      {
+        "subject": "The riverbank"
+      },
+      {
+        "subject": "The fields"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-13",
+    "prompt": "空いている席は一つもない。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There are no seats available."
+      },
+      {
+        "subject": "All the seats",
+        "sentence": "All the seats are taken."
+      },
+      {
+        "subject": "The tables"
+      },
+      {
+        "subject": "The hallway"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-14",
+    "prompt": "この鍵で裏口を開けられる。",
+    "options": [
+      {
+        "subject": "This key",
+        "sentence": "This key opens the back door."
+      },
+      {
+        "subject": "You",
+        "sentence": "You can open the back door with this key."
+      },
+      {
+        "subject": "The back door",
+        "sentence": "The back door can be opened with this key."
+      },
+      {
+        "subject": "The front door"
+      },
+      {
+        "subject": "The window"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-15",
+    "prompt": "毎日運動するのは難しい。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is hard to exercise every day."
+      },
+      {
+        "subject": "Exercising every day",
+        "sentence": "Exercising every day is hard."
+      },
+      {
+        "subject": "The gym door"
+      },
+      {
+        "subject": "A pair of shoes"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-16",
+    "prompt": "この美術館は無料で入れる。",
+    "options": [
+      {
+        "subject": "Admission to this museum",
+        "sentence": "Admission to this museum is free."
+      },
+      {
+        "subject": "You",
+        "sentence": "You can enter this museum for free."
+      },
+      {
+        "subject": "Visiting this museum",
+        "sentence": "Visiting this museum costs nothing."
+      },
+      {
+        "subject": "The gift shop"
+      },
+      {
+        "subject": "The paintings"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-17",
+    "prompt": "まだ返事が来ていない。",
+    "options": [
+      {
+        "subject": "I",
+        "sentence": "I haven't heard back yet."
+      },
+      {
+        "subject": "There",
+        "sentence": "There has been no reply yet."
+      },
+      {
+        "subject": "The address"
+      },
+      {
+        "subject": "The first question"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-18",
+    "prompt": "雨の日は、このバスが混む。",
+    "options": [
+      {
+        "subject": "This bus",
+        "sentence": "This bus gets crowded on rainy days."
+      },
+      {
+        "subject": "It",
+        "sentence": "It gets crowded on this bus when it rains."
+      },
+      {
+        "subject": "The bus stop"
+      },
+      {
+        "subject": "The train"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-19",
+    "prompt": "隣の部屋の音楽がうるさくて眠れなかった。",
+    "options": [
+      {
+        "subject": "The loud music from the next room",
+        "sentence": "The loud music from the next room kept me from sleeping."
+      },
+      {
+        "subject": "I",
+        "sentence": "I couldn't sleep because of the loud music coming from the next room."
+      },
+      {
+        "subject": "My alarm clock"
+      },
+      {
+        "subject": "The bed"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-20",
+    "prompt": "階段を使うほうがエレベーターを使うより早い。",
+    "options": [
+      {
+        "subject": "Taking the stairs",
+        "sentence": "Taking the stairs is faster than taking the elevator."
+      },
+      {
+        "subject": "It",
+        "sentence": "It is faster to take the stairs than to take the elevator."
+      },
+      {
+        "subject": "The front door"
+      },
+      {
+        "subject": "The hallway"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-21",
+    "prompt": "この写真は姉が撮った。",
+    "options": [
+      {
+        "subject": "My older sister",
+        "sentence": "My older sister took this photo."
+      },
+      {
+        "subject": "This photo",
+        "sentence": "This photo was taken by my older sister."
+      },
+      {
+        "subject": "My camera bag"
+      },
+      {
+        "subject": "The picture frame"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-22",
+    "prompt": "弟が自転車を貸してくれた。",
+    "options": [
+      {
+        "subject": "My younger brother",
+        "sentence": "My younger brother lent me his bike."
+      },
+      {
+        "subject": "I",
+        "sentence": "I borrowed my younger brother's bike."
+      },
+      {
+        "subject": "My helmet"
+      },
+      {
+        "subject": "Our garage"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-23",
+    "prompt": "この店では、コーヒーを頼むと水も出してくれる。",
+    "options": [
+      {
+        "subject": "This cafe",
+        "sentence": "This cafe serves water when you order coffee."
+      },
+      {
+        "subject": "You",
+        "sentence": "You get water when you order coffee at this cafe."
+      },
+      {
+        "subject": "The menu"
+      },
+      {
+        "subject": "The cups"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-24",
+    "prompt": "今朝は道路工事のせいでバスが遅れた。",
+    "options": [
+      {
+        "subject": "Road work",
+        "sentence": "Road work delayed the bus this morning."
+      },
+      {
+        "subject": "The bus",
+        "sentence": "The bus was delayed by road work this morning."
+      },
+      {
+        "subject": "The empty seats"
+      },
+      {
+        "subject": "The bus tickets"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-25",
+    "prompt": "この標識には同じことが二つの言語で書いてある。",
+    "options": [
+      {
+        "subject": "This sign",
+        "sentence": "This sign gives the same message in two languages."
+      },
+      {
+        "subject": "The message on this sign",
+        "sentence": "The message on this sign is written in two languages."
+      },
+      {
+        "subject": "The people nearby"
+      },
+      {
+        "subject": "The wall behind the sign"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-26",
+    "prompt": "夜に歩くときは、明るい道を選んだほうが安全だ。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is safer to choose a well-lit street when walking at night."
+      },
+      {
+        "subject": "Choosing a well-lit street",
+        "sentence": "Choosing a well-lit street is safer when walking at night."
+      },
+      {
+        "subject": "The daytime traffic"
+      },
+      {
+        "subject": "The dark road"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-27",
+    "prompt": "荷物に車輪がついているので運びやすい。",
+    "options": [
+      {
+        "subject": "The wheels",
+        "sentence": "The wheels make the bag easy to move."
+      },
+      {
+        "subject": "The bag",
+        "sentence": "The bag is easy to move because it has wheels."
+      },
+      {
+        "subject": "The ticket"
+      },
+      {
+        "subject": "The stairs"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-28",
+    "prompt": "この道は冬になると雪で閉鎖される。",
+    "options": [
+      {
+        "subject": "Snow",
+        "sentence": "Snow closes this road in winter."
+      },
+      {
+        "subject": "This road",
+        "sentence": "This road is closed in winter because of snow."
+      },
+      {
+        "subject": "The spring rain"
+      },
+      {
+        "subject": "The road map"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-29",
+    "prompt": "床がぬれていたので、子どもが滑った。",
+    "options": [
+      {
+        "subject": "The child",
+        "sentence": "The child slipped because the floor was wet."
+      },
+      {
+        "subject": "The wet floor",
+        "sentence": "The wet floor caused the child to slip."
+      },
+      {
+        "subject": "The ceiling"
+      },
+      {
+        "subject": "The dry towel"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-30",
+    "prompt": "カーテンを開けたら、部屋が明るくなった。",
+    "options": [
+      {
+        "subject": "Opening the curtains",
+        "sentence": "Opening the curtains made the room brighter."
+      },
+      {
+        "subject": "The room",
+        "sentence": "The room got brighter when I opened the curtains."
+      },
+      {
+        "subject": "The closed window"
+      },
+      {
+        "subject": "The desk lamp"
+      }
+    ]
+  }
+]
