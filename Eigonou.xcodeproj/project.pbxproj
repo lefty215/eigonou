@@ -7,9 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A00000000000000000000070 /* SubjectTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000071 /* SubjectTraining.swift */; };
-		A00000000000000000000072 /* subject-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000073 /* subject-questions.json */; };
-		A00000000000000000000074 /* subject-perspectives.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000075 /* subject-perspectives.json */; };
 		A00000000000000000000001 /* EigonouApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000011 /* EigonouApp.swift */; };
 		A00000000000000000000002 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* StudyView.swift */; };
 		A00000000000000000000003 /* Learning.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* Learning.swift */; };
@@ -32,13 +29,13 @@
 		A00000000000000000000060 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000065 /* FirebaseAuth */; };
 		A00000000000000000000061 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000066 /* FirebaseFirestore */; };
 		A00000000000000000000067 /* AdminEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000068 /* AdminEditing.swift */; };
+		A00000000000000000000070 /* SubjectTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000071 /* SubjectTraining.swift */; };
+		A00000000000000000000072 /* content/output/subject-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000073 /* content/output/subject-questions.json */; };
+		A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000075 /* content/output/subject-perspectives.json */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A00000000000000000000071 /* SubjectTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTraining.swift; sourceTree = "<group>"; };
-		A00000000000000000000073 /* subject-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-questions.json"; sourceTree = SOURCE_ROOT; };
-		A00000000000000000000075 /* subject-perspectives.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-perspectives.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000011 /* EigonouApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EigonouApp.swift; sourceTree = "<group>"; };
 		A00000000000000000000012 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
 		A00000000000000000000013 /* Learning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Learning.swift; sourceTree = "<group>"; };
@@ -61,6 +58,9 @@
 		A00000000000000000000053 /* content/masters/vocabulary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = content/masters/vocabulary.json; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000055 /* FirebaseConfig */ = {isa = PBXFileReference; lastKnownFileType = folder; path = FirebaseConfig; sourceTree = "<group>"; };
 		A00000000000000000000068 /* AdminEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminEditing.swift; sourceTree = "<group>"; };
+		A00000000000000000000071 /* SubjectTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTraining.swift; sourceTree = "<group>"; };
+		A00000000000000000000073 /* content/output/subject-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-questions.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000075 /* content/output/subject-perspectives.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-perspectives.json"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -134,8 +134,8 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000053 /* content/masters/vocabulary.json */,
-				A00000000000000000000073 /* subject-questions.json */,
-				A00000000000000000000075 /* subject-perspectives.json */,
+				A00000000000000000000073 /* content/output/subject-questions.json */,
+				A00000000000000000000075 /* content/output/subject-perspectives.json */,
 			);
 			name = "Recovered References";
 			sourceTree = "<group>";
@@ -212,8 +212,8 @@
 				A0000000000000000000000F /* content/output/lesson-series.json in Resources */,
 				A00000000000000000000050 /* content/output/collector-lessons.json in Resources */,
 				A00000000000000000000052 /* content/masters/vocabulary.json in Resources */,
-				A00000000000000000000072 /* subject-questions.json in Resources */,
-				A00000000000000000000074 /* subject-perspectives.json in Resources */,
+				A00000000000000000000072 /* content/output/subject-questions.json in Resources */,
+				A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */,
 				A00000000000000000000054 /* FirebaseConfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -270,7 +270,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -279,7 +279,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;
