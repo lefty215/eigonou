@@ -94,17 +94,11 @@ def valid_digest(value):
 
 def read_latest(drive):
     latest = read_json(drive / "latest.json")
-    require(type(latest.get("format_version")) is int and latest["format_version"] == 1,
-            "latest.json: unsupported format_version")
+    validate_latest_fields(latest)
     name = latest.get("archive")
     match = ARCHIVE.fullmatch(name) if isinstance(name, str) else None
     require(match and match[1] == latest.get("created_at_utc"), "latest.json: invalid archive name or timestamp")
     datetime.strptime(match[1], "%Y%m%dT%H%M%S%fZ")
-    for field in ("documents", "ready", "held"):
-        require(type(latest.get(field)) is int and latest[field] >= 0, f"latest.json: invalid {field} count")
-    require(latest["documents"] == latest["ready"] + latest["held"], "latest.json: inconsistent counts")
-    for field in ("archive_sha256", "database_sha256"):
-        require(valid_digest(latest.get(field)), f"latest.json: invalid {field}")
     return latest
 
 
@@ -234,6 +228,35 @@ def current_receipt(root):
     return read_json(path) if path.exists() else None
 
 
+def validate_latest_fields(latest):
+    require(type(latest.get("format_version")) is int and latest["format_version"] == 1,
+            "latest.json: unsupported format_version")
+    for field in ("documents", "ready", "held"):
+        require(type(latest.get(field)) is int and latest[field] >= 0, f"latest.json: invalid {field} count")
+    require(latest["documents"] == latest["ready"] + latest["held"], "latest.json: inconsistent counts")
+    for field in ("archive_sha256", "database_sha256"):
+        require(valid_digest(latest.get(field)), f"latest.json: invalid {field}")
+
+
+def stage_snapshot(source_path, archive, target, latest, manifest_fields=MANIFEST_FIELDS):
+    digest = latest["archive_sha256"]
+    with regular_input(source_path) as source, archive.open("xb") as destination:
+        actual, _ = copy_and_hash(source, destination, ARCHIVE_LIMIT)
+    require(actual == digest, "archive SHA-256 mismatch; Drive may still be syncing")
+    target.mkdir(mode=0o700)
+    require(list(extract(archive, target)) == [latest["database_sha256"]], "database SHA-256 mismatch")
+    manifest = read_json(target / "manifest.json")
+    require(all(type(manifest.get(key)) is type(latest[key]) and manifest[key] == latest[key]
+                for key in manifest_fields), "ZIP manifest does not match latest.json")
+    validate_database(target, latest)
+    receipt = {key: latest[key] for key in (*manifest_fields, "archive_sha256")}
+    receipt.update(received_at_utc=utc_now(), validation="passed")
+    write_json(target / "receipt.json", receipt, mode=0o400)
+    for name in MEMBER_LIMITS:
+        (target / name).chmod(0o400)
+    return receipt
+
+
 def receive(drive, root, current):
     latest = read_latest(drive)
     digest = latest["archive_sha256"]
@@ -254,22 +277,8 @@ def receive(drive, root, current):
     else:
         with tempfile.TemporaryDirectory(prefix=".incoming-", dir=root) as temp:
             temp = Path(temp)
-            archive = temp / "download.zip"
-            with regular_input(drive / latest["archive"]) as source, archive.open("xb") as destination:
-                actual, _ = copy_and_hash(source, destination, ARCHIVE_LIMIT)
-            require(actual == digest, "archive SHA-256 mismatch; Drive may still be syncing")
             target = temp / "snapshot"
-            target.mkdir(mode=0o700)
-            require(list(extract(archive, target)) == [latest["database_sha256"]], "database SHA-256 mismatch")
-            manifest = read_json(target / "manifest.json")
-            require(all(type(manifest.get(key)) is type(latest[key]) and manifest[key] == latest[key]
-                        for key in MANIFEST_FIELDS), "ZIP manifest does not match latest.json")
-            validate_database(target, latest)
-            receipt = {key: latest[key] for key in (*MANIFEST_FIELDS, "archive_sha256")}
-            receipt.update(received_at_utc=utc_now(), validation="passed")
-            write_json(target / "receipt.json", receipt, mode=0o400)
-            for name in MEMBER_LIMITS:
-                (target / name).chmod(0o400)
+            receipt = stage_snapshot(drive / latest["archive"], temp / "download.zip", target, latest)
             target.rename(accepted)
     write_json(root / "current.json", receipt)
     return "received", receipt

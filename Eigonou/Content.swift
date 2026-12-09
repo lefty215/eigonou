@@ -59,6 +59,27 @@ struct LessonSeries: Decodable, Identifiable {
     let genreID: String
     let cover: String
     let lessonIDs: [String]
+    let latestLessonAddedAt: Date?
+}
+
+enum SeriesSortOrder: String, CaseIterable {
+    case catalog = "標準順"
+    case newest = "新着順"
+    case mostLessons = "レッスンが多い順"
+    case fewestLessons = "レッスンが少ない順"
+
+    func sorted(_ series: [LessonSeries]) -> [LessonSeries] {
+        switch self {
+        case .catalog:
+            series
+        case .newest:
+            series.sorted { ($0.latestLessonAddedAt ?? .distantPast) > ($1.latestLessonAddedAt ?? .distantPast) }
+        case .mostLessons:
+            series.sorted { $0.lessonIDs.count > $1.lessonIDs.count }
+        case .fewestLessons:
+            series.sorted { $0.lessonIDs.count < $1.lessonIDs.count }
+        }
+    }
 }
 
 struct LessonSource: Decodable {
@@ -136,11 +157,13 @@ struct ContentRepository {
     }
 
     init(bundle: Bundle = .main) throws {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
         func load<T: Decodable>(_ name: String) throws -> T {
             guard let url = bundle.url(forResource: name, withExtension: "json") else {
                 throw Error.missingResource(name)
             }
-            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+            return try decoder.decode(T.self, from: Data(contentsOf: url))
         }
 
         let sentences: [Sentence] = try load("sentences")

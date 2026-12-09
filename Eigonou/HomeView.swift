@@ -9,6 +9,7 @@ struct HomeView: View {
     @AppStorage("completedLessonID") private var completedLessonID: String?
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
     @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
+    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.catalog
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var genreID: String?
     @State private var showingFavorites = false
@@ -23,7 +24,7 @@ struct HomeView: View {
 
     private var genres: [Category] { repository.categories.filter { $0.axis == .genre } }
     private var visibleSeries: [LessonSeries] {
-        repository.series.filter { genreID == nil || $0.genreID == genreID }
+        seriesSortOrder.sorted(repository.series.filter { genreID == nil || $0.genreID == genreID })
     }
     private var favoriteLessonIDs: Set<String> {
         (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
@@ -140,7 +141,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 9) {
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    genreHeading
+                    genreHeading.fixedSize(horizontal: true, vertical: false)
                     Spacer()
                     genreActions
                 }
@@ -197,6 +198,36 @@ struct HomeView: View {
     }
 
     private var genreActions: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                seriesSortMenu
+                genreListButton
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                seriesSortMenu
+                genreListButton
+            }
+        }
+        .font(.subheadline.weight(.semibold))
+    }
+
+    private var seriesSortMenu: some View {
+        Menu {
+            Picker("並び替え", selection: $seriesSortOrder) {
+                ForEach(SeriesSortOrder.allCases, id: \.self) { order in
+                    Text(order.rawValue).tag(order)
+                }
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Label("並び替え", systemImage: "arrow.up.arrow.down")
+                .frame(minHeight: 44)
+                .fixedSize(horizontal: true, vertical: false)
+        }
+        .accessibilityValue(seriesSortOrder.rawValue)
+    }
+
+    private var genreListButton: some View {
         Button {
             showingGenres = true
         } label: {

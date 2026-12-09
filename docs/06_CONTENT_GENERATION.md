@@ -71,6 +71,14 @@ launchctl kickstart "gui/$(id -u)/jp.eigonou.collector-receiver"
 
 このM4では対話実行での受信は成功した。launchdからはmacOSのファイルプロバイダへのアクセス制御により拒否された。権限を確認する場合は、macOSの「プライバシーとセキュリティ → ファイルとフォルダ」で、ログ上の実行元であるXcodeのGoogle Driveへのアクセスを確認し、`kickstart` と `status.json` で再検証する。
 
+### M1の通常便をデスクトップから取り込む
+
+デスクトップの「英語脳・教材取り込み」をダブルクリックすると、`tools/run_collector_import.py` が受信と原文照合、短いレッスンへの分割、DeepLでの和訳、英文・和訳の自動検査、M4のPythonによるチャンク再分割、アプリ同梱JSONへの登録を順に実行する。DeepLの残り枠が不足する場合は途中で止まる。翻訳済みの出力は再実行時に使う。
+
+`tools/import_collector_delivery.py` が検証した便は `~/Library/Application Support/EigonouCollector/article-deliveries/<加工済みZIPのSHA-256>/` に保存する。後工程に渡す加工パックのパスは保存先そのもの、原文のパスは保存先の `raw/`。途中の記録と保留理由はプロジェクトの `.build/collector-import/<加工済みZIPのSHA-256>/` に残る。完了済みの便を再実行すると登録・保留件数を表示する。
+
+自動検査では分割時の確認印、抜粋にない図や文断片、和訳の年・数値の欠落、文ID・原文・出典との不一致などを保留する。登録結果は次のアプリビルドに含まれる。
+
 ## M4で短いレッスンの候補を一括作成する
 
 `tools/plan_collector_lessons.py` に受信済みの記事パックと、対応する固定版原文の受信先を渡すと、節ごとに短い分割案を作る。試験では2〜5単位を使い、前の文脈への依存が疑われる位置を避ける。関連記事の節と単独では分割できない単位には理由を記録する。
@@ -124,6 +132,8 @@ iOSの辞書を使う読み物は `--reading-only --deepl-translations <JSON> --
 他の翻訳APIを使う場合は `--provider google` または `--provider azure` を指定する。DeepLの制限時だけ切り替える場合は `--provider deepl --fallback google` のように指定する。Google Cloud Translation Basicのキーはキーチェーンの `Eigonou Google Translation API`、Azure Translatorのキーは `Eigonou Azure Translator API` から読む。AzureでGlobal以外のリージョンを選んだ場合は `--azure-region` も指定する。翻訳元のAPIはレッスンごとに記録し、再開時は保存済みの訳をそのまま使う。和訳入力は `--translations` で指定できる。旧オプションの `--deepl-translations` も利用できる。
 
 `tools/register_collector_readings.py` に受信済みの加工パック（`--pack`）、原文スナップショットのルート（`--raw`）、分割案、保存済みの和訳、草案フォルダを渡す。`--selection` のJSONにシリーズの表示情報と、`文書ID:先頭文ID` ごとのシリーズ、題名、暫定の構文Level、必要なら保留理由を指定する。原文の版・ハッシュ、本文の順序、チャンク、保存済みの訳、出典・ライセンスを照合し、保留以外を `--output` の同梱JSONに登録する。`--report` に登録・保留の結果を保存する。同じ入力を再実行しても追加は重複しない。形式検査では和訳の意味までは判定できない。
+
+アプリへの初回登録では、M4で `spaCy` と `en_core_web_sm` を使い、`content/masters/chunk_rules.json` のルールで新規英文を再分割する。全チャンクを連結して英文と一致することを検査してから、同梱JSONを書き込む。M4の検証では `.build/chunk-pilot/venv/bin/python` を使用した。この処理にはOllamaを使わない。再登録時は既存のチャンクを保持し、英文や和訳などの不一致は拒否する。報告JSONの `chunks` に分割した文数、ルールの版、時間、7語以上のチャンク数の前後を記録する。
 
 重要語や固有名詞の訳を固定する試験では `--translation-glossary <JSON>` を指定する。JSONの `article_digest` に入力の `articles_sha256` を、`terms` に文書IDごとの「英文中の語句 → 指定訳」を入れる。対象語句がある文の訳に指定訳が含まれなければ、その出力を保留する。用語集が異なる実行は別の出力先を使う。この検査では周囲の訳の意味までは確認できない。
 

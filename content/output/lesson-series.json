@@ -36,7 +36,8 @@
       "wallet-on-train",
       "delayed-flight",
       "return-to-shop"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "japan-travel",
@@ -58,7 +59,8 @@
       "guide-uji-coin",
       "guide-kobe-port",
       "guide-onomichi-stone-path"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "sports-business",
@@ -68,7 +70,8 @@
     "cover": "sports-business",
     "lessonIDs": [
       "business-asics"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "technology-business",
@@ -79,7 +82,8 @@
     "lessonIDs": [
       "business-nvidia",
       "business-palantir"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "sf-movies",
@@ -94,7 +98,8 @@
       "sf-movie-books",
       "sf-movie-space-odyssey",
       "sf-movie-genres"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "computer-science-intro",
@@ -110,7 +115,8 @@
       "computer-science-intro-064",
       "computer-science-intro-071",
       "computer-science-intro-081"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "higher-education-intro",
@@ -124,7 +130,8 @@
       "higher-education-intro-009",
       "higher-education-intro-014",
       "higher-education-intro-016"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-07T00:06:30+00:00"
   },
   {
     "id": "computer-science-reading",
@@ -138,7 +145,8 @@
       "computer-science-reading-013",
       "computer-science-reading-016",
       "computer-science-reading-026"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "SF小説「カルチャー」の世界",
@@ -149,7 +157,8 @@
     "lessonIDs": [
       "collector-enwiki-21548766-1387499862-c1cd06a3a090e138-reading-010",
       "collector-enwiki-21548766-1387499862-c1cd06a3a090e138-reading-018"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "大衆文化の歴史",
@@ -161,7 +170,8 @@
       "collector-enwiki-18993927-1389046563-fc9bdf71339813a5-reading-009",
       "collector-enwiki-18993927-1389046563-fc9bdf71339813a5-reading-017",
       "collector-enwiki-18993927-1389046563-fc9bdf71339813a5-reading-046"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "機械学習は特徴をどう捉えるか",
@@ -173,7 +183,8 @@
       "collector-enwiki-38870173-1387011412-a59611bde708f753-reading-025",
       "collector-enwiki-38870173-1387011412-a59611bde708f753-reading-028",
       "collector-enwiki-38870173-1387011412-a59611bde708f753-reading-053"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "食べ物と食文化",
@@ -196,7 +207,8 @@
       "collector-simplewiki-280-10973706-654a9b0646e5945b-reading-053",
       "collector-simplewiki-280-10973706-654a9b0646e5945b-reading-055",
       "collector-simplewiki-23692-11088740-1aea34e9766c184a-reading-001"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "農業と作物の歴史",
@@ -218,7 +230,8 @@
       "collector-simplewiki-19-10996233-4aa3094009ba5333-reading-036",
       "collector-simplewiki-19-10996233-4aa3094009ba5333-reading-040",
       "collector-simplewiki-19-10996233-4aa3094009ba5333-reading-044"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "美術の世界",
@@ -238,7 +251,8 @@
       "collector-simplewiki-457488-9904036-4a26e57668b7c3df-reading-001",
       "collector-simplewiki-457488-9904036-4a26e57668b7c3df-reading-005",
       "collector-simplewiki-271285-10377708-e7959d042f1890ca-reading-005"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "技術の仕組みと歴史",
@@ -259,7 +273,8 @@
       "collector-simplewiki-437625-8108976-51ecab177cf250f6-reading-008",
       "collector-simplewiki-437625-8108976-51ecab177cf250f6-reading-012",
       "collector-simplewiki-417676-10615858-272fc45ffe627a6f-reading-001"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "技術の読み物",
@@ -276,8 +291,14 @@
       "collector-simplewiki-411721-6780947-dc0d1adb922e82f8-reading-001",
       "collector-simplewiki-132490-8802390-93b77aed0ad9f4e4-reading-001",
       "collector-simplewiki-411727-6580002-cf1121cf4315cf4d-reading-001",
-      "collector-simplewiki-1072998-9277749-e7063812b098d8f7-reading-001"
-    ]
+      "collector-simplewiki-1072998-9277749-e7063812b098d8f7-reading-001",
+      "collector-simplewiki-447707-10028028-14e802b490b64ff7-reading-001",
+      "collector-simplewiki-447707-10028028-14e802b490b64ff7-reading-005",
+      "collector-simplewiki-129606-8390180-0e5b389c47c8c1d5-reading-001",
+      "collector-enwiki-1538333-1233104739-d717e18a83b8fb40-reading-001",
+      "collector-enwiki-1538333-1233104739-d717e18a83b8fb40-reading-003"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "食事の読み物 1",
@@ -316,7 +337,8 @@
       "collector-simplewiki-43184-9727289-2fbd7c883a77a885-reading-001",
       "collector-simplewiki-43184-9727289-2fbd7c883a77a885-reading-004",
       "collector-simplewiki-43184-9727289-2fbd7c883a77a885-reading-008"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "食事の読み物 2",
@@ -333,8 +355,30 @@
       "collector-simplewiki-191530-10783527-ce2c63f6af7bf23d-reading-001",
       "collector-simplewiki-191530-10783527-ce2c63f6af7bf23d-reading-005",
       "collector-simplewiki-529055-9550145-ba1564fcb6c34e6f-reading-001",
-      "collector-simplewiki-529055-9550145-ba1564fcb6c34e6f-reading-006"
-    ]
+      "collector-simplewiki-529055-9550145-ba1564fcb6c34e6f-reading-006",
+      "collector-simplewiki-90484-10899808-d5f88bce0b0ec78c-reading-001",
+      "collector-simplewiki-165439-10911884-666dceaed1c82c7a-reading-001",
+      "collector-simplewiki-502667-8034356-ae322d98d18ac3c3-reading-001",
+      "collector-simplewiki-142077-11049919-686223676e55b53f-reading-001",
+      "collector-simplewiki-142077-11049919-686223676e55b53f-reading-003",
+      "collector-simplewiki-795057-10337746-b29437488219cf46-reading-001",
+      "collector-simplewiki-795057-10337746-b29437488219cf46-reading-005",
+      "collector-simplewiki-828897-10991978-32367663fb9f1de7-reading-001",
+      "collector-simplewiki-828897-10991978-32367663fb9f1de7-reading-005",
+      "collector-simplewiki-661-10123421-3a303d095fd66015-reading-001",
+      "collector-simplewiki-373165-9357596-1d5c4f1f52f0637b-reading-001",
+      "collector-simplewiki-373165-9357596-1d5c4f1f52f0637b-reading-006",
+      "collector-simplewiki-373165-9357596-1d5c4f1f52f0637b-reading-010",
+      "collector-simplewiki-846053-10073086-deec701ec597295e-reading-001",
+      "collector-simplewiki-846053-10073086-deec701ec597295e-reading-003",
+      "collector-simplewiki-983403-10575457-82a8ef18601dd86b-reading-001",
+      "collector-simplewiki-983403-10575457-82a8ef18601dd86b-reading-005",
+      "collector-simplewiki-983403-10575457-82a8ef18601dd86b-reading-010",
+      "collector-simplewiki-18906-11086961-23483a3bf628f9b7-reading-001",
+      "collector-simplewiki-18906-11086961-23483a3bf628f9b7-reading-005",
+      "collector-simplewiki-430999-11041510-74920e0540f4c874-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "教育の読み物 1",
@@ -373,7 +417,8 @@
       "collector-simplewiki-305910-9948426-1285af263f2612fc-reading-019",
       "collector-simplewiki-710547-11018592-e11bbf74452e369c-reading-001",
       "collector-simplewiki-710547-11018592-e11bbf74452e369c-reading-005"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "教育の読み物 2",
@@ -402,8 +447,18 @@
       "collector-simplewiki-837364-9409990-e65c70f431c92d47-reading-005",
       "collector-enwiki-19115227-1253147241-d2b57fd377f0cd8e-reading-001",
       "collector-enwiki-19115227-1253147241-d2b57fd377f0cd8e-reading-006",
-      "collector-enwiki-19115227-1253147241-d2b57fd377f0cd8e-reading-017"
-    ]
+      "collector-enwiki-19115227-1253147241-d2b57fd377f0cd8e-reading-017",
+      "collector-simplewiki-418614-9781501-4a3af080d7c6c347-reading-001",
+      "collector-simplewiki-418614-9781501-4a3af080d7c6c347-reading-003",
+      "collector-simplewiki-133956-10139388-c77d938247061d27-reading-001",
+      "collector-simplewiki-133956-10139388-c77d938247061d27-reading-016",
+      "collector-simplewiki-283943-9925211-d8fd30d6c00eb293-reading-001",
+      "collector-simplewiki-283943-9925211-d8fd30d6c00eb293-reading-004",
+      "collector-simplewiki-398223-10535711-8ae3f44ad2c15804-reading-001",
+      "collector-simplewiki-398223-10535711-8ae3f44ad2c15804-reading-006",
+      "collector-simplewiki-514299-10534757-d91c505e2fd98a8f-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "歴史の読み物 1",
@@ -442,7 +497,8 @@
       "collector-simplewiki-52479-10828556-4f32493023740994-reading-010",
       "collector-simplewiki-52479-10828556-4f32493023740994-reading-014",
       "collector-simplewiki-500924-9728876-2afc88d8c586ddfb-reading-001"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "歴史の読み物 2",
@@ -479,8 +535,10 @@
       "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-040",
       "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-045",
       "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-050",
-      "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-054"
-    ]
+      "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-054",
+      "collector-simplewiki-124190-10849121-b8cfa01e0e5c03c7-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "歴史の読み物 3",
@@ -519,7 +577,8 @@
       "collector-enwikivoyage-173744-5397638-1494346831be9d46-reading-030",
       "collector-enwikivoyage-173744-5397638-1494346831be9d46-reading-033",
       "collector-enwikivoyage-173744-5397638-1494346831be9d46-reading-047"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "歴史の読み物 4",
@@ -556,8 +615,10 @@
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-049",
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-053",
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-057",
-      "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-061"
-    ]
+      "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-061",
+      "collector-simplewiki-124190-10849121-b8cfa01e0e5c03c7-reading-004"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "歴史の読み物 5",
@@ -570,8 +631,21 @@
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-069",
       "collector-simplewiki-417676-10615858-272fc45ffe627a6f-reading-005",
       "collector-simplewiki-417676-10615858-272fc45ffe627a6f-reading-009",
-      "collector-simplewiki-337682-9376197-03524e4916542763-reading-001"
-    ]
+      "collector-simplewiki-337682-9376197-03524e4916542763-reading-001",
+      "collector-simplewiki-392524-7361636-f5db821a5590548b-reading-001",
+      "collector-simplewiki-384314-10716754-12ad8b5fe6cb6dea-reading-002",
+      "collector-simplewiki-384314-10716754-12ad8b5fe6cb6dea-reading-004",
+      "collector-simplewiki-384314-10716754-12ad8b5fe6cb6dea-reading-008",
+      "collector-simplewiki-384314-10716754-12ad8b5fe6cb6dea-reading-010",
+      "collector-simplewiki-601990-9316096-d30b9098dab4c557-reading-001",
+      "collector-simplewiki-508395-8109579-558b1da34c3707cb-reading-001",
+      "collector-simplewiki-508395-8109579-558b1da34c3707cb-reading-005",
+      "collector-simplewiki-508395-8109579-558b1da34c3707cb-reading-009",
+      "collector-simplewiki-919877-8150903-3e4eaeb1d9f9a469-reading-002",
+      "collector-simplewiki-437737-5292535-38ccc21b384062c0-reading-001",
+      "collector-simplewiki-3867-10377691-51e3a5d66a93b3de-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "農業の読み物",
@@ -593,7 +667,8 @@
       "collector-simplewiki-63009-10792927-1f60f416c7f823c8-reading-001",
       "collector-simplewiki-840384-7512911-6696f041da1a47ba-reading-001",
       "collector-simplewiki-566454-10270147-18970b6227309edc-reading-001"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "科学の読み物",
@@ -615,8 +690,25 @@
       "collector-simplewiki-56264-10900377-17d528a7ef15d71e-reading-021",
       "collector-simplewiki-525399-10461126-551eb7ba8aababb1-reading-001",
       "collector-simplewiki-525399-10461126-551eb7ba8aababb1-reading-003",
-      "collector-simplewiki-190910-9416630-70471afada1fd548-reading-001"
-    ]
+      "collector-simplewiki-190910-9416630-70471afada1fd548-reading-001",
+      "collector-simplewiki-399227-10493576-e42a4f18bc881135-reading-001",
+      "collector-simplewiki-399227-10493576-e42a4f18bc881135-reading-004",
+      "collector-simplewiki-399227-10493576-e42a4f18bc881135-reading-008",
+      "collector-simplewiki-78575-10726831-44e27188f0255ef9-reading-001",
+      "collector-simplewiki-78575-10726831-44e27188f0255ef9-reading-005",
+      "collector-simplewiki-78575-10726831-44e27188f0255ef9-reading-009",
+      "collector-simplewiki-1114854-11071870-0aa63ac1a8cd97dc-reading-001",
+      "collector-simplewiki-729324-10667028-def8ebde9e5a635a-reading-001",
+      "collector-simplewiki-729324-10667028-def8ebde9e5a635a-reading-004",
+      "collector-simplewiki-729324-10667028-def8ebde9e5a635a-reading-009",
+      "collector-simplewiki-59944-7895413-14f7ac68a934cae9-reading-001",
+      "collector-simplewiki-59944-7895413-14f7ac68a934cae9-reading-010",
+      "collector-simplewiki-6359-9781702-a908cb2912967e17-reading-001",
+      "collector-simplewiki-6359-9781702-a908cb2912967e17-reading-006",
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-001",
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-009"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "理論・法則の読み物",
@@ -645,8 +737,14 @@
       "collector-enwiki-81833478-1389415962-4668079eee6155a7-reading-005",
       "collector-enwiki-81833478-1389415962-4668079eee6155a7-reading-007",
       "collector-enwiki-81833478-1389415962-4668079eee6155a7-reading-012",
-      "collector-enwiki-81833478-1389415962-4668079eee6155a7-reading-016"
-    ]
+      "collector-enwiki-81833478-1389415962-4668079eee6155a7-reading-016",
+      "collector-simplewiki-2104-11028349-05088dc826d19b2e-reading-001",
+      "collector-enwiki-29346991-1345118904-5c65f71cfeb32c52-reading-001",
+      "collector-enwiki-29346991-1345118904-5c65f71cfeb32c52-reading-004",
+      "collector-enwiki-29346991-1345118904-5c65f71cfeb32c52-reading-006",
+      "collector-enwiki-29346991-1345118904-5c65f71cfeb32c52-reading-010"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "娯楽・スポーツの読み物",
@@ -656,8 +754,15 @@
     "id": "collector-library-entertainment-01",
     "lessonIDs": [
       "collector-simplewiki-752709-10618981-235df86aa379aa89-reading-001",
-      "collector-simplewiki-170216-8034293-6b40426f02f2580e-reading-001"
-    ]
+      "collector-simplewiki-170216-8034293-6b40426f02f2580e-reading-001",
+      "collector-simplewiki-45312-10498766-3264d7792d30167d-reading-012",
+      "collector-simplewiki-45312-10498766-3264d7792d30167d-reading-017",
+      "collector-simplewiki-508450-10479980-38c419d3417e3d80-reading-001",
+      "collector-simplewiki-508450-10479980-38c419d3417e3d80-reading-005",
+      "collector-simplewiki-775249-10933822-ba2612871c4824a8-reading-001",
+      "collector-simplewiki-230515-9471270-5375e9c7112e88bf-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "文化・暮らしの読み物",
@@ -687,7 +792,8 @@
       "collector-enwikivoyage-180758-5441337-57be9f45733bca99-reading-014",
       "collector-enwikivoyage-180758-5441337-57be9f45733bca99-reading-021",
       "collector-enwikivoyage-180758-5441337-57be9f45733bca99-reading-025"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
   },
   {
     "title": "旅行の読み物",
@@ -720,8 +826,13 @@
       "collector-enwikivoyage-17857-5436356-ff0e8d9e4aeaffbc-reading-024",
       "collector-enwikivoyage-17857-5436356-ff0e8d9e4aeaffbc-reading-034",
       "collector-enwikivoyage-17857-5436356-ff0e8d9e4aeaffbc-reading-038",
-      "collector-enwikivoyage-17857-5436356-ff0e8d9e4aeaffbc-reading-043"
-    ]
+      "collector-enwikivoyage-17857-5436356-ff0e8d9e4aeaffbc-reading-043",
+      "collector-simplewiki-1210579-10976479-01cb523339c54527-reading-001",
+      "collector-simplewiki-1210579-10976479-01cb523339c54527-reading-004",
+      "collector-simplewiki-1210579-10976479-01cb523339c54527-reading-008",
+      "collector-simplewiki-1210579-10976479-01cb523339c54527-reading-012"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   },
   {
     "title": "芸術の読み物",
@@ -736,6 +847,74 @@
       "collector-simplewiki-318172-9095157-97dc75d012470a68-reading-004",
       "collector-simplewiki-318172-9095157-97dc75d012470a68-reading-007",
       "collector-simplewiki-241864-10910823-f59cbba327d0bb87-reading-001"
-    ]
+    ],
+    "latestLessonAddedAt": "2026-12-08T06:12:11+00:00"
+  },
+  {
+    "genreID": "science",
+    "title": "科学の読み物 2",
+    "summary": "科学にまつわる短い英文を読む。",
+    "cover": "computer-science-intro",
+    "id": "collector-library-science-02",
+    "lessonIDs": [
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-014",
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-018",
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-022",
+      "collector-simplewiki-70459-8675368-810896c28e3e86ab-reading-026",
+      "collector-enwiki-13670898-1356106053-bc19ee17723e7221-reading-001",
+      "collector-enwiki-13670898-1356106053-bc19ee17723e7221-reading-005",
+      "collector-enwiki-13670898-1356106053-bc19ee17723e7221-reading-009",
+      "collector-enwiki-25750436-1387587584-f027625d498971f4-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
+  },
+  {
+    "genreID": "business",
+    "title": "経営の読み物",
+    "summary": "経営にまつわる短い英文を読む。",
+    "cover": "technology-business",
+    "id": "collector-library-business-01",
+    "lessonIDs": [
+      "collector-enwiki-17055939-1294218297-86418cdd53ee5d4b-reading-001",
+      "collector-enwiki-17055939-1294218297-86418cdd53ee5d4b-reading-004",
+      "collector-enwiki-17055939-1294218297-86418cdd53ee5d4b-reading-009",
+      "collector-enwiki-17055939-1294218297-86418cdd53ee5d4b-reading-025",
+      "collector-simplewiki-253983-10753639-9a929a3463648eff-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
+  },
+  {
+    "genreID": "food",
+    "title": "食事の読み物 3",
+    "summary": "食事にまつわる短い英文を読む。",
+    "cover": "japan-travel",
+    "id": "collector-library-food-03",
+    "lessonIDs": [
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-001",
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-003",
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-008",
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-012",
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-016",
+      "collector-simplewiki-983401-10901007-9bb57134c002f3d7-reading-019",
+      "collector-simplewiki-19363-11021538-f48f16836a2578ce-reading-001",
+      "collector-simplewiki-19363-11021538-f48f16836a2578ce-reading-005",
+      "collector-simplewiki-19363-11021538-f48f16836a2578ce-reading-010",
+      "collector-simplewiki-601841-10965464-65a0b2d681aade54-reading-001"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
+  },
+  {
+    "genreID": "education",
+    "title": "教育の読み物 3",
+    "summary": "教育にまつわる短い英文を読む。",
+    "cover": "higher-education-intro",
+    "id": "collector-library-education-03",
+    "lessonIDs": [
+      "collector-simplewiki-514299-10534757-d91c505e2fd98a8f-reading-005",
+      "collector-simplewiki-760400-7123240-d05d324755d7cee2-reading-001",
+      "collector-simplewiki-586590-10179059-a9faec89f654f186-reading-001",
+      "collector-simplewiki-586590-10179059-a9faec89f654f186-reading-004"
+    ],
+    "latestLessonAddedAt": "2026-12-09T06:01:55+00:00"
   }
 ]

@@ -16,6 +16,19 @@ LENGTH_COSTS = (0, 7, 2, 0, 0, 1, 4)
 WORD = re.compile(r"\S+")
 
 
+def load_chunk_parser():
+    import spacy
+
+    master = Path(__file__).resolve().parents[1] / "content/masters/chunk_rules.json"
+    rules = json.loads(master.read_text())
+    nlp = spacy.load("en_core_web_sm")
+    phrases = []
+    for phrase in rules["protected_phrases"]:
+        tokens = nlp("They are " + phrase[3:])[1:] if phrase.startswith("be ") else nlp(phrase)
+        phrases.append([{token.lower_, token.lemma_.lower()} for token in tokens])
+    return nlp, phrases, rules["version"]
+
+
 def split_sentence(doc, phrases):
     words = list(WORD.finditer(doc.text))
     if len(words) <= 5:
@@ -119,8 +132,6 @@ def metrics(rows, field):
 
 
 def main():
-    import spacy
-
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("content", type=Path)
     cli.add_argument("--exclude-ids", type=Path, required=True, help="JSON array of IDs already in the baseline")
@@ -137,16 +148,7 @@ def main():
     if len(candidates) < 100:
         cli.error("fewer than 100 eligible sentences")
     sample = random.Random(20261208).sample(candidates, 100)
-    master = Path(__file__).resolve().parents[1] / "content/masters/chunk_rules.json"
-    rules = json.loads(master.read_text())
-    nlp = spacy.load("en_core_web_sm")
-    phrases = []
-    for phrase in rules["protected_phrases"]:
-        if phrase.startswith("be "):
-            tokens = nlp("They are " + phrase[3:])[1:]
-        else:
-            tokens = nlp(phrase)
-        phrases.append([{token.lower_, token.lemma_.lower()} for token in tokens])
+    nlp, phrases, rule_version = load_chunk_parser()
     start = perf_counter()
     rows = []
     for sentence, doc in zip(sample, nlp.pipe(s["text"] for s in sample)):
@@ -155,7 +157,7 @@ def main():
             raise ValueError(f"Invalid chunk reconstruction for {sentence['id']}")
         rows.append({"id": sentence["id"], "source": sentence["sourceID"], "english": sentence["text"],
                      "before": sentence["chunks"], "after": after})
-    summary = {"rule_version": rules["version"], "sample": len(rows), "source_count": len({r['source'] for r in rows}),
+    summary = {"rule_version": rule_version, "sample": len(rows), "source_count": len({r['source'] for r in rows}),
                "elapsed_seconds": round(perf_counter() - start, 3), "ollama_calls": 0,
                "exact_reconstructions": len(rows), "before": metrics(rows, "before"), "after": metrics(rows, "after")}
     args.output.write_text(json.dumps({"summary": summary, "sentences": rows}, ensure_ascii=False, indent=2) + "\n")

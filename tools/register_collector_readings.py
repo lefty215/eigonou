@@ -9,8 +9,9 @@ from time import monotonic
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 from check_collector_handoff import check_location, check_source, identity, load_originals
+from pilot_sentence_chunks import load_chunk_parser, split_sentence
 from prepare_collector_lessons import json_digest, load_deepl_translations, planned_lessons
-from receive_collector import MIB, documents, read_json, regular_input, require, valid_digest, write_json
+from receive_collector import MIB, documents, read_json, regular_input, require, utc_now, valid_digest, write_json
 from review_collector_drafts import check_draft
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,23 +74,55 @@ def app_sentences(draft, units, source_id, genre, level):
     return output
 
 
-def merge(rows, additions, *, series=False):
+def merge(rows, additions, *, series_added_at=None, preserve_chunks=False):
     positions = {row["id"]: i for i, row in enumerate(rows)}
     require(len(positions) == len(rows), "existing content contains duplicate IDs")
     for item in additions:
         index = positions.get(item["id"])
         if index is None:
             positions[item["id"]] = len(rows)
-            rows.append(item)
+            rows.append({**item, "latestLessonAddedAt": series_added_at} if series_added_at else item)
             continue
         stored = rows[index]
-        if series:
-            require({key: value for key, value in item.items() if key != "lessonIDs"}
-                    == {key: value for key, value in stored.items() if key != "lessonIDs"},
+        if series_added_at:
+            dynamic_fields = {"lessonIDs", "latestLessonAddedAt"}
+            require({key: value for key, value in item.items() if key not in dynamic_fields}
+                    == {key: value for key, value in stored.items() if key not in dynamic_fields},
                     f"series metadata changed for {item['id']}")
-            stored["lessonIDs"] = list(dict.fromkeys(stored["lessonIDs"] + item["lessonIDs"]))
+            lesson_ids = list(dict.fromkeys(stored["lessonIDs"] + item["lessonIDs"]))
+            if lesson_ids != stored["lessonIDs"]:
+                stored["lessonIDs"] = lesson_ids
+                stored["latestLessonAddedAt"] = series_added_at
+        elif preserve_chunks:
+            require({key: value for key, value in stored.items() if key != "chunks"}
+                    == {key: value for key, value in item.items() if key != "chunks"},
+                    f"content changed for already registered ID {item['id']}")
         else:
             require(stored == item, f"content changed for already registered ID {item['id']}")
+
+
+def prepare_app_chunks(sentences):
+    if not sentences:
+        return {"sentences": 0, "seconds": 0}
+    started = monotonic()
+    try:
+        nlp, phrases, rule_version = load_chunk_parser()
+    except (ImportError, OSError) as error:
+        raise SystemExit("アプリ登録には spaCy と en_core_web_sm が必要です。登録前のチャンク分割を実行できません。") from error
+    before = after = 0
+    for sentence, parsed in zip(sentences, nlp.pipe(row["text"] for row in sentences)):
+        pieces = split_sentence(parsed, phrases)
+        require("".join(pieces) == sentence["text"] and all(piece.strip() for piece in pieces),
+                f"sentence {sentence['id']}: M4 chunks differ from English")
+        chunks = [piece.strip() for piece in pieces]
+        require(" ".join(" ".join(chunks).split()) == " ".join(sentence["text"].split()),
+                f"sentence {sentence['id']}: M4 chunk boundaries do not match English words")
+        before += sum(len(chunk.split()) > 6 for chunk in sentence["chunks"])
+        after += sum(len(chunk.split()) > 6 for chunk in chunks)
+        sentence["chunks"] = chunks
+    return {"rule_version": rule_version, "sentences": len(sentences),
+            "over_six_words_before": before, "over_six_words_after": after,
+            "seconds": round(monotonic() - started, 3)}
 
 
 def register(args):
@@ -135,6 +168,9 @@ def register(args):
         entry = entries[selector]
         article, lesson = planned[key]
         units = lesson["sentences"]
+        if entry.get("hold"):
+            report["lessons"][selector] = {"status": "held", "reason": entry["hold"]}
+            continue
         draft = read_json(args.drafts / f"{doc}-{first}" / "draft.json")
         try:
             check_draft(draft, (article["source"], units), reading_only=True)
@@ -154,9 +190,6 @@ def register(args):
         except (ValueError, KeyError, TypeError) as error:
             report["lessons"][selector] = {"status": "format_error", "reason": str(error)}
             continue
-        if entry.get("hold"):
-            report["lessons"][selector] = {"format": "passed", "status": "held", "reason": entry["hold"]}
-            continue
         lesson_id = f"{source['id']}-reading-{first:03}"
         require(sources.setdefault(source["id"], source) == source, "conflicting app source ID")
         app_units.extend(sentences)
@@ -166,15 +199,17 @@ def register(args):
         if lesson_id not in existing_ids:
             new_ids.append(lesson_id)
         report["lessons"][selector] = {"format": "passed", "status": "included", "app_id": lesson_id}
+    existing_sentence_ids = {row["id"] for row in app_content["sentences"]}
+    chunk_report = prepare_app_chunks([row for row in app_units if row["id"] not in existing_sentence_ids])
     merge(app_content["sources"], sources.values())
-    merge(app_content["sentences"], app_units)
+    merge(app_content["sentences"], app_units, preserve_chunks=True)
     merge(app_content["lessons"], app_lessons)
-    merge(app_series, [row for row in series.values() if row["lessonIDs"]], series=True)
+    merge(app_series, [row for row in series.values() if row["lessonIDs"]], series_added_at=utc_now())
     if read_json(content_file, 128 * MIB) != app_content:
         write_json(content_file, app_content, mode=0o644)
     if read_list(series_file) != app_series:
         write_json(series_file, app_series, mode=0o644)
-    report.update(newly_registered=len(new_ids), included_sentences=len(app_units),
+    report.update(newly_registered=len(new_ids), included_sentences=len(app_units), chunks=chunk_report,
                   seconds=round(monotonic() - started, 3))
     write_json(args.report, report)
     print(f"{len(new_ids)} new lessons, {len(app_units)} included sentences")
