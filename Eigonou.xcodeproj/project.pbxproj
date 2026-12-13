@@ -32,6 +32,9 @@
 		A00000000000000000000070 /* SubjectTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000071 /* SubjectTraining.swift */; };
 		A00000000000000000000072 /* content/output/subject-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000073 /* content/output/subject-questions.json */; };
 		A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000075 /* content/output/subject-perspectives.json */; };
+		A00000000000000000000076 /* StarterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000077 /* StarterView.swift */; };
+		A00000000000000000000078 /* content/output/starter-course.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000079 /* content/output/starter-course.json */; };
+		A0000000000000000000007A /* content/output/starter-svo.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007B /* content/output/starter-svo.json */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -61,6 +64,9 @@
 		A00000000000000000000071 /* SubjectTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTraining.swift; sourceTree = "<group>"; };
 		A00000000000000000000073 /* content/output/subject-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-questions.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000075 /* content/output/subject-perspectives.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-perspectives.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000077 /* StarterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterView.swift; sourceTree = "<group>"; };
+		A00000000000000000000079 /* content/output/starter-course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-course.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000007B /* content/output/starter-svo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-svo.json"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -98,6 +104,7 @@
 				A00000000000000000000013 /* Learning.swift */,
 				A0000000000000000000001F /* TrainingHistory.swift */,
 				A00000000000000000000071 /* SubjectTraining.swift */,
+				A00000000000000000000077 /* StarterView.swift */,
 				A00000000000000000000014 /* Content.swift */,
 				A00000000000000000000015 /* Assets.xcassets */,
 				A00000000000000000000055 /* FirebaseConfig */,
@@ -118,6 +125,8 @@
 				A0000000000000000000001E /* content/output/business-lessons.json */,
 				A00000000000000000000025 /* content/output/lesson-series.json */,
 				A00000000000000000000051 /* content/output/collector-lessons.json */,
+				A00000000000000000000079 /* content/output/starter-course.json */,
+				A0000000000000000000007B /* content/output/starter-svo.json */,
 			);
 			name = "Prototype Content";
 			sourceTree = "<group>";
@@ -214,6 +223,8 @@
 				A00000000000000000000052 /* content/masters/vocabulary.json in Resources */,
 				A00000000000000000000072 /* content/output/subject-questions.json in Resources */,
 				A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */,
+				A00000000000000000000078 /* content/output/starter-course.json in Resources */,
+				A0000000000000000000007A /* content/output/starter-svo.json in Resources */,
 				A00000000000000000000054 /* FirebaseConfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -233,6 +244,7 @@
 				A00000000000000000000003 /* Learning.swift in Sources */,
 				A0000000000000000000000D /* TrainingHistory.swift in Sources */,
 				A00000000000000000000070 /* SubjectTraining.swift in Sources */,
+				A00000000000000000000076 /* StarterView.swift in Sources */,
 				A00000000000000000000004 /* Content.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -270,7 +282,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -279,7 +291,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 13;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;

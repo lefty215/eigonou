@@ -1,0 +1,829 @@
+[
+  {
+    "id": "starter-1",
+    "kind": "focused",
+    "title": "場所・時間",
+    "sentences": [
+      {
+        "english": "I saw a dog in the park this morning.",
+        "chunks": [
+          "I saw a dog",
+          " in the park",
+          " this morning."
+        ],
+        "id": "beginner-1-1"
+      },
+      {
+        "english": "I saw a dog on the street this morning.",
+        "chunks": [
+          "I saw a dog",
+          " on the street",
+          " this morning."
+        ],
+        "id": "beginner-1-2"
+      },
+      {
+        "english": "I saw a dog near the school this morning.",
+        "chunks": [
+          "I saw a dog",
+          " near the school",
+          " this morning."
+        ],
+        "id": "beginner-1-3"
+      },
+      {
+        "english": "I saw a dog by the river this morning.",
+        "chunks": [
+          "I saw a dog",
+          " by the river",
+          " this morning."
+        ],
+        "id": "beginner-1-4"
+      },
+      {
+        "english": "I saw a bird in the park this morning.",
+        "chunks": [
+          "I saw a bird",
+          " in the park",
+          " this morning."
+        ],
+        "id": "beginner-1-5"
+      },
+      {
+        "english": "I saw a bird on the street this morning.",
+        "chunks": [
+          "I saw a bird",
+          " on the street",
+          " this morning."
+        ],
+        "id": "beginner-1-6"
+      },
+      {
+        "english": "I saw a bird near the school this morning.",
+        "chunks": [
+          "I saw a bird",
+          " near the school",
+          " this morning."
+        ],
+        "id": "beginner-1-7"
+      },
+      {
+        "english": "I saw a bird by the river this morning.",
+        "chunks": [
+          "I saw a bird",
+          " by the river",
+          " this morning."
+        ],
+        "id": "beginner-1-8"
+      },
+      {
+        "english": "I saw a child in the park this morning.",
+        "chunks": [
+          "I saw a child",
+          " in the park",
+          " this morning."
+        ],
+        "id": "beginner-1-9"
+      },
+      {
+        "english": "I saw a child on the street this morning.",
+        "chunks": [
+          "I saw a child",
+          " on the street",
+          " this morning."
+        ],
+        "id": "beginner-1-10"
+      },
+      {
+        "english": "I saw a child near the school this morning.",
+        "chunks": [
+          "I saw a child",
+          " near the school",
+          " this morning."
+        ],
+        "id": "beginner-1-11"
+      },
+      {
+        "english": "I saw a child by the river this morning.",
+        "chunks": [
+          "I saw a child",
+          " by the river",
+          " this morning."
+        ],
+        "id": "beginner-1-12"
+      },
+      {
+        "english": "I saw a friend in the park this morning.",
+        "chunks": [
+          "I saw a friend",
+          " in the park",
+          " this morning."
+        ],
+        "id": "beginner-1-13"
+      },
+      {
+        "english": "I saw a friend on the street this morning.",
+        "chunks": [
+          "I saw a friend",
+          " on the street",
+          " this morning."
+        ],
+        "id": "beginner-1-14"
+      },
+      {
+        "english": "I saw a friend near the school this morning.",
+        "chunks": [
+          "I saw a friend",
+          " near the school",
+          " this morning."
+        ],
+        "id": "beginner-1-15"
+      },
+      {
+        "english": "I saw a friend by the river this morning.",
+        "chunks": [
+          "I saw a friend",
+          " by the river",
+          " this morning."
+        ],
+        "id": "beginner-1-16"
+      }
+    ]
+  },
+  {
+    "id": "starter-2",
+    "kind": "focused",
+    "title": "目的",
+    "sentences": [
+      {
+        "english": "I went to the shop to buy milk yesterday.",
+        "chunks": [
+          "I went to the shop",
+          " to buy milk",
+          " yesterday."
+        ],
+        "id": "beginner-2-1"
+      },
+      {
+        "english": "I went to the shop to buy milk this morning.",
+        "chunks": [
+          "I went to the shop",
+          " to buy milk",
+          " this morning."
+        ],
+        "id": "beginner-2-2"
+      },
+      {
+        "english": "I went to the shop to buy milk last night.",
+        "chunks": [
+          "I went to the shop",
+          " to buy milk",
+          " last night."
+        ],
+        "id": "beginner-2-3"
+      },
+      {
+        "english": "I went to the shop to buy milk on Monday.",
+        "chunks": [
+          "I went to the shop",
+          " to buy milk",
+          " on Monday."
+        ],
+        "id": "beginner-2-4"
+      },
+      {
+        "english": "I went to the shop to get bread yesterday.",
+        "chunks": [
+          "I went to the shop",
+          " to get bread",
+          " yesterday."
+        ],
+        "id": "beginner-2-5"
+      },
+      {
+        "english": "I went to the shop to get bread this morning.",
+        "chunks": [
+          "I went to the shop",
+          " to get bread",
+          " this morning."
+        ],
+        "id": "beginner-2-6"
+      },
+      {
+        "english": "I went to the shop to get bread last night.",
+        "chunks": [
+          "I went to the shop",
+          " to get bread",
+          " last night."
+        ],
+        "id": "beginner-2-7"
+      },
+      {
+        "english": "I went to the shop to get bread on Monday.",
+        "chunks": [
+          "I went to the shop",
+          " to get bread",
+          " on Monday."
+        ],
+        "id": "beginner-2-8"
+      },
+      {
+        "english": "I went to the shop to buy eggs yesterday.",
+        "chunks": [
+          "I went to the shop",
+          " to buy eggs",
+          " yesterday."
+        ],
+        "id": "beginner-2-9"
+      },
+      {
+        "english": "I went to the shop to buy eggs this morning.",
+        "chunks": [
+          "I went to the shop",
+          " to buy eggs",
+          " this morning."
+        ],
+        "id": "beginner-2-10"
+      },
+      {
+        "english": "I went to the shop to buy eggs last night.",
+        "chunks": [
+          "I went to the shop",
+          " to buy eggs",
+          " last night."
+        ],
+        "id": "beginner-2-11"
+      },
+      {
+        "english": "I went to the shop to buy eggs on Monday.",
+        "chunks": [
+          "I went to the shop",
+          " to buy eggs",
+          " on Monday."
+        ],
+        "id": "beginner-2-12"
+      },
+      {
+        "english": "I went to the shop to get some fruit yesterday.",
+        "chunks": [
+          "I went to the shop",
+          " to get some fruit",
+          " yesterday."
+        ],
+        "id": "beginner-2-13"
+      },
+      {
+        "english": "I went to the shop to get some fruit this morning.",
+        "chunks": [
+          "I went to the shop",
+          " to get some fruit",
+          " this morning."
+        ],
+        "id": "beginner-2-14"
+      },
+      {
+        "english": "I went to the shop to get some fruit last night.",
+        "chunks": [
+          "I went to the shop",
+          " to get some fruit",
+          " last night."
+        ],
+        "id": "beginner-2-15"
+      },
+      {
+        "english": "I went to the shop to get some fruit on Monday.",
+        "chunks": [
+          "I went to the shop",
+          " to get some fruit",
+          " on Monday."
+        ],
+        "id": "beginner-2-16"
+      }
+    ]
+  },
+  {
+    "id": "starter-3",
+    "kind": "focused",
+    "title": "名詞への説明",
+    "sentences": [
+      {
+        "english": "I like the book you showed me.",
+        "chunks": [
+          "I like the book",
+          " you showed me."
+        ],
+        "id": "beginner-3-1"
+      },
+      {
+        "english": "I like the book you found.",
+        "chunks": [
+          "I like the book",
+          " you found."
+        ],
+        "id": "beginner-3-2"
+      },
+      {
+        "english": "I like the book you shared with me.",
+        "chunks": [
+          "I like the book",
+          " you shared with me."
+        ],
+        "id": "beginner-3-3"
+      },
+      {
+        "english": "I like the book you picked.",
+        "chunks": [
+          "I like the book",
+          " you picked."
+        ],
+        "id": "beginner-3-4"
+      },
+      {
+        "english": "I like the song you showed me.",
+        "chunks": [
+          "I like the song",
+          " you showed me."
+        ],
+        "id": "beginner-3-5"
+      },
+      {
+        "english": "I like the song you found.",
+        "chunks": [
+          "I like the song",
+          " you found."
+        ],
+        "id": "beginner-3-6"
+      },
+      {
+        "english": "I like the song you shared with me.",
+        "chunks": [
+          "I like the song",
+          " you shared with me."
+        ],
+        "id": "beginner-3-7"
+      },
+      {
+        "english": "I like the song you picked.",
+        "chunks": [
+          "I like the song",
+          " you picked."
+        ],
+        "id": "beginner-3-8"
+      },
+      {
+        "english": "I like the picture you showed me.",
+        "chunks": [
+          "I like the picture",
+          " you showed me."
+        ],
+        "id": "beginner-3-9"
+      },
+      {
+        "english": "I like the picture you found.",
+        "chunks": [
+          "I like the picture",
+          " you found."
+        ],
+        "id": "beginner-3-10"
+      },
+      {
+        "english": "I like the picture you shared with me.",
+        "chunks": [
+          "I like the picture",
+          " you shared with me."
+        ],
+        "id": "beginner-3-11"
+      },
+      {
+        "english": "I like the picture you picked.",
+        "chunks": [
+          "I like the picture",
+          " you picked."
+        ],
+        "id": "beginner-3-12"
+      },
+      {
+        "english": "I like the story you showed me.",
+        "chunks": [
+          "I like the story",
+          " you showed me."
+        ],
+        "id": "beginner-3-13"
+      },
+      {
+        "english": "I like the story you found.",
+        "chunks": [
+          "I like the story",
+          " you found."
+        ],
+        "id": "beginner-3-14"
+      },
+      {
+        "english": "I like the story you shared with me.",
+        "chunks": [
+          "I like the story",
+          " you shared with me."
+        ],
+        "id": "beginner-3-15"
+      },
+      {
+        "english": "I like the story you picked.",
+        "chunks": [
+          "I like the story",
+          " you picked."
+        ],
+        "id": "beginner-3-16"
+      }
+    ]
+  },
+  {
+    "id": "starter-4",
+    "kind": "mixed",
+    "title": "初見の混合練習",
+    "sentences": [
+      {
+        "english": "I saw a dog in the garden this morning.",
+        "chunks": [
+          "I saw a dog",
+          " in the garden",
+          " this morning."
+        ],
+        "id": "beginner-4-1"
+      },
+      {
+        "english": "I went to the shop to buy milk after work.",
+        "chunks": [
+          "I went to the shop",
+          " to buy milk",
+          " after work."
+        ],
+        "id": "beginner-4-2"
+      },
+      {
+        "english": "I like the book you talked about.",
+        "chunks": [
+          "I like the book",
+          " you talked about."
+        ],
+        "id": "beginner-4-3"
+      },
+      {
+        "english": "I saw a bird in the garden this morning.",
+        "chunks": [
+          "I saw a bird",
+          " in the garden",
+          " this morning."
+        ],
+        "id": "beginner-4-4"
+      },
+      {
+        "english": "I went to the shop to get bread after work.",
+        "chunks": [
+          "I went to the shop",
+          " to get bread",
+          " after work."
+        ],
+        "id": "beginner-4-5"
+      },
+      {
+        "english": "I like the song you talked about.",
+        "chunks": [
+          "I like the song",
+          " you talked about."
+        ],
+        "id": "beginner-4-6"
+      },
+      {
+        "english": "I saw a child in the garden this morning.",
+        "chunks": [
+          "I saw a child",
+          " in the garden",
+          " this morning."
+        ],
+        "id": "beginner-4-7"
+      },
+      {
+        "english": "I went to the shop to buy eggs after work.",
+        "chunks": [
+          "I went to the shop",
+          " to buy eggs",
+          " after work."
+        ],
+        "id": "beginner-4-8"
+      },
+      {
+        "english": "I like the picture you talked about.",
+        "chunks": [
+          "I like the picture",
+          " you talked about."
+        ],
+        "id": "beginner-4-9"
+      },
+      {
+        "english": "I saw a friend in the garden this morning.",
+        "chunks": [
+          "I saw a friend",
+          " in the garden",
+          " this morning."
+        ],
+        "id": "beginner-4-10"
+      },
+      {
+        "english": "I went to the shop to get some fruit after work.",
+        "chunks": [
+          "I went to the shop",
+          " to get some fruit",
+          " after work."
+        ],
+        "id": "beginner-4-11"
+      },
+      {
+        "english": "I like the story you talked about.",
+        "chunks": [
+          "I like the story",
+          " you talked about."
+        ],
+        "id": "beginner-4-12"
+      }
+    ]
+  },
+  {
+    "id": "starter-5",
+    "kind": "story",
+    "title": "The key",
+    "sentences": [
+      {
+        "english": "I need my key.",
+        "chunks": [
+          "I need my key."
+        ],
+        "id": "beginner-5-1"
+      },
+      {
+        "english": "I check my bag.",
+        "chunks": [
+          "I check my bag."
+        ],
+        "id": "beginner-5-2"
+      },
+      {
+        "english": "It is not there.",
+        "chunks": [
+          "It is not there."
+        ],
+        "id": "beginner-5-3"
+      },
+      {
+        "english": "I look near the door.",
+        "chunks": [
+          "I look near the door."
+        ],
+        "id": "beginner-5-4"
+      },
+      {
+        "english": "I find it under a chair.",
+        "chunks": [
+          "I find it ",
+          "under a chair."
+        ],
+        "id": "beginner-5-5"
+      },
+      {
+        "english": "I open the door.",
+        "chunks": [
+          "I open the door."
+        ],
+        "id": "beginner-5-6"
+      }
+    ],
+    "check": {
+      "question": "鍵はどこにありましたか？",
+      "choices": [
+        "かばんの中",
+        "椅子の下",
+        "ドアの上"
+      ],
+      "answer": 1
+    }
+  },
+  {
+    "id": "starter-6",
+    "kind": "story",
+    "title": "The rain",
+    "sentences": [
+      {
+        "english": "I walk to the shop.",
+        "chunks": [
+          "I walk to the shop."
+        ],
+        "id": "beginner-6-1"
+      },
+      {
+        "english": "It starts to rain.",
+        "chunks": [
+          "It starts to rain."
+        ],
+        "id": "beginner-6-2"
+      },
+      {
+        "english": "I go inside to stay dry.",
+        "chunks": [
+          "I go inside ",
+          "to stay dry."
+        ],
+        "id": "beginner-6-3"
+      },
+      {
+        "english": "I buy some bread.",
+        "chunks": [
+          "I buy some bread."
+        ],
+        "id": "beginner-6-4"
+      },
+      {
+        "english": "The rain stops.",
+        "chunks": [
+          "The rain stops."
+        ],
+        "id": "beginner-6-5"
+      },
+      {
+        "english": "I walk home.",
+        "chunks": [
+          "I walk home."
+        ],
+        "id": "beginner-6-6"
+      }
+    ],
+    "check": {
+      "question": "店に入った理由は何ですか？",
+      "choices": [
+        "雨にぬれないため",
+        "仕事をするため",
+        "友達を待つため"
+      ],
+      "answer": 0
+    }
+  },
+  {
+    "id": "starter-7",
+    "kind": "story",
+    "title": "The book",
+    "sentences": [
+      {
+        "english": "I take a book to school.",
+        "chunks": [
+          "I take a book ",
+          "to school."
+        ],
+        "id": "beginner-7-1"
+      },
+      {
+        "english": "My friend wants to read it.",
+        "chunks": [
+          "My friend wants to read it."
+        ],
+        "id": "beginner-7-2"
+      },
+      {
+        "english": "I give her the book.",
+        "chunks": [
+          "I give her the book."
+        ],
+        "id": "beginner-7-3"
+      },
+      {
+        "english": "She reads it after class.",
+        "chunks": [
+          "She reads it ",
+          "after class."
+        ],
+        "id": "beginner-7-4"
+      },
+      {
+        "english": "She gives it back the next day.",
+        "chunks": [
+          "She gives it back ",
+          "the next day."
+        ],
+        "id": "beginner-7-5"
+      }
+    ],
+    "check": {
+      "question": "友達はいつ本を返しましたか？",
+      "choices": [
+        "授業の前",
+        "同じ日の夜",
+        "翌日"
+      ],
+      "answer": 2
+    }
+  },
+  {
+    "id": "starter-8",
+    "kind": "story",
+    "title": "The cake",
+    "sentences": [
+      {
+        "english": "I make a cake for my brother.",
+        "chunks": [
+          "I make a cake ",
+          "for my brother."
+        ],
+        "id": "beginner-8-1"
+      },
+      {
+        "english": "He comes home after work.",
+        "chunks": [
+          "He comes home ",
+          "after work."
+        ],
+        "id": "beginner-8-2"
+      },
+      {
+        "english": "I put the cake on the table.",
+        "chunks": [
+          "I put the cake ",
+          "on the table."
+        ],
+        "id": "beginner-8-3"
+      },
+      {
+        "english": "He smiles at me.",
+        "chunks": [
+          "He smiles at me."
+        ],
+        "id": "beginner-8-4"
+      },
+      {
+        "english": "We eat it together.",
+        "chunks": [
+          "We eat it together."
+        ],
+        "id": "beginner-8-5"
+      }
+    ],
+    "check": {
+      "question": "だれのためにケーキを作りましたか？",
+      "choices": [
+        "兄弟",
+        "母親",
+        "友達"
+      ],
+      "answer": 0
+    }
+  },
+  {
+    "id": "starter-9",
+    "kind": "story",
+    "title": "The bus",
+    "sentences": [
+      {
+        "english": "I wait for the bus.",
+        "chunks": [
+          "I wait for the bus."
+        ],
+        "id": "beginner-9-1"
+      },
+      {
+        "english": "It comes late.",
+        "chunks": [
+          "It comes late."
+        ],
+        "id": "beginner-9-2"
+      },
+      {
+        "english": "I get on with my friend.",
+        "chunks": [
+          "I get on ",
+          "with my friend."
+        ],
+        "id": "beginner-9-3"
+      },
+      {
+        "english": "We get off near the park.",
+        "chunks": [
+          "We get off ",
+          "near the park."
+        ],
+        "id": "beginner-9-4"
+      },
+      {
+        "english": "We walk to the river.",
+        "chunks": [
+          "We walk to the river."
+        ],
+        "id": "beginner-9-5"
+      }
+    ],
+    "check": {
+      "question": "バスを降りたのはどこですか？",
+      "choices": [
+        "川の中",
+        "公園の近く",
+        "学校の前"
+      ],
+      "answer": 1
+    }
+  }
+]

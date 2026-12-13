@@ -3,12 +3,14 @@ import SwiftUI
 @main
 struct EigonouApp: App {
     private let content = Result { try ContentRepository() }
+    private let starterCourse = ContentRepository.loadStarterCourse()
+    private let starterSprints = ContentRepository.loadStarterSprints()
     @State private var admin = AdminSession()
     @State private var homePath: [HomeView.Destination] = []
     @State private var selectedTab: AppTab = .home
 
     private enum AppTab {
-        case home, training, analytics
+        case home, training, analytics, starter
     }
 
     var body: some Scene {
@@ -25,6 +27,9 @@ struct EigonouApp: App {
                     AnalyticsView(repository: repository)
                         .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
                         .tag(AppTab.analytics)
+                    StarterView(course: starterCourse, sprints: starterSprints)
+                        .tabItem { Label("Starter", systemImage: "flag") }
+                        .tag(AppTab.starter)
                 }
                 .tint(ink)
                 .preferredColorScheme(.light)

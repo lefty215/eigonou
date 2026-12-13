@@ -1,0 +1,374 @@
+[
+  {
+    "id": "svo-sprint-1",
+    "title": "スプリント1",
+    "questions": [
+      {
+        "id": "starter-svo-01",
+        "chunks": [
+          "The boy",
+          "helps",
+          "his sister."
+        ],
+        "meaning": "男の子が姉（妹）を手伝います。",
+        "check": {
+          "question": "手伝うのは誰ですか？",
+          "choices": [
+            "姉（妹）",
+            "男の子",
+            "お父さん"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-02",
+        "chunks": [
+          "The girl",
+          "opens",
+          "the window."
+        ],
+        "meaning": "女の子が窓を開けます。",
+        "check": {
+          "question": "女の子は何を開けますか？",
+          "choices": [
+            "窓",
+            "ドア",
+            "箱"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-03",
+        "chunks": [
+          "My father",
+          "washes",
+          "the car."
+        ],
+        "meaning": "父が車を洗います。",
+        "check": {
+          "question": "お父さんは何をしますか？",
+          "choices": [
+            "車を買う",
+            "車を運転する",
+            "車を洗う"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-04",
+        "chunks": [
+          "The dog",
+          "follows",
+          "the boy."
+        ],
+        "meaning": "犬が男の子についていきます。",
+        "check": {
+          "question": "ついていくのは誰ですか？",
+          "choices": [
+            "犬",
+            "男の子",
+            "女の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-05",
+        "chunks": [
+          "I",
+          "found",
+          "my keys."
+        ],
+        "meaning": "私は自分の鍵を見つけました。",
+        "check": {
+          "question": "見つけた物は何ですか？",
+          "choices": [
+            "かばん",
+            "本",
+            "鍵"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-06",
+        "chunks": [
+          "My mother",
+          "makes",
+          "lunch."
+        ],
+        "meaning": "母が昼食を作ります。",
+        "check": {
+          "question": "昼食を作るのは誰ですか？",
+          "choices": [
+            "私",
+            "お母さん",
+            "お父さん"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-07",
+        "chunks": [
+          "The teacher",
+          "reads",
+          "the book."
+        ],
+        "meaning": "先生が本を読みます。",
+        "check": {
+          "question": "先生は何をしますか？",
+          "choices": [
+            "本を書く",
+            "本を買う",
+            "本を読む"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-08",
+        "chunks": [
+          "We",
+          "need",
+          "water."
+        ],
+        "meaning": "私たちは水が必要です。",
+        "check": {
+          "question": "必要なものは何ですか？",
+          "choices": [
+            "水",
+            "牛乳",
+            "パン"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-09",
+        "chunks": [
+          "My brother",
+          "carries",
+          "the bag."
+        ],
+        "meaning": "兄（弟）がかばんを運びます。",
+        "check": {
+          "question": "運ぶのは誰ですか？",
+          "choices": [
+            "私",
+            "兄（弟）",
+            "お父さん"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-10",
+        "chunks": [
+          "The girl",
+          "sees",
+          "a bird."
+        ],
+        "meaning": "女の子が鳥を見かけます。",
+        "check": {
+          "question": "女の子は何を見かけますか？",
+          "choices": [
+            "犬",
+            "鳥",
+            "猫"
+          ],
+          "answer": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "svo-sprint-2",
+    "title": "スプリント2",
+    "questions": [
+      {
+        "id": "starter-svo-11",
+        "chunks": [
+          "The sister",
+          "helps",
+          "her brother."
+        ],
+        "meaning": "姉（妹）が兄（弟）を手伝います。",
+        "check": {
+          "question": "手伝うのは誰ですか？",
+          "choices": [
+            "兄（弟）",
+            "お母さん",
+            "姉（妹）"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-12",
+        "chunks": [
+          "The boy",
+          "closes",
+          "the door."
+        ],
+        "meaning": "男の子がドアを閉めます。",
+        "check": {
+          "question": "男の子は何をしますか？",
+          "choices": [
+            "ドアを開ける",
+            "ドアを閉める",
+            "ドアを洗う"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-13",
+        "chunks": [
+          "My mother",
+          "buys",
+          "bread."
+        ],
+        "meaning": "母がパンを買います。",
+        "check": {
+          "question": "お母さんは何を買いますか？",
+          "choices": [
+            "パン",
+            "牛乳",
+            "卵"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-14",
+        "chunks": [
+          "The boy",
+          "follows",
+          "the dog."
+        ],
+        "meaning": "男の子が犬についていきます。",
+        "check": {
+          "question": "ついていくのは誰ですか？",
+          "choices": [
+            "犬",
+            "女の子",
+            "男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-15",
+        "chunks": [
+          "The girl",
+          "found",
+          "her bag."
+        ],
+        "meaning": "女の子が自分のかばんを見つけました。",
+        "check": {
+          "question": "見つけた物は何ですか？",
+          "choices": [
+            "鍵",
+            "かばん",
+            "本"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-16",
+        "chunks": [
+          "My friend",
+          "writes",
+          "a letter."
+        ],
+        "meaning": "友達が手紙を書きます。",
+        "check": {
+          "question": "友達は何をしますか？",
+          "choices": [
+            "手紙を書く",
+            "手紙を読む",
+            "手紙を受け取る"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-17",
+        "chunks": [
+          "The child",
+          "touches",
+          "the wall."
+        ],
+        "meaning": "子どもが壁に触れます。",
+        "check": {
+          "question": "子どもは何に触れますか？",
+          "choices": [
+            "窓",
+            "床",
+            "壁"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-18",
+        "chunks": [
+          "We",
+          "watch",
+          "the game."
+        ],
+        "meaning": "私たちは試合を見ます。",
+        "check": {
+          "question": "私たちは何をしますか？",
+          "choices": [
+            "試合に勝つ",
+            "試合を見る",
+            "試合を始める"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-19",
+        "chunks": [
+          "My brother",
+          "calls",
+          "my father."
+        ],
+        "meaning": "兄（弟）が父に電話をかけます。",
+        "check": {
+          "question": "電話をかけるのは誰ですか？",
+          "choices": [
+            "兄（弟）",
+            "お父さん",
+            "私"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-20",
+        "chunks": [
+          "The bird",
+          "sees",
+          "the cat."
+        ],
+        "meaning": "鳥が猫を見かけます。",
+        "check": {
+          "question": "鳥が見かけるのは何ですか？",
+          "choices": [
+            "犬",
+            "人",
+            "猫"
+          ],
+          "answer": 2
+        }
+      }
+    ]
+  }
+]

@@ -212,3 +212,59 @@ struct WritingSession {
         return trimmed.isEmpty ? word : trimmed
     }
 }
+
+struct StarterSprintSession {
+    enum Phase: Equatable {
+        case ready, reading, check, feedback, finished
+    }
+
+    let sprint: StarterSprint
+    private(set) var phase: Phase = .ready
+    private(set) var questionIndex = 0
+    private(set) var chunkIndex = 0
+    private(set) var answer: Int?
+    private(set) var score = 0
+    var knowsWords = false
+    private(set) var understoodMeaning = false
+
+    var question: StarterSprint.Question { sprint.questions[questionIndex] }
+    var isLastChunk: Bool { chunkIndex == question.chunks.count - 1 }
+    var passed: Bool { phase == .finished && score >= StarterSprint.passingScore }
+
+    mutating func start() {
+        guard phase == .ready else { return }
+        phase = .reading
+    }
+
+    mutating func advanceChunk() {
+        guard phase == .reading, !isLastChunk else { return }
+        chunkIndex += 1
+    }
+
+    mutating func showQuestion(understoodMeaning: Bool) {
+        guard phase == .reading, isLastChunk else { return }
+        self.understoodMeaning = understoodMeaning
+        phase = .check
+    }
+
+    mutating func submit(_ choice: Int) {
+        guard phase == .check, question.check.choices.indices.contains(choice) else { return }
+        answer = choice
+        if choice == question.check.answer { score += 1 }
+        phase = .feedback
+    }
+
+    mutating func advanceQuestion() {
+        guard phase == .feedback else { return }
+        if questionIndex == sprint.questions.count - 1 {
+            phase = .finished
+        } else {
+            questionIndex += 1
+            chunkIndex = 0
+            answer = nil
+            knowsWords = false
+            understoodMeaning = false
+            phase = .reading
+        }
+    }
+}

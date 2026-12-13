@@ -339,3 +339,106 @@ extension ContentRepository {
         return questions
     }
 }
+
+struct StarterLesson: Decodable, Identifiable {
+    enum Kind: String, Decodable, CaseIterable {
+        case focused, mixed, story
+
+        var title: String {
+            switch self {
+            case .focused: "型ごとの練習"
+            case .mixed: "混合練習"
+            case .story: "短いストーリー"
+            }
+        }
+    }
+
+    struct Line: Decodable, Identifiable {
+        let id: String
+        let english: String
+        let chunks: [String]
+    }
+
+    struct Check: Decodable {
+        let question: String
+        let choices: [String]
+        let answer: Int
+    }
+
+    let id: String
+    let kind: Kind
+    let title: String
+    let sentences: [Line]
+    let check: Check?
+
+    var practiceSentences: [Line] {
+        kind == .mixed ? sentences.shuffled() : sentences
+    }
+}
+
+extension ContentRepository {
+    static func loadStarterCourse(bundle: Bundle = .main) -> Result<[StarterLesson], Swift.Error> {
+        Result {
+            guard let url = bundle.url(forResource: "starter-course", withExtension: "json") else {
+                throw Error.missingResource("starter-course")
+            }
+            let lessons = try JSONDecoder().decode([StarterLesson].self, from: Data(contentsOf: url))
+            let sentences = lessons.flatMap(\.sentences)
+            guard !lessons.isEmpty, Set(lessons.map(\.id)).count == lessons.count,
+                  Set(sentences.map(\.id)).count == sentences.count,
+                  lessons.allSatisfy({ lesson in
+                      !lesson.sentences.isEmpty && !lesson.title.isEmpty &&
+                      (lesson.check.map { !$0.question.isEmpty && $0.choices.indices.contains($0.answer) } ?? true)
+                  }),
+                  sentences.allSatisfy({ line in
+                      !line.chunks.isEmpty &&
+                      line.chunks.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } &&
+                      line.chunks.joined() == line.english
+                  }) else {
+                throw Error.invalidContent
+            }
+            return lessons
+        }
+    }
+}
+
+struct StarterSprint: Decodable, Identifiable {
+    struct Question: Decodable, Identifiable {
+        let id: String
+        let chunks: [String]
+        let meaning: String
+        let check: StarterLesson.Check
+    }
+
+    static let questionCount = 10
+    static let passingScore = 9
+
+    let id: String
+    let title: String
+    let questions: [Question]
+}
+
+extension ContentRepository {
+    static func loadStarterSprints(bundle: Bundle = .main) -> Result<[StarterSprint], Swift.Error> {
+        Result {
+            guard let url = bundle.url(forResource: "starter-svo", withExtension: "json") else {
+                throw Error.missingResource("starter-svo")
+            }
+            let sprints = try JSONDecoder().decode([StarterSprint].self, from: Data(contentsOf: url))
+            let questions = sprints.flatMap(\.questions)
+            guard sprints.count >= 2, Set(sprints.map(\.id)).count == sprints.count,
+                  sprints.allSatisfy({ $0.questions.count == StarterSprint.questionCount }),
+                  Set(questions.map(\.id)).count == questions.count,
+                  Set(questions.map { $0.chunks.joined(separator: " ") }).count == questions.count,
+                  questions.allSatisfy({ question in
+                      question.chunks.count == 3 && question.chunks.allSatisfy { !$0.isEmpty } &&
+                      !question.meaning.isEmpty && !question.check.question.isEmpty &&
+                      Set(question.check.choices).count == 3 &&
+                      question.check.choices.indices.contains(question.check.answer)
+                  }) else {
+                throw Error.invalidContent
+            }
+            return sprints
+        }
+    }
+}
