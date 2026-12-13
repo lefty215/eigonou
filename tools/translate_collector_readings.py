@@ -101,6 +101,8 @@ def translate(api_key, lessons, provider="deepl", azure_region=None):
         else:
             break
     require(len(result) == len(texts), f"{provider} returned an unexpected number of translations")
+    require(all(isinstance(row.get("text"), str) for row in result),
+            f"{provider} returned a malformed translation response")
     seconds = round((monotonic() - started) / len(lessons), 3)
     offset = 0
     records = []
@@ -109,8 +111,13 @@ def translate(api_key, lessons, provider="deepl", azure_region=None):
         end = offset + len(units)
         heading = result[end]
         translated = result[offset:end]
-        require(all(is_japanese(row["text"]) for row in translated) and heading["text"].strip(),
-                f"{provider} returned incomplete translations")
+        offset = end + 1
+        missing_units = [unit["id"] for unit, row in zip(units, translated) if not is_japanese(row["text"])]
+        missing_heading = not heading["text"].strip()
+        if missing_units or missing_heading:
+            records.append({"hold": {"provider": provider, "missing_japanese_unit_ids": missing_units,
+                                     "missing_heading": missing_heading}})
+            continue
         records.append({
             "seconds": seconds,
             "provider": provider,
@@ -119,7 +126,6 @@ def translate(api_key, lessons, provider="deepl", azure_region=None):
             "units": [{"id": unit["id"], "english": unit["english"], "translation": row["text"],
                        "billed_characters": row.get("billed_characters")} for unit, row in zip(units, translated)],
         })
-        offset = end + 1
     return records
 
 
@@ -146,17 +152,24 @@ def run(args):
         check_source(source, original)
         for unit in lesson["sentences"]:
             check_location(unit, original)
-    saved = {"lessons": {}}
+    saved = {"lessons": {}, "held": {}}
     if args.output.exists():
-        load_deepl_translations(args.output, planned)
         saved = read_json(args.output, 128 * MIB)
-        require(saved["lessons"].keys() <= set(selectors), "output includes lessons outside the selection")
-    remaining = [label for label in selectors if label not in saved["lessons"]]
+        saved.setdefault("held", {})
+        require(isinstance(saved["lessons"], dict) and isinstance(saved["held"], dict),
+                "invalid translation checkpoint")
+        require(saved["lessons"] or saved["held"], "empty translation checkpoint")
+        if saved["lessons"]:
+            load_deepl_translations(args.output, planned)
+    processed = saved["lessons"].keys() | saved["held"].keys()
+    require(processed <= set(selectors) and not saved["lessons"].keys() & saved["held"].keys(),
+            "translation checkpoint overlaps or contains lessons outside the selection")
+    remaining = [label for label in selectors if label not in processed]
     characters = sum(len(planned[keys[label]][1]["title"])
                      + sum(len(unit["english"]) for unit in planned[keys[label]][1]["sentences"])
                      for label in remaining)
     print(f"{len(remaining)} lessons / {characters} characters need translation; "
-          f"{len(saved['lessons'])} already saved", flush=True)
+          f"{len(saved['lessons'])} already saved, {len(saved['held'])} held", flush=True)
     if args.dry_run or not remaining:
         return
     provider = args.provider
@@ -174,8 +187,22 @@ def run(args):
         inputs = [planned[keys[label]] for label in labels]
         records = translate(keys_by_provider[active], [lesson for _, lesson in inputs], active, args.azure_region)
         for record, (article, lesson) in zip(records, inputs):
-            record.update(source=article["source"], section=lesson["title"], request_group=labels[0])
+            if "hold" not in record:
+                record.update(source=article["source"], section=lesson["title"], request_group=labels[0])
         return dict(zip(labels, records))
+
+    def checkpoint(records):
+        previous = len(saved["lessons"]) + len(saved["held"])
+        for label, record in records.items():
+            if "hold" in record:
+                saved["held"][label] = record["hold"]
+            else:
+                saved["lessons"][label] = record
+        write_json(args.output, saved)
+        current = len(saved["lessons"]) + len(saved["held"])
+        if previous // 10 < current // 10 or current == len(selectors):
+            print(f"{current}/{len(selectors)} processed: {len(saved['lessons'])} translated, "
+                  f"{len(saved['held'])} held", flush=True)
 
     started = monotonic()
     groups = []
@@ -194,11 +221,7 @@ def run(args):
                 except (OSError, ValueError, KeyError, TypeError) as failure:
                     failures.append((wave[job], failure))
                     continue
-                previous = len(saved["lessons"])
-                saved["lessons"].update(records)
-                write_json(args.output, saved)
-                if previous // 10 < len(saved["lessons"]) // 10 or len(saved["lessons"]) == len(selectors):
-                    print(f"{len(saved['lessons'])}/{len(selectors)} lessons translated", flush=True)
+                checkpoint(records)
             if failures:
                 if provider == args.fallback or not args.fallback or not all(
                     isinstance(error, HTTPError) and provider_limited(provider, error) for _, error in failures
@@ -207,8 +230,7 @@ def run(args):
                 provider = args.fallback
                 print(f"Provider limit reached; using {provider} for the remaining lessons", flush=True)
                 for labels, _ in failures:
-                    saved["lessons"].update(translate_group(labels, provider))
-                    write_json(args.output, saved)
+                    checkpoint(translate_group(labels, provider))
     saved["last_run_wall_seconds"] = round(monotonic() - started, 3)
     write_json(args.output, saved)
 

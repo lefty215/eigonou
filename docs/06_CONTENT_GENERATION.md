@@ -73,7 +73,7 @@ launchctl kickstart "gui/$(id -u)/jp.eigonou.collector-receiver"
 
 ### M1の通常便をデスクトップから取り込む
 
-デスクトップの「英語脳・教材取り込み」をダブルクリックすると、`tools/run_collector_import.py` が受信と原文照合、短いレッスンへの分割、DeepLでの和訳、英文・和訳の自動検査、M4のPythonによるチャンク再分割、アプリ同梱JSONへの登録を順に実行する。DeepLの残り枠が不足する場合は途中で止まる。翻訳済みの出力は再実行時に使う。
+デスクトップの「英語脳・教材取り込み」をダブルクリックすると、`tools/run_collector_import.py` が受信と原文照合、短いレッスンへの分割、DeepLでの和訳、英文・和訳の自動検査、M4のPythonによるチャンク再分割、アプリ同梱JSONへの登録を順に実行する。和訳がそろわないレッスンは、和訳を確認できなかった文IDや見出しの有無を `deepl.json` の `held` に記録して保留し、通過分は登録へ進む。DeepLの残り枠の不足や通信エラーで中断した場合は、保存済みの和訳と保留判定を再利用して未処理分から再開する。
 
 `tools/import_collector_delivery.py` が検証した便は `~/Library/Application Support/EigonouCollector/article-deliveries/<加工済みZIPのSHA-256>/` に保存する。後工程に渡す加工パックのパスは保存先そのもの、原文のパスは保存先の `raw/`。途中の記録と保留理由はプロジェクトの `.build/collector-import/<加工済みZIPのSHA-256>/` に残る。完了済みの便を再実行すると登録・保留件数を表示する。
 

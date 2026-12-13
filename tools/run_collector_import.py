@@ -173,10 +173,9 @@ def execute(pack, receipt, work, output):
     if not selection_path.exists():
         write_json(selection_path, choose_lessons(plan_path, output))
     candidates = read_json(selection_path, 128 * MIB)
-    planned_count = len(candidates["lessons"])
-    if planned_count == 0:
-        result = {"archive_sha256": receipt["archive_sha256"], "excluded": len(candidates["held"]),
-                  "registration": {"lessons": {}, "included_sentences": 0}}
+    result = {"archive_sha256": receipt["archive_sha256"], "excluded": len(candidates["held"]),
+              "registration": {"lessons": {}, "included_sentences": 0}}
+    if not candidates["lessons"]:
         write_json(completed, result)
         return result, False
 
@@ -186,9 +185,21 @@ def execute(pack, receipt, work, output):
     print("DeepLで和訳。保存済みの和訳は再利用します。", flush=True)
     run_tool("translate_collector_readings.py", *common, "--selection", selection_path, "--output", translations,
              "--check-budget", "--workers", 4, "--batch-lessons", 8)
+    translation_checkpoint = read_json(translations, 128 * MIB)
+    translated_rows = translation_checkpoint["lessons"]
+    translation_holds = translation_checkpoint.get("held", {})
+    require(translated_rows.keys() | translation_holds.keys() == set(candidates["lessons"])
+            and not translated_rows.keys() & translation_holds.keys(),
+            "和訳済みと保留を合わせたレッスン一覧が翻訳対象と一致しません。")
+    result["translation_held"] = len(translation_holds)
+    if translation_holds:
+        print(f"和訳がそろわない {len(translation_holds)} 本を保留。理由は {translations.name} に記録。", flush=True)
+    if not translated_rows:
+        write_json(completed, result)
+        return result, False
+
     print("読み物の草案を作成", flush=True)
-    translated_rows = read_json(translations, 128 * MIB)["lessons"]
-    if not (drafts / "progress.json").exists() or len(read_json(drafts / "progress.json", 128 * MIB)["lessons"]) != planned_count:
+    if not (drafts / "progress.json").exists() or len(read_json(drafts / "progress.json", 128 * MIB)["lessons"]) != len(translated_rows):
         # Use an exact selection so a partial prior run can be resumed.
         selectors = [part for key in sorted(translated_rows) for part in ("--lesson", key)]
         run_tool("prepare_collector_lessons.py", "--pack", pack, "--plan", plan_path, "--reading-only",
@@ -219,7 +230,7 @@ def execute(pack, receipt, work, output):
     require(set(report["lessons"]) == set(translated_rows) and verify_registered(report, output),
             "同梱データと登録件数が一致しません。")
     write_json(registration, report)
-    result = {"archive_sha256": receipt["archive_sha256"], "excluded": len(candidates["held"]), "registration": report}
+    result["registration"] = report
     write_json(completed, result)
     return result, False
 
@@ -241,8 +252,9 @@ def main():
             result, reused = execute(pack, receipt, work, args.output.resolve())
         report = result["registration"]
         counts = Counter(row["status"] for row in report["lessons"].values())
-        print("この便はアプリ登録済みです。" if reused else "処理完了。")
-        print(f"受信 {receipt['articles']}記事・アプリ登録 {counts['included']}本・保留 {result['excluded'] + counts['held'] + counts['format_error']}本")
+        held = result["excluded"] + result.get("translation_held", 0) + counts["held"] + counts["format_error"]
+        print("この便は処理済みです。" if reused else "処理完了。")
+        print(f"受信 {receipt['articles']}記事・アプリ登録 {counts['included']}本・保留 {held}本")
         print(f"処理記録: {work}")
         return 0
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, sqlite3.Error,
