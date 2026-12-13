@@ -5,6 +5,7 @@ struct EigonouApp: App {
     private let content = Result { try ContentRepository() }
     private let starterCourse = ContentRepository.loadStarterCourse()
     private let starterSprints = ContentRepository.loadStarterSprints()
+    private let starterWriting = ContentRepository.loadStarterWriting()
     @State private var admin = AdminSession()
     @State private var homePath: [HomeView.Destination] = []
     @State private var selectedTab: AppTab = .home
@@ -27,7 +28,7 @@ struct EigonouApp: App {
                     AnalyticsView(repository: repository)
                         .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
                         .tag(AppTab.analytics)
-                    StarterView(course: starterCourse, sprints: starterSprints)
+                    StarterView(course: starterCourse, sprints: starterSprints, writing: starterWriting)
                         .tabItem { Label("Starter", systemImage: "flag") }
                         .tag(AppTab.starter)
                 }

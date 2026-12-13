@@ -268,3 +268,20 @@ struct StarterSprintSession {
         }
     }
 }
+
+struct StarterWritingSprintSession {
+    let questions: [StarterWritingQuestion]
+    private(set) var attempts: [WritingAttempt] = []
+
+    var question: StarterWritingQuestion? {
+        questions.indices.contains(attempts.count) ? questions[attempts.count] : nil
+    }
+
+    var score: Int { attempts.filter(\.firstFinalCorrect).count }
+    var passed: Bool { question == nil && score >= StarterSprint.passingScore }
+
+    mutating func advance(with attempt: WritingAttempt) {
+        guard attempt.sentenceID == question?.id, attempt.finalCheckCount > 0 else { return }
+        attempts.append(attempt)
+    }
+}

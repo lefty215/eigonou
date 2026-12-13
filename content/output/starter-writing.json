@@ -1,0 +1,92 @@
+[
+  {
+    "id": "starter-writing-01",
+    "chunks": [
+      "The girl",
+      "opens",
+      "the box."
+    ],
+    "meaning": "女の子がその箱を開けます。"
+  },
+  {
+    "id": "starter-writing-02",
+    "chunks": [
+      "My father",
+      "reads",
+      "the letter."
+    ],
+    "meaning": "父がその手紙を読みます。"
+  },
+  {
+    "id": "starter-writing-03",
+    "chunks": [
+      "The boy",
+      "washes",
+      "his hands."
+    ],
+    "meaning": "男の子が自分の手を洗います。"
+  },
+  {
+    "id": "starter-writing-04",
+    "chunks": [
+      "We",
+      "need",
+      "a new table."
+    ],
+    "meaning": "私たちには新しいテーブルが必要です。"
+  },
+  {
+    "id": "starter-writing-05",
+    "chunks": [
+      "My sister",
+      "found",
+      "the book."
+    ],
+    "meaning": "姉（妹）がその本を見つけました。"
+  },
+  {
+    "id": "starter-writing-06",
+    "chunks": [
+      "The cat",
+      "sees",
+      "the bird."
+    ],
+    "meaning": "猫がその鳥を見かけます。"
+  },
+  {
+    "id": "starter-writing-07",
+    "chunks": [
+      "I",
+      "like",
+      "this song."
+    ],
+    "meaning": "私はこの歌が好きです。"
+  },
+  {
+    "id": "starter-writing-08",
+    "chunks": [
+      "The teacher",
+      "closes",
+      "the door."
+    ],
+    "meaning": "先生がそのドアを閉めます。"
+  },
+  {
+    "id": "starter-writing-09",
+    "chunks": [
+      "My friend",
+      "bought",
+      "the bag."
+    ],
+    "meaning": "友達がそのかばんを買いました。"
+  },
+  {
+    "id": "starter-writing-10",
+    "chunks": [
+      "The dog",
+      "follows",
+      "the girl."
+    ],
+    "meaning": "犬がその女の子についていきます。"
+  }
+]

@@ -403,14 +403,16 @@ extension ContentRepository {
 }
 
 struct StarterSprint: Decodable, Identifiable {
-    enum Stage: Int, Decodable {
+    enum Stage: Int, Decodable, CaseIterable {
         case svo = 1
         case addedInformation = 2
+        case thoughts = 3
 
         var title: String {
             switch self {
             case .svo: "Stage 1　SVO"
             case .addedInformation: "Stage 2　場所・時間"
+            case .thoughts: "Stage 3　思っていること"
             }
         }
 
@@ -442,7 +444,7 @@ extension ContentRepository {
             let sprints = try JSONDecoder().decode([StarterSprint].self, from: Data(contentsOf: url))
             let questions = sprints.flatMap(\.questions)
             guard sprints.filter({ $0.stage == .svo }).count >= 2,
-                  sprints.contains(where: { $0.stage == .addedInformation }),
+                  StarterSprint.Stage.allCases.allSatisfy({ stage in sprints.contains { $0.stage == stage } }),
                   Set(sprints.map(\.id)).count == sprints.count,
                   Set(questions.map(\.id)).count == questions.count,
                   Set(questions.map { $0.chunks.joined(separator: " ") }).count == questions.count,
@@ -458,6 +460,39 @@ extension ContentRepository {
                 throw Error.invalidContent
             }
             return sprints
+        }
+    }
+}
+
+struct StarterWritingQuestion: Decodable {
+    let id: String
+    let chunks: [String]
+    let meaning: String
+
+    var sentence: Sentence {
+        Sentence(id: id, text: chunks.joined(separator: " "), translation: meaning, chunks: chunks,
+                 level: 1, genres: [], verbs: [], prepositions: [], usages: nil, grammar: [],
+                 explanation: "", acceptedAnswers: nil, sourceID: nil, standalone: false, vocabulary: nil)
+    }
+}
+
+extension ContentRepository {
+    static func loadStarterWriting(bundle: Bundle = .main) -> Result<[StarterWritingQuestion], Swift.Error> {
+        Result {
+            guard let url = bundle.url(forResource: "starter-writing", withExtension: "json") else {
+                throw Error.missingResource("starter-writing")
+            }
+            let questions = try JSONDecoder().decode([StarterWritingQuestion].self, from: Data(contentsOf: url))
+            guard questions.count == StarterSprint.questionCount,
+                  Set(questions.map(\.id)).count == questions.count,
+                  Set(questions.map { $0.sentence.text }).count == questions.count,
+                  questions.allSatisfy({ question in
+                      question.chunks.count == StarterSprint.Stage.svo.chunkCount &&
+                      question.chunks.allSatisfy { !$0.isEmpty } && !question.meaning.isEmpty
+                  }) else {
+                throw Error.invalidContent
+            }
+            return questions
         }
     }
 }

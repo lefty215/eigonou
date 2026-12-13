@@ -161,8 +161,8 @@ struct StudyView: View {
                                     writingLevelPicker(currentLevel: sentence.level)
                                 }
                                 .font(.subheadline.weight(.semibold))
-                                WritingExercise(sentence: sentence, nextTitle: writingNextTitle,
-                                                onExplain: { explanation = sentence }) { advance() }
+                            WritingExercise(sentence: sentence, nextTitle: writingNextTitle,
+                                                onExplain: { explanation = sentence }) { _ in advance() }
                             }
                         }
                     }
@@ -496,17 +496,20 @@ private struct ReadingWords: View {
     }
 }
 
-private struct WritingExercise: View {
+struct WritingExercise: View {
     @State private var session: WritingSession
     @State private var saveFailed = false
     private let history = TrainingHistoryRepository()
     let nextTitle: String
+    let isStarter: Bool
     let onExplain: () -> Void
-    let onNext: () -> Void
+    let onNext: (WritingAttempt) -> Void
 
-    init(sentence: Sentence, nextTitle: String, onExplain: @escaping () -> Void, onNext: @escaping () -> Void) {
+    init(sentence: Sentence, nextTitle: String, isStarter: Bool = false,
+         onExplain: @escaping () -> Void, onNext: @escaping (WritingAttempt) -> Void) {
         _session = State(initialValue: WritingSession(sentence: sentence))
         self.nextTitle = nextTitle
+        self.isStarter = isStarter
         self.onExplain = onExplain
         self.onNext = onNext
     }
@@ -555,20 +558,23 @@ private struct WritingExercise: View {
             }
 
             if session.attempt.isSolved {
-                StudyButton(nextTitle, highlighted: true, action: onNext)
+                StudyButton(nextTitle, highlighted: true) { onNext(session.attempt) }
             } else {
                 HStack {
                     StudyButton("Reset") { session.reset() }
                         .disabled(session.selected.isEmpty)
                     StudyButton("Check", highlighted: true) {
                         session.check()
-                        saveAttempt()
+                        if !isStarter { saveAttempt() }
                     }
                         .disabled(!session.canCheck)
                 }
             }
-            if session.feedback?.isFinal == true {
+            if session.feedback?.isFinal == true || (isStarter && session.attempt.finalCheckCount > 0) {
                 StudyButton("解説を見る", action: onExplain)
+            }
+            if isStarter && !session.attempt.isSolved && session.attempt.finalCheckCount > 0 {
+                StudyButton(nextTitle) { onNext(session.attempt) }
             }
             if saveFailed {
                 Text("学習記録を保存できませんでした。")

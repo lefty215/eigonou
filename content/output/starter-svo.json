@@ -1534,5 +1534,202 @@
       }
     ],
     "stage": 2
+  },
+  {
+    "id": "starter-thoughts-1",
+    "title": "スプリント1",
+    "questions": [
+      {
+        "id": "starter-thoughts-01",
+        "chunks": [
+          "I think",
+          "the girl",
+          "likes",
+          "the book."
+        ],
+        "meaning": "私は女の子がその本を気に入っていると思います。",
+        "check": {
+          "question": "話し手は、誰がその本を気に入っていると思っていますか？",
+          "choices": [
+            "男の子",
+            "女の子",
+            "先生"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-02",
+        "chunks": [
+          "My sister thinks",
+          "that my brother",
+          "needs",
+          "a new bag."
+        ],
+        "meaning": "姉（妹）は、兄（弟）に新しいかばんが必要だと思っています。",
+        "check": {
+          "question": "新しいかばんが必要だと思っているのは誰ですか？",
+          "choices": [
+            "姉（妹）",
+            "兄（弟）",
+            "お父さん"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-03",
+        "chunks": [
+          "The boy thinks",
+          "the dog",
+          "wants",
+          "water."
+        ],
+        "meaning": "男の子は、犬が水を欲しがっていると思っています。",
+        "check": {
+          "question": "男の子は、犬が何を欲しがっていると思っていますか？",
+          "choices": [
+            "餌",
+            "牛乳",
+            "水"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-04",
+        "chunks": [
+          "We think",
+          "that the teacher",
+          "knows",
+          "the answer."
+        ],
+        "meaning": "私たちは、先生が答えを知っていると思います。",
+        "check": {
+          "question": "誰が答えを知っていると、誰が思っていますか？",
+          "choices": [
+            "私たちが知っていると先生が思っている",
+            "先生が知っていると私たちが思っている",
+            "先生が知っていると子どもたちが思っている"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-05",
+        "chunks": [
+          "My mother thinks",
+          "my father",
+          "has",
+          "the keys."
+        ],
+        "meaning": "母は、父が鍵を持っていると思っています。",
+        "check": {
+          "question": "お母さんは、お父さんが何を持っていると思っていますか？",
+          "choices": [
+            "鍵",
+            "電話",
+            "かばん"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-06",
+        "chunks": [
+          "The girl thinks",
+          "that the boy",
+          "likes",
+          "the song."
+        ],
+        "meaning": "女の子は、男の子がその歌を気に入っていると思っています。",
+        "check": {
+          "question": "男の子がその歌を気に入っていると思っているのは誰ですか？",
+          "choices": [
+            "先生",
+            "男の子",
+            "女の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-07",
+        "chunks": [
+          "I think",
+          "my friend",
+          "found",
+          "the ticket."
+        ],
+        "meaning": "私は、友達が切符を見つけたと思います。",
+        "check": {
+          "question": "話し手は、友達が何を見つけたと思っていますか？",
+          "choices": [
+            "切符",
+            "手紙",
+            "鍵"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-08",
+        "chunks": [
+          "They think",
+          "that the man",
+          "opened",
+          "the box."
+        ],
+        "meaning": "彼らは、男性が箱を開けたと思っています。",
+        "check": {
+          "question": "彼らが「男性がした」と思っていることは何ですか？",
+          "choices": [
+            "箱を運んだ",
+            "箱を開けた",
+            "箱を閉めた"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-09",
+        "chunks": [
+          "The teacher thinks",
+          "the girl",
+          "wrote",
+          "the letter."
+        ],
+        "meaning": "先生は、女の子がその手紙を書いたと思っています。",
+        "check": {
+          "question": "誰が手紙を書いたと、誰が思っていますか？",
+          "choices": [
+            "先生が書いたと女の子が思っている",
+            "男の子が書いたと先生が思っている",
+            "女の子が書いたと先生が思っている"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-10",
+        "chunks": [
+          "My father thinks",
+          "that my mother",
+          "bought",
+          "the bread."
+        ],
+        "meaning": "父は、母がそのパンを買ったと思っています。",
+        "check": {
+          "question": "お父さんは、誰がパンを買ったと思っていますか？",
+          "choices": [
+            "私",
+            "お母さん",
+            "お父さん"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 3
   }
 ]

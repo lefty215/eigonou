@@ -35,6 +35,7 @@
 		A00000000000000000000076 /* StarterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000077 /* StarterView.swift */; };
 		A00000000000000000000078 /* content/output/starter-course.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000079 /* content/output/starter-course.json */; };
 		A0000000000000000000007A /* content/output/starter-svo.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007B /* content/output/starter-svo.json */; };
+		A0000000000000000000007C /* content/output/starter-writing.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007D /* content/output/starter-writing.json */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -67,6 +68,7 @@
 		A00000000000000000000077 /* StarterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterView.swift; sourceTree = "<group>"; };
 		A00000000000000000000079 /* content/output/starter-course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-course.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000007B /* content/output/starter-svo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-svo.json"; sourceTree = SOURCE_ROOT; };
+		A0000000000000000000007D /* content/output/starter-writing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-writing.json"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,6 +129,7 @@
 				A00000000000000000000051 /* content/output/collector-lessons.json */,
 				A00000000000000000000079 /* content/output/starter-course.json */,
 				A0000000000000000000007B /* content/output/starter-svo.json */,
+				A0000000000000000000007D /* content/output/starter-writing.json */,
 			);
 			name = "Prototype Content";
 			sourceTree = "<group>";
@@ -225,6 +228,7 @@
 				A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */,
 				A00000000000000000000078 /* content/output/starter-course.json in Resources */,
 				A0000000000000000000007A /* content/output/starter-svo.json in Resources */,
+				A0000000000000000000007C /* content/output/starter-writing.json in Resources */,
 				A00000000000000000000054 /* FirebaseConfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -282,7 +286,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -291,7 +295,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;
