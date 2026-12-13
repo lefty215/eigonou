@@ -4,18 +4,19 @@ struct StarterView: View {
     let course: Result<[StarterLesson], Error>
     let sprints: Result<[StarterSprint], Error>
     @AppStorage("starterSVOStageCleared") private var svoStageCleared = false
+    @AppStorage("starterAddedInformationStageCleared") private var addedInformationStageCleared = false
     @State private var path = NavigationPath()
 
-    private enum StageDestination: Hashable {
-        case sprint(String)
-        case stageTwo
+    private struct SprintDestination: Hashable {
+        let id: String
     }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    stageOne
+                    sprintSection(.svo, cleared: svoStageCleared)
+                    sprintSection(.addedInformation, cleared: addedInformationStageCleared)
                     if case .success(let lessons) = course {
                         DisclosureGroup("試作レッスン") {
                             VStack(alignment: .leading, spacing: 18) {
@@ -40,29 +41,34 @@ struct StarterView: View {
                     .id(id)
                 }
             }
-            .navigationDestination(for: StageDestination.self, destination: stageDestination)
+            .navigationDestination(for: SprintDestination.self, destination: sprintDestination)
             .navigationTitle("Starter")
             .foregroundStyle(ink)
             .background(paper.ignoresSafeArea())
         }
     }
 
-    private var stageOne: some View {
+    private func sprintSection(_ stage: StarterSprint.Stage, cleared: Bool) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Stage 1　SVO").font(.title2.bold())
+                Text(stage.title).font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
-                if svoStageCleared {
+                if cleared {
                     Label("クリア", systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.green)
                 }
             }
-            Text("「誰が・何をする・何に」を、英語の順番でつかむ。")
-            if case .success(let available) = sprints {
-                ForEach(available) { sprint in
-                    NavigationLink(value: StageDestination.sprint(sprint.id)) {
+            Text(stage == .svo ? "「誰が・何をする・何に」を、英語の順番でつかむ。"
+                 : "SVOでつかんだ意味に「どこで」か「いつ」を一つ足す。")
+            if stage == .addedInformation && !svoStageCleared {
+                Label("Stage 1をクリアすると解放", systemImage: "lock")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else if case .success(let available) = sprints {
+                ForEach(available.filter { $0.stage == stage }) { sprint in
+                    NavigationLink(value: SprintDestination(id: sprint.id)) {
                         HStack {
                             Text(sprint.title).font(.body.weight(.semibold))
                             Spacer()
@@ -76,33 +82,33 @@ struct StarterView: View {
                     .buttonStyle(.plain)
                 }
             } else {
-                Text("SVOの問題を読み込めませんでした。").foregroundStyle(.secondary)
+                Text("練習問題を読み込めませんでした。").foregroundStyle(.secondary)
             }
         }
     }
 
     @ViewBuilder
-    private func stageDestination(_ destination: StageDestination) -> some View {
-        switch destination {
-        case .sprint(let id):
-            if case .success(let available) = sprints,
-               let index = available.firstIndex(where: { $0.id == id }) {
-                let next = available[(index + 1) % available.count]
-                StarterSprintView(sprint: available[index], onClear: { svoStageCleared = true },
-                                  onContinue: { path = NavigationPath([StageDestination.sprint(next.id)]) },
-                                  onNextStage: { path.append(StageDestination.stageTwo) })
-                    .id(id)
-            }
-        case .stageTwo:
-            ContentUnavailableView {
-                Label("Stage 2　情報を一つ足す", systemImage: "flag")
-            } description: {
-                Text("SVOの文に「どこで」「いつ」などの情報を一つ足します。次の練習は準備中です。")
-            } actions: {
-                Button("Starterに戻る") { path = NavigationPath() }
-                    .buttonStyle(.borderedProminent)
-            }
-            .background(paper.ignoresSafeArea())
+    private func sprintDestination(_ destination: SprintDestination) -> some View {
+        if case .success(let available) = sprints,
+           let sprint = available.first(where: { $0.id == destination.id }),
+           sprint.stage == .svo || svoStageCleared {
+            let sameStage = available.filter { $0.stage == sprint.stage }
+            let next = sameStage.drop(while: { $0.id != sprint.id }).dropFirst().first ?? sameStage.first
+            let nextStage = available.first { $0.stage.rawValue == sprint.stage.rawValue + 1 }
+            StarterSprintView(
+                sprint: sprint,
+                onClear: {
+                    switch sprint.stage {
+                    case .svo: svoStageCleared = true
+                    case .addedInformation: addedInformationStageCleared = true
+                    }
+                },
+                onContinue: next.flatMap { item in
+                    item.id == sprint.id ? nil : { path = NavigationPath([SprintDestination(id: item.id)]) }
+                },
+                onNextStage: nextStage.map { item in { path.append(SprintDestination(id: item.id)) } }
+            )
+            .id(sprint.id)
         }
     }
 
@@ -278,11 +284,11 @@ private struct StarterPracticeView: View {
 private struct StarterSprintView: View {
     @State private var session: StarterSprintSession
     let onClear: () -> Void
-    let onContinue: () -> Void
-    let onNextStage: () -> Void
+    let onContinue: (() -> Void)?
+    let onNextStage: (() -> Void)?
 
     init(sprint: StarterSprint, onClear: @escaping () -> Void,
-         onContinue: @escaping () -> Void, onNextStage: @escaping () -> Void) {
+         onContinue: (() -> Void)?, onNextStage: (() -> Void)?) {
         _session = State(initialValue: StarterSprintSession(sprint: sprint))
         self.onClear = onClear
         self.onContinue = onContinue
@@ -319,13 +325,18 @@ private struct StarterSprintView: View {
     }
 
     private var introduction: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Stage 1　SVO").font(.title2.bold())
+        let isSVO = session.sprint.stage == .svo
+
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(session.sprint.stage.title).font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("「誰が → 何をする → 何を・誰に」の順に意味を受け取ります。")
+            Text(isSVO ? "「誰が → 何をする → 何を・誰に」の順に意味を受け取ります。"
+                 : "誰が何をしたかを頭に残して、最後の「どこで」か「いつ」を足します。")
             VStack(alignment: .leading, spacing: 6) {
-                Text("I / read / the book.").font(.title3.weight(.semibold))
-                Text("私が → 読む → その本を").foregroundStyle(.secondary)
+                Text(isSVO ? "I / read / the book." : "I / found / my keys / under the bed.")
+                    .font(.title3.weight(.semibold))
+                Text(isSVO ? "私が → 読む → その本を" : "鍵を見つけた → ベッドの下で")
+                    .foregroundStyle(.secondary)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -394,7 +405,9 @@ private struct StarterSprintView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.white, in: RoundedRectangle(cornerRadius: 12))
             if !correct && session.knowsWords {
-                Text("最初のチャンクが誰を表しているかを押さえて、動作と対象を続けてみましょう。")
+                Text(session.sprint.stage == .svo
+                     ? "最初のチャンクが誰を表しているかを押さえて、動作と対象を続けてみましょう。"
+                     : "誰が何をしたかを頭に残し、最後のチャンクが場所と時間のどちらを表すか考えてみましょう。")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else if correct && !session.understoodMeaning {
@@ -409,19 +422,26 @@ private struct StarterSprintView: View {
 
     private var result: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label(session.passed ? "Stage 1 クリア" : "スプリント完了",
+            Label(session.passed ? "Stage \(session.sprint.stage.rawValue) クリア" : "スプリント完了",
                   systemImage: session.passed ? "checkmark.circle.fill" : "flag")
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
             Text("\(session.score) / \(session.sprint.questions.count)問正解")
                 .font(.title2.monospacedDigit())
-            if session.passed {
+            if session.passed, let onNextStage {
                 StudyButton("次のステージへ", highlighted: true, action: onNextStage)
-            } else {
+            } else if !session.passed {
                 Text("クリアには\(StarterSprint.passingScore)問以上の正解が必要です。")
                     .foregroundStyle(.secondary)
             }
-            StudyButton("SVOをもう10問", highlighted: !session.passed, action: onContinue)
+            if let onContinue {
+                StudyButton(session.sprint.stage == .svo ? "SVOをもう10問" : "場所・時間をもう10問",
+                            highlighted: !session.passed || onNextStage == nil, action: onContinue)
+            } else {
+                StudyButton("もう一度練習する", highlighted: true) {
+                    session = StarterSprintSession(sprint: session.sprint)
+                }
+            }
         }
     }
 }

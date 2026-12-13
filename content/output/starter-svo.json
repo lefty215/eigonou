@@ -183,7 +183,8 @@
           "answer": 1
         }
       }
-    ]
+    ],
+    "stage": 1
   },
   {
     "id": "svo-sprint-2",
@@ -369,6 +370,1169 @@
           "answer": 2
         }
       }
-    ]
+    ],
+    "stage": 1
+  },
+  {
+    "id": "svo-sprint-3",
+    "title": "スプリント3",
+    "questions": [
+      {
+        "id": "starter-svo-21",
+        "chunks": [
+          "The boy",
+          "thanks",
+          "the girl."
+        ],
+        "meaning": "男の子が女の子にお礼を言います。",
+        "check": {
+          "question": "お礼を言うのは誰ですか？",
+          "choices": [
+            "女の子",
+            "男の子",
+            "先生"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-22",
+        "chunks": [
+          "My sister",
+          "cleans",
+          "the kitchen."
+        ],
+        "meaning": "姉（妹）が台所を掃除します。",
+        "check": {
+          "question": "掃除するのはどこですか？",
+          "choices": [
+            "台所",
+            "寝室",
+            "庭"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-23",
+        "chunks": [
+          "A dog",
+          "chases",
+          "a cat."
+        ],
+        "meaning": "犬が猫を追いかけます。",
+        "check": {
+          "question": "追いかけるのは誰ですか？",
+          "choices": [
+            "猫",
+            "鳥",
+            "犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-24",
+        "chunks": [
+          "They",
+          "enjoy",
+          "the music."
+        ],
+        "meaning": "彼らは音楽を楽しみます。",
+        "check": {
+          "question": "彼らが楽しむのは何ですか？",
+          "choices": [
+            "映画",
+            "音楽",
+            "本"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-25",
+        "chunks": [
+          "The nurse",
+          "calls",
+          "the doctor."
+        ],
+        "meaning": "看護師が医師に電話します。",
+        "check": {
+          "question": "電話するのは誰ですか？",
+          "choices": [
+            "看護師",
+            "医師",
+            "患者"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-26",
+        "chunks": [
+          "We",
+          "moved",
+          "the table."
+        ],
+        "meaning": "私たちはテーブルを動かしました。",
+        "check": {
+          "question": "私たちはテーブルをどうしましたか？",
+          "choices": [
+            "買った",
+            "掃除した",
+            "動かした"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-27",
+        "chunks": [
+          "The girl",
+          "draws",
+          "a tree."
+        ],
+        "meaning": "女の子が木の絵を描きます。",
+        "check": {
+          "question": "女の子は何を描きますか？",
+          "choices": [
+            "花",
+            "家",
+            "木"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-28",
+        "chunks": [
+          "My aunt",
+          "opened",
+          "the box."
+        ],
+        "meaning": "おばが箱を開けました。",
+        "check": {
+          "question": "おばは箱をどうしましたか？",
+          "choices": [
+            "開けた",
+            "閉めた",
+            "捨てた"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-29",
+        "chunks": [
+          "He",
+          "lost",
+          "his ticket."
+        ],
+        "meaning": "彼は自分の切符をなくしました。",
+        "check": {
+          "question": "なくしたのは何ですか？",
+          "choices": [
+            "財布",
+            "切符",
+            "鍵"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-30",
+        "chunks": [
+          "The woman",
+          "feeds",
+          "the cat."
+        ],
+        "meaning": "女性が猫に餌をやります。",
+        "check": {
+          "question": "餌をやる相手はどれですか？",
+          "choices": [
+            "猫",
+            "犬",
+            "鳥"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
+    "id": "svo-sprint-4",
+    "title": "スプリント4",
+    "questions": [
+      {
+        "id": "starter-svo-31",
+        "chunks": [
+          "The girl",
+          "thanks",
+          "the boy."
+        ],
+        "meaning": "女の子が男の子にお礼を言います。",
+        "check": {
+          "question": "お礼を言うのは誰ですか？",
+          "choices": [
+            "男の子",
+            "先生",
+            "女の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-32",
+        "chunks": [
+          "My cousin",
+          "paints",
+          "the door."
+        ],
+        "meaning": "私のいとこがドアにペンキを塗ります。",
+        "check": {
+          "question": "いとこはドアをどうしますか？",
+          "choices": [
+            "外す",
+            "ペンキを塗る",
+            "閉める"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-33",
+        "chunks": [
+          "A cat",
+          "chases",
+          "a dog."
+        ],
+        "meaning": "猫が犬を追いかけます。",
+        "check": {
+          "question": "追いかけるのは誰ですか？",
+          "choices": [
+            "猫",
+            "犬",
+            "鳥"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-34",
+        "chunks": [
+          "He",
+          "cuts",
+          "the bread."
+        ],
+        "meaning": "彼はパンを切ります。",
+        "check": {
+          "question": "彼は何を切りますか？",
+          "choices": [
+            "紙",
+            "ケーキ",
+            "パン"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-35",
+        "chunks": [
+          "The doctor",
+          "calls",
+          "the nurse."
+        ],
+        "meaning": "医師が看護師に電話します。",
+        "check": {
+          "question": "電話するのは誰ですか？",
+          "choices": [
+            "看護師",
+            "医師",
+            "患者"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-36",
+        "chunks": [
+          "The driver",
+          "stopped",
+          "the bus."
+        ],
+        "meaning": "運転手がバスを止めました。",
+        "check": {
+          "question": "運転手はバスをどうしましたか？",
+          "choices": [
+            "止めた",
+            "洗った",
+            "売った"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-37",
+        "chunks": [
+          "She",
+          "forgot",
+          "her phone number."
+        ],
+        "meaning": "彼女は自分の電話番号を忘れました。",
+        "check": {
+          "question": "忘れたのは何ですか？",
+          "choices": [
+            "住所",
+            "名前",
+            "電話番号"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-38",
+        "chunks": [
+          "My friend",
+          "fixed",
+          "the bike."
+        ],
+        "meaning": "友達が自転車を直しました。",
+        "check": {
+          "question": "友達は自転車をどうしましたか？",
+          "choices": [
+            "借りた",
+            "直した",
+            "買った"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-39",
+        "chunks": [
+          "The man",
+          "pushes",
+          "the door."
+        ],
+        "meaning": "男性がドアを押します。",
+        "check": {
+          "question": "押すのは誰ですか？",
+          "choices": [
+            "男性",
+            "女性",
+            "子ども"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-40",
+        "chunks": [
+          "You",
+          "broke",
+          "the cup."
+        ],
+        "meaning": "あなたがカップを割りました。",
+        "check": {
+          "question": "割れたのは何ですか？",
+          "choices": [
+            "皿",
+            "鏡",
+            "カップ"
+          ],
+          "answer": 2
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
+    "id": "starter-place-time-1",
+    "title": "スプリント1",
+    "questions": [
+      {
+        "id": "starter-place-time-01",
+        "chunks": [
+          "The girl",
+          "found",
+          "her bag",
+          "under the chair."
+        ],
+        "meaning": "女の子は椅子の下で自分のかばんを見つけました。",
+        "check": {
+          "question": "かばんはどこにありましたか？",
+          "choices": [
+            "テーブルの上",
+            "椅子の下",
+            "ドアのそば"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-02",
+        "chunks": [
+          "My father",
+          "washed",
+          "the car",
+          "yesterday."
+        ],
+        "meaning": "父は昨日、車を洗いました。",
+        "check": {
+          "question": "車を洗ったのはいつですか？",
+          "choices": [
+            "昨日",
+            "今朝",
+            "先週"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-03",
+        "chunks": [
+          "We",
+          "ate",
+          "lunch",
+          "in the park."
+        ],
+        "meaning": "私たちは公園で昼食を食べました。",
+        "check": {
+          "question": "どこで、何を食べましたか？",
+          "choices": [
+            "学校で昼食",
+            "公園で朝食",
+            "公園で昼食"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-04",
+        "chunks": [
+          "The boy",
+          "lost",
+          "his ticket",
+          "on Monday."
+        ],
+        "meaning": "男の子は月曜日に切符をなくしました。",
+        "check": {
+          "question": "切符をなくしたのは何曜日ですか？",
+          "choices": [
+            "火曜日",
+            "月曜日",
+            "金曜日"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-05",
+        "chunks": [
+          "I",
+          "left",
+          "my book",
+          "on the table."
+        ],
+        "meaning": "私は本をテーブルの上に置いてきました。",
+        "check": {
+          "question": "本はどこにありますか？",
+          "choices": [
+            "テーブルの上",
+            "ベッドの下",
+            "椅子のそば"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-06",
+        "chunks": [
+          "She",
+          "opened",
+          "the shop",
+          "at eight."
+        ],
+        "meaning": "彼女は8時に店を開けました。",
+        "check": {
+          "question": "何時に、何を開けましたか？",
+          "choices": [
+            "7時に店",
+            "8時に窓",
+            "8時に店"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-07",
+        "chunks": [
+          "My brother",
+          "kicked",
+          "the ball",
+          "in the garden."
+        ],
+        "meaning": "兄（弟）は庭でボールを蹴りました。",
+        "check": {
+          "question": "どこでボールを蹴りましたか？",
+          "choices": [
+            "公園",
+            "庭",
+            "学校"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-08",
+        "chunks": [
+          "They",
+          "watched",
+          "the game",
+          "last night."
+        ],
+        "meaning": "彼らは昨夜、試合を見ました。",
+        "check": {
+          "question": "試合を見たのはいつですか？",
+          "choices": [
+            "昨夜",
+            "昨日の朝",
+            "今朝"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-09",
+        "chunks": [
+          "The nurse",
+          "saw",
+          "the doctor",
+          "near the door."
+        ],
+        "meaning": "看護師はドアの近くで医師を見かけました。",
+        "check": {
+          "question": "誰が、どこで医師を見かけましたか？",
+          "choices": [
+            "看護師が窓のそばで",
+            "患者がドアの近くで",
+            "看護師がドアの近くで"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-10",
+        "chunks": [
+          "I",
+          "drank",
+          "some water",
+          "after lunch."
+        ],
+        "meaning": "私は昼食の後に水を飲みました。",
+        "check": {
+          "question": "水を飲んだのはいつですか？",
+          "choices": [
+            "昼食の前",
+            "昼食の後",
+            "夕食の後"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-2",
+    "title": "スプリント2",
+    "questions": [
+      {
+        "id": "starter-place-time-11",
+        "chunks": [
+          "The boy",
+          "dropped",
+          "his keys",
+          "near the gate."
+        ],
+        "meaning": "男の子は門の近くで鍵を落としました。",
+        "check": {
+          "question": "鍵を落としたのはどこですか？",
+          "choices": [
+            "門の近く",
+            "木の下",
+            "台所"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-12",
+        "chunks": [
+          "The woman",
+          "fed",
+          "the dog",
+          "before lunch."
+        ],
+        "meaning": "女性は昼食の前に犬に餌をやりました。",
+        "check": {
+          "question": "餌をやったのはいつですか？",
+          "choices": [
+            "昼食の後",
+            "昼食の前",
+            "夕食の後"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-13",
+        "chunks": [
+          "The girl",
+          "drew",
+          "a picture",
+          "at school."
+        ],
+        "meaning": "女の子は学校で絵を描きました。",
+        "check": {
+          "question": "どこで、何を描きましたか？",
+          "choices": [
+            "家で絵を描いた",
+            "学校で地図を描いた",
+            "学校で絵を描いた"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-14",
+        "chunks": [
+          "My mother",
+          "made",
+          "dinner",
+          "last night."
+        ],
+        "meaning": "母は昨夜、夕食を作りました。",
+        "check": {
+          "question": "何を、いつ作りましたか？",
+          "choices": [
+            "夕食を昨夜",
+            "夕食を今朝",
+            "パンを昨夜"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-15",
+        "chunks": [
+          "She",
+          "dropped",
+          "the bag",
+          "on the floor."
+        ],
+        "meaning": "彼女はかばんを床に落としました。",
+        "check": {
+          "question": "かばんをどこに落としましたか？",
+          "choices": [
+            "椅子の上",
+            "床",
+            "テーブルの下"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-16",
+        "chunks": [
+          "He",
+          "closed",
+          "the shop",
+          "at nine."
+        ],
+        "meaning": "彼は9時に店を閉めました。",
+        "check": {
+          "question": "店を閉めたのは何時ですか？",
+          "choices": [
+            "7時",
+            "8時",
+            "9時"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-17",
+        "chunks": [
+          "My sister",
+          "found",
+          "her phone",
+          "in her room."
+        ],
+        "meaning": "姉（妹）は自分の部屋で携帯電話を見つけました。",
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "自分の部屋で携帯電話",
+            "庭で携帯電話",
+            "自分の部屋で鍵"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-18",
+        "chunks": [
+          "We",
+          "finished",
+          "dinner",
+          "at seven."
+        ],
+        "meaning": "私たちは7時に夕食を食べ終えました。",
+        "check": {
+          "question": "夕食を食べ終えたのは何時ですか？",
+          "choices": [
+            "6時",
+            "7時",
+            "8時"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-19",
+        "chunks": [
+          "The dog",
+          "caught",
+          "the ball",
+          "in the garden."
+        ],
+        "meaning": "犬が庭でボールを捕まえました。",
+        "check": {
+          "question": "誰が、どこでボールを捕まえましたか？",
+          "choices": [
+            "犬が公園で",
+            "男の子が庭で",
+            "犬が庭で"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-20",
+        "chunks": [
+          "I",
+          "washed",
+          "my hands",
+          "before dinner."
+        ],
+        "meaning": "私は夕食の前に手を洗いました。",
+        "check": {
+          "question": "手を洗ったのはいつですか？",
+          "choices": [
+            "夕食の後",
+            "夕食の前",
+            "昼食の後"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-3",
+    "title": "スプリント3",
+    "questions": [
+      {
+        "id": "starter-place-time-21",
+        "chunks": [
+          "The man",
+          "left",
+          "his hat",
+          "on the chair."
+        ],
+        "meaning": "男性は椅子の上に帽子を置いてきました。",
+        "check": {
+          "question": "どこに、何を置いてきましたか？",
+          "choices": [
+            "床に帽子",
+            "椅子の上にかばん",
+            "椅子の上に帽子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-22",
+        "chunks": [
+          "The children",
+          "watched",
+          "a movie",
+          "after dinner."
+        ],
+        "meaning": "子どもたちは夕食の後に映画を見ました。",
+        "check": {
+          "question": "映画を見たのはいつですか？",
+          "choices": [
+            "夕食の後",
+            "夕食の前",
+            "昼食の後"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-23",
+        "chunks": [
+          "A cat",
+          "chased",
+          "a bird",
+          "near the house."
+        ],
+        "meaning": "猫が家の近くで鳥を追いかけました。",
+        "check": {
+          "question": "誰が、どこで鳥を追いかけましたか？",
+          "choices": [
+            "犬が家の近くで",
+            "猫が家の近くで",
+            "猫が学校の近くで"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-24",
+        "chunks": [
+          "My father",
+          "repaired",
+          "the bike",
+          "on Sunday."
+        ],
+        "meaning": "父は日曜日に自転車を修理しました。",
+        "check": {
+          "question": "自転車を修理したのは何曜日ですか？",
+          "choices": [
+            "火曜日",
+            "土曜日",
+            "日曜日"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-25",
+        "chunks": [
+          "The boy",
+          "hid",
+          "the toy",
+          "behind the door."
+        ],
+        "meaning": "男の子はドアの後ろにおもちゃを隠しました。",
+        "check": {
+          "question": "おもちゃをどこに隠しましたか？",
+          "choices": [
+            "ドアの後ろ",
+            "ベッドの下",
+            "箱の中"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-26",
+        "chunks": [
+          "The nurse",
+          "called",
+          "the doctor",
+          "at twelve."
+        ],
+        "meaning": "看護師は12時に医師へ電話しました。",
+        "check": {
+          "question": "誰が、いつ医師に電話しましたか？",
+          "choices": [
+            "看護師が朝に",
+            "看護師が12時に",
+            "患者が12時に"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-27",
+        "chunks": [
+          "The girl",
+          "picked",
+          "a flower",
+          "in the garden."
+        ],
+        "meaning": "女の子は庭で花を摘みました。",
+        "check": {
+          "question": "どこで、何を摘みましたか？",
+          "choices": [
+            "公園で花",
+            "庭で葉っぱ",
+            "庭で花"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-28",
+        "chunks": [
+          "I",
+          "cleaned",
+          "the kitchen",
+          "this morning."
+        ],
+        "meaning": "私は今朝、台所を掃除しました。",
+        "check": {
+          "question": "台所を掃除したのはいつですか？",
+          "choices": [
+            "今朝",
+            "昨夜",
+            "先週"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-29",
+        "chunks": [
+          "The teacher",
+          "reads",
+          "a book",
+          "by the window."
+        ],
+        "meaning": "先生は窓のそばで本を読みます。",
+        "check": {
+          "question": "先生はどこで本を読みますか？",
+          "choices": [
+            "ドアの後ろ",
+            "窓のそば",
+            "椅子の下"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-30",
+        "chunks": [
+          "They",
+          "bought",
+          "bread",
+          "on Friday."
+        ],
+        "meaning": "彼らは金曜日にパンを買いました。",
+        "check": {
+          "question": "いつ、何を買いましたか？",
+          "choices": [
+            "月曜日にパン",
+            "金曜日に牛乳",
+            "金曜日にパン"
+          ],
+          "answer": 2
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-4",
+    "title": "スプリント4",
+    "questions": [
+      {
+        "id": "starter-place-time-31",
+        "chunks": [
+          "The child",
+          "found",
+          "a coin",
+          "under the table."
+        ],
+        "meaning": "子どもがテーブルの下で硬貨を見つけました。",
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "テーブルの下で硬貨",
+            "椅子の下で硬貨",
+            "テーブルの下で鍵"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-32",
+        "chunks": [
+          "My brother",
+          "read",
+          "the letter",
+          "yesterday."
+        ],
+        "meaning": "兄（弟）は昨日、その手紙を読みました。",
+        "check": {
+          "question": "手紙を読んだのはいつですか？",
+          "choices": [
+            "今朝",
+            "昨日",
+            "先週"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-33",
+        "chunks": [
+          "We",
+          "saw",
+          "a dog",
+          "by the river."
+        ],
+        "meaning": "私たちは川のそばで犬を見かけました。",
+        "check": {
+          "question": "どこで、何を見かけましたか？",
+          "choices": [
+            "駅のそばで犬",
+            "川のそばで猫",
+            "川のそばで犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-34",
+        "chunks": [
+          "She",
+          "cooked",
+          "rice",
+          "before dinner."
+        ],
+        "meaning": "彼女は夕食の前にご飯を炊きました。",
+        "check": {
+          "question": "いつ、何を作りましたか？",
+          "choices": [
+            "夕食の前にご飯",
+            "夕食の後にご飯",
+            "夕食の前にスープ"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-35",
+        "chunks": [
+          "The woman",
+          "dropped",
+          "her phone",
+          "on the stairs."
+        ],
+        "meaning": "女性は階段で携帯電話を落としました。",
+        "check": {
+          "question": "携帯電話を落としたのはどこですか？",
+          "choices": [
+            "駅",
+            "階段",
+            "台所"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-36",
+        "chunks": [
+          "The driver",
+          "started",
+          "the bus",
+          "at six."
+        ],
+        "meaning": "運転手は6時にバスを始動させました。",
+        "check": {
+          "question": "バスを始動させたのは何時ですか？",
+          "choices": [
+            "4時",
+            "5時",
+            "6時"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-37",
+        "chunks": [
+          "The girl",
+          "met",
+          "her friend",
+          "near the door."
+        ],
+        "meaning": "女の子はドアの近くで友達に会いました。",
+        "check": {
+          "question": "誰に、どこで会いましたか？",
+          "choices": [
+            "友達にドアの近くで",
+            "先生にドアの近くで",
+            "友達に窓の近くで"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-38",
+        "chunks": [
+          "They",
+          "moved",
+          "the table",
+          "after lunch."
+        ],
+        "meaning": "彼らは昼食の後にテーブルを動かしました。",
+        "check": {
+          "question": "テーブルを動かしたのはいつですか？",
+          "choices": [
+            "昼食の前",
+            "昼食の後",
+            "夕食の後"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-39",
+        "chunks": [
+          "He",
+          "left",
+          "his bag",
+          "by the door."
+        ],
+        "meaning": "彼はドアのそばにかばんを置いてきました。",
+        "check": {
+          "question": "かばんをどこに置いてきましたか？",
+          "choices": [
+            "テーブルの上",
+            "階段の下",
+            "ドアのそば"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-40",
+        "chunks": [
+          "I",
+          "opened",
+          "the window",
+          "this morning."
+        ],
+        "meaning": "私は今朝、窓を開けました。",
+        "check": {
+          "question": "いつ、何を開けましたか？",
+          "choices": [
+            "今朝、窓",
+            "昨夜、窓",
+            "今朝、ドア"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 2
   }
 ]

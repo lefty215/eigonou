@@ -403,6 +403,20 @@ extension ContentRepository {
 }
 
 struct StarterSprint: Decodable, Identifiable {
+    enum Stage: Int, Decodable {
+        case svo = 1
+        case addedInformation = 2
+
+        var title: String {
+            switch self {
+            case .svo: "Stage 1　SVO"
+            case .addedInformation: "Stage 2　場所・時間"
+            }
+        }
+
+        var chunkCount: Int { self == .svo ? 3 : 4 }
+    }
+
     struct Question: Decodable, Identifiable {
         let id: String
         let chunks: [String]
@@ -414,6 +428,7 @@ struct StarterSprint: Decodable, Identifiable {
     static let passingScore = 9
 
     let id: String
+    let stage: Stage
     let title: String
     let questions: [Question]
 }
@@ -426,15 +441,19 @@ extension ContentRepository {
             }
             let sprints = try JSONDecoder().decode([StarterSprint].self, from: Data(contentsOf: url))
             let questions = sprints.flatMap(\.questions)
-            guard sprints.count >= 2, Set(sprints.map(\.id)).count == sprints.count,
-                  sprints.allSatisfy({ $0.questions.count == StarterSprint.questionCount }),
+            guard sprints.filter({ $0.stage == .svo }).count >= 2,
+                  sprints.contains(where: { $0.stage == .addedInformation }),
+                  Set(sprints.map(\.id)).count == sprints.count,
                   Set(questions.map(\.id)).count == questions.count,
                   Set(questions.map { $0.chunks.joined(separator: " ") }).count == questions.count,
-                  questions.allSatisfy({ question in
-                      question.chunks.count == 3 && question.chunks.allSatisfy { !$0.isEmpty } &&
-                      !question.meaning.isEmpty && !question.check.question.isEmpty &&
-                      Set(question.check.choices).count == 3 &&
-                      question.check.choices.indices.contains(question.check.answer)
+                  sprints.allSatisfy({ sprint in
+                      sprint.questions.count == StarterSprint.questionCount && sprint.questions.allSatisfy { question in
+                          question.chunks.count == sprint.stage.chunkCount &&
+                          question.chunks.allSatisfy { !$0.isEmpty } &&
+                          !question.meaning.isEmpty && !question.check.question.isEmpty &&
+                          Set(question.check.choices).count == 3 &&
+                          question.check.choices.indices.contains(question.check.answer)
+                      }
                   }) else {
                 throw Error.invalidContent
             }
