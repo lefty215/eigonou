@@ -1,0 +1,694 @@
+[
+  {
+    "id": "starter-reading-check-v1-1",
+    "items": [
+      {
+        "stage": 1,
+        "id": "starter-reading-check-01",
+        "chunks": [
+          "My aunt",
+          "helps",
+          "my father."
+        ],
+        "check": {
+          "question": "手伝うのは誰ですか？",
+          "choices": [
+            "父",
+            "おば",
+            "母"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-02",
+        "chunks": [
+          "The girl",
+          "pushes",
+          "the chair."
+        ],
+        "check": {
+          "question": "女の子は椅子をどうしますか？",
+          "choices": [
+            "押す",
+            "洗う",
+            "運ぶ"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-03",
+        "chunks": [
+          "I",
+          "opened",
+          "the bag."
+        ],
+        "check": {
+          "question": "開けたのは何ですか？",
+          "choices": [
+            "箱",
+            "窓",
+            "かばん"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-04",
+        "chunks": [
+          "The boy",
+          "ate",
+          "some bread",
+          "in the kitchen."
+        ],
+        "check": {
+          "question": "パンを食べたのはどこですか？",
+          "choices": [
+            "台所",
+            "庭",
+            "学校"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-05",
+        "chunks": [
+          "We",
+          "played",
+          "the game",
+          "after lunch."
+        ],
+        "check": {
+          "question": "ゲームをしたのはいつですか？",
+          "choices": [
+            "昼食の前",
+            "朝食の後",
+            "昼食の後"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-06",
+        "chunks": [
+          "She",
+          "found",
+          "a coin",
+          "by the window."
+        ],
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "窓のそばで鍵",
+            "窓のそばで硬貨",
+            "ドアのそばで硬貨"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-07",
+        "chunks": [
+          "My brother thinks",
+          "that the girl",
+          "needs",
+          "help."
+        ],
+        "check": {
+          "question": "女の子に助けが必要だと思っているのは誰ですか？",
+          "choices": [
+            "女の子",
+            "母",
+            "兄（弟）"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-08",
+        "chunks": [
+          "I think",
+          "the man",
+          "carries",
+          "the bag."
+        ],
+        "check": {
+          "question": "話し手は男性が何を運ぶと思っていますか？",
+          "choices": [
+            "かばん",
+            "箱",
+            "椅子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-09",
+        "chunks": [
+          "The boy thinks",
+          "that the woman",
+          "has",
+          "the key."
+        ],
+        "check": {
+          "question": "誰が鍵を持っていると、誰が思っていますか？",
+          "choices": [
+            "男の子が持っていると女性が思っている",
+            "女性が持っていると男の子が思っている",
+            "女性が持っていると先生が思っている"
+          ],
+          "answer": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-reading-check-v1-2",
+    "items": [
+      {
+        "stage": 1,
+        "id": "starter-reading-check-10",
+        "chunks": [
+          "The girl",
+          "helps",
+          "the boy."
+        ],
+        "check": {
+          "question": "手伝うのは誰ですか？",
+          "choices": [
+            "男の子",
+            "先生",
+            "女の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-11",
+        "chunks": [
+          "My mother",
+          "moves",
+          "the chair."
+        ],
+        "check": {
+          "question": "母は椅子をどうしますか？",
+          "choices": [
+            "買う",
+            "動かす",
+            "直す"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-12",
+        "chunks": [
+          "The man",
+          "closed",
+          "the box."
+        ],
+        "check": {
+          "question": "男性が閉めたのは何ですか？",
+          "choices": [
+            "箱",
+            "店",
+            "ドア"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-13",
+        "chunks": [
+          "I",
+          "read",
+          "the letter",
+          "in my room."
+        ],
+        "check": {
+          "question": "手紙を読んだのはどこですか？",
+          "choices": [
+            "台所",
+            "自分の部屋",
+            "学校"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-14",
+        "chunks": [
+          "The boy",
+          "cleaned",
+          "the room",
+          "on Friday."
+        ],
+        "check": {
+          "question": "部屋を掃除したのは何曜日ですか？",
+          "choices": [
+            "金曜日",
+            "木曜日",
+            "日曜日"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-15",
+        "chunks": [
+          "My father",
+          "found",
+          "the key",
+          "on the chair."
+        ],
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "椅子の上で切符",
+            "床で鍵",
+            "椅子の上で鍵"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-16",
+        "chunks": [
+          "The teacher thinks",
+          "that the girl",
+          "wants",
+          "a book."
+        ],
+        "check": {
+          "question": "女の子が本を欲しがっていると思っているのは誰ですか？",
+          "choices": [
+            "先生",
+            "女の子",
+            "友達"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-17",
+        "chunks": [
+          "My sister thinks",
+          "the boy",
+          "likes",
+          "the picture."
+        ],
+        "check": {
+          "question": "姉（妹）は、男の子が何を気に入っていると思っていますか？",
+          "choices": [
+            "歌",
+            "映画",
+            "絵"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-18",
+        "chunks": [
+          "The girl thinks",
+          "that her father",
+          "has",
+          "the book."
+        ],
+        "check": {
+          "question": "誰が本を持っていると、誰が思っていますか？",
+          "choices": [
+            "父が持っていると女の子が思っている",
+            "女の子が持っていると父が思っている",
+            "父が持っていると先生が思っている"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-reading-check-v1-3",
+    "items": [
+      {
+        "stage": 1,
+        "id": "starter-reading-check-19",
+        "chunks": [
+          "The nurse",
+          "helps",
+          "the child."
+        ],
+        "check": {
+          "question": "手伝うのは誰ですか？",
+          "choices": [
+            "先生",
+            "看護師",
+            "子ども"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-20",
+        "chunks": [
+          "My brother",
+          "opens",
+          "the window."
+        ],
+        "check": {
+          "question": "兄（弟）は窓をどうしますか？",
+          "choices": [
+            "洗う",
+            "閉める",
+            "開ける"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-21",
+        "chunks": [
+          "She",
+          "bought",
+          "a hat."
+        ],
+        "check": {
+          "question": "彼女が買ったのは何ですか？",
+          "choices": [
+            "帽子",
+            "かばん",
+            "本"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-22",
+        "chunks": [
+          "The girl",
+          "saw",
+          "a cat",
+          "by the river."
+        ],
+        "check": {
+          "question": "猫を見かけたのはどこですか？",
+          "choices": [
+            "駅のそば",
+            "家の中",
+            "川のそば"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-23",
+        "chunks": [
+          "We",
+          "ate",
+          "breakfast",
+          "at seven."
+        ],
+        "check": {
+          "question": "朝食を食べたのは何時ですか？",
+          "choices": [
+            "6時",
+            "7時",
+            "8時"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-24",
+        "chunks": [
+          "The boy",
+          "left",
+          "his book",
+          "on the floor."
+        ],
+        "check": {
+          "question": "どこに、何を置いてきましたか？",
+          "choices": [
+            "床に本",
+            "椅子の上に本",
+            "床に帽子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-25",
+        "chunks": [
+          "My father thinks",
+          "that my sister",
+          "wants",
+          "a dog."
+        ],
+        "check": {
+          "question": "姉（妹）が犬を欲しがっていると思っているのは誰ですか？",
+          "choices": [
+            "姉（妹）",
+            "母",
+            "父"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-26",
+        "chunks": [
+          "I think",
+          "the woman",
+          "bought",
+          "a new chair."
+        ],
+        "check": {
+          "question": "話し手は、女性が何を買ったと思っていますか？",
+          "choices": [
+            "新しい椅子",
+            "新しい机",
+            "新しいかばん"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-27",
+        "chunks": [
+          "The boy thinks",
+          "that the doctor",
+          "knows",
+          "the answer."
+        ],
+        "check": {
+          "question": "誰が答えを知っていると、誰が思っていますか？",
+          "choices": [
+            "男の子が知っていると医師が思っている",
+            "医師が知っていると男の子が思っている",
+            "医師が知っていると看護師が思っている"
+          ],
+          "answer": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-reading-check-v1-4",
+    "items": [
+      {
+        "stage": 1,
+        "id": "starter-reading-check-28",
+        "chunks": [
+          "My friend",
+          "calls",
+          "the teacher."
+        ],
+        "check": {
+          "question": "電話するのは誰ですか？",
+          "choices": [
+            "友達",
+            "先生",
+            "私"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-29",
+        "chunks": [
+          "The man",
+          "washes",
+          "the cups."
+        ],
+        "check": {
+          "question": "男性はカップをどうしますか？",
+          "choices": [
+            "割る",
+            "洗う",
+            "買う"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 1,
+        "id": "starter-reading-check-30",
+        "chunks": [
+          "I",
+          "found",
+          "my phone."
+        ],
+        "check": {
+          "question": "私が見つけたのは何ですか？",
+          "choices": [
+            "本",
+            "鍵",
+            "携帯電話"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-31",
+        "chunks": [
+          "The child",
+          "ate",
+          "bread",
+          "in the park."
+        ],
+        "check": {
+          "question": "パンを食べたのはどこですか？",
+          "choices": [
+            "家",
+            "公園",
+            "学校"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-32",
+        "chunks": [
+          "The woman",
+          "opened",
+          "the door",
+          "at five."
+        ],
+        "check": {
+          "question": "ドアを開けたのは何時ですか？",
+          "choices": [
+            "5時",
+            "6時",
+            "7時"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "stage": 2,
+        "id": "starter-reading-check-33",
+        "chunks": [
+          "He",
+          "found",
+          "his hat",
+          "behind the door."
+        ],
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "ドアの後ろでかばん",
+            "窓のそばで帽子",
+            "ドアの後ろで帽子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-34",
+        "chunks": [
+          "The man thinks",
+          "that the teacher",
+          "has",
+          "the letter."
+        ],
+        "check": {
+          "question": "先生が手紙を持っていると思っているのは誰ですか？",
+          "choices": [
+            "先生",
+            "男性",
+            "女の子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-35",
+        "chunks": [
+          "We think",
+          "the girl",
+          "saw",
+          "a dog."
+        ],
+        "check": {
+          "question": "話し手たちは、女の子が何を見かけたと思っていますか？",
+          "choices": [
+            "鳥",
+            "猫",
+            "犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "stage": 3,
+        "id": "starter-reading-check-36",
+        "chunks": [
+          "My mother thinks",
+          "that my father",
+          "made",
+          "dinner."
+        ],
+        "check": {
+          "question": "誰が夕食を作ったと、誰が思っていますか？",
+          "choices": [
+            "父が作ったと母が思っている",
+            "母が作ったと父が思っている",
+            "父が作ったと子どもが思っている"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  }
+]

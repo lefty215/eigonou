@@ -285,3 +285,88 @@ struct StarterWritingSprintSession {
         attempts.append(attempt)
     }
 }
+
+struct StarterReadingAssessmentHistory: Codable {
+    struct Result: Codable, Identifiable {
+        let formID: String
+        let completedAt: Date
+        let scores: [Int: Int]
+
+        var id: String { formID }
+
+        func score(for stage: StarterSprint.Stage) -> Int { scores[stage.rawValue, default: 0] }
+
+        var suggestedStage: StarterSprint.Stage {
+            let stages = StarterReadingAssessment.stages
+            if stages.allSatisfy({ score(for: $0) == StarterReadingAssessment.questionsPerStage }) {
+                return .thoughts
+            }
+            return stages.min { (score(for: $0), $0.rawValue) < (score(for: $1), $1.rawValue) } ?? .svo
+        }
+
+        func change(for stage: StarterSprint.Stage, from previous: Self?) -> Int? {
+            previous.map { score(for: stage) - $0.score(for: stage) }
+        }
+    }
+
+    struct Attempt: Codable {
+        let formID: String
+        private(set) var answers: [Int] = []
+        private(set) var chunkIndex = 0
+
+        func question(in form: StarterReadingAssessment) -> StarterReadingAssessment.Item? {
+            guard formID == form.id, form.items.indices.contains(answers.count) else { return nil }
+            return form.items[answers.count]
+        }
+
+        func chunk(in form: StarterReadingAssessment) -> String? {
+            guard let question = question(in: form), question.chunks.indices.contains(chunkIndex) else { return nil }
+            return question.chunks[chunkIndex]
+        }
+
+        mutating func advance(in form: StarterReadingAssessment) {
+            guard chunk(in: form) != nil else { return }
+            chunkIndex += 1
+        }
+
+        mutating func answer(_ choice: Int, questionID: String, in form: StarterReadingAssessment) {
+            guard let question = question(in: form), question.id == questionID,
+                  chunkIndex == question.chunks.count, question.check.choices.indices.contains(choice) else { return }
+            answers.append(choice)
+            chunkIndex = 0
+        }
+    }
+
+    private(set) var active: Attempt?
+    private(set) var results: [Result] = []
+
+    func nextForm(in forms: [StarterReadingAssessment]) -> StarterReadingAssessment? {
+        guard active == nil else { return nil }
+        let completed = Set(results.map(\.formID))
+        return forms.first { !completed.contains($0.id) }
+    }
+
+    mutating func start(in forms: [StarterReadingAssessment]) {
+        guard let form = nextForm(in: forms) else { return }
+        active = Attempt(formID: form.id)
+    }
+
+    mutating func advance(in form: StarterReadingAssessment) {
+        active?.advance(in: form)
+    }
+
+    mutating func answer(_ choice: Int, questionID: String, in form: StarterReadingAssessment, at date: Date = .now) {
+        guard var attempt = active, attempt.formID == form.id else { return }
+        attempt.answer(choice, questionID: questionID, in: form)
+        if attempt.answers.count == form.items.count {
+            let scores = zip(form.items, attempt.answers).reduce(into: [Int: Int]()) { scores, pair in
+                let (item, answer) = pair
+                scores[item.stage.rawValue, default: 0] += answer == item.check.answer ? 1 : 0
+            }
+            results.append(Result(formID: form.id, completedAt: date, scores: scores))
+            active = nil
+        } else {
+            active = attempt
+        }
+    }
+}

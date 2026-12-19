@@ -403,16 +403,18 @@ extension ContentRepository {
 }
 
 struct StarterSprint: Decodable, Identifiable {
-    enum Stage: Int, Decodable, CaseIterable {
+    enum Stage: Int, Decodable, CaseIterable, Hashable {
         case svo = 1
         case addedInformation = 2
         case thoughts = 3
+        case reasons = 4
 
         var title: String {
             switch self {
             case .svo: "Stage 1　SVO"
             case .addedInformation: "Stage 2　場所・時間"
             case .thoughts: "Stage 3　思っていること"
+            case .reasons: "Stage 4　理由をつなぐ"
             }
         }
 
@@ -468,26 +470,81 @@ struct StarterWritingQuestion: Decodable {
     let id: String
     let chunks: [String]
     let meaning: String
+    let stage: StarterSprint.Stage
 
     var sentence: Sentence {
         Sentence(id: id, text: chunks.joined(separator: " "), translation: meaning, chunks: chunks,
-                 level: 1, genres: [], verbs: [], prepositions: [], usages: nil, grammar: [],
+                 level: stage.rawValue, genres: [], verbs: [], prepositions: [], usages: nil, grammar: [],
                  explanation: "", acceptedAnswers: nil, sourceID: nil, standalone: false, vocabulary: nil)
     }
 }
 
+struct StarterReadingAssessment: Decodable, Identifiable {
+    struct Item: Decodable {
+        let id: String
+        let stage: StarterSprint.Stage
+        let chunks: [String]
+        let check: StarterLesson.Check
+    }
+
+    static let questionsPerStage = 3
+    static let stages: [StarterSprint.Stage] = [.svo, .addedInformation, .thoughts]
+    let id: String
+    let items: [Item]
+}
+
 extension ContentRepository {
+    static func loadStarterReadingAssessments(bundle: Bundle = .main) -> Result<[StarterReadingAssessment], Swift.Error> {
+        Result {
+            let sprints = try loadStarterSprints(bundle: bundle).get()
+            let writing = try loadStarterWriting(bundle: bundle).get()
+            let pilot = try loadStarterCourse(bundle: bundle).get()
+            guard let url = bundle.url(forResource: "starter-reading-assessment", withExtension: "json") else {
+                throw Error.missingResource("starter-reading-assessment")
+            }
+            let forms = try JSONDecoder().decode([StarterReadingAssessment].self, from: Data(contentsOf: url))
+            let questions = forms.flatMap(\.items)
+            let practice = sprints.flatMap { $0.questions.map { $0.chunks.joined(separator: " ") } }
+                + writing.map { $0.sentence.text } + pilot.flatMap { $0.sentences.map(\.english) }
+            let practiceTexts = Set(practice.map { normalizedSpacing($0).lowercased() })
+            let assessmentTexts = Set(questions.map { normalizedSpacing($0.chunks.joined(separator: " ")).lowercased() })
+            guard forms.count >= 2,
+                  Set(forms.map(\.id)).count == forms.count,
+                  Set(questions.map(\.id)).count == questions.count,
+                  assessmentTexts.count == questions.count,
+                  assessmentTexts.isDisjoint(with: practiceTexts),
+                  forms.allSatisfy({ form in
+                      form.items.count == StarterReadingAssessment.stages.count * StarterReadingAssessment.questionsPerStage &&
+                      StarterReadingAssessment.stages.allSatisfy { stage in
+                          form.items.filter { $0.stage == stage }.count == StarterReadingAssessment.questionsPerStage
+                      } && form.items.allSatisfy { question in
+                          question.chunks.count == question.stage.chunkCount
+                              && question.chunks.allSatisfy { !$0.isEmpty }
+                              && !question.check.question.isEmpty
+                              && question.check.choices.count == 3 && Set(question.check.choices).count == 3
+                              && question.check.choices.indices.contains(question.check.answer)
+                      }
+                  }) else {
+                throw Error.invalidContent
+            }
+            return forms
+        }
+    }
+
     static func loadStarterWriting(bundle: Bundle = .main) -> Result<[StarterWritingQuestion], Swift.Error> {
         Result {
             guard let url = bundle.url(forResource: "starter-writing", withExtension: "json") else {
                 throw Error.missingResource("starter-writing")
             }
             let questions = try JSONDecoder().decode([StarterWritingQuestion].self, from: Data(contentsOf: url))
-            guard questions.count == StarterSprint.questionCount,
+            let byStage = Dictionary(grouping: questions, by: \.stage)
+            guard StarterSprint.Stage.allCases.allSatisfy({ stage in
+                      byStage[stage]?.count.isMultiple(of: StarterSprint.questionCount) == true
+                  }),
                   Set(questions.map(\.id)).count == questions.count,
                   Set(questions.map { $0.sentence.text }).count == questions.count,
                   questions.allSatisfy({ question in
-                      question.chunks.count == StarterSprint.Stage.svo.chunkCount &&
+                      question.chunks.count == question.stage.chunkCount &&
                       question.chunks.allSatisfy { !$0.isEmpty } && !question.meaning.isEmpty
                   }) else {
                 throw Error.invalidContent

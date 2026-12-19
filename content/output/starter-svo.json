@@ -748,6 +748,754 @@
     "stage": 1
   },
   {
+    "id": "svo-sprint-5",
+    "title": "スプリント5",
+    "questions": [
+      {
+        "id": "starter-svo-41",
+        "chunks": [
+          "The teacher",
+          "thanks",
+          "the boy."
+        ],
+        "meaning": "先生が男の子にお礼を言います。",
+        "check": {
+          "question": "お礼を言うのは誰ですか？",
+          "choices": [
+            "先生",
+            "男の子",
+            "女の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-42",
+        "chunks": [
+          "My sister",
+          "opens",
+          "the bag."
+        ],
+        "meaning": "姉（妹）がかばんを開けます。",
+        "check": {
+          "question": "姉（妹）はかばんをどうしますか？",
+          "choices": [
+            "閉める",
+            "開ける",
+            "洗う"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-43",
+        "chunks": [
+          "The man",
+          "carries",
+          "the chair."
+        ],
+        "meaning": "男性が椅子を運びます。",
+        "check": {
+          "question": "男性が運ぶのは何ですか？",
+          "choices": [
+            "机",
+            "箱",
+            "椅子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-44",
+        "chunks": [
+          "The dog",
+          "sees",
+          "the bird."
+        ],
+        "meaning": "犬が鳥を見かけます。",
+        "check": {
+          "question": "見かけたのは誰ですか？",
+          "choices": [
+            "犬",
+            "鳥",
+            "猫"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-45",
+        "chunks": [
+          "My mother",
+          "made",
+          "a cake."
+        ],
+        "meaning": "母がケーキを作りました。",
+        "check": {
+          "question": "お母さんは何を作りましたか？",
+          "choices": [
+            "クッキー",
+            "ケーキ",
+            "パン"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-46",
+        "chunks": [
+          "The boy",
+          "breaks",
+          "the cup."
+        ],
+        "meaning": "男の子がカップを割ります。",
+        "check": {
+          "question": "男の子はカップをどうしますか？",
+          "choices": [
+            "買う",
+            "洗う",
+            "割る"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-47",
+        "chunks": [
+          "The woman",
+          "knows",
+          "the answer."
+        ],
+        "meaning": "女性が答えを知っています。",
+        "check": {
+          "question": "答えを知っているのは誰ですか？",
+          "choices": [
+            "女性",
+            "男性",
+            "子ども"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-48",
+        "chunks": [
+          "He",
+          "dropped",
+          "his phone."
+        ],
+        "meaning": "彼は携帯電話を落としました。",
+        "check": {
+          "question": "落としたのは何ですか？",
+          "choices": [
+            "切符",
+            "携帯電話",
+            "時計"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-49",
+        "chunks": [
+          "My father",
+          "cleaned",
+          "the table."
+        ],
+        "meaning": "父がテーブルをきれいにしました。",
+        "check": {
+          "question": "父はテーブルをどうしましたか？",
+          "choices": [
+            "運んだ",
+            "買った",
+            "きれいにした"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-50",
+        "chunks": [
+          "We",
+          "heard",
+          "a sound."
+        ],
+        "meaning": "私たちは音を聞きました。",
+        "check": {
+          "question": "音を聞いたのは誰ですか？",
+          "choices": [
+            "私たち",
+            "友達",
+            "父"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
+    "id": "svo-sprint-6",
+    "title": "スプリント6",
+    "questions": [
+      {
+        "id": "starter-svo-51",
+        "chunks": [
+          "The boy",
+          "thanks",
+          "the teacher."
+        ],
+        "meaning": "男の子が先生にお礼を言います。",
+        "check": {
+          "question": "お礼を言うのは誰ですか？",
+          "choices": [
+            "先生",
+            "男の子",
+            "女の子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-52",
+        "chunks": [
+          "The girl",
+          "catches",
+          "the ball."
+        ],
+        "meaning": "女の子がボールを受け止めます。",
+        "check": {
+          "question": "女の子はボールをどうしますか？",
+          "choices": [
+            "蹴る",
+            "投げる",
+            "受け止める"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-53",
+        "chunks": [
+          "They",
+          "found",
+          "a letter."
+        ],
+        "meaning": "彼らは手紙を見つけました。",
+        "check": {
+          "question": "見つけたのは何ですか？",
+          "choices": [
+            "手紙",
+            "本",
+            "切符"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-54",
+        "chunks": [
+          "The bird",
+          "sees",
+          "the dog."
+        ],
+        "meaning": "鳥が犬を見かけます。",
+        "check": {
+          "question": "見かけたのは誰ですか？",
+          "choices": [
+            "犬",
+            "鳥",
+            "猫"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-55",
+        "chunks": [
+          "I",
+          "bought",
+          "some milk."
+        ],
+        "meaning": "私は牛乳を買いました。",
+        "check": {
+          "question": "買ったのは何ですか？",
+          "choices": [
+            "パン",
+            "水",
+            "牛乳"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-56",
+        "chunks": [
+          "My friend",
+          "reads",
+          "the story."
+        ],
+        "meaning": "友達がその物語を読みます。",
+        "check": {
+          "question": "友達は物語をどうしますか？",
+          "choices": [
+            "読む",
+            "書く",
+            "話す"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-57",
+        "chunks": [
+          "The child",
+          "knows",
+          "the song."
+        ],
+        "meaning": "子どもがその歌を知っています。",
+        "check": {
+          "question": "歌を知っているのは誰ですか？",
+          "choices": [
+            "女性",
+            "子ども",
+            "男性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-58",
+        "chunks": [
+          "She",
+          "washed",
+          "the shirt."
+        ],
+        "meaning": "彼女はシャツを洗いました。",
+        "check": {
+          "question": "何を洗いましたか？",
+          "choices": [
+            "皿",
+            "車",
+            "シャツ"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-59",
+        "chunks": [
+          "My sister",
+          "fixed",
+          "the radio."
+        ],
+        "meaning": "姉（妹）はラジオを直しました。",
+        "check": {
+          "question": "ラジオをどうしましたか？",
+          "choices": [
+            "直した",
+            "買った",
+            "運んだ"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-60",
+        "chunks": [
+          "The man",
+          "called",
+          "the driver."
+        ],
+        "meaning": "男性が運転手に電話しました。",
+        "check": {
+          "question": "電話をかけたのは誰ですか？",
+          "choices": [
+            "運転手",
+            "男性",
+            "先生"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
+    "id": "svo-sprint-7",
+    "title": "スプリント7",
+    "questions": [
+      {
+        "id": "starter-svo-61",
+        "chunks": [
+          "The child",
+          "feeds",
+          "the dog."
+        ],
+        "meaning": "子どもが犬に餌をやります。",
+        "check": {
+          "question": "餌をやるのは誰ですか？",
+          "choices": [
+            "犬",
+            "女性",
+            "子ども"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-62",
+        "chunks": [
+          "My brother",
+          "closes",
+          "the shop."
+        ],
+        "meaning": "兄（弟）が店を閉めます。",
+        "check": {
+          "question": "店をどうしますか？",
+          "choices": [
+            "閉める",
+            "開ける",
+            "探す"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-63",
+        "chunks": [
+          "I",
+          "lost",
+          "my watch."
+        ],
+        "meaning": "私は腕時計をなくしました。",
+        "check": {
+          "question": "なくしたのは何ですか？",
+          "choices": [
+            "靴",
+            "腕時計",
+            "めがね"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-64",
+        "chunks": [
+          "The woman",
+          "follows",
+          "the man."
+        ],
+        "meaning": "女性が男性についていきます。",
+        "check": {
+          "question": "ついていくのは誰ですか？",
+          "choices": [
+            "男性",
+            "子ども",
+            "女性"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-65",
+        "chunks": [
+          "We",
+          "saw",
+          "a horse."
+        ],
+        "meaning": "私たちは馬を見かけました。",
+        "check": {
+          "question": "何を見かけましたか？",
+          "choices": [
+            "馬",
+            "犬",
+            "鳥"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-66",
+        "chunks": [
+          "The student",
+          "draws",
+          "a house."
+        ],
+        "meaning": "生徒が家の絵を描きます。",
+        "check": {
+          "question": "生徒は何を描きますか？",
+          "choices": [
+            "木",
+            "家",
+            "車"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-67",
+        "chunks": [
+          "My mother",
+          "opened",
+          "the letter."
+        ],
+        "meaning": "母が手紙を開けました。",
+        "check": {
+          "question": "母は手紙をどうしましたか？",
+          "choices": [
+            "書いた",
+            "探した",
+            "開けた"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-68",
+        "chunks": [
+          "The boy",
+          "heard",
+          "the bell."
+        ],
+        "meaning": "男の子がベルの音を聞きました。",
+        "check": {
+          "question": "聞いたのは誰ですか？",
+          "choices": [
+            "男の子",
+            "女の子",
+            "先生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-69",
+        "chunks": [
+          "My aunt",
+          "cleaned",
+          "the room."
+        ],
+        "meaning": "おばが部屋を掃除しました。",
+        "check": {
+          "question": "部屋をどうしましたか？",
+          "choices": [
+            "使った",
+            "掃除した",
+            "探した"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-70",
+        "chunks": [
+          "They",
+          "moved",
+          "the boxes."
+        ],
+        "meaning": "彼らが箱を動かしました。",
+        "check": {
+          "question": "何を動かしましたか？",
+          "choices": [
+            "椅子",
+            "テーブル",
+            "箱"
+          ],
+          "answer": 2
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
+    "id": "svo-sprint-8",
+    "title": "スプリント8",
+    "questions": [
+      {
+        "id": "starter-svo-71",
+        "chunks": [
+          "The man",
+          "follows",
+          "the woman."
+        ],
+        "meaning": "男性が女性についていきます。",
+        "check": {
+          "question": "ついていくのは誰ですか？",
+          "choices": [
+            "男性",
+            "女性",
+            "子ども"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-72",
+        "chunks": [
+          "My uncle",
+          "drives",
+          "the bus."
+        ],
+        "meaning": "おじがバスを運転します。",
+        "check": {
+          "question": "バスをどうしますか？",
+          "choices": [
+            "待つ",
+            "運転する",
+            "洗う"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-73",
+        "chunks": [
+          "The girl",
+          "picked",
+          "a flower."
+        ],
+        "meaning": "女の子が花を摘みました。",
+        "check": {
+          "question": "何を摘みましたか？",
+          "choices": [
+            "葉っぱ",
+            "草",
+            "花"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-74",
+        "chunks": [
+          "The teacher",
+          "calls",
+          "the parent."
+        ],
+        "meaning": "先生が保護者に電話します。",
+        "check": {
+          "question": "電話をかけるのは誰ですか？",
+          "choices": [
+            "先生",
+            "保護者",
+            "子ども"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-75",
+        "chunks": [
+          "He",
+          "needs",
+          "a ticket."
+        ],
+        "meaning": "彼には切符が必要です。",
+        "check": {
+          "question": "何が必要ですか？",
+          "choices": [
+            "かばん",
+            "切符",
+            "帽子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-76",
+        "chunks": [
+          "My friend",
+          "painted",
+          "the chair."
+        ],
+        "meaning": "友達が椅子にペンキを塗りました。",
+        "check": {
+          "question": "椅子をどうしましたか？",
+          "choices": [
+            "壊した",
+            "運んだ",
+            "ペンキを塗った"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-77",
+        "chunks": [
+          "The boy",
+          "likes",
+          "the movie."
+        ],
+        "meaning": "男の子がその映画を気に入っています。",
+        "check": {
+          "question": "気に入っているのは誰ですか？",
+          "choices": [
+            "男の子",
+            "女の子",
+            "友達"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-svo-78",
+        "chunks": [
+          "She",
+          "found",
+          "her hat."
+        ],
+        "meaning": "彼女は帽子を見つけました。",
+        "check": {
+          "question": "何を見つけましたか？",
+          "choices": [
+            "鍵",
+            "帽子",
+            "手紙"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-svo-79",
+        "chunks": [
+          "The doctor",
+          "wrote",
+          "a note."
+        ],
+        "meaning": "医師がメモを書きました。",
+        "check": {
+          "question": "メモをどうしましたか？",
+          "choices": [
+            "読んだ",
+            "なくした",
+            "書いた"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-svo-80",
+        "chunks": [
+          "My sister",
+          "uses",
+          "the computer."
+        ],
+        "meaning": "姉（妹）がパソコンを使います。",
+        "check": {
+          "question": "パソコンを使うのは誰ですか？",
+          "choices": [
+            "姉（妹）",
+            "母",
+            "父"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 1
+  },
+  {
     "id": "starter-place-time-1",
     "title": "スプリント1",
     "questions": [
@@ -1536,6 +2284,794 @@
     "stage": 2
   },
   {
+    "id": "starter-place-time-5",
+    "title": "スプリント5",
+    "questions": [
+      {
+        "id": "starter-place-time-41",
+        "chunks": [
+          "The girl",
+          "stopped",
+          "the ball",
+          "near the wall."
+        ],
+        "meaning": "女の子は壁の近くでボールを止めました。",
+        "check": {
+          "question": "ボールを止めたのはどこですか？",
+          "choices": [
+            "ドアのそば",
+            "壁の近く",
+            "川のそば"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-42",
+        "chunks": [
+          "My sister",
+          "washed",
+          "the dog",
+          "on Saturday."
+        ],
+        "meaning": "姉（妹）は土曜日に犬を洗いました。",
+        "check": {
+          "question": "犬を洗ったのは何曜日ですか？",
+          "choices": [
+            "月曜日",
+            "金曜日",
+            "土曜日"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-43",
+        "chunks": [
+          "We",
+          "found",
+          "the map",
+          "in the car."
+        ],
+        "meaning": "私たちは車の中で地図を見つけました。",
+        "check": {
+          "question": "どこで、何を見つけましたか？",
+          "choices": [
+            "車の中で地図",
+            "車の中で本",
+            "家の中で地図"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-44",
+        "chunks": [
+          "The boy",
+          "opened",
+          "his gift",
+          "after breakfast."
+        ],
+        "meaning": "男の子は朝食の後にプレゼントを開けました。",
+        "check": {
+          "question": "プレゼントを開けたのはいつですか？",
+          "choices": [
+            "朝食の前",
+            "朝食の後",
+            "夕食の後"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-45",
+        "chunks": [
+          "She",
+          "left",
+          "her coat",
+          "on the bed."
+        ],
+        "meaning": "彼女はコートをベッドの上に置いてきました。",
+        "check": {
+          "question": "コートをどこに置いてきましたか？",
+          "choices": [
+            "床",
+            "椅子の上",
+            "ベッドの上"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-46",
+        "chunks": [
+          "They",
+          "saw",
+          "the movie",
+          "last week."
+        ],
+        "meaning": "彼らは先週、その映画を見ました。",
+        "check": {
+          "question": "映画を見たのはいつですか？",
+          "choices": [
+            "先週",
+            "今朝",
+            "昨夜"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-47",
+        "chunks": [
+          "My father",
+          "grew",
+          "flowers",
+          "behind the house."
+        ],
+        "meaning": "父は家の裏で花を育てました。",
+        "check": {
+          "question": "何を、どこで育てましたか？",
+          "choices": [
+            "花を家の前で",
+            "花を家の裏で",
+            "野菜を家の裏で"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-48",
+        "chunks": [
+          "I",
+          "finished",
+          "the book",
+          "on Tuesday."
+        ],
+        "meaning": "私は火曜日に本を読み終えました。",
+        "check": {
+          "question": "本を読み終えたのは何曜日ですか？",
+          "choices": [
+            "月曜日",
+            "水曜日",
+            "火曜日"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-49",
+        "chunks": [
+          "The boy",
+          "drew",
+          "a tree",
+          "in his room."
+        ],
+        "meaning": "男の子は自分の部屋で木の絵を描きました。",
+        "check": {
+          "question": "どこで、何を描きましたか？",
+          "choices": [
+            "自分の部屋で木",
+            "庭で木",
+            "自分の部屋で家"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-50",
+        "chunks": [
+          "My mother",
+          "made",
+          "breakfast",
+          "at seven."
+        ],
+        "meaning": "母は7時に朝食を作りました。",
+        "check": {
+          "question": "朝食を作ったのは何時ですか？",
+          "choices": [
+            "6時",
+            "7時",
+            "8時"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-6",
+    "title": "スプリント6",
+    "questions": [
+      {
+        "id": "starter-place-time-51",
+        "chunks": [
+          "The dog",
+          "found",
+          "the ball",
+          "under the bed."
+        ],
+        "meaning": "犬はベッドの下でボールを見つけました。",
+        "check": {
+          "question": "ボールを見つけたのはどこですか？",
+          "choices": [
+            "テーブルの下",
+            "ドアのそば",
+            "ベッドの下"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-52",
+        "chunks": [
+          "She",
+          "called",
+          "her friend",
+          "before school."
+        ],
+        "meaning": "彼女は学校に行く前に友達に電話しました。",
+        "check": {
+          "question": "友達に電話したのはいつですか？",
+          "choices": [
+            "学校に行く前",
+            "学校から帰った後",
+            "夕食の後"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-53",
+        "chunks": [
+          "The children",
+          "played",
+          "a game",
+          "in the yard."
+        ],
+        "meaning": "子どもたちは庭でゲームをしました。",
+        "check": {
+          "question": "ゲームをしたのはどこですか？",
+          "choices": [
+            "教室",
+            "庭",
+            "家の中"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-54",
+        "chunks": [
+          "He",
+          "bought",
+          "a ticket",
+          "yesterday."
+        ],
+        "meaning": "彼は昨日、切符を買いました。",
+        "check": {
+          "question": "いつ、何を買いましたか？",
+          "choices": [
+            "今朝、切符",
+            "昨日、かばん",
+            "昨日、切符"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-55",
+        "chunks": [
+          "I",
+          "found",
+          "my phone",
+          "under the desk."
+        ],
+        "meaning": "私は机の下で携帯電話を見つけました。",
+        "check": {
+          "question": "携帯電話はどこにありましたか？",
+          "choices": [
+            "机の下",
+            "窓のそば",
+            "椅子の上"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-56",
+        "chunks": [
+          "The teacher",
+          "started",
+          "the class",
+          "at nine."
+        ],
+        "meaning": "先生は9時に授業を始めました。",
+        "check": {
+          "question": "授業を始めたのは何時ですか？",
+          "choices": [
+            "8時",
+            "9時",
+            "10時"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-57",
+        "chunks": [
+          "The woman",
+          "read",
+          "the letter",
+          "by the window."
+        ],
+        "meaning": "女性は窓のそばで手紙を読みました。",
+        "check": {
+          "question": "どこで、何を読みましたか？",
+          "choices": [
+            "ドアのそばで手紙",
+            "窓のそばで本",
+            "窓のそばで手紙"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-58",
+        "chunks": [
+          "My brother",
+          "cleaned",
+          "his room",
+          "before dinner."
+        ],
+        "meaning": "兄（弟）は夕食の前に自分の部屋を掃除しました。",
+        "check": {
+          "question": "部屋を掃除したのはいつですか？",
+          "choices": [
+            "夕食の前",
+            "夕食の後",
+            "昼食の前"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-59",
+        "chunks": [
+          "We",
+          "saw",
+          "a horse",
+          "near the river."
+        ],
+        "meaning": "私たちは川の近くで馬を見かけました。",
+        "check": {
+          "question": "何を、どこで見かけましたか？",
+          "choices": [
+            "馬を駅の近くで",
+            "馬を川の近くで",
+            "犬を川の近くで"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-60",
+        "chunks": [
+          "They",
+          "moved",
+          "the chairs",
+          "after class."
+        ],
+        "meaning": "彼らは授業の後、椅子を動かしました。",
+        "check": {
+          "question": "椅子を動かしたのはいつですか？",
+          "choices": [
+            "授業の前",
+            "昼食の前",
+            "授業の後"
+          ],
+          "answer": 2
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-7",
+    "title": "スプリント7",
+    "questions": [
+      {
+        "id": "starter-place-time-61",
+        "chunks": [
+          "The girl",
+          "found",
+          "her coat",
+          "on the chair."
+        ],
+        "meaning": "女の子は椅子の上で自分のコートを見つけました。",
+        "check": {
+          "question": "コートはどこにありましたか？",
+          "choices": [
+            "椅子の上",
+            "椅子の下",
+            "ベッドの上"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-62",
+        "chunks": [
+          "We",
+          "met",
+          "our teacher",
+          "on Thursday."
+        ],
+        "meaning": "私たちは木曜日に先生に会いました。",
+        "check": {
+          "question": "先生に会ったのは何曜日ですか？",
+          "choices": [
+            "火曜日",
+            "木曜日",
+            "日曜日"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-63",
+        "chunks": [
+          "I",
+          "saw",
+          "a cat",
+          "behind the shop."
+        ],
+        "meaning": "私は店の裏で猫を見かけました。",
+        "check": {
+          "question": "どこで、何を見かけましたか？",
+          "choices": [
+            "店の前で猫",
+            "店の裏で犬",
+            "店の裏で猫"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-64",
+        "chunks": [
+          "He",
+          "watched",
+          "the news",
+          "at six."
+        ],
+        "meaning": "彼は6時にニュースを見ました。",
+        "check": {
+          "question": "ニュースを見たのは何時ですか？",
+          "choices": [
+            "6時",
+            "7時",
+            "8時"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-65",
+        "chunks": [
+          "My father",
+          "washed",
+          "his hands",
+          "in the kitchen."
+        ],
+        "meaning": "父は台所で手を洗いました。",
+        "check": {
+          "question": "手を洗った場所はどこですか？",
+          "choices": [
+            "庭",
+            "台所",
+            "部屋"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-66",
+        "chunks": [
+          "The boy",
+          "finished",
+          "his lunch",
+          "before one."
+        ],
+        "meaning": "男の子は1時前に昼食を食べ終えました。",
+        "check": {
+          "question": "昼食を食べ終えたのはいつですか？",
+          "choices": [
+            "1時ちょうど",
+            "1時の後",
+            "1時より前"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-67",
+        "chunks": [
+          "The man",
+          "left",
+          "the ticket",
+          "on the desk."
+        ],
+        "meaning": "男性は切符を机の上に置いてきました。",
+        "check": {
+          "question": "どこに、何を置いてきましたか？",
+          "choices": [
+            "机の上に切符",
+            "椅子の上に切符",
+            "机の上に手紙"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-68",
+        "chunks": [
+          "My sister",
+          "made",
+          "bread",
+          "this morning."
+        ],
+        "meaning": "姉（妹）は今朝、パンを作りました。",
+        "check": {
+          "question": "いつ、何を作りましたか？",
+          "choices": [
+            "昨夜、パン",
+            "今朝、パン",
+            "今朝、夕食"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-69",
+        "chunks": [
+          "They",
+          "washed",
+          "the car",
+          "outside the house."
+        ],
+        "meaning": "彼らは家の外で車を洗いました。",
+        "check": {
+          "question": "車を洗ったのはどこですか？",
+          "choices": [
+            "駅の前",
+            "学校の近く",
+            "家の外"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-70",
+        "chunks": [
+          "She",
+          "wrote",
+          "a letter",
+          "after lunch."
+        ],
+        "meaning": "彼女は昼食の後、手紙を書きました。",
+        "check": {
+          "question": "手紙を書いたのはいつですか？",
+          "choices": [
+            "昼食の後",
+            "朝食の前",
+            "昼食の前"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
+    "id": "starter-place-time-8",
+    "title": "スプリント8",
+    "questions": [
+      {
+        "id": "starter-place-time-71",
+        "chunks": [
+          "We",
+          "heard",
+          "a noise",
+          "outside the door."
+        ],
+        "meaning": "私たちはドアの外で物音を聞きました。",
+        "check": {
+          "question": "物音を聞いたのはどこですか？",
+          "choices": [
+            "机の下",
+            "ドアの外",
+            "部屋の奥"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-72",
+        "chunks": [
+          "My brother",
+          "bought",
+          "a hat",
+          "last week."
+        ],
+        "meaning": "兄（弟）は先週、帽子を買いました。",
+        "check": {
+          "question": "いつ、何を買いましたか？",
+          "choices": [
+            "昨日、帽子",
+            "先週、かばん",
+            "先週、帽子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-73",
+        "chunks": [
+          "The boy",
+          "found",
+          "a key",
+          "behind the chair."
+        ],
+        "meaning": "男の子は椅子の後ろで鍵を見つけました。",
+        "check": {
+          "question": "鍵はどこにありましたか？",
+          "choices": [
+            "椅子の後ろ",
+            "椅子の下",
+            "箱の中"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-74",
+        "chunks": [
+          "The woman",
+          "closed",
+          "the window",
+          "before bed."
+        ],
+        "meaning": "女性は寝る前に窓を閉めました。",
+        "check": {
+          "question": "窓を閉めたのはいつですか？",
+          "choices": [
+            "起きた後",
+            "寝る前",
+            "夕食の後"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-75",
+        "chunks": [
+          "My friend",
+          "saw",
+          "a bird",
+          "near the school."
+        ],
+        "meaning": "友達は学校の近くで鳥を見かけました。",
+        "check": {
+          "question": "何を、どこで見かけましたか？",
+          "choices": [
+            "鳥を駅の近くで",
+            "犬を学校の近くで",
+            "鳥を学校の近くで"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-76",
+        "chunks": [
+          "I",
+          "answered",
+          "the email",
+          "this morning."
+        ],
+        "meaning": "私は今朝、そのメールに返信しました。",
+        "check": {
+          "question": "メールに返信したのはいつですか？",
+          "choices": [
+            "今朝",
+            "昨夜",
+            "先週"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-77",
+        "chunks": [
+          "She",
+          "dropped",
+          "the book",
+          "by the door."
+        ],
+        "meaning": "彼女はドアのそばで本を落としました。",
+        "check": {
+          "question": "どこで、何を落としましたか？",
+          "choices": [
+            "窓のそばで本",
+            "ドアのそばで本",
+            "ドアのそばで携帯電話"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-place-time-78",
+        "chunks": [
+          "The children",
+          "ate",
+          "their dinner",
+          "at eight."
+        ],
+        "meaning": "子どもたちは8時に夕食を食べました。",
+        "check": {
+          "question": "夕食を食べたのは何時ですか？",
+          "choices": [
+            "6時",
+            "7時",
+            "8時"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-place-time-79",
+        "chunks": [
+          "They",
+          "bought",
+          "some fruit",
+          "at the market."
+        ],
+        "meaning": "彼らは市場で果物を買いました。",
+        "check": {
+          "question": "果物を買ったのはどこですか？",
+          "choices": [
+            "市場",
+            "駅",
+            "学校"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-place-time-80",
+        "chunks": [
+          "He",
+          "washed",
+          "the cups",
+          "after dinner."
+        ],
+        "meaning": "彼は夕食の後、カップを洗いました。",
+        "check": {
+          "question": "カップを洗ったのはいつですか？",
+          "choices": [
+            "夕食の前",
+            "夕食の後",
+            "朝食の後"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 2
+  },
+  {
     "id": "starter-thoughts-1",
     "title": "スプリント1",
     "questions": [
@@ -1731,5 +3267,793 @@
       }
     ],
     "stage": 3
+  },
+  {
+    "id": "starter-thoughts-2",
+    "title": "スプリント2",
+    "questions": [
+      {
+        "id": "starter-thoughts-11",
+        "chunks": [
+          "I think",
+          "the boy",
+          "likes",
+          "the picture."
+        ],
+        "meaning": "私は男の子がその絵を気に入っていると思います。",
+        "check": {
+          "question": "話し手は、男の子が何を気に入っていると思っていますか？",
+          "choices": [
+            "絵",
+            "歌",
+            "映画"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-12",
+        "chunks": [
+          "The girl thinks",
+          "that the boy",
+          "needs",
+          "a new coat."
+        ],
+        "meaning": "女の子は、男の子に新しいコートが必要だと思っています。",
+        "check": {
+          "question": "男の子にコートが必要だと思っているのは誰ですか？",
+          "choices": [
+            "男の子",
+            "女の子",
+            "先生"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-13",
+        "chunks": [
+          "We think",
+          "the girl",
+          "found",
+          "the map."
+        ],
+        "meaning": "私たちは、女の子が地図を見つけたと思っています。",
+        "check": {
+          "question": "誰が地図を見つけたと、誰が思っていますか？",
+          "choices": [
+            "私たちが見つけたと女の子が思っている",
+            "男の子が見つけたと私たちが思っている",
+            "女の子が見つけたと私たちが思っている"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-14",
+        "chunks": [
+          "My mother thinks",
+          "that my brother",
+          "opened",
+          "the window."
+        ],
+        "meaning": "母は、兄（弟）が窓を開けたと思っています。",
+        "check": {
+          "question": "兄（弟）が窓を開けたと思っているのは誰ですか？",
+          "choices": [
+            "母",
+            "兄（弟）",
+            "父"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-15",
+        "chunks": [
+          "They think",
+          "the cat",
+          "caught",
+          "a bird."
+        ],
+        "meaning": "彼らは、猫が鳥を捕まえたと思っています。",
+        "check": {
+          "question": "猫が何を捕まえたと、彼らは思っていますか？",
+          "choices": [
+            "魚",
+            "鳥",
+            "犬"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-16",
+        "chunks": [
+          "The boy thinks",
+          "that his father",
+          "has",
+          "the map."
+        ],
+        "meaning": "男の子は、父が地図を持っていると思っています。",
+        "check": {
+          "question": "誰が地図を持っていると、誰が思っていますか？",
+          "choices": [
+            "父が持っていると母が思っている",
+            "男の子が持っていると父が思っている",
+            "父が持っていると男の子が思っている"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-17",
+        "chunks": [
+          "I think",
+          "my sister",
+          "saw",
+          "the doctor."
+        ],
+        "meaning": "私は、姉（妹）が医師を見かけたと思います。",
+        "check": {
+          "question": "話し手は、姉（妹）が誰を見かけたと思っていますか？",
+          "choices": [
+            "医師",
+            "先生",
+            "運転手"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-18",
+        "chunks": [
+          "My father thinks",
+          "that my mother",
+          "closed",
+          "the shop."
+        ],
+        "meaning": "父は、母が店を閉めたと思っています。",
+        "check": {
+          "question": "母が店を閉めたと思っているのは誰ですか？",
+          "choices": [
+            "母",
+            "父",
+            "友達"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-19",
+        "chunks": [
+          "The teacher thinks",
+          "the boy",
+          "needs",
+          "water."
+        ],
+        "meaning": "先生は、男の子に水が必要だと思っています。",
+        "check": {
+          "question": "先生は、男の子に何が必要だと思っていますか？",
+          "choices": [
+            "パン",
+            "牛乳",
+            "水"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-20",
+        "chunks": [
+          "We think",
+          "that the child",
+          "hid",
+          "the key."
+        ],
+        "meaning": "私たちは、子どもが鍵を隠したと思っています。",
+        "check": {
+          "question": "誰が鍵を隠したと、誰が思っていますか？",
+          "choices": [
+            "子どもが隠したと私たちが思っている",
+            "私たちが隠したと子どもが思っている",
+            "子どもが隠したと先生が思っている"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 3
+  },
+  {
+    "id": "starter-thoughts-3",
+    "title": "スプリント3",
+    "questions": [
+      {
+        "id": "starter-thoughts-21",
+        "chunks": [
+          "The boy thinks",
+          "the girl",
+          "likes",
+          "the movie."
+        ],
+        "meaning": "男の子は、女の子がその映画を気に入っていると思っています。",
+        "check": {
+          "question": "女の子がその映画を気に入っていると思っているのは誰ですか？",
+          "choices": [
+            "女の子",
+            "男の子",
+            "先生"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-22",
+        "chunks": [
+          "My brother thinks",
+          "that my father",
+          "bought",
+          "a new car."
+        ],
+        "meaning": "兄（弟）は、父が新しい車を買ったと思っています。",
+        "check": {
+          "question": "父が何を買ったと、兄（弟）は思っていますか？",
+          "choices": [
+            "新しい自転車",
+            "新しい机",
+            "新しい車"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-23",
+        "chunks": [
+          "I think",
+          "my friend",
+          "knows",
+          "the teacher."
+        ],
+        "meaning": "私は、友達がその先生を知っていると思います。",
+        "check": {
+          "question": "誰がその先生を知っていると、話し手は思っていますか？",
+          "choices": [
+            "友達",
+            "先生",
+            "母"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-24",
+        "chunks": [
+          "The girl thinks",
+          "that the woman",
+          "wrote",
+          "the letter."
+        ],
+        "meaning": "女の子は、女性が手紙を書いたと思っています。",
+        "check": {
+          "question": "誰が手紙を書いたと、誰が思っていますか？",
+          "choices": [
+            "女の子が書いたと女性が思っている",
+            "女性が書いたと女の子が思っている",
+            "男性が書いたと女の子が思っている"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-25",
+        "chunks": [
+          "They think",
+          "the dog",
+          "wants",
+          "some food."
+        ],
+        "meaning": "彼らは、犬が餌を欲しがっていると思っています。",
+        "check": {
+          "question": "犬が何を欲しがっていると、彼らは思っていますか？",
+          "choices": [
+            "水",
+            "おもちゃ",
+            "餌"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-26",
+        "chunks": [
+          "My sister thinks",
+          "that my brother",
+          "washed",
+          "the cups."
+        ],
+        "meaning": "姉（妹）は、兄（弟）がカップを洗ったと思っています。",
+        "check": {
+          "question": "兄（弟）がカップを洗ったと思っているのは誰ですか？",
+          "choices": [
+            "姉（妹）",
+            "兄（弟）",
+            "父"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-27",
+        "chunks": [
+          "The teacher thinks",
+          "the girl",
+          "found",
+          "the letter."
+        ],
+        "meaning": "先生は、女の子が手紙を見つけたと思っています。",
+        "check": {
+          "question": "先生は、女の子が何を見つけたと思っていますか？",
+          "choices": [
+            "かばん",
+            "手紙",
+            "帽子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-28",
+        "chunks": [
+          "We think",
+          "that the driver",
+          "stopped",
+          "the bus."
+        ],
+        "meaning": "私たちは、運転手がバスを止めたと思っています。",
+        "check": {
+          "question": "誰がバスを止めたと、誰が思っていますか？",
+          "choices": [
+            "私たちが止めたと運転手が思っている",
+            "運転手が止めたと先生が思っている",
+            "運転手が止めたと私たちが思っている"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-29",
+        "chunks": [
+          "My father thinks",
+          "my mother",
+          "needs",
+          "a phone."
+        ],
+        "meaning": "父は、母に携帯電話が必要だと思っています。",
+        "check": {
+          "question": "母に携帯電話が必要だと思っているのは誰ですか？",
+          "choices": [
+            "父",
+            "母",
+            "兄（弟）"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-30",
+        "chunks": [
+          "I think",
+          "that the boy",
+          "broke",
+          "the plate."
+        ],
+        "meaning": "私は、男の子が皿を割ったと思います。",
+        "check": {
+          "question": "話し手は、男の子が何を割ったと思っていますか？",
+          "choices": [
+            "カップ",
+            "皿",
+            "窓"
+          ],
+          "answer": 1
+        }
+      }
+    ],
+    "stage": 3
+  },
+  {
+    "id": "starter-thoughts-4",
+    "title": "スプリント4",
+    "questions": [
+      {
+        "id": "starter-thoughts-31",
+        "chunks": [
+          "The girl thinks",
+          "the boy",
+          "saw",
+          "a horse."
+        ],
+        "meaning": "女の子は、男の子が馬を見かけたと思っています。",
+        "check": {
+          "question": "女の子は、男の子が何を見かけたと思っていますか？",
+          "choices": [
+            "鳥",
+            "犬",
+            "馬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-32",
+        "chunks": [
+          "I think",
+          "that my father",
+          "moved",
+          "the table."
+        ],
+        "meaning": "私は、父がテーブルを動かしたと思います。",
+        "check": {
+          "question": "誰がテーブルを動かしたと、話し手は思っていますか？",
+          "choices": [
+            "父",
+            "母",
+            "友達"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-33",
+        "chunks": [
+          "My mother thinks",
+          "my sister",
+          "found",
+          "the phone."
+        ],
+        "meaning": "母は、姉（妹）が携帯電話を見つけたと思っています。",
+        "check": {
+          "question": "誰が携帯電話を見つけたと、誰が思っていますか？",
+          "choices": [
+            "母が見つけたと姉（妹）が思っている",
+            "姉（妹）が見つけたと母が思っている",
+            "姉（妹）が見つけたと父が思っている"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-34",
+        "chunks": [
+          "They think",
+          "that the child",
+          "dropped",
+          "the cup."
+        ],
+        "meaning": "彼らは、子どもがカップを落としたと思っています。",
+        "check": {
+          "question": "子どもが何を落としたと、彼らは思っていますか？",
+          "choices": [
+            "本",
+            "かばん",
+            "カップ"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-35",
+        "chunks": [
+          "My brother thinks",
+          "the teacher",
+          "has",
+          "the letter."
+        ],
+        "meaning": "兄（弟）は、先生が手紙を持っていると思っています。",
+        "check": {
+          "question": "先生が手紙を持っていると思っているのは誰ですか？",
+          "choices": [
+            "兄（弟）",
+            "先生",
+            "父"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-36",
+        "chunks": [
+          "The boy thinks",
+          "that his sister",
+          "opened",
+          "the box."
+        ],
+        "meaning": "男の子は、姉（妹）が箱を開けたと思っています。",
+        "check": {
+          "question": "誰が箱を開けたと、誰が思っていますか？",
+          "choices": [
+            "男の子が開けたと姉（妹）が思っている",
+            "姉（妹）が開けたと男の子が思っている",
+            "姉（妹）が開けたと父が思っている"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-37",
+        "chunks": [
+          "I think",
+          "the girl",
+          "wants",
+          "some milk."
+        ],
+        "meaning": "私は、女の子が牛乳を欲しがっていると思います。",
+        "check": {
+          "question": "話し手は、女の子が何を欲しがっていると思っていますか？",
+          "choices": [
+            "水",
+            "パン",
+            "牛乳"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-thoughts-38",
+        "chunks": [
+          "My father thinks",
+          "that my friend",
+          "knows",
+          "the answer."
+        ],
+        "meaning": "父は、私の友達が答えを知っていると思っています。",
+        "check": {
+          "question": "友達が答えを知っていると思っているのは誰ですか？",
+          "choices": [
+            "父",
+            "友達",
+            "母"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-thoughts-39",
+        "chunks": [
+          "We think",
+          "the woman",
+          "bought",
+          "the ticket."
+        ],
+        "meaning": "私たちは、女性が切符を買ったと思っています。",
+        "check": {
+          "question": "私たちは、女性が何を買ったと思っていますか？",
+          "choices": [
+            "本",
+            "切符",
+            "帽子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-thoughts-40",
+        "chunks": [
+          "The teacher thinks",
+          "that the child",
+          "closed",
+          "the window."
+        ],
+        "meaning": "先生は、子どもが窓を閉めたと思っています。",
+        "check": {
+          "question": "誰が窓を閉めたと、誰が思っていますか？",
+          "choices": [
+            "先生が閉めたと子どもが思っている",
+            "子どもが閉めたと母が思っている",
+            "子どもが閉めたと先生が思っている"
+          ],
+          "answer": 2
+        }
+      }
+    ],
+    "stage": 3
+  },
+  {
+    "id": "starter-reasons-1",
+    "title": "スプリント1",
+    "questions": [
+      {
+        "id": "starter-reasons-01",
+        "chunks": [
+          "I",
+          "closed",
+          "the window",
+          "because the room was cold."
+        ],
+        "meaning": "部屋が寒かったので、私は窓を閉めました。",
+        "check": {
+          "question": "なぜ窓を閉めましたか？",
+          "choices": [
+            "部屋が寒かったから",
+            "雨がやんだから",
+            "外が暗かったから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-reasons-02",
+        "chunks": [
+          "She",
+          "drank",
+          "some water",
+          "because she was thirsty."
+        ],
+        "meaning": "のどが渇いていたので、彼女は水を飲みました。",
+        "check": {
+          "question": "なぜ水を飲みましたか？",
+          "choices": [
+            "お腹がすいていたから",
+            "のどが渇いていたから",
+            "疲れていたから"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-reasons-03",
+        "chunks": [
+          "The boy",
+          "wore",
+          "a coat",
+          "because it was snowing."
+        ],
+        "meaning": "雪が降っていたので、男の子はコートを着ました。",
+        "check": {
+          "question": "男の子がしたことと理由の組み合わせはどれですか？",
+          "choices": [
+            "雪が降っていたので帽子をかぶった",
+            "雨が降っていたのでコートを着た",
+            "雪が降っていたのでコートを着た"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-reasons-04",
+        "chunks": [
+          "We",
+          "washed",
+          "the cups",
+          "because they were dirty."
+        ],
+        "meaning": "カップが汚れていたので、私たちは洗いました。",
+        "check": {
+          "question": "なぜカップを洗いましたか？",
+          "choices": [
+            "汚れていたから",
+            "冷たかったから",
+            "割れていたから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-reasons-05",
+        "chunks": [
+          "He",
+          "took",
+          "a break",
+          "because he was tired."
+        ],
+        "meaning": "疲れていたので、彼は休憩しました。",
+        "check": {
+          "question": "なぜ休憩しましたか？",
+          "choices": [
+            "仕事が終わったから",
+            "疲れていたから",
+            "外が暗くなったから"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-reasons-06",
+        "chunks": [
+          "My sister",
+          "turned off",
+          "the light",
+          "because the baby was sleeping."
+        ],
+        "meaning": "赤ちゃんが眠っていたので、姉（妹）は明かりを消しました。",
+        "check": {
+          "question": "姉（妹）がしたことと理由の組み合わせはどれですか？",
+          "choices": [
+            "赤ちゃんが眠っていたので窓を閉めた",
+            "赤ちゃんが泣いていたので明かりを消した",
+            "赤ちゃんが眠っていたので明かりを消した"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-reasons-07",
+        "chunks": [
+          "They",
+          "opened",
+          "the door",
+          "because the room was hot."
+        ],
+        "meaning": "部屋が暑かったので、彼らはドアを開けました。",
+        "check": {
+          "question": "なぜドアを開けましたか？",
+          "choices": [
+            "部屋が暑かったから",
+            "雨が降っていたから",
+            "外が静かだったから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-reasons-08",
+        "chunks": [
+          "I",
+          "ate",
+          "some bread",
+          "because I was hungry."
+        ],
+        "meaning": "お腹がすいていたので、私はパンを食べました。",
+        "check": {
+          "question": "何をしたかと、その理由の組み合わせはどれですか？",
+          "choices": [
+            "のどが渇いていたので水を飲んだ",
+            "お腹がすいていたのでパンを食べた",
+            "お腹がすいていたのでリンゴを食べた"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-reasons-09",
+        "chunks": [
+          "The girl",
+          "called",
+          "her mother",
+          "because she needed help."
+        ],
+        "meaning": "助けが必要だったので、女の子は母に電話しました。",
+        "check": {
+          "question": "女の子はなぜ電話しましたか？",
+          "choices": [
+            "学校が終わったから",
+            "母の誕生日だったから",
+            "助けが必要だったから"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-reasons-10",
+        "chunks": [
+          "My father",
+          "wore",
+          "a hat",
+          "because the sun was bright."
+        ],
+        "meaning": "日差しがまぶしかったので、父は帽子をかぶりました。",
+        "check": {
+          "question": "なぜ帽子をかぶりましたか？",
+          "choices": [
+            "日差しがまぶしかったから",
+            "風が強かったから",
+            "雨が降っていたから"
+          ],
+          "answer": 0
+        }
+      }
+    ],
+    "stage": 4
   }
 ]

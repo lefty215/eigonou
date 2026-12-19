@@ -6,7 +6,8 @@
       "opens",
       "the box."
     ],
-    "meaning": "女の子がその箱を開けます。"
+    "meaning": "女の子がその箱を開けます。",
+    "stage": 1
   },
   {
     "id": "starter-writing-02",
@@ -15,7 +16,8 @@
       "reads",
       "the letter."
     ],
-    "meaning": "父がその手紙を読みます。"
+    "meaning": "父がその手紙を読みます。",
+    "stage": 1
   },
   {
     "id": "starter-writing-03",
@@ -24,7 +26,8 @@
       "washes",
       "his hands."
     ],
-    "meaning": "男の子が自分の手を洗います。"
+    "meaning": "男の子が自分の手を洗います。",
+    "stage": 1
   },
   {
     "id": "starter-writing-04",
@@ -33,7 +36,8 @@
       "need",
       "a new table."
     ],
-    "meaning": "私たちには新しいテーブルが必要です。"
+    "meaning": "私たちには新しいテーブルが必要です。",
+    "stage": 1
   },
   {
     "id": "starter-writing-05",
@@ -42,7 +46,8 @@
       "found",
       "the book."
     ],
-    "meaning": "姉（妹）がその本を見つけました。"
+    "meaning": "姉（妹）がその本を見つけました。",
+    "stage": 1
   },
   {
     "id": "starter-writing-06",
@@ -51,7 +56,8 @@
       "sees",
       "the bird."
     ],
-    "meaning": "猫がその鳥を見かけます。"
+    "meaning": "猫がその鳥を見かけます。",
+    "stage": 1
   },
   {
     "id": "starter-writing-07",
@@ -60,7 +66,8 @@
       "like",
       "this song."
     ],
-    "meaning": "私はこの歌が好きです。"
+    "meaning": "私はこの歌が好きです。",
+    "stage": 1
   },
   {
     "id": "starter-writing-08",
@@ -69,7 +76,8 @@
       "closes",
       "the door."
     ],
-    "meaning": "先生がそのドアを閉めます。"
+    "meaning": "先生がそのドアを閉めます。",
+    "stage": 1
   },
   {
     "id": "starter-writing-09",
@@ -78,7 +86,8 @@
       "bought",
       "the bag."
     ],
-    "meaning": "友達がそのかばんを買いました。"
+    "meaning": "友達がそのかばんを買いました。",
+    "stage": 1
   },
   {
     "id": "starter-writing-10",
@@ -87,6 +96,1297 @@
       "follows",
       "the girl."
     ],
-    "meaning": "犬がその女の子についていきます。"
+    "meaning": "犬がその女の子についていきます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-11",
+    "chunks": [
+      "My mother",
+      "opens",
+      "the door."
+    ],
+    "meaning": "母がそのドアを開けます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-12",
+    "chunks": [
+      "The boy",
+      "carries",
+      "the box."
+    ],
+    "meaning": "男の子がその箱を運びます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-13",
+    "chunks": [
+      "She",
+      "likes",
+      "this book."
+    ],
+    "meaning": "彼女はこの本が好きです。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-14",
+    "chunks": [
+      "They",
+      "found",
+      "the keys."
+    ],
+    "meaning": "彼らはその鍵を見つけました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-15",
+    "chunks": [
+      "We",
+      "washed",
+      "the cups."
+    ],
+    "meaning": "私たちはそのカップを洗いました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-16",
+    "chunks": [
+      "My sister",
+      "helps",
+      "her friend."
+    ],
+    "meaning": "姉（妹）が友達を手伝います。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-17",
+    "chunks": [
+      "The dog",
+      "chased",
+      "the bird."
+    ],
+    "meaning": "犬がその鳥を追いかけました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-18",
+    "chunks": [
+      "He",
+      "needs",
+      "a new shirt."
+    ],
+    "meaning": "彼には新しいシャツが必要です。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-19",
+    "chunks": [
+      "I",
+      "wrote",
+      "a note."
+    ],
+    "meaning": "私はメモを書きました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-20",
+    "chunks": [
+      "The girl",
+      "broke",
+      "the plate."
+    ],
+    "meaning": "女の子がその皿を割りました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-21",
+    "chunks": [
+      "My father",
+      "cooks",
+      "dinner."
+    ],
+    "meaning": "父が夕食を作ります。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-22",
+    "chunks": [
+      "The child",
+      "opened",
+      "the box."
+    ],
+    "meaning": "子どもがその箱を開けました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-23",
+    "chunks": [
+      "I",
+      "know",
+      "the answer."
+    ],
+    "meaning": "私はその答えを知っています。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-24",
+    "chunks": [
+      "They",
+      "bought",
+      "some fruit."
+    ],
+    "meaning": "彼らは果物を買いました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-25",
+    "chunks": [
+      "We",
+      "saw",
+      "the teacher."
+    ],
+    "meaning": "私たちはその先生を見かけました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-26",
+    "chunks": [
+      "My friend",
+      "drew",
+      "a tree."
+    ],
+    "meaning": "友達が木の絵を描きました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-27",
+    "chunks": [
+      "The cat",
+      "likes",
+      "milk."
+    ],
+    "meaning": "猫は牛乳が好きです。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-28",
+    "chunks": [
+      "She",
+      "closed",
+      "the window."
+    ],
+    "meaning": "彼女がその窓を閉めました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-29",
+    "chunks": [
+      "The man",
+      "cut",
+      "the paper."
+    ],
+    "meaning": "男性がその紙を切りました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-30",
+    "chunks": [
+      "My brother",
+      "forgot",
+      "his key."
+    ],
+    "meaning": "兄（弟）は自分の鍵を忘れました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-31",
+    "chunks": [
+      "The teacher",
+      "reads",
+      "the newspaper."
+    ],
+    "meaning": "先生がその新聞を読みます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-32",
+    "chunks": [
+      "He",
+      "cleaned",
+      "his room."
+    ],
+    "meaning": "彼が自分の部屋を掃除しました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-33",
+    "chunks": [
+      "My aunt",
+      "drives",
+      "a car."
+    ],
+    "meaning": "おばが車を運転します。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-34",
+    "chunks": [
+      "I",
+      "saw",
+      "a flower."
+    ],
+    "meaning": "私は花を見かけました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-35",
+    "chunks": [
+      "The girl",
+      "lost",
+      "her phone."
+    ],
+    "meaning": "女の子は自分の携帯電話をなくしました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-36",
+    "chunks": [
+      "We",
+      "made",
+      "a cake."
+    ],
+    "meaning": "私たちはケーキを作りました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-37",
+    "chunks": [
+      "My sister",
+      "hit",
+      "the ball."
+    ],
+    "meaning": "姉（妹）がそのボールを打ちました。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-38",
+    "chunks": [
+      "She",
+      "drinks",
+      "water."
+    ],
+    "meaning": "彼女は水を飲みます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-39",
+    "chunks": [
+      "The boy",
+      "knows",
+      "his name."
+    ],
+    "meaning": "男の子は自分の名前を知っています。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-40",
+    "chunks": [
+      "They",
+      "watch",
+      "this show."
+    ],
+    "meaning": "彼らはこの番組を見ます。",
+    "stage": 1
+  },
+  {
+    "id": "starter-writing-place-time-01",
+    "chunks": [
+      "The girl",
+      "washed",
+      "her hands",
+      "in the kitchen."
+    ],
+    "meaning": "女の子は台所で手を洗いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-02",
+    "chunks": [
+      "My brother",
+      "opened",
+      "the shop",
+      "at seven."
+    ],
+    "meaning": "兄（弟）は7時に店を開けました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-03",
+    "chunks": [
+      "We",
+      "ate",
+      "breakfast",
+      "in the garden."
+    ],
+    "meaning": "私たちは庭で朝食を食べました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-04",
+    "chunks": [
+      "I",
+      "bought",
+      "this book",
+      "on Monday."
+    ],
+    "meaning": "私は月曜日にこの本を買いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-05",
+    "chunks": [
+      "The boy",
+      "found",
+      "his keys",
+      "under the chair."
+    ],
+    "meaning": "男の子は椅子の下で自分の鍵を見つけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-06",
+    "chunks": [
+      "She",
+      "read",
+      "the letter",
+      "after lunch."
+    ],
+    "meaning": "彼女は昼食の後にその手紙を読みました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-07",
+    "chunks": [
+      "My father",
+      "saw",
+      "a dog",
+      "near the school."
+    ],
+    "meaning": "父は学校の近くで犬を見かけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-08",
+    "chunks": [
+      "They",
+      "made",
+      "a cake",
+      "yesterday."
+    ],
+    "meaning": "彼らは昨日ケーキを作りました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-09",
+    "chunks": [
+      "The woman",
+      "dropped",
+      "her bag",
+      "by the door."
+    ],
+    "meaning": "女性はドアのそばでかばんを落としました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-10",
+    "chunks": [
+      "He",
+      "cleaned",
+      "his room",
+      "before dinner."
+    ],
+    "meaning": "彼は夕食の前に自分の部屋を掃除しました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-11",
+    "chunks": [
+      "I",
+      "found",
+      "my watch",
+      "under the bed."
+    ],
+    "meaning": "私はベッドの下で自分の時計を見つけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-12",
+    "chunks": [
+      "The teacher",
+      "started",
+      "the game",
+      "at ten."
+    ],
+    "meaning": "先生は10時にそのゲームを始めました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-13",
+    "chunks": [
+      "My sister",
+      "drew",
+      "a tree",
+      "at school."
+    ],
+    "meaning": "姉（妹）は学校で木の絵を描きました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-14",
+    "chunks": [
+      "We",
+      "watched",
+      "the movie",
+      "last night."
+    ],
+    "meaning": "私たちは昨夜その映画を見ました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-15",
+    "chunks": [
+      "The child",
+      "left",
+      "the book",
+      "on the chair."
+    ],
+    "meaning": "子どもは椅子の上にその本を置いてきました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-16",
+    "chunks": [
+      "She",
+      "finished",
+      "her work",
+      "before lunch."
+    ],
+    "meaning": "彼女は昼食の前に自分の仕事を終えました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-17",
+    "chunks": [
+      "They",
+      "played",
+      "this game",
+      "in the park."
+    ],
+    "meaning": "彼らは公園でこのゲームをしました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-18",
+    "chunks": [
+      "My mother",
+      "called",
+      "the doctor",
+      "this morning."
+    ],
+    "meaning": "母は今朝、その医師に電話しました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-19",
+    "chunks": [
+      "The dog",
+      "chased",
+      "the cat",
+      "behind the house."
+    ],
+    "meaning": "犬は家の裏でその猫を追いかけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-20",
+    "chunks": [
+      "I",
+      "closed",
+      "the shop",
+      "at eight."
+    ],
+    "meaning": "私は8時にその店を閉めました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-21",
+    "chunks": [
+      "The boy",
+      "saw",
+      "a bird",
+      "by the river."
+    ],
+    "meaning": "男の子は川のそばで鳥を見かけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-22",
+    "chunks": [
+      "My aunt",
+      "washed",
+      "the car",
+      "on Friday."
+    ],
+    "meaning": "おばは金曜日にその車を洗いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-23",
+    "chunks": [
+      "He",
+      "found",
+      "his phone",
+      "on the desk."
+    ],
+    "meaning": "彼は机の上で自分の携帯電話を見つけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-24",
+    "chunks": [
+      "We",
+      "bought",
+      "some bread",
+      "last week."
+    ],
+    "meaning": "私たちは先週パンを買いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-25",
+    "chunks": [
+      "The girl",
+      "met",
+      "her friend",
+      "near the station."
+    ],
+    "meaning": "女の子は駅の近くで友達に会いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-26",
+    "chunks": [
+      "She",
+      "wrote",
+      "a note",
+      "after dinner."
+    ],
+    "meaning": "彼女は夕食の後にメモを書きました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-27",
+    "chunks": [
+      "The man",
+      "painted",
+      "the chair",
+      "in the garden."
+    ],
+    "meaning": "男性は庭でその椅子にペンキを塗りました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-28",
+    "chunks": [
+      "The children",
+      "ate",
+      "lunch",
+      "at twelve."
+    ],
+    "meaning": "子どもたちは12時に昼食を食べました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-29",
+    "chunks": [
+      "I",
+      "left",
+      "my coat",
+      "on the bed."
+    ],
+    "meaning": "私はベッドの上に自分のコートを置いてきました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-30",
+    "chunks": [
+      "They",
+      "opened",
+      "the windows",
+      "before class."
+    ],
+    "meaning": "彼らは授業の前にその窓を開けました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-31",
+    "chunks": [
+      "My brother",
+      "found",
+      "his ticket",
+      "in the car."
+    ],
+    "meaning": "兄（弟）は車の中で自分の切符を見つけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-32",
+    "chunks": [
+      "The boy",
+      "fed",
+      "the dog",
+      "after breakfast."
+    ],
+    "meaning": "男の子は朝食の後にその犬に餌をやりました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-33",
+    "chunks": [
+      "We",
+      "saw",
+      "a horse",
+      "near the farm."
+    ],
+    "meaning": "私たちは農場の近くで馬を見かけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-34",
+    "chunks": [
+      "My father",
+      "read",
+      "this book",
+      "on Sunday."
+    ],
+    "meaning": "父は日曜日にこの本を読みました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-35",
+    "chunks": [
+      "The child",
+      "found",
+      "the ball",
+      "behind the door."
+    ],
+    "meaning": "子どもはドアの後ろでそのボールを見つけました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-36",
+    "chunks": [
+      "I",
+      "washed",
+      "the cups",
+      "last night."
+    ],
+    "meaning": "私は昨夜そのカップを洗いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-37",
+    "chunks": [
+      "She",
+      "bought",
+      "some milk",
+      "at the market."
+    ],
+    "meaning": "彼女は市場で牛乳を買いました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-38",
+    "chunks": [
+      "The man",
+      "stopped",
+      "the bus",
+      "at six."
+    ],
+    "meaning": "男性は6時にそのバスを止めました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-39",
+    "chunks": [
+      "My sister",
+      "read",
+      "a story",
+      "by the window."
+    ],
+    "meaning": "姉（妹）は窓のそばで物語を読みました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-place-time-40",
+    "chunks": [
+      "They",
+      "moved",
+      "the table",
+      "before dinner."
+    ],
+    "meaning": "彼らは夕食の前にそのテーブルを動かしました。",
+    "stage": 2
+  },
+  {
+    "id": "starter-writing-thoughts-01",
+    "chunks": [
+      "I think",
+      "the boy",
+      "wants",
+      "a new bike."
+    ],
+    "meaning": "私は、男の子が新しい自転車を欲しがっていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-02",
+    "chunks": [
+      "My mother thinks",
+      "that my brother",
+      "needs",
+      "a new coat."
+    ],
+    "meaning": "母は、兄（弟）に新しいコートが必要だと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-03",
+    "chunks": [
+      "We think",
+      "the teacher",
+      "likes",
+      "the picture."
+    ],
+    "meaning": "私たちは、先生がその絵を気に入っていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-04",
+    "chunks": [
+      "The girl thinks",
+      "that the dog",
+      "wants",
+      "some food."
+    ],
+    "meaning": "女の子は、犬が餌を欲しがっていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-05",
+    "chunks": [
+      "I think",
+      "my father",
+      "knows",
+      "the answer."
+    ],
+    "meaning": "私は、父が答えを知っていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-06",
+    "chunks": [
+      "My sister thinks",
+      "that the boy",
+      "has",
+      "the ticket."
+    ],
+    "meaning": "姉（妹）は、男の子が切符を持っていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-07",
+    "chunks": [
+      "They think",
+      "the girl",
+      "likes",
+      "this song."
+    ],
+    "meaning": "彼らは、女の子がこの歌を気に入っていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-08",
+    "chunks": [
+      "My brother thinks",
+      "that the teacher",
+      "wants",
+      "a new desk."
+    ],
+    "meaning": "兄（弟）は、先生が新しい机を欲しがっていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-09",
+    "chunks": [
+      "I think",
+      "the woman",
+      "has",
+      "my phone."
+    ],
+    "meaning": "私は、女性が私の携帯電話を持っていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-10",
+    "chunks": [
+      "The teacher thinks",
+      "that the children",
+      "need",
+      "water."
+    ],
+    "meaning": "先生は、子どもたちに水が必要だと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-11",
+    "chunks": [
+      "I think",
+      "the girl",
+      "found",
+      "her keys."
+    ],
+    "meaning": "私は、女の子が自分の鍵を見つけたと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-12",
+    "chunks": [
+      "My father thinks",
+      "that my mother",
+      "made",
+      "lunch."
+    ],
+    "meaning": "父は、母が昼食を作ったと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-13",
+    "chunks": [
+      "We think",
+      "the boy",
+      "opened",
+      "the door."
+    ],
+    "meaning": "私たちは、男の子がドアを開けたと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-14",
+    "chunks": [
+      "The girl thinks",
+      "that her friend",
+      "wrote",
+      "the letter."
+    ],
+    "meaning": "女の子は、友達がその手紙を書いたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-15",
+    "chunks": [
+      "I think",
+      "my sister",
+      "bought",
+      "the book."
+    ],
+    "meaning": "私は、姉（妹）がその本を買ったと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-16",
+    "chunks": [
+      "The boy thinks",
+      "that his father",
+      "fixed",
+      "the bike."
+    ],
+    "meaning": "男の子は、父が自転車を直したと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-17",
+    "chunks": [
+      "They think",
+      "the woman",
+      "closed",
+      "the window."
+    ],
+    "meaning": "彼らは、女性が窓を閉めたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-18",
+    "chunks": [
+      "My mother thinks",
+      "that the child",
+      "lost",
+      "the key."
+    ],
+    "meaning": "母は、子どもが鍵をなくしたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-19",
+    "chunks": [
+      "I think",
+      "the dog",
+      "ate",
+      "the bread."
+    ],
+    "meaning": "私は、犬がそのパンを食べたと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-20",
+    "chunks": [
+      "The teacher thinks",
+      "that the boy",
+      "drew",
+      "the picture."
+    ],
+    "meaning": "先生は、男の子がその絵を描いたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-21",
+    "chunks": [
+      "I think",
+      "my brother",
+      "likes",
+      "the movie."
+    ],
+    "meaning": "私は、兄（弟）がその映画を気に入っていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-22",
+    "chunks": [
+      "The boy thinks",
+      "that the girl",
+      "needs",
+      "a new bag."
+    ],
+    "meaning": "男の子は、女の子に新しいかばんが必要だと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-23",
+    "chunks": [
+      "We think",
+      "the woman",
+      "knows",
+      "his name."
+    ],
+    "meaning": "私たちは、女性が彼の名前を知っていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-24",
+    "chunks": [
+      "My father thinks",
+      "that the teacher",
+      "has",
+      "the book."
+    ],
+    "meaning": "父は、先生がその本を持っていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-25",
+    "chunks": [
+      "I think",
+      "the man",
+      "wants",
+      "some water."
+    ],
+    "meaning": "私は、男性が水を欲しがっていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-26",
+    "chunks": [
+      "The girl thinks",
+      "that the boy",
+      "found",
+      "her bag."
+    ],
+    "meaning": "女の子は、男の子が彼女のかばんを見つけたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-27",
+    "chunks": [
+      "They think",
+      "the doctor",
+      "likes",
+      "the music."
+    ],
+    "meaning": "彼らは、医師がその音楽を気に入っていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-28",
+    "chunks": [
+      "My sister thinks",
+      "that our mother",
+      "needs",
+      "help."
+    ],
+    "meaning": "姉（妹）は、私たちの母に助けが必要だと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-29",
+    "chunks": [
+      "I think",
+      "the cat",
+      "wants",
+      "milk."
+    ],
+    "meaning": "私は、猫が牛乳を欲しがっていると思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-30",
+    "chunks": [
+      "My brother thinks",
+      "that our father",
+      "has",
+      "the car keys."
+    ],
+    "meaning": "兄（弟）は、私たちの父が車の鍵を持っていると思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-31",
+    "chunks": [
+      "I think",
+      "the nurse",
+      "called",
+      "the doctor."
+    ],
+    "meaning": "私は、看護師が医師に電話したと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-32",
+    "chunks": [
+      "The teacher thinks",
+      "that the girl",
+      "closed",
+      "the door."
+    ],
+    "meaning": "先生は、女の子がドアを閉めたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-33",
+    "chunks": [
+      "We think",
+      "my friend",
+      "bought",
+      "a new phone."
+    ],
+    "meaning": "私たちは、私の友達が新しい携帯電話を買ったと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-34",
+    "chunks": [
+      "The boy thinks",
+      "that his sister",
+      "broke",
+      "the cup."
+    ],
+    "meaning": "男の子は、姉（妹）がカップを割ったと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-35",
+    "chunks": [
+      "I think",
+      "the woman",
+      "found",
+      "the map."
+    ],
+    "meaning": "私は、女性が地図を見つけたと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-36",
+    "chunks": [
+      "My mother thinks",
+      "that my father",
+      "washed",
+      "the car."
+    ],
+    "meaning": "母は、父が車を洗ったと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-37",
+    "chunks": [
+      "They think",
+      "the girl",
+      "painted",
+      "the chair."
+    ],
+    "meaning": "彼らは、女の子が椅子にペンキを塗ったと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-38",
+    "chunks": [
+      "My brother thinks",
+      "that the cat",
+      "caught",
+      "a bird."
+    ],
+    "meaning": "兄（弟）は、猫が鳥を捕まえたと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-39",
+    "chunks": [
+      "I think",
+      "the man",
+      "made",
+      "dinner."
+    ],
+    "meaning": "私は、男性が夕食を作ったと思います。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-thoughts-40",
+    "chunks": [
+      "The girl thinks",
+      "that her friend",
+      "read",
+      "the note."
+    ],
+    "meaning": "女の子は、友達がそのメモを読んだと思っています。",
+    "stage": 3
+  },
+  {
+    "id": "starter-writing-reasons-01",
+    "chunks": [
+      "I",
+      "took",
+      "the train",
+      "because it was raining."
+    ],
+    "meaning": "雨が降っていたので、私は電車に乗りました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-02",
+    "chunks": [
+      "The boy",
+      "opened",
+      "the window",
+      "because the room was hot."
+    ],
+    "meaning": "部屋が暑かったので、男の子は窓を開けました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-03",
+    "chunks": [
+      "We",
+      "ate",
+      "lunch",
+      "because we were hungry."
+    ],
+    "meaning": "お腹がすいていたので、私たちは昼食を食べました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-04",
+    "chunks": [
+      "My mother",
+      "washed",
+      "the plates",
+      "because they were dirty."
+    ],
+    "meaning": "皿が汚れていたので、母は洗いました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-05",
+    "chunks": [
+      "She",
+      "took",
+      "a break",
+      "because she was tired."
+    ],
+    "meaning": "疲れていたので、彼女は休憩しました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-06",
+    "chunks": [
+      "The girl",
+      "wore",
+      "a coat",
+      "because it was cold."
+    ],
+    "meaning": "寒かったので、女の子はコートを着ました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-07",
+    "chunks": [
+      "He",
+      "drank",
+      "some water",
+      "because he was thirsty."
+    ],
+    "meaning": "のどが渇いていたので、彼は水を飲みました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-08",
+    "chunks": [
+      "My brother",
+      "closed",
+      "the door",
+      "because the baby was sleeping."
+    ],
+    "meaning": "赤ちゃんが眠っていたので、兄（弟）はドアを閉めました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-09",
+    "chunks": [
+      "They",
+      "turned on",
+      "the light",
+      "because it was dark."
+    ],
+    "meaning": "暗かったので、彼らは明かりをつけました。",
+    "stage": 4
+  },
+  {
+    "id": "starter-writing-reasons-10",
+    "chunks": [
+      "I",
+      "called",
+      "my father",
+      "because I needed help."
+    ],
+    "meaning": "助けが必要だったので、私は父に電話しました。",
+    "stage": 4
   }
 ]
