@@ -21,8 +21,6 @@
 		A0000000000000000000000C /* content/output/business-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E /* content/output/business-lessons.json */; };
 		A0000000000000000000000D /* TrainingHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* TrainingHistory.swift */; };
 		A0000000000000000000000E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000024 /* HomeView.swift */; };
-		A000000000000000000000B0 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000B1 /* BookView.swift */; };
-		A000000000000000000000C0 /* StarterReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C1 /* StarterReview.swift */; };
 		A0000000000000000000000F /* content/output/lesson-series.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* content/output/lesson-series.json */; };
 		A00000000000000000000026 /* PracticeTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000027 /* PracticeTabs.swift */; };
 		A00000000000000000000050 /* content/output/collector-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* content/output/collector-lessons.json */; };
@@ -39,6 +37,8 @@
 		A0000000000000000000007A /* content/output/starter-svo.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007B /* content/output/starter-svo.json */; };
 		A0000000000000000000007C /* content/output/starter-writing.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007D /* content/output/starter-writing.json */; };
 		A0000000000000000000007E /* content/output/starter-reading-assessment.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007F /* content/output/starter-reading-assessment.json */; };
+		A000000000000000000000B0 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000B1 /* BookView.swift */; };
+		A000000000000000000000C0 /* StarterReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C1 /* StarterReview.swift */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -59,8 +59,6 @@
 		A0000000000000000000001E /* content/output/business-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/business-lessons.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000001F /* TrainingHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHistory.swift; sourceTree = "<group>"; };
 		A00000000000000000000024 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		A000000000000000000000B1 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
-		A000000000000000000000C1 /* StarterReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterReview.swift; sourceTree = "<group>"; };
 		A00000000000000000000025 /* content/output/lesson-series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-series.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000027 /* PracticeTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeTabs.swift; sourceTree = "<group>"; };
 		A00000000000000000000051 /* content/output/collector-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/collector-lessons.json"; sourceTree = SOURCE_ROOT; };
@@ -75,6 +73,8 @@
 		A0000000000000000000007B /* content/output/starter-svo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-svo.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000007D /* content/output/starter-writing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-writing.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000007F /* content/output/starter-reading-assessment.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-reading-assessment.json"; sourceTree = SOURCE_ROOT; };
+		A000000000000000000000B1 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
+		A000000000000000000000C1 /* StarterReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterReview.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -298,7 +298,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -307,7 +307,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;
