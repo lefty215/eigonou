@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "id": "practice-movement-01",
+      "kind": "practice",
+      "questions": [
+        {
+          "choices": [
+            "4％",
+            "-8％",
+            "8％",
+            "13％"
+          ],
+          "conditions": [
+            "元の評価額は100万円。",
+            "期間末の評価額は108万円。入出金・費用なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "評価額の差を元の評価額で割ります。(108 − 100) ÷ 100 × 100 ＝ 8％。",
+          "id": "q-764e11774bd315d4",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "120万円",
+            "96万円",
+            "101万円",
+            "100万円"
+          ],
+          "conditions": [
+            "元の評価額は100万円。最初に+20％変化した。",
+            "その直後の評価額から-20％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "1回目で120万円。2回目の変化率は、その時点の評価額に掛けます。結果は96万円です。",
+          "id": "q-495d10e2a00d2a55",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "-5％",
+            "-10％",
+            "10％",
+            "-20％"
+          ],
+          "conditions": [
+            "元の評価額は200万円。",
+            "期間末の評価額は180万円。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "評価額の差を元の評価額で割ります。(180 − 200) ÷ 200 × 100 ＝ -10％。",
+          "id": "q-363ae7b65d48adb8",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "90万円",
+            "108万円",
+            "110万円",
+            "100万円"
+          ],
+          "conditions": [
+            "元の評価額は100万円。最初に-10％変化した。",
+            "その直後の評価額から+20％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "1回目で90万円。2回目の変化率は、その時点の評価額に掛けます。結果は108万円です。",
+          "id": "q-b3de954c0effa7c8",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "20％",
+            "-25％",
+            "12.5％",
+            "25％"
+          ],
+          "conditions": [
+            "元の評価額は80万円。",
+            "期間末の評価額は100万円。入出金・費用なし。"
+          ],
+          "correctIndex": 3,
+          "explanation": "評価額の差を元の評価額で割ります。(100 − 80) ÷ 80 × 100 ＝ 25％。",
+          "id": "q-056d2ecc86bbbfe9",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "160万円",
+            "200万円",
+            "205万円",
+            "210万円"
+          ],
+          "conditions": [
+            "元の評価額は200万円。最初に-20％変化した。",
+            "その直後の評価額から+25％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "1回目で160万円。2回目の変化率は、その時点の評価額に掛けます。結果は200万円です。",
+          "id": "q-7b7f76b55deac3f3",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "7.5％",
+            "45％",
+            "15％",
+            "-15％"
+          ],
+          "conditions": [
+            "元の評価額は300万円。",
+            "期間末の評価額は345万円。入出金・費用なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "評価額の差を元の評価額で割ります。(345 − 300) ÷ 300 × 100 ＝ 15％。",
+          "id": "q-d85c23e27fafe0d6",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "242万円",
+            "200万円",
+            "220万円",
+            "240万円"
+          ],
+          "conditions": [
+            "元の評価額は200万円。最初に+10％変化した。",
+            "その直後の評価額から+10％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "1回目で220万円。2回目の変化率は、その時点の評価額に掛けます。結果は242万円です。",
+          "id": "q-bbe02dc5bd77df86",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "-50％",
+            "-20％",
+            "-10％",
+            "20％"
+          ],
+          "conditions": [
+            "元の評価額は250万円。",
+            "期間末の評価額は200万円。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "評価額の差を元の評価額で割ります。(200 − 250) ÷ 250 × 100 ＝ -20％。",
+          "id": "q-e4eb8bb9387f4416",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "81万円",
+            "80万円",
+            "100万円",
+            "90万円"
+          ],
+          "conditions": [
+            "元の評価額は100万円。最初に-10％変化した。",
+            "その直後の評価額から-10％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "1回目で90万円。2回目の変化率は、その時点の評価額に掛けます。結果は81万円です。",
+          "id": "q-00f2964132f214fa",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        }
+      ],
+      "stage": "movement",
+      "title": "値動きのスプリント"
+    },
+    {
+      "id": "practice-comparison-01",
+      "kind": "practice",
+      "questions": [
+        {
+          "choices": [
+            "111万円",
+            "97万円",
+            "105万円",
+            "108万円"
+          ],
+          "conditions": [
+            "元の評価額は100万円。費用控除前の損益は+8万円。",
+            "この期間に発生した費用は3万円。入出金・税金なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。100 ＋ (8) − 3 ＝ 105万円。",
+          "id": "q-59405666836a7c47",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "8％",
+            "-4％",
+            "12％",
+            "4％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが75％、資産Bが25％。",
+            "同じ期間の損益率はAが+12％、Bが-4％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "開始時の比率で重み付けします。(75 × 12 ＋ 25 × -4) ÷ 100 ＝ 8％。",
+          "id": "q-c16a3bc3e531700d",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "196万円",
+            "212万円",
+            "220万円",
+            "216万円"
+          ],
+          "conditions": [
+            "元の評価額は200万円。費用控除前の損益は+16万円。",
+            "この期間に発生した費用は4万円。入出金・税金なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。200 ＋ (16) − 4 ＝ 212万円。",
+          "id": "q-0085b25656462e3e",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "-8％",
+            "1％",
+            "-2％",
+            "4％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが25％、資産Bが75％。",
+            "同じ期間の損益率はAが-8％、Bが+4％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "開始時の比率で重み付けします。(25 × -8 ＋ 75 × 4) ÷ 100 ＝ 1％。",
+          "id": "q-793cb4658345ed7b",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "291万円",
+            "315万円",
+            "297万円",
+            "306万円"
+          ],
+          "conditions": [
+            "元の評価額は300万円。費用控除前の損益は+6万円。",
+            "この期間に発生した費用は9万円。入出金・税金なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。300 ＋ (6) − 9 ＝ 297万円。",
+          "id": "q-bc4616fed5de2199",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "2％",
+            "6％",
+            "-2％",
+            "7％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが50％、資産Bが50％。",
+            "同じ期間の損益率はAが+6％、Bが-2％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "開始時の比率で重み付けします。(50 × 6 ＋ 50 × -2) ÷ 100 ＝ 2％。",
+          "id": "q-d58b91ece58ce8a3",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "147万円",
+            "138万円",
+            "135万円",
+            "141万円"
+          ],
+          "conditions": [
+            "元の評価額は150万円。費用控除前の損益は-12万円。",
+            "この期間に発生した費用は3万円。入出金・税金なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。150 ＋ (-12) − 3 ＝ 135万円。",
+          "id": "q-f3284ac6fdcd8d63",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "-5％",
+            "-4％",
+            "-6％",
+            "-8％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが75％、資産Bが25％。",
+            "同じ期間の損益率はAが-4％、Bが-8％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "開始時の比率で重み付けします。(75 × -4 ＋ 25 × -8) ÷ 100 ＝ -5％。",
+          "id": "q-f7de48fa1efc22d2",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "265万円",
+            "245万円",
+            "250万円",
+            "255万円"
+          ],
+          "conditions": [
+            "元の評価額は250万円。費用控除前の損益は+0万円。",
+            "この期間に発生した費用は5万円。入出金・税金なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。250 ＋ (0) − 5 ＝ 245万円。",
+          "id": "q-aa3b2131507224aa",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "5％",
+            "0％",
+            "20％",
+            "10％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが50％、資産Bが50％。",
+            "同じ期間の損益率はAが+10％、Bが+0％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "開始時の比率で重み付けします。(50 × 10 ＋ 50 × 0) ÷ 100 ＝ 5％。",
+          "id": "q-5e61fed513248ba6",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        }
+      ],
+      "stage": "comparison",
+      "title": "手数料と配分のスプリント"
+    },
+    {
+      "id": "practice-judgment-01",
+      "kind": "practice",
+      "questions": [
+        {
+          "choices": [
+            "案B",
+            "案A",
+            "どちらも条件を満たさない",
+            "両方"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を6万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は3万円、案Bの損失は8万円。"
+          ],
+          "correctIndex": 1,
+          "explanation": "案Aだけが6万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-a01725dbc8f5d8d5",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "分配の回数が多いか",
+            "使う日に必要額を用意できるか",
+            "数年先の期待収益が最も高いか",
+            "過去1年の値上がり率が最も高かったか"
+          ],
+          "conditions": [
+            "3か月後に引っ越しの初期費用の支払いがある。",
+            "支払日の変更は難しく、手元の資金から支払う予定。"
+          ],
+          "correctIndex": 1,
+          "explanation": "使う時期と必要額が決まっています。期限に間に合い、必要額を確保できるかという条件から比較します。",
+          "id": "q-64a58aa1c3b2dc82",
+          "pattern": "deadline",
+          "prompt": "この資金の置き方を比較するとき、最初に確かめるべきことは？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "どちらも条件を満たさない",
+            "案A",
+            "案B",
+            "両方"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を4万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は7万円、案Bの損失は4万円。"
+          ],
+          "correctIndex": 2,
+          "explanation": "案Bだけが4万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-9d70f7a1841d82c7",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "ファンドの運用会社の数だけ",
+            "ファンドを保有している本数だけ",
+            "投資先の業界別の比率と重なり",
+            "各ファンドの過去1年の損益率だけ"
+          ],
+          "conditions": [
+            "複数のファンドを持っている。",
+            "保有ファンド間で、投資先の業界が似ているように見える。"
+          ],
+          "correctIndex": 2,
+          "explanation": "本数を数えるだけでは、投資先の重なりは分かりません。各ファンドの中身を見て、業界の偏りを確認します。",
+          "id": "q-87423575f4c488ff",
+          "pattern": "diversify",
+          "prompt": "同じ種類の値動きに偏っていないかを確認するには？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "両方",
+            "案A",
+            "どちらも条件を満たさない",
+            "案B"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を12万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は8万円、案Bの損失は13万円。"
+          ],
+          "correctIndex": 1,
+          "explanation": "案Aだけが12万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-c1f144e0cf4416cd",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "分配の回数が多いか",
+            "過去1年の値上がり率が最も高かったか",
+            "納付日までの元本の値下がりの可能性",
+            "数年先の期待収益が最も高いか"
+          ],
+          "conditions": [
+            "6か月後に納付期限が決まった学費の支払いがある。",
+            "支払日の変更は難しく、手元の資金から支払う予定。"
+          ],
+          "correctIndex": 2,
+          "explanation": "使う時期と必要額が決まっています。期限に間に合い、必要額を確保できるかという条件から比較します。",
+          "id": "q-b79fe8e91b902e04",
+          "pattern": "deadline",
+          "prompt": "この資金の置き方を比較するとき、最初に確かめるべきことは？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "案B",
+            "どちらも条件を満たさない",
+            "案A",
+            "両方"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を5万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は5万円、案Bの損失は9万円。"
+          ],
+          "correctIndex": 2,
+          "explanation": "案Aだけが5万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-be237fec802e52ad",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "保有先の企業がどれだけ重なっているか",
+            "各ファンドの過去1年の損益率だけ",
+            "ファンドの運用会社の数だけ",
+            "ファンドを保有している本数だけ"
+          ],
+          "conditions": [
+            "複数のファンドを持っている。",
+            "保有ファンド間で、投資先の企業が似ているように見える。"
+          ],
+          "correctIndex": 0,
+          "explanation": "本数を数えるだけでは、投資先の重なりは分かりません。各ファンドの中身を見て、企業の偏りを確認します。",
+          "id": "q-ff5a83d6aa88b525",
+          "pattern": "diversify",
+          "prompt": "同じ種類の値動きに偏っていないかを確認するには？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "案A",
+            "どちらも条件を満たさない",
+            "案B",
+            "両方"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を10万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は15万円、案Bの損失は6万円。"
+          ],
+          "correctIndex": 2,
+          "explanation": "案Bだけが10万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-2d3259a7d7d9cc25",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "分配の回数が多いか",
+            "過去1年の値上がり率が最も高かったか",
+            "数年先の期待収益が最も高いか",
+            "支払日までに現金化できるか"
+          ],
+          "conditions": [
+            "2か月後に家の修繕費の支払いがある。",
+            "支払日の変更は難しく、手元の資金から支払う予定。"
+          ],
+          "correctIndex": 3,
+          "explanation": "使う時期と必要額が決まっています。期限に間に合い、必要額を確保できるかという条件から比較します。",
+          "id": "q-8a98d2f91903fc7d",
+          "pattern": "deadline",
+          "prompt": "この資金の置き方を比較するとき、最初に確かめるべきことは？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        }
+      ],
+      "stage": "judgment",
+      "title": "条件で判断するスプリント"
+    },
+    {
+      "id": "check-01",
+      "kind": "assessment",
+      "questions": [
+        {
+          "choices": [
+            "-10％",
+            "-5％",
+            "-40％",
+            "10％"
+          ],
+          "conditions": [
+            "元の評価額は400万円。",
+            "期間末の評価額は360万円。入出金・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "評価額の差を元の評価額で割ります。(360 − 400) ÷ 400 × 100 ＝ -10％。",
+          "id": "q-4a8aa05b6ff28f16",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "240万円",
+            "180万円",
+            "200万円",
+            "190万円"
+          ],
+          "conditions": [
+            "元の評価額は200万円。最初に+20％変化した。",
+            "その直後の評価額から-25％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "1回目で240万円。2回目の変化率は、その時点の評価額に掛けます。結果は180万円です。",
+          "id": "q-95f42e8a5d40cd85",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "132万円",
+            "114万円",
+            "138万円",
+            "144万円"
+          ],
+          "conditions": [
+            "元の評価額は120万円。費用控除前の損益は+18万円。",
+            "この期間に発生した費用は6万円。入出金・税金なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。120 ＋ (18) − 6 ＝ 132万円。",
+          "id": "q-41b29f0104219175",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "0％",
+            "4％",
+            "-4％",
+            "12％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが25％、資産Bが75％。",
+            "同じ期間の損益率はAが+12％、Bが-4％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 0,
+          "explanation": "開始時の比率で重み付けします。(25 × 12 ＋ 75 × -4) ÷ 100 ＝ 0％。",
+          "id": "q-1cb74fd232b5aaa4",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "どちらも条件を満たさない",
+            "両方",
+            "案A",
+            "案B"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を8万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は12万円、案Bの損失は7万円。"
+          ],
+          "correctIndex": 3,
+          "explanation": "案Bだけが8万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-2329ec7eebce9a93",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "分配の回数が多いか",
+            "支払日に必要な金額を確保できるか",
+            "過去1年の値上がり率が最も高かったか",
+            "数年先の期待収益が最も高いか"
+          ],
+          "conditions": [
+            "6か月後に資格講座の受講料の支払いがある。",
+            "支払日の変更は難しく、手元の資金から支払う予定。"
+          ],
+          "correctIndex": 1,
+          "explanation": "使う時期と必要額が決まっています。期限に間に合い、必要額を確保できるかという条件から比較します。",
+          "id": "q-62c7dac499856d00",
+          "pattern": "deadline",
+          "prompt": "この資金の置き方を比較するとき、最初に確かめるべきことは？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        }
+      ],
+      "stage": null,
+      "title": "実力チェック 1"
+    },
+    {
+      "id": "check-02",
+      "kind": "assessment",
+      "questions": [
+        {
+          "choices": [
+            "-15％",
+            "75％",
+            "15％",
+            "7.5％"
+          ],
+          "conditions": [
+            "元の評価額は500万円。",
+            "期間末の評価額は575万円。入出金・費用なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "評価額の差を元の評価額で割ります。(575 − 500) ÷ 500 × 100 ＝ 15％。",
+          "id": "q-401d834ec946a3c7",
+          "pattern": "return",
+          "prompt": "元の評価額に対する損益率は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "160万円",
+            "140万円",
+            "154万円",
+            "200万円"
+          ],
+          "conditions": [
+            "元の評価額は200万円。最初に-30％変化した。",
+            "その直後の評価額から+10％変化した。入出金・費用なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "1回目で140万円。2回目の変化率は、その時点の評価額に掛けます。結果は154万円です。",
+          "id": "q-a5369795317b318f",
+          "pattern": "sequence",
+          "prompt": "2回変化した後の評価額は？",
+          "sources": [],
+          "stage": "movement"
+        },
+        {
+          "choices": [
+            "162万円",
+            "207万円",
+            "171万円",
+            "189万円"
+          ],
+          "conditions": [
+            "元の評価額は180万円。費用控除前の損益は+9万円。",
+            "この期間に発生した費用は18万円。入出金・税金なし。"
+          ],
+          "correctIndex": 2,
+          "explanation": "元の評価額に損益を反映してから費用を引きます。180 ＋ (9) − 18 ＝ 171万円。",
+          "id": "q-f1985e6a1f122943",
+          "pattern": "fee",
+          "prompt": "費用控除後の評価額は？",
+          "sources": [
+            "fees"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "-8％",
+            "4％",
+            "0％",
+            "8％"
+          ],
+          "conditions": [
+            "開始時点の配分は資産Aが75％、資産Bが25％。",
+            "同じ期間の損益率はAが+8％、Bが-8％。入出金・配分変更・費用なし。"
+          ],
+          "correctIndex": 1,
+          "explanation": "開始時の比率で重み付けします。(75 × 8 ＋ 25 × -8) ÷ 100 ＝ 4％。",
+          "id": "q-bc0a30c2c462cf33",
+          "pattern": "weight",
+          "prompt": "資産全体の損益率は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "comparison"
+        },
+        {
+          "choices": [
+            "どちらも条件を満たさない",
+            "案A",
+            "両方",
+            "案B"
+          ],
+          "conditions": [
+            "あるケースでは、想定する下落時の損失上限を7万円と決めた。上限ちょうども可。",
+            "同じ下落シナリオで、案Aの損失は7万円、案Bの損失は10万円。"
+          ],
+          "correctIndex": 1,
+          "explanation": "案Aだけが7万円以下です。この結果は提示されたシナリオについての比較です。",
+          "id": "q-576a82302f0f6fdb",
+          "pattern": "limit",
+          "prompt": "提示した下落シナリオで、損失条件を満たす案は？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        },
+        {
+          "choices": [
+            "更新日に必要な金額を使える状態にできるか",
+            "分配の回数が多いか",
+            "過去1年の値上がり率が最も高かったか",
+            "数年先の期待収益が最も高いか"
+          ],
+          "conditions": [
+            "4か月後に賃貸契約の更新費用の支払いがある。",
+            "支払日の変更は難しく、手元の資金から支払う予定。"
+          ],
+          "correctIndex": 0,
+          "explanation": "使う時期と必要額が決まっています。期限に間に合い、必要額を確保できるかという条件から比較します。",
+          "id": "q-f6430b032aaf0ed4",
+          "pattern": "deadline",
+          "prompt": "この資金の置き方を比較するとき、最初に確かめるべきことは？",
+          "sources": [
+            "allocation"
+          ],
+          "stage": "judgment"
+        }
+      ],
+      "stage": null,
+      "title": "実力チェック 2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "allocation",
+      "title": "Investor.gov · Asset Allocation and Diversification",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation"
+    },
+    {
+      "id": "fees",
+      "title": "Investor.gov · Understanding Fees",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/understanding-fees"
+    }
+  ],
+  "stages": [
+    {
+      "icon": "chart.line.uptrend.xyaxis",
+      "id": "movement",
+      "summary": "損益率と、上昇・下落が続いたときの変化を捉える。",
+      "title": "値動きを読む"
+    },
+    {
+      "icon": "scale.3d",
+      "id": "comparison",
+      "summary": "手数料と配分を含めて、同じ条件で比較する。",
+      "title": "条件をそろえて比べる"
+    },
+    {
+      "icon": "signpost.right.and.left",
+      "id": "judgment",
+      "summary": "資金を使う時期や損失の上限から、何を優先するか考える。",
+      "title": "条件から判断する"
+    }
+  ]
+}

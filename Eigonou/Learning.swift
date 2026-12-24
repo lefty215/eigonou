@@ -286,6 +286,55 @@ struct StarterWritingSprintSession {
     }
 }
 
+/// スターターで間違えた問題を、日をおいて出し直すための記録。
+struct StarterReviewQueue: Codable {
+    struct Item: Codable {
+        let id: String
+        /// `intervals` の何番目の復習を待っているか。
+        let step: Int
+        let due: Date
+    }
+
+    static let storageKey = "starterReviewQueue"
+    /// 復習を出すまでの日数（仮）。すべて正解すると復習から外れる。
+    static let intervals = [3, 7]
+    static let sessionSize = 10
+
+    private(set) var items: [Item] = []
+
+    init() {}
+
+    init(data: Data) {
+        self = (try? JSONDecoder().decode(Self.self, from: data)) ?? Self()
+    }
+
+    var data: Data { (try? JSONEncoder().encode(self)) ?? Data() }
+    var nextDue: Date? { items.map(\.due).min() }
+
+    func dueIDs(at date: Date = .now) -> [String] {
+        items.filter { $0.due <= date }.sorted { $0.due < $1.due }.map(\.id)
+    }
+
+    /// 通常のスプリントの結果。正解しても、待っている復習はそのまま残す。
+    mutating func recordPractice(_ id: String, correct: Bool, at date: Date = .now) {
+        if !correct { schedule(id, step: 0, from: date) }
+    }
+
+    mutating func recordReview(_ id: String, correct: Bool, at date: Date = .now) {
+        guard let item = items.first(where: { $0.id == id }) else { return }
+        schedule(id, step: correct ? item.step + 1 : 0, from: date)
+    }
+
+    private mutating func schedule(_ id: String, step: Int, from date: Date) {
+        items.removeAll { $0.id == id }
+        guard Self.intervals.indices.contains(step) else { return }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: date)
+        let due = calendar.date(byAdding: .day, value: Self.intervals[step], to: today) ?? today
+        items.append(Item(id: id, step: step, due: due))
+    }
+}
+
 struct StarterReadingAssessmentHistory: Codable {
     struct Result: Codable, Identifiable {
         let formID: String

@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// 主語トレーニングの1回の出題数。
+private let subjectSessionSize = 10
+
 enum SubjectSelection: String, CaseIterable, Identifiable {
     case inanimate, it, there, gerund, mixed
 
@@ -41,11 +44,11 @@ enum SubjectSelection: String, CaseIterable, Identifiable {
     }
 
     func practiceDeck(from questions: [SubjectQuestion]) -> [SubjectQuestion] {
-        guard let kind else { return questions.shuffled() }
+        guard let kind else { return Array(questions.shuffled().prefix(subjectSessionSize)) }
         let focus = questions.filter { $0.kind == kind }.shuffled()
         let contrast = questions.filter { $0.kind != kind }.shuffled()
-        let contrastSelection = contrast.prefix(10 - min(6, focus.count))
-        return (focus.prefix(10 - contrastSelection.count) + contrastSelection).shuffled()
+        let contrastSelection = contrast.prefix(subjectSessionSize - min(6, focus.count))
+        return (focus.prefix(subjectSessionSize - contrastSelection.count) + contrastSelection).shuffled()
     }
 }
 
@@ -88,7 +91,7 @@ struct SubjectTrainingMenu: View {
                     ContentUnavailableView("問題を読み込めませんでした", systemImage: "exclamationmark.triangle")
                 } else {
                     NavigationLink(value: format) {
-                        Label("\(perspectiveQuestionCount)問で練習", systemImage: "play.circle")
+                        Label("\(min(subjectSessionSize, perspectiveQuestionCount))問で練習", systemImage: "play.circle")
                             .font(.headline)
                             .padding(.vertical, 12)
                             .frame(maxWidth: .infinity, minHeight: 48)
@@ -457,7 +460,7 @@ struct SubjectPerspectivePracticeView: View {
     }
 
     private func start() {
-        deck = questions.shuffled()
+        deck = Array(questions.shuffled().prefix(subjectSessionSize))
         index = 0
         total = 0
         prepareQuestion()

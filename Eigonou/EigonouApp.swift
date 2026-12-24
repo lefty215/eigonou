@@ -9,10 +9,11 @@ struct EigonouApp: App {
     private let starterAssessments = ContentRepository.loadStarterReadingAssessments()
     @State private var admin = AdminSession()
     @State private var homePath: [HomeView.Destination] = []
+    @State private var bookPath: [BookView.Destination] = []
     @State private var selectedTab: AppTab = .home
 
     private enum AppTab {
-        case home, training, analytics, starter
+        case home, starter, training, book
     }
 
     var body: some Scene {
@@ -20,19 +21,22 @@ struct EigonouApp: App {
             switch content {
             case .success(let repository):
                 TabView(selection: $selectedTab) {
-                    HomeView(repository: repository, path: $homePath, onHome: showHome)
-                        .tabItem { Label("Home", systemImage: "house") }
+                    HomeView(repository: repository, path: $homePath, onHome: showHome,
+                             onStarter: { selectedTab = .starter },
+                             onTraining: { selectedTab = .training },
+                             onBook: showBook)
+                        .tabItem { Label("ホーム", systemImage: "house") }
                         .tag(AppTab.home)
-                    TrainingView(repository: repository, onHome: showHome)
-                        .tabItem { Label("Training", systemImage: "dumbbell") }
-                        .tag(AppTab.training)
-                    AnalyticsView(repository: repository)
-                        .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
-                        .tag(AppTab.analytics)
                     StarterView(course: starterCourse, sprints: starterSprints, writing: starterWriting,
                                 assessments: starterAssessments)
-                        .tabItem { Label("Starter", systemImage: "flag") }
+                        .tabItem { Label("スターター", systemImage: "flag") }
                         .tag(AppTab.starter)
+                    TrainingView(repository: repository, onHome: showHome)
+                        .tabItem { Label("トレーニング", systemImage: "dumbbell") }
+                        .tag(AppTab.training)
+                    BookView(repository: repository, path: $bookPath, onHome: showHome)
+                        .tabItem { Label("ブック", systemImage: "book") }
+                        .tag(AppTab.book)
                 }
                 .tint(ink)
                 .preferredColorScheme(.light)
@@ -46,6 +50,13 @@ struct EigonouApp: App {
 
     private func showHome() {
         homePath.removeAll()
+        bookPath.removeAll()
         selectedTab = .home
+    }
+
+    /// シリーズを指定するとその詳細を、指定しなければ一覧を開く。
+    private func showBook(_ seriesID: String?) {
+        bookPath = seriesID.map { [.series($0)] } ?? []
+        selectedTab = .book
     }
 }

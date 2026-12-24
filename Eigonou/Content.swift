@@ -408,6 +408,8 @@ struct StarterSprint: Decodable, Identifiable {
         case addedInformation = 2
         case thoughts = 3
         case reasons = 4
+        case describing = 5
+        case purpose = 6
 
         var title: String {
             switch self {
@@ -415,6 +417,8 @@ struct StarterSprint: Decodable, Identifiable {
             case .addedInformation: "Stage 2　場所・時間"
             case .thoughts: "Stage 3　思っていること"
             case .reasons: "Stage 4　理由をつなぐ"
+            case .describing: "Stage 5　後ろから説明する"
+            case .purpose: "Stage 6　目的を足す"
             }
         }
 

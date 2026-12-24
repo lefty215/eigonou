@@ -18,6 +18,7 @@ private enum PracticeScope: String, CaseIterable {
     case reading = "Reading"
     case writing = "Writing"
     case subject = "Subject"
+    case starter = "スターター"
 }
 
 private struct PracticeScopePicker: View {
@@ -142,7 +143,7 @@ struct TrainingView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 17) {
-                    Text("Training")
+                    Text("トレーニング")
                         .font(.largeTitle.weight(.heavy))
                         .accessibilityAddTraits(.isHeader)
                     Picker("トレーニング", selection: $section) {
@@ -268,6 +269,9 @@ struct AnalyticsView: View {
     @State private var writingAttempts: [WritingAttempt] = []
     @State private var subjectAttempts: [SubjectAttempt] = []
     @State private var subjectLoadFailed = false
+    @State private var starterAttempts: [StarterAttempt] = []
+    @State private var starterLoadFailed = false
+    @State private var unreadableStarterCount = 0
     @State private var unreadableSubjectCount = 0
     @State private var unreadableCount = 0
     @State private var unreadableWritingCount = 0
@@ -285,19 +289,20 @@ struct AnalyticsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 17) {
-                Text("Analytics")
+                Text("学習記録")
                     .font(.largeTitle.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
 
                 DailyAnalyticsCard(lessons: attempts, writing: writingAttempts, subject: subjectAttempts,
+                                   starter: starterAttempts,
                                    readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed,
-                                   subjectLoadFailed: subjectLoadFailed)
+                                   subjectLoadFailed: subjectLoadFailed, starterLoadFailed: starterLoadFailed)
 
                 if loadFailed {
                     ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
                     Button("再読み込み", action: reload)
                 } else if attempts.isEmpty && writingAttempts.isEmpty && subjectAttempts.isEmpty
-                            && !writingLoadFailed && !subjectLoadFailed {
+                            && starterAttempts.isEmpty && !writingLoadFailed && !subjectLoadFailed && !starterLoadFailed {
                     ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
                                            description: Text("レッスンを終えると、記録がここに表示されます。"))
                 } else if !attempts.isEmpty {
@@ -340,8 +345,8 @@ struct AnalyticsView: View {
                         .background(.white, in: RoundedRectangle(cornerRadius: 12))
                     }
                 }
-                if unreadableCount + unreadableWritingCount > 0 {
-                    Text("\(unreadableCount + unreadableWritingCount)件の記録を読み込めませんでした。")
+                if unreadableCount + unreadableWritingCount + unreadableStarterCount > 0 {
+                    Text("\(unreadableCount + unreadableWritingCount + unreadableStarterCount)件の記録を読み込めませんでした。")
                         .font(.footnote)
                 }
             }
@@ -439,6 +444,14 @@ struct AnalyticsView: View {
         } catch {
             subjectLoadFailed = true
         }
+        do {
+            let loaded = try history.loadStarter()
+            starterAttempts = loaded.attempts
+            unreadableStarterCount = loaded.unreadableCount
+            starterLoadFailed = false
+        } catch {
+            starterLoadFailed = true
+        }
     }
 }
 
@@ -446,13 +459,16 @@ private struct DailyAnalyticsCard: View {
     let lessons: [TrainingAttempt]
     let writing: [WritingAttempt]
     let subject: [SubjectAttempt]
+    let starter: [StarterAttempt]
     let readingLoadFailed: Bool
     let writingLoadFailed: Bool
     let subjectLoadFailed: Bool
+    let starterLoadFailed: Bool
     @State private var period: AnalyticsPeriod = .week
     @State private var scope: PracticeScope = .reading
     @State private var subjectMetric: Metric = .subjectQuestions
     @State private var subjectSelection: SubjectSelection = .mixed
+    @State private var starterMetric: Metric = .starterQuestions
     @State private var readingMetric: Metric = .readingSentences
     @State private var writingMetric: Metric = .writingQuestions
 
@@ -472,17 +488,20 @@ private struct DailyAnalyticsCard: View {
         case subjectAccuracy = "主語選択の正答率"
         case subjectSeconds = "主語選択の平均回答時間"
         case subjectMedian = "主語選択の回答時間の中央値"
+        case starterQuestions = "スターターで解いた問題数"
+        case starterAccuracy = "スターターの正答率"
 
         var id: Self { self }
         var isVolume: Bool {
             switch self {
-            case .readingLessons, .readingSentences, .writingQuestions, .writingSolved, .writingWords, .subjectQuestions: true
+            case .readingLessons, .readingSentences, .writingQuestions, .writingSolved, .writingWords, .subjectQuestions,
+                 .starterQuestions: true
             default: false
             }
         }
         var isPercentage: Bool {
             self == .readingQuizAccuracy || self == .writingFinalAccuracy || self == .writingFirstAccuracy
-                || self == .writingUnassistedAccuracy || self == .subjectAccuracy
+                || self == .writingUnassistedAccuracy || self == .subjectAccuracy || self == .starterAccuracy
         }
 
         func value(for day: DailyTrainingHistory.Day) -> Double? {
@@ -502,6 +521,8 @@ private struct DailyAnalyticsCard: View {
             case .subjectAccuracy: day.subjectAccuracy
             case .subjectSeconds: day.subjectAverageSeconds
             case .subjectMedian: day.subjectMedianSeconds
+            case .starterQuestions: Double(day.starter.count)
+            case .starterAccuracy: day.starterAccuracy
             }
         }
 
@@ -530,6 +551,8 @@ private struct DailyAnalyticsCard: View {
                               .writingUnassistedAccuracy], writingLoadFailed)
         case .subject:
             ($subjectMetric, [.subjectQuestions, .subjectAccuracy, .subjectSeconds, .subjectMedian], subjectLoadFailed)
+        case .starter:
+            ($starterMetric, [.starterQuestions, .starterAccuracy], starterLoadFailed)
         }
     }
 
@@ -538,7 +561,7 @@ private struct DailyAnalyticsCard: View {
         let metric = config.selection.wrappedValue
         let calendar = Calendar.current
         let filteredSubject = subjectSelection.kind.map { kind in subject.filter { $0.kind == kind } } ?? subject
-        let days = DailyTrainingHistory(lessons: lessons, writing: writing, subject: filteredSubject,
+        let days = DailyTrainingHistory(lessons: lessons, writing: writing, subject: filteredSubject, starter: starter,
                                         period: period, calendar: calendar).days
         VStack(alignment: .leading, spacing: 12) {
             Text("日別の推移").font(.headline).accessibilityAddTraits(.isHeader)

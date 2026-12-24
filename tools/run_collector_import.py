@@ -20,6 +20,29 @@ from receive_collector import LOCAL_ROOT, MIB, discover_drive, documents, read_j
 from register_collector_readings import ROOT, app_source, read_list
 
 REFERENCE_SECTIONS = REFERENCE_HEADINGS | {"literature", "references", "bibliography", "further reading", "external links"}
+# 教材に含めない記事。IDは版が変わっても同じページを指す（en: JK business）。
+EXCLUDED_SOURCES = ("collector-enwiki-44561110-",)
+# 文が欠けていて教材にならないため外したレッスン。次の便で戻さない。
+EXCLUDED_LESSONS = {
+    "collector-enwikivoyage-127046-5437964-53e4a2e39cc0bc38-reading-031",
+    "collector-enwikivoyage-12422-5402612-0007890ae2f1c59e-reading-005",
+    "collector-enwikivoyage-9789-5450864-f7b08fb88d4afdc0-reading-052",
+    "collector-enwikivoyage-6424-5254284-66c055c66d0d70fb-reading-012",
+    "collector-enwikivoyage-6424-5254284-66c055c66d0d70fb-reading-016",
+    "collector-enwikivoyage-25317-5385725-0054f21ed9ddca73-reading-013",
+    "collector-enwikivoyage-121218-5392971-3ae2972d02cd1537-reading-014",
+    "collector-enwikivoyage-37819-5235422-8c80d8e70b10e345-reading-005",
+    "collector-enwiki-1299250-1338109925-99a1f19f9afeb01a-reading-127",
+    "collector-enwiki-1299250-1338109925-99a1f19f9afeb01a-reading-131",
+    "collector-enwikivoyage-36095-5445086-84c8a6ee628c8ace-reading-013",
+    "collector-enwikivoyage-19010-5301895-a624201087ad2e24-reading-003",
+    "collector-enwikivoyage-186215-5398553-1782cfb773b8b0d5-reading-014",
+    "collector-enwiki-3920550-1385829666-862fe4a048561215-reading-014",
+    "collector-enwiki-3920550-1385829666-862fe4a048561215-reading-016",
+    "collector-enwiki-38059657-1381027585-7d218f06b62ce2cd-reading-027",
+    "collector-simplewiki-710547-11018592-e11bbf74452e369c-reading-005",
+    "collector-simplewiki-710547-11018592-e11bbf74452e369c-reading-010",
+}
 COVERS = {
     "science": "computer-science-intro", "technology": "computer-science-intro",
     "food": "japan-travel", "travel": "japan-travel", "culture": "japan-travel",
@@ -65,6 +88,10 @@ def choose_lessons(plan_path, output):
             units = candidate["sentences"]
             key = f"{article['document_id']}:{units[0]['id']}"
             reasons = source_screen(candidate) if source else [source_error]
+            if source and source["id"].startswith(EXCLUDED_SOURCES):
+                reasons.append("教材に含めない題材")
+            if source and f"{source['id']}-reading-{units[0]['id']:03}" in EXCLUDED_LESSONS:
+                reasons.append("文が欠けているため除外済み")
             if source and any(f"{source['id']}-s{unit['id']:03}" in registered for unit in units):
                 reasons.append("既存教材と文が重複")
             if reasons:
@@ -113,10 +140,11 @@ def make_catalog(translations, holds, raw_root, output):
         if series_id is None:
             number = max((int(name.rsplit("-", 1)[1]) for name in matching), default=0) + 1
             series_id = f"{prefix}{number:02}"
-            title = f"{genres[genre]}の読み物"
+            # 取り込み直後の仮の入れ物。テーマ別のシリーズ（book-*）へ移すときに題名を付ける。
+            title = f"{genres[genre]}の新着記事"
             series_by_id[series_id] = {
                 "genreID": genre, "title": title if number == 1 else f"{title} {number}",
-                "summary": f"{genres[genre]}にまつわる短い英文を読む。",
+                "summary": f"{genres[genre]}の新しく届いた記事。",
                 "cover": COVERS.get(genre, "higher-education-intro"),
             }
             occupancy[series_id] = 0
@@ -143,7 +171,8 @@ def make_catalog(translations, holds, raw_root, output):
 
 
 def verify_registered(report, output):
-    ids = {row["app_id"] for row in report["lessons"].values() if row["status"] == "included"}
+    ids = {row["app_id"] for row in report["lessons"].values() if row["status"] == "included"
+           and not row["app_id"].startswith(EXCLUDED_SOURCES) and row["app_id"] not in EXCLUDED_LESSONS}
     content = read_json(output / "collector-lessons.json", 128 * MIB)
     series = read_list(output / "lesson-series.json")
     membership = Counter(key for row in series for key in row["lessonIDs"] if key in ids)

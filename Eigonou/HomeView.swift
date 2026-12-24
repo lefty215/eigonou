@@ -1,42 +1,29 @@
 import SwiftUI
 
+/// 起動画面。続き・今日の学習・各タブへの入口をまとめる。
 struct HomeView: View {
     let repository: ContentRepository
     @Binding var path: [Destination]
     let onHome: () -> Void
+    let onStarter: () -> Void
+    let onTraining: () -> Void
+    let onBook: (String?) -> Void
     @AppStorage("lessonID") private var lastLessonID: String?
     @AppStorage("lastSeriesID") private var lastSeriesID: String?
     @AppStorage("completedLessonID") private var completedLessonID: String?
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
-    @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
-    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.oldest
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var genreID: String?
-    @State private var completionFilter = SeriesCompletionFilter.all
-    @State private var completedIDs: [TrainingMode: Set<String>]?
-    @State private var showingFavorites = false
+    @State private var today: DailyTrainingHistory.Day?
+    @State private var readingStage: StarterSprint.Stage?
+    @State private var writingStage: StarterSprint.Stage?
+    @State private var reviewCount = 0
     @State private var showingSettings = false
-    @State private var showingGenres = false
 
     enum Destination: Hashable {
-        case series(String)
         case practice(lessonID: String, seriesID: String?, mode: TrainingMode)
         case standalone
+        case analytics
     }
 
-    private var genres: [Category] { repository.categories.filter { $0.axis == .genre } }
-    private var visibleSeries: [LessonSeries] {
-        let matches = repository.series.filter { series in
-            guard genreID == nil || series.genreID == genreID else { return false }
-            if completionFilter == .all { return true }
-            guard let completedIDs else { return false }
-            return completionFilter.includes(series.lessonIDs, completed: completedIDs)
-        }
-        return seriesSortOrder.sorted(matches)
-    }
-    private var favoriteLessonIDs: Set<String> {
-        (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
-    }
     private var lastLesson: Lesson? { lastLessonID.flatMap { repository.lesson(id: $0) } }
     private var lastSeries: LessonSeries? {
         repository.series.first { $0.id == lastSeriesID && $0.lessonIDs.contains(lastLessonID ?? "") }
@@ -46,8 +33,8 @@ struct HomeView: View {
         return repository.lessons(in: lastSeries)
             .drop(while: { $0.id != lastLesson.id }).dropFirst().first ?? lastLesson
     }
-    private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    private var newestSeries: [LessonSeries] {
+        Array(SeriesSortOrder.newest.sorted(repository.series).prefix(6))
     }
 
     var body: some View {
@@ -59,29 +46,12 @@ struct HomeView: View {
                             .font(.largeTitle.weight(.heavy))
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        headerButton("お気に入り", icon: "bookmark") { showingFavorites = true }
-                        headerButton("設定", icon: "gearshape") { showingSettings = true }
+                        HeaderButton(label: "設定", icon: "gearshape") { showingSettings = true }
                     }
-
                     quickTraining
-                    genrePicker
-
-                    if completionFilter != .all && completedIDs == nil {
-                        ContentUnavailableView("学習履歴を読み込めませんでした", systemImage: "exclamationmark.triangle")
-                    } else if visibleSeries.isEmpty {
-                        ContentUnavailableView("条件に合うシリーズがありません", systemImage: "books.vertical")
-                    } else {
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
-                            ForEach(visibleSeries) { series in
-                                Button {
-                                    path.append(.series(series.id))
-                                } label: {
-                                    seriesCard(series)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
+                    todayCard
+                    practiceCards
+                    newBooks
                 }
                 .frame(maxWidth: 680)
                 .padding(.horizontal, 18)
@@ -89,28 +59,23 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(paper.ignoresSafeArea())
-            .onAppear { completedIDs = try? TrainingHistoryRepository().completedLessonIDsByMode() }
+            .onAppear(perform: reload)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
-                case .series(let id):
-                    if let series = repository.series.first(where: { $0.id == id }) {
-                        SeriesView(series: series, repository: repository, genre: genreLabel(series.genreID)) { lesson, mode in
-                            open(lesson, in: series, mode: mode)
-                        }
-                    }
                 case let .practice(id, seriesID, mode):
-                    let series = repository.series.first { $0.id == seriesID }
-                    StudyView(repository: repository, initialLesson: repository.lesson(id: id), series: series,
-                              mode: mode, onHome: onHome)
+                    StudyView(repository: repository, initialLesson: repository.lesson(id: id),
+                              series: repository.series.first { $0.id == seriesID }, mode: mode, onHome: onHome)
                 case .standalone:
                     StudyView(repository: repository, onHome: onHome)
+                case .analytics:
+                    AnalyticsView(repository: repository)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar(.visible, for: .navigationBar)
                 }
             }
         }
-        .sheet(isPresented: $showingFavorites) { favoritesSheet }
         .sheet(isPresented: $showingSettings) { settingsSheet }
-        .sheet(isPresented: $showingGenres) { genresSheet }
         .foregroundStyle(ink)
         .tint(ink)
     }
@@ -139,8 +104,7 @@ struct HomeView: View {
                     }
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
+                chevron
             }
             .padding(12)
             .background(yellow, in: RoundedRectangle(cornerRadius: 16))
@@ -148,263 +112,129 @@ struct HomeView: View {
         .buttonStyle(.plain)
     }
 
-    private var genrePicker: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    seriesHeading.fixedSize(horizontal: true, vertical: false)
-                    Spacer(minLength: 0)
-                    genreActions
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    seriesHeading
-                    genreActions
-                }
-            }
-            ScrollViewReader { proxy in
-                ScrollView(.horizontal) {
-                    HStack(spacing: 8) {
-                        ForEach(genres) { genre in
-                            Button {
-                                genreID = genreID == genre.id ? nil : genre.id
-                            } label: {
-                                HStack(spacing: 6) {
-                                    Image(systemName: genre.icon ?? "books.vertical")
-                                        .foregroundStyle(genreColor(genre))
-                                        .accessibilityHidden(true)
-                                    Text(genre.japaneseLabel ?? genre.label)
-                                }
-                                .font(.subheadline.weight(.semibold))
-                                .padding(.horizontal, 8)
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
-                                .overlay(alignment: .bottom) {
-                                    if genreID == genre.id {
-                                        Rectangle()
-                                            .fill(genreColor(genre))
-                                            .frame(height: 2)
-                                            .padding(.horizontal, 8)
-                                            .accessibilityHidden(true)
-                                    }
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(genreID == genre.id ? .isSelected : [])
-                            .id(genre.id)
-                        }
-                    }
-                }
-                .scrollIndicators(.hidden)
-                .onChange(of: genreID) { _, id in
-                    if let id { withAnimation(.easeInOut(duration: 0.2)) { proxy.scrollTo(id, anchor: .center) } }
-                }
-            }
-        }
-    }
-
-    private var seriesHeading: some View {
-        Text("記事")
-            .font(.title3.bold())
-            .accessibilityAddTraits(.isHeader)
-    }
-
-    private var genreActions: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                seriesSortMenu
-                genreListButton
-                completionFilterMenu
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                seriesSortMenu
-                genreListButton
-                completionFilterMenu
-            }
-        }
-        .font(.subheadline.weight(.semibold))
-    }
-
-    private var seriesSortMenu: some View {
-        Menu {
-            Picker("並び替え", selection: $seriesSortOrder) {
-                ForEach(SeriesSortOrder.allCases, id: \.self) { order in
-                    Text(order.rawValue).tag(order)
-                }
-            }
-            .pickerStyle(.inline)
-        } label: {
-            Label("並び替え", systemImage: "arrow.up.arrow.down")
-                .frame(minHeight: 44)
-                .fixedSize(horizontal: true, vertical: false)
-        }
-        .accessibilityValue(seriesSortOrder.rawValue)
-    }
-
-    private var completionFilterMenu: some View {
-        Menu {
-            Picker("クリア状況", selection: $completionFilter) {
-                ForEach(SeriesCompletionFilter.allCases, id: \.self) { filter in
-                    Text(filter.rawValue).tag(filter)
-                }
-            }
-            .pickerStyle(.inline)
-        } label: {
-            Image(systemName: completionFilter == .all
-                  ? "line.3.horizontal.decrease.circle"
-                  : "line.3.horizontal.decrease.circle.fill")
-                .font(.title3)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-        }
-        .accessibilityLabel("クリア状況")
-        .accessibilityValue(completionFilter.rawValue)
-    }
-
-    private var genreListButton: some View {
+    private var todayCard: some View {
         Button {
-            showingGenres = true
+            path.append(.analytics)
         } label: {
-            Text("ジャンル一覧")
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("今日の学習").font(.headline)
+                    Spacer()
+                    Text("学習記録").font(.subheadline)
+                    chevron
+                }
+                if let today {
+                    HStack(alignment: .top, spacing: 8) {
+                        todayValue(today.readingSentences, unit: "文", label: "Reading")
+                        todayValue(today.writing.count, unit: "問", label: "Writing")
+                        todayValue(today.subject.count, unit: "問", label: "Subject")
+                        todayValue(today.starter.count, unit: "問", label: "スターター")
+                    }
+                } else {
+                    Text("学習記録を読み込めませんでした。").font(.subheadline)
+                }
+            }
+            .homeCard()
         }
         .buttonStyle(.plain)
-        .font(.subheadline.weight(.semibold))
-        .fixedSize(horizontal: true, vertical: false)
     }
 
-    private var genresSheet: some View {
-        NavigationStack {
-            List {
-                if genreID != nil {
-                    Button("絞り込みを解除") { chooseGenre(nil) }
-                }
-                ForEach(genres) { genre in
-                    Button {
-                        chooseGenre(genre.id)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: genre.icon ?? "books.vertical")
-                                .foregroundStyle(genreColor(genre))
-                                .frame(width: 24)
-                                .accessibilityHidden(true)
-                            Text(genre.japaneseLabel ?? genre.label)
-                            Spacer()
-                            if genre.id == genreID {
-                                Image(systemName: "checkmark").accessibilityHidden(true)
-                            }
-                        }
-                        .frame(minHeight: 35)
-                    }
-                    .accessibilityAddTraits(genre.id == genreID ? .isSelected : [])
-                }
+    private func todayValue(_ value: Int, unit: String, label: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text("\(value)").font(.title2.bold())
+                Text(unit).font(.caption)
             }
-            .navigationTitle("ジャンル一覧")
-            .toolbar { Button("閉じる") { showingGenres = false } }
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(ink.opacity(0.75))
         }
-    }
-
-    private func chooseGenre(_ id: String?) {
-        genreID = id
-        showingGenres = false
-    }
-
-    private func seriesCard(_ series: LessonSeries) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SeriesCover(asset: series.cover, height: 125)
-                .overlay {
-                    LinearGradient(
-                        stops: [
-                            .init(color: .black.opacity(0.67), location: 0),
-                            .init(color: .clear, location: 0.38)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-                }
-                .overlay(alignment: .topLeading) {
-                    if let genre = genres.first(where: { $0.id == series.genreID }) {
-                        Image(systemName: genre.icon ?? "books.vertical")
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .accessibilityLabel(genreLabel(series.genreID))
-                            .padding(11)
-                    }
-                }
-            VStack(alignment: .leading, spacing: 6) {
-                Text(series.title)
-                    .font(.headline.weight(.bold))
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(series.summary)
-                    .font(.subheadline)
-                    .foregroundStyle(ink.opacity(0.8))
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("\(series.lessonIDs.count)レッスン")
-                    .font(.caption)
-                    .foregroundStyle(ink.opacity(0.75))
-            }
-            .padding(11)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .background(.white)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16).strokeBorder(muted)
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 
-    private func genreLabel(_ id: String) -> String {
-        let genre = genres.first { $0.id == id }
-        return genre?.japaneseLabel ?? genre?.label ?? ""
+    private var practiceCards: some View {
+        VStack(spacing: 12) {
+            entryCard("スターター", icon: "flag", action: onStarter) {
+                if readingStage == nil && writingStage == nil {
+                    Text("すべてのStageをクリアしました")
+                } else {
+                    Text("Reading：\(readingStage?.title ?? "クリア済み")")
+                    Text("Writing：\(writingStage?.title ?? "クリア済み")")
+                }
+                if reviewCount > 0 { Text("間違えた問題の復習：\(reviewCount)問") }
+            }
+            entryCard("トレーニング", icon: "dumbbell", action: onTraining) {
+                Text("主語を選ぶ練習と、動詞・前置詞別の練習")
+            }
+        }
     }
 
-    private func genreColor(_ genre: Category) -> Color {
-        guard let colorHex = genre.colorHex, let rgb = UInt32(colorHex, radix: 16) else { return ink }
-        return Color(red: Double((rgb >> 16) & 255) / 255,
-                     green: Double((rgb >> 8) & 255) / 255,
-                     blue: Double(rgb & 255) / 255)
-    }
-
-    private func headerButton(_ label: String, icon: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: icon)
-                .font(.title3.weight(.semibold))
-                .frame(width: 44, height: 44)
-                .background(muted, in: Circle())
+    private func entryCard<Detail: View>(_ title: String, icon: String, action: @escaping () -> Void,
+                                         @ViewBuilder detail: () -> Detail) -> some View {
+        let detail = detail()
+        return Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.headline)
+                    .frame(width: 40, height: 40)
+                    .background(muted, in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.headline)
+                    detail
+                        .font(.subheadline)
+                        .foregroundStyle(ink.opacity(0.8))
+                }
+                Spacer()
+                chevron
+            }
+            .homeCard()
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
     }
 
-    private var favoritesSheet: some View {
-        let favorites = repository.lessons.filter { favoriteLessonIDs.contains($0.id) }
-        return NavigationStack {
-            Group {
-                if favorites.isEmpty {
-                    ContentUnavailableView("お気に入りはまだありません", systemImage: "bookmark")
-                } else {
-                    List(favorites) { lesson in
-                        Button(lesson.title) {
-                            showingFavorites = false
-                            let series = repository.series.first { $0.lessonIDs.contains(lesson.id) }
-                            open(lesson, in: series, mode: lastPracticeMode)
-                        }
-                        .swipeActions {
-                            Button("削除", systemImage: "bookmark.slash", role: .destructive) {
-                                var ids = favoriteLessonIDs
-                                ids.remove(lesson.id)
-                                if let data = try? JSONEncoder().encode(ids) { storedFavorites = data }
+    private var newBooks: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("新着のブック")
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button { onBook(nil) } label: {
+                    Text("すべて見る")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(newestSeries) { series in
+                        Button { onBook(series.id) } label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                SeriesCover(asset: series.cover, height: 100)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                                Text(series.title)
+                                    .font(.subheadline.weight(.bold))
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
+                            .frame(width: 160, alignment: .leading)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
-            .navigationTitle("お気に入り")
-            .toolbar { Button("閉じる") { showingFavorites = false } }
+            .scrollIndicators(.hidden)
         }
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .accessibilityHidden(true)
     }
 
     private var settingsSheet: some View {
@@ -426,70 +256,76 @@ struct HomeView: View {
         }
     }
 
+    private func reload() {
+        let history = TrainingHistoryRepository()
+        if let lessons = try? history.load().attempts,
+           let writing = try? history.loadWriting().attempts,
+           let subject = try? history.loadSubject().attempts,
+           let starter = try? history.loadStarter().attempts {
+            today = DailyTrainingHistory(lessons: lessons, writing: writing, subject: subject, starter: starter,
+                                         period: .week).days.last
+        } else {
+            today = nil
+        }
+        let defaults = UserDefaults.standard
+        reviewCount = StarterReviewQueue(data: defaults.data(forKey: StarterReviewQueue.storageKey) ?? Data()).dueIDs().count
+        readingStage = StarterSprint.Stage.allCases.first { !defaults.bool(forKey: $0.readingClearedKey) }
+        writingStage = StarterSprint.Stage.allCases.first { !defaults.bool(forKey: $0.writingClearedKey) }
+    }
+
     private func open(_ lesson: Lesson, in series: LessonSeries?, mode: TrainingMode) {
         path.append(.practice(lessonID: lesson.id, seriesID: series?.id, mode: mode))
     }
 }
 
-private struct SeriesView: View {
-    let series: LessonSeries
-    let repository: ContentRepository
-    let genre: String
-    let onOpen: (Lesson, TrainingMode) -> Void
-    @State private var mode: TrainingMode = .reading
-    @State private var completedIDs: [TrainingMode: Set<String>] = [:]
-
-    private var lessons: [Lesson] { repository.lessons(in: series) }
+struct HeaderButton: View {
+    let label: String
+    let icon: String
+    let action: () -> Void
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 15) {
-                SeriesCover(asset: series.cover, height: 182)
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
-                Text("\(genre)・\(lessons.count)レッスン")
-                    .font(.subheadline)
-                    .foregroundStyle(ink.opacity(0.75))
-                Text(series.title)
-                    .font(.largeTitle.bold())
-                    .accessibilityAddTraits(.isHeader)
-                Text(series.summary)
-                    .font(.body)
-                Text("クリア状況").font(.subheadline.weight(.semibold))
-                PracticeModePicker(mode: $mode)
-                LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode, onOpen: onOpen)
-            }
-            .frame(maxWidth: 560)
-            .padding(18)
-            .frame(maxWidth: .infinity)
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.title3.weight(.semibold))
+                .frame(width: 44, height: 44)
+                .background(muted, in: Circle())
         }
-        .onAppear {
-            if let loaded = try? TrainingHistoryRepository().completedLessonIDsByMode() {
-                completedIDs = loaded
-            }
-        }
-        .background(paper.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 }
 
-private struct SeriesCover: View {
-    let asset: String
-    let height: CGFloat
+private extension View {
+    func homeCard() -> some View {
+        padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(muted) }
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+    }
+}
 
-    var body: some View {
-        Rectangle()
-            .fill(muted)
-            .frame(height: height)
-            .overlay {
-                GeometryReader { geometry in
-                    Image(asset)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: geometry.size.width, height: geometry.size.height)
-                        .clipped()
-                }
-            }
-            .accessibilityHidden(true)
+/// StarterView の @AppStorage と同じ保存キー。
+private extension StarterSprint.Stage {
+    var readingClearedKey: String {
+        switch self {
+        case .svo: "starterSVOStageCleared"
+        case .addedInformation: "starterAddedInformationStageCleared"
+        case .thoughts: "starterThoughtsStageCleared"
+        case .reasons: "starterReasonsStageCleared"
+        case .describing: "starterDescribingStageCleared"
+        case .purpose: "starterPurposeStageCleared"
+        }
+    }
+
+    var writingClearedKey: String {
+        switch self {
+        case .svo: "starterSVOWritingCleared"
+        case .addedInformation: "starterAddedInformationWritingCleared"
+        case .thoughts: "starterThoughtsWritingCleared"
+        case .reasons: "starterReasonsWritingCleared"
+        case .describing: "starterDescribingWritingCleared"
+        case .purpose: "starterPurposeWritingCleared"
+        }
     }
 }

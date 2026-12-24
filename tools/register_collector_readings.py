@@ -201,6 +201,10 @@ def register(args):
         report["lessons"][selector] = {"format": "passed", "status": "included", "app_id": lesson_id}
     existing_sentence_ids = {row["id"] for row in app_content["sentences"]}
     chunk_report = prepare_app_chunks([row for row in app_units if row["id"] not in existing_sentence_ids])
+    # 文を手直しした記事は、保存済みの「一部改変」表示を残す。
+    edited = {row["id"]: row["section"] for row in app_content["sources"] if row["section"].endswith("・一部改変）")}
+    for key in edited.keys() & sources.keys():
+        sources[key] = {**sources[key], "section": edited[key]}
     merge(app_content["sources"], sources.values())
     merge(app_content["sentences"], app_units, preserve_chunks=True)
     merge(app_content["lessons"], app_lessons)

@@ -626,5 +626,649 @@
         "subject": "The desk lamp"
       }
     ]
+  },
+  {
+    "id": "subject-perspective-31",
+    "prompt": "この薬を飲めば痛みが和らぐ。",
+    "options": [
+      {
+        "subject": "This medicine",
+        "sentence": "This medicine eases the pain."
+      },
+      {
+        "subject": "Taking this medicine",
+        "sentence": "Taking this medicine eases the pain."
+      },
+      {
+        "subject": "The pain",
+        "sentence": "The pain will ease if you take this medicine."
+      },
+      {
+        "subject": "The pharmacy"
+      },
+      {
+        "subject": "The glass of water"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-32",
+    "prompt": "台風のせいで試合が中止になった。",
+    "options": [
+      {
+        "subject": "The typhoon",
+        "sentence": "The typhoon forced them to cancel the game."
+      },
+      {
+        "subject": "The game",
+        "sentence": "The game was canceled because of the typhoon."
+      },
+      {
+        "subject": "The stadium seats"
+      },
+      {
+        "subject": "The score"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-33",
+    "prompt": "この町には図書館が一つしかない。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There is only one library in this town."
+      },
+      {
+        "subject": "This town",
+        "sentence": "This town has only one library."
+      },
+      {
+        "subject": "The librarian"
+      },
+      {
+        "subject": "The bookstore"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-34",
+    "prompt": "約束の時間に遅れるのは失礼だ。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is rude to be late for an appointment."
+      },
+      {
+        "subject": "Being late for an appointment",
+        "sentence": "Being late for an appointment is rude."
+      },
+      {
+        "subject": "The clock"
+      },
+      {
+        "subject": "The calendar"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-35",
+    "prompt": "彼の話は退屈だった。",
+    "options": [
+      {
+        "subject": "His story",
+        "sentence": "His story bored me."
+      },
+      {
+        "subject": "I",
+        "sentence": "I was bored by his story."
+      },
+      {
+        "subject": "The chair"
+      },
+      {
+        "subject": "My notebook"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-36",
+    "prompt": "この部屋から富士山が見える。",
+    "options": [
+      {
+        "subject": "You",
+        "sentence": "You can see Mt. Fuji from this room."
+      },
+      {
+        "subject": "This room",
+        "sentence": "This room has a view of Mt. Fuji."
+      },
+      {
+        "subject": "Mt. Fuji",
+        "sentence": "Mt. Fuji can be seen from this room."
+      },
+      {
+        "subject": "The curtain"
+      },
+      {
+        "subject": "The elevator"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-37",
+    "prompt": "この仕事を終えるのに3日かかった。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It took me three days to finish this job."
+      },
+      {
+        "subject": "I",
+        "sentence": "I spent three days finishing this job."
+      },
+      {
+        "subject": "Finishing this job",
+        "sentence": "Finishing this job took me three days."
+      },
+      {
+        "subject": "The office"
+      },
+      {
+        "subject": "My desk"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-38",
+    "prompt": "冷蔵庫に卵が3個残っている。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There are three eggs left in the fridge."
+      },
+      {
+        "subject": "We",
+        "sentence": "We have three eggs left in the fridge."
+      },
+      {
+        "subject": "Three eggs",
+        "sentence": "Three eggs are left in the fridge."
+      },
+      {
+        "subject": "The frying pan"
+      },
+      {
+        "subject": "The milk"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-39",
+    "prompt": "その知らせを聞いて母はほっとした。",
+    "options": [
+      {
+        "subject": "The news",
+        "sentence": "The news relieved my mother."
+      },
+      {
+        "subject": "My mother",
+        "sentence": "My mother was relieved to hear the news."
+      },
+      {
+        "subject": "The television"
+      },
+      {
+        "subject": "The front door"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-40",
+    "prompt": "この機械は簡単に使える。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is easy to use this machine."
+      },
+      {
+        "subject": "This machine",
+        "sentence": "This machine is easy to use."
+      },
+      {
+        "subject": "Using this machine",
+        "sentence": "Using this machine is easy."
+      },
+      {
+        "subject": "The power cord"
+      },
+      {
+        "subject": "The empty box"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-41",
+    "prompt": "道が凍っていたので、車が滑った。",
+    "options": [
+      {
+        "subject": "The car",
+        "sentence": "The car slid because the road was icy."
+      },
+      {
+        "subject": "The icy road",
+        "sentence": "The icy road made the car slide."
+      },
+      {
+        "subject": "The gas station"
+      },
+      {
+        "subject": "The traffic light"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-42",
+    "prompt": "この本は多くの人に読まれている。",
+    "options": [
+      {
+        "subject": "This book",
+        "sentence": "This book is read by many people."
+      },
+      {
+        "subject": "Many people",
+        "sentence": "Many people read this book."
+      },
+      {
+        "subject": "The bookshelf"
+      },
+      {
+        "subject": "The page number"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-43",
+    "prompt": "会議で新しい案が出た。",
+    "options": [
+      {
+        "subject": "A new idea",
+        "sentence": "A new idea came up at the meeting."
+      },
+      {
+        "subject": "Someone",
+        "sentence": "Someone suggested a new idea at the meeting."
+      },
+      {
+        "subject": "The projector"
+      },
+      {
+        "subject": "The coffee cups"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-44",
+    "prompt": "この席からは画面が見えにくい。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is hard to see the screen from this seat."
+      },
+      {
+        "subject": "The screen",
+        "sentence": "The screen is hard to see from this seat."
+      },
+      {
+        "subject": "I",
+        "sentence": "I can't see the screen well from this seat."
+      },
+      {
+        "subject": "The popcorn"
+      },
+      {
+        "subject": "The exit"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-45",
+    "prompt": "砂糖の取りすぎは体に悪い。",
+    "options": [
+      {
+        "subject": "Too much sugar",
+        "sentence": "Too much sugar is bad for you."
+      },
+      {
+        "subject": "Eating too much sugar",
+        "sentence": "Eating too much sugar is bad for you."
+      },
+      {
+        "subject": "It",
+        "sentence": "It is bad for you to eat too much sugar."
+      },
+      {
+        "subject": "The sugar bowl"
+      },
+      {
+        "subject": "A teaspoon"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-46",
+    "prompt": "駅前に新しいホテルが建った。",
+    "options": [
+      {
+        "subject": "A new hotel",
+        "sentence": "A new hotel was built in front of the station."
+      },
+      {
+        "subject": "They",
+        "sentence": "They built a new hotel in front of the station."
+      },
+      {
+        "subject": "The room key"
+      },
+      {
+        "subject": "The train driver"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-47",
+    "prompt": "寒さで手の感覚がなくなった。",
+    "options": [
+      {
+        "subject": "The cold",
+        "sentence": "The cold made my hands numb."
+      },
+      {
+        "subject": "My hands",
+        "sentence": "My hands went numb from the cold."
+      },
+      {
+        "subject": "I",
+        "sentence": "I lost feeling in my hands because of the cold."
+      },
+      {
+        "subject": "The heater"
+      },
+      {
+        "subject": "The summer sun"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-48",
+    "prompt": "彼女の助言のおかげで試験に合格できた。",
+    "options": [
+      {
+        "subject": "Her advice",
+        "sentence": "Her advice helped me pass the exam."
+      },
+      {
+        "subject": "I",
+        "sentence": "I passed the exam thanks to her advice."
+      },
+      {
+        "subject": "The exam room"
+      },
+      {
+        "subject": "My pencil case"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-49",
+    "prompt": "このドアは内側からしか開かない。",
+    "options": [
+      {
+        "subject": "This door",
+        "sentence": "This door only opens from the inside."
+      },
+      {
+        "subject": "You",
+        "sentence": "You can only open this door from the inside."
+      },
+      {
+        "subject": "The doorbell"
+      },
+      {
+        "subject": "The window"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-50",
+    "prompt": "財布を盗まれた。",
+    "options": [
+      {
+        "subject": "Someone",
+        "sentence": "Someone stole my wallet."
+      },
+      {
+        "subject": "My wallet",
+        "sentence": "My wallet was stolen."
+      },
+      {
+        "subject": "I",
+        "sentence": "I had my wallet stolen."
+      },
+      {
+        "subject": "My receipt"
+      },
+      {
+        "subject": "The bank"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-51",
+    "prompt": "この問題には解決策が二つある。",
+    "options": [
+      {
+        "subject": "There",
+        "sentence": "There are two solutions to this problem."
+      },
+      {
+        "subject": "This problem",
+        "sentence": "This problem has two solutions."
+      },
+      {
+        "subject": "The calculator"
+      },
+      {
+        "subject": "The eraser"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-52",
+    "prompt": "朝早く出れば渋滞を避けられる。",
+    "options": [
+      {
+        "subject": "Leaving early in the morning",
+        "sentence": "Leaving early in the morning helps you avoid traffic."
+      },
+      {
+        "subject": "You",
+        "sentence": "You can avoid traffic if you leave early in the morning."
+      },
+      {
+        "subject": "The traffic light"
+      },
+      {
+        "subject": "The parking lot"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-53",
+    "prompt": "電池が切れていて、リモコンが使えない。",
+    "options": [
+      {
+        "subject": "The remote",
+        "sentence": "The remote doesn't work because the batteries are dead."
+      },
+      {
+        "subject": "I",
+        "sentence": "I can't use the remote because the batteries are dead."
+      },
+      {
+        "subject": "The sofa"
+      },
+      {
+        "subject": "The TV stand"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-54",
+    "prompt": "この歌を聞くと元気が出る。",
+    "options": [
+      {
+        "subject": "This song",
+        "sentence": "This song cheers me up."
+      },
+      {
+        "subject": "Listening to this song",
+        "sentence": "Listening to this song cheers me up."
+      },
+      {
+        "subject": "I",
+        "sentence": "I feel better when I listen to this song."
+      },
+      {
+        "subject": "The guitar case"
+      },
+      {
+        "subject": "The concert ticket"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-55",
+    "prompt": "外国で友達を作るのは簡単ではない。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It is not easy to make friends in a foreign country."
+      },
+      {
+        "subject": "Making friends in a foreign country",
+        "sentence": "Making friends in a foreign country is not easy."
+      },
+      {
+        "subject": "My suitcase"
+      },
+      {
+        "subject": "The airport"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-56",
+    "prompt": "この地方は冬に雪がたくさん降る。",
+    "options": [
+      {
+        "subject": "It",
+        "sentence": "It snows a lot in this region in winter."
+      },
+      {
+        "subject": "This region",
+        "sentence": "This region gets a lot of snow in winter."
+      },
+      {
+        "subject": "The snow shovel"
+      },
+      {
+        "subject": "The summer heat"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-57",
+    "prompt": "この料理には卵が使われている。",
+    "options": [
+      {
+        "subject": "This dish",
+        "sentence": "This dish contains eggs."
+      },
+      {
+        "subject": "There",
+        "sentence": "There are eggs in this dish."
+      },
+      {
+        "subject": "Eggs",
+        "sentence": "Eggs are used in this dish."
+      },
+      {
+        "subject": "The plate"
+      },
+      {
+        "subject": "The chopsticks"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-58",
+    "prompt": "飛行機の音で彼の声が聞こえなかった。",
+    "options": [
+      {
+        "subject": "The noise of the plane",
+        "sentence": "The noise of the plane drowned out his voice."
+      },
+      {
+        "subject": "I",
+        "sentence": "I couldn't hear him because of the noise of the plane."
+      },
+      {
+        "subject": "The airport map"
+      },
+      {
+        "subject": "My boarding pass"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-59",
+    "prompt": "来月から家賃が上がる。",
+    "options": [
+      {
+        "subject": "The rent",
+        "sentence": "The rent is going up next month."
+      },
+      {
+        "subject": "The landlord",
+        "sentence": "The landlord is raising the rent next month."
+      },
+      {
+        "subject": "The front door"
+      },
+      {
+        "subject": "The moving truck"
+      }
+    ]
+  },
+  {
+    "id": "subject-perspective-60",
+    "prompt": "運動不足で体力が落ちた。",
+    "options": [
+      {
+        "subject": "Lack of exercise",
+        "sentence": "Lack of exercise has reduced my stamina."
+      },
+      {
+        "subject": "I",
+        "sentence": "I have lost stamina because I don't exercise enough."
+      },
+      {
+        "subject": "My running shoes"
+      },
+      {
+        "subject": "The gym locker"
+      }
+    ]
   }
 ]

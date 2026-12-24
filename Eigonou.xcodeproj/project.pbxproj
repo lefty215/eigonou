@@ -21,6 +21,8 @@
 		A0000000000000000000000C /* content/output/business-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E /* content/output/business-lessons.json */; };
 		A0000000000000000000000D /* TrainingHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F /* TrainingHistory.swift */; };
 		A0000000000000000000000E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000024 /* HomeView.swift */; };
+		A000000000000000000000B0 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000B1 /* BookView.swift */; };
+		A000000000000000000000C0 /* StarterReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C1 /* StarterReview.swift */; };
 		A0000000000000000000000F /* content/output/lesson-series.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000025 /* content/output/lesson-series.json */; };
 		A00000000000000000000026 /* PracticeTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000027 /* PracticeTabs.swift */; };
 		A00000000000000000000050 /* content/output/collector-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000051 /* content/output/collector-lessons.json */; };
@@ -57,6 +59,8 @@
 		A0000000000000000000001E /* content/output/business-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/business-lessons.json"; sourceTree = SOURCE_ROOT; };
 		A0000000000000000000001F /* TrainingHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingHistory.swift; sourceTree = "<group>"; };
 		A00000000000000000000024 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A000000000000000000000B1 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
+		A000000000000000000000C1 /* StarterReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterReview.swift; sourceTree = "<group>"; };
 		A00000000000000000000025 /* content/output/lesson-series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/lesson-series.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000027 /* PracticeTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeTabs.swift; sourceTree = "<group>"; };
 		A00000000000000000000051 /* content/output/collector-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/collector-lessons.json"; sourceTree = SOURCE_ROOT; };
@@ -103,6 +107,8 @@
 				A00000000000000000000011 /* EigonouApp.swift */,
 				A00000000000000000000068 /* AdminEditing.swift */,
 				A00000000000000000000024 /* HomeView.swift */,
+				A000000000000000000000B1 /* BookView.swift */,
+				A000000000000000000000C1 /* StarterReview.swift */,
 				A00000000000000000000027 /* PracticeTabs.swift */,
 				A00000000000000000000012 /* StudyView.swift */,
 				A00000000000000000000013 /* Learning.swift */,
@@ -248,6 +254,8 @@
 				A00000000000000000000067 /* AdminEditing.swift in Sources */,
 				A00000000000000000000002 /* StudyView.swift in Sources */,
 				A0000000000000000000000E /* HomeView.swift in Sources */,
+				A000000000000000000000B0 /* BookView.swift in Sources */,
+				A000000000000000000000C0 /* StarterReview.swift in Sources */,
 				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
 				A00000000000000000000003 /* Learning.swift in Sources */,
 				A0000000000000000000000D /* TrainingHistory.swift in Sources */,
