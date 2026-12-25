@@ -507,8 +507,17 @@ struct PracticeLevel {
         let level: PracticeLevel
     }
 
+    /// あるレベルに初めて着いてから、初めてその上に着くまでに解いた文の数。
+    struct Promotion {
+        let level: Int
+        let sentences: Int
+    }
+
     private(set) var current = ids[0]
     private(set) var highest = ids[0]
+    private(set) var promotions: [Promotion] = []
+    /// 今の最高レベルに着いてから解いた文の数。
+    private var sentencesSinceHighest = 0
     private var recent: [Int: [Bool]] = [:]
 
     init(answers: [LevelProgress.Answer] = []) {
@@ -525,10 +534,15 @@ struct PracticeLevel {
         let id = max(Self.ids[0], LevelProgress.levelID(wordCount: answer.wordCount))
         let window = Array((recent[id, default: []] + [answer.isCorrect]).suffix(Self.windowSize))
         recent[id] = window
+        sentencesSinceHighest += 1
         let correct = window.count { $0 }
         if answer.isCorrect, id >= current, correct >= Self.promotionCount, let next = Self.neighbor(of: id, by: 1) {
             current = next
-            highest = max(highest, next)
+            if next > highest {
+                promotions.append(Promotion(level: highest, sentences: sentencesSinceHighest))
+                sentencesSinceHighest = 0
+                highest = next
+            }
             return Change(isPromotion: true, sourceID: id, answeredCount: window.count, correctCount: correct, level: self)
         }
         // 合格したはずのレベルで読めなくなったときだけ下げる。
@@ -577,6 +591,7 @@ final class LevelTracker {
         for answer in answers {
             if let change = levels[mode]?.add(answer) { self.change = (mode, change) }
         }
+        if change?.change.isPromotion == true { PromotionGuide.shared.sync() }
     }
 
     func add(_ attempt: StarterAttempt) {

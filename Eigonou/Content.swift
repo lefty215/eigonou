@@ -63,13 +63,16 @@ struct LessonSeries: Decodable, Identifiable {
 }
 
 enum SeriesSortOrder: String, CaseIterable {
+    case easiest = "やさしい順"
     case newest = "新着順"
     case oldest = "古い順"
     case mostLessons = "レッスンが多い順"
     case fewestLessons = "レッスンが少ない順"
 
-    func sorted(_ series: [LessonSeries]) -> [LessonSeries] {
+    func sorted(_ series: [LessonSeries], in repository: ContentRepository) -> [LessonSeries] {
         switch self {
+        case .easiest:
+            series.sorted { repository.averageWords(of: $0) < repository.averageWords(of: $1) }
         case .newest:
             series.sorted { ($0.latestLessonAddedAt ?? .distantPast) > ($1.latestLessonAddedAt ?? .distantPast) }
         case .oldest:
@@ -155,6 +158,7 @@ struct ContentRepository {
     let series: [LessonSeries]
     /// 全シリーズから選んだレッスンをテーマごとにまとめた棚。レッスン自体は元のシリーズにも残る。
     let featured: [LessonSeries]
+    private let averageWords: [String: Double]
     private let lessonsByID: [String: Lesson]
     private let lessonSentences: [String: Sentence]
     private let lessonSources: [String: LessonSource]
@@ -246,10 +250,19 @@ struct ContentRepository {
         self.lessons = lessons
         self.series = series
         self.featured = featured
-        self.lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
+        let lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
+        self.lessonsByID = lessonsByID
         self.lessonSentences = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, $0) })
+        let wordCounts = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, LevelProgress.wordCount($0.text)) })
+        self.averageWords = Dictionary(uniqueKeysWithValues: (series + featured).map { series in
+            let counts = series.lessonIDs.flatMap { lessonsByID[$0]?.sentenceIDs ?? [] }.compactMap { wordCounts[$0] }
+            return (series.id, Double(counts.reduce(0, +)) / Double(counts.count))
+        })
         self.lessonSources = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0) })
     }
+
+    /// 1文の平均の単語数。
+    func averageWords(of series: LessonSeries) -> Double { averageWords[series.id] ?? 0 }
 
     func sentences(in lesson: Lesson) -> [Sentence] {
         lesson.sentenceIDs.compactMap { lessonSentences[$0] }

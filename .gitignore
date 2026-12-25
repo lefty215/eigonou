@@ -3,3 +3,6 @@
 DerivedData/
 xcuserdata/
 __pycache__/
+node_modules/
+*.log
+.firebase/

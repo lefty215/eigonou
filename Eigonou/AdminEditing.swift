@@ -1,4 +1,5 @@
 import CryptoKit
+import FirebaseAppCheck
 import FirebaseAuth
 import FirebaseCore
 import FirebaseFirestore
@@ -19,6 +20,7 @@ final class AdminSession {
            let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist",
                                        inDirectory: "FirebaseConfig"),
            let options = FirebaseOptions(contentsOfFile: path) {
+            AppCheck.setAppCheckProviderFactory(AppAttestFactory())
             FirebaseApp.configure(options: options)
         }
         isConfigured = FirebaseApp.app() != nil

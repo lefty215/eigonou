@@ -1,20 +1,9 @@
 import SwiftUI
 
-/// シリーズの難しさの目安。1文あたりの平均語数だけで3段階に分ける。
-enum SeriesDifficulty: String {
-    case easy = "やさしい"
-    case normal = "ふつう"
-    case hard = "難しい"
-
-    init(texts: [String]) {
-        let words = texts.reduce(0) { $0 + $1.utf8.count { $0 == 32 } + 1 }
-        self = words < 16 * texts.count ? .easy : words < 21 * texts.count ? .normal : .hard
-    }
-}
-
 extension ContentRepository {
-    func difficulty(of series: LessonSeries) -> SeriesDifficulty {
-        SeriesDifficulty(texts: lessons(in: series).flatMap(sentences(in:)).map(\.text))
+    /// 本の難しさの目安。1文の平均の単語数を四捨五入する。
+    func levelLabel(of series: LessonSeries) -> String {
+        "\(Int(averageWords(of: series).rounded()))語レベル"
     }
 }
 
@@ -25,7 +14,7 @@ struct BookView: View {
     let onHome: () -> Void
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
     @AppStorage("favoriteLessonIDs") private var storedFavorites = Data()
-    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.oldest
+    @AppStorage("homeSeriesSortOrder") private var seriesSortOrder = SeriesSortOrder.easiest
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var genreID: String?
     @State private var completionFilter = SeriesCompletionFilter.all
@@ -46,7 +35,7 @@ struct BookView: View {
             guard let completedIDs else { return false }
             return completionFilter.includes(series.lessonIDs, completed: completedIDs)
         }
-        return seriesSortOrder.sorted(matches)
+        return seriesSortOrder.sorted(matches, in: repository)
     }
     /// ブックをまだ1本もクリアしていない人にすすめるシリーズ。
     private var firstSeries: LessonSeries? {
@@ -137,12 +126,12 @@ struct BookView: View {
                 .foregroundStyle(ink.opacity(0.8))
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: 12) {
-                    ForEach(repository.featured) { shelf in
+                    ForEach(SeriesSortOrder.easiest.sorted(repository.featured, in: repository)) { shelf in
                         Button {
                             path.append(.series(shelf.id))
                         } label: {
                             VStack(alignment: .leading, spacing: 6) {
-                                SeriesCover(asset: shelf.cover, height: 104)
+                                SeriesCover(asset: shelf.cover, height: 104, level: repository.levelLabel(of: shelf))
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                                 Text(shelf.title)
                                     .font(.subheadline.bold())
@@ -327,7 +316,7 @@ struct BookView: View {
 
     private func seriesCard(_ series: LessonSeries) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            SeriesCover(asset: series.cover, height: 125)
+            SeriesCover(asset: series.cover, height: 125, level: repository.levelLabel(of: series))
                 .overlay {
                     LinearGradient(
                         stops: [
@@ -357,7 +346,7 @@ struct BookView: View {
                     .font(.subheadline)
                     .foregroundStyle(ink.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
-                Text("\(repository.difficulty(of: series).rawValue)・\(series.lessonIDs.count)レッスン")
+                Text("\(series.lessonIDs.count)レッスン")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(ink.opacity(0.75))
             }
@@ -380,7 +369,7 @@ struct BookView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("最初の1冊におすすめ").font(.caption.weight(.semibold))
                     Text(series.title).font(.headline)
-                    Text("\(repository.difficulty(of: series).rawValue)・短い文が中心です").font(.subheadline)
+                    Text("\(repository.levelLabel(of: series))・短い文が中心です").font(.subheadline)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right").accessibilityHidden(true)
@@ -451,9 +440,9 @@ private struct SeriesView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
-                SeriesCover(asset: series.cover, height: 182)
+                SeriesCover(asset: series.cover, height: 182, level: repository.levelLabel(of: series))
                     .clipShape(RoundedRectangle(cornerRadius: 18))
-                Text("\(genre)・\(repository.difficulty(of: series).rawValue)・\(lessons.count)レッスン")
+                Text("\(genre)・\(lessons.count)レッスン")
                     .font(.subheadline)
                     .foregroundStyle(ink.opacity(0.75))
                 Text(series.title)
@@ -483,6 +472,7 @@ private struct SeriesView: View {
 struct SeriesCover: View {
     let asset: String
     let height: CGFloat
+    let level: String
 
     var body: some View {
         Rectangle()
@@ -496,7 +486,16 @@ struct SeriesCover: View {
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .clipped()
                 }
+                .accessibilityHidden(true)
             }
-            .accessibilityHidden(true)
+            .overlay(alignment: .bottomLeading) {
+                Text(level)
+                    .font(.headline.weight(.heavy))
+                    .foregroundStyle(ink)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 5)
+                    .background(yellow, in: Capsule())
+                    .padding(8)
+            }
     }
 }

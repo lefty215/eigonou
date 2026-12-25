@@ -39,7 +39,7 @@ struct HomeView: View {
             .drop(while: { $0.id != lastLesson.id }).dropFirst().first ?? lastLesson
     }
     private var newestSeries: [LessonSeries] {
-        Array(SeriesSortOrder.newest.sorted(repository.series).prefix(6))
+        Array(SeriesSortOrder.newest.sorted(repository.series, in: repository).prefix(6))
     }
 
     var body: some View {
@@ -54,7 +54,10 @@ struct HomeView: View {
                         HeaderButton(label: "設定", icon: "gearshape") { showingSettings = true }
                     }
                     todayPlanCard
-                    levelCards
+                    VStack(alignment: .leading, spacing: 8) {
+                        levelCards
+                        GuideNote(levels: LevelTracker.shared.levels)
+                    }
                     quickTraining
                     todayCard
                     practiceCards
@@ -250,7 +253,7 @@ struct HomeView: View {
                 if reviewCount > 0 { Text("間違えた問題の復習：\(reviewCount)問") }
             }
             entryCard("トレーニング", icon: "dumbbell", action: onTraining) {
-                Text("主語を選ぶ練習と、動詞・前置詞別の練習")
+                Text("主語、後乗せ、動詞・前置詞別の練習")
             }
         }
     }
@@ -299,7 +302,7 @@ struct HomeView: View {
                     ForEach(newestSeries) { series in
                         Button { onBook(series.id) } label: {
                             VStack(alignment: .leading, spacing: 8) {
-                                SeriesCover(asset: series.cover, height: 100)
+                                SeriesCover(asset: series.cover, height: 100, level: repository.levelLabel(of: series))
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                                 Text(series.title)
                                     .font(.subheadline.weight(.bold))
@@ -326,6 +329,7 @@ struct HomeView: View {
         NavigationStack {
             Form {
                 LabeledContent("自動で読む", value: "単語数に応じる（最低2秒）")
+                if PromotionGuide.isAvailable { GuideSettingsSection() }
                 AdminLoginSection()
                 Section("基本語彙の出典") {
                     Link("New General Service List 1.2",
@@ -344,6 +348,7 @@ struct HomeView: View {
     private func reload() {
         let history = TrainingHistoryRepository()
         LevelTracker.shared.load(sentences: repository.lessons.flatMap(repository.sentences(in:)), sprints: sprints, writing: writing)
+        PromotionGuide.shared.sync()
         if let lessons = try? history.load().attempts,
            let writing = try? history.loadWriting().attempts,
            let subject = try? history.loadSubject().attempts,

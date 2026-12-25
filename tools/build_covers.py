@@ -143,7 +143,7 @@ def cover_svg(main, back, color, variant):
 <rect width="900" height="600" fill="url(#g)"/>
 <circle cx="{cx}" cy="330" r="330" fill="#ffffff" fill-opacity="0.08"/>
 <g transform="translate({bx} 170) scale(17)" fill="#ffffff" fill-opacity="0.14">{back}</g>
-<g transform="translate({x} 170) scale(13)" fill="#ffffff">{main}</g>
+<g transform="translate({x + 18} 45) scale(11.5)" fill="#ffffff">{main}</g>
 </svg>"""
 
 

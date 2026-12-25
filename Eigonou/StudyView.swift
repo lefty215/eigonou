@@ -538,14 +538,26 @@ private struct ReadingWords: View {
 struct LevelChangeView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
+    @State private var askingForGuide = false
     let change: PracticeLevel.Change
     let mode: TrainingMode
     let onDone: () -> Void
 
     var body: some View {
+        Group {
+            if askingForGuide { GuideConsentView(onDone: onDone) } else { message }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(ink)
+        .background(paper.ignoresSafeArea())
+        .presentationDetents([.medium])
+    }
+
+    private var message: some View {
         let source = PracticeLevel.sourceLabel(change.sourceID)
         let current = LevelProgress.label(change.level.current)
-        VStack(spacing: 14) {
+        return VStack(spacing: 14) {
             Spacer()
             VStack(spacing: 10) {
                 if change.isPromotion {
@@ -563,13 +575,10 @@ struct LevelChangeView: View {
             .minimumScaleFactor(0.6)
             .scaleEffect(shown || reduceMotion ? 1 : 0.6)
             Spacer()
-            StudyButton("続ける", highlighted: true, action: onDone)
+            StudyButton("続ける", highlighted: true) {
+                if change.isPromotion, PromotionGuide.shared.shouldAsk { askingForGuide = true } else { onDone() }
+            }
         }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .foregroundStyle(ink)
-        .background(paper.ignoresSafeArea())
-        .presentationDetents([.medium])
         .onAppear { withAnimation(.spring(duration: 0.5, bounce: 0.45)) { shown = true } }
     }
 }

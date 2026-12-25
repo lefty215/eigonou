@@ -113,6 +113,7 @@ struct TrainingView: View {
     @State private var section: Section = .subject
     @State private var subjectQuestions: [SubjectQuestion] = []
     @State private var subjectPerspectiveQuestions: [SubjectPerspectiveQuestion] = []
+    @State private var appendMaterial: AppendMaterial?
     @State private var mode: TrainingMode = .reading
     @State private var axis: Axis = .verb
     @State private var categoryIDs: [Axis: String] = [:]
@@ -120,6 +121,7 @@ struct TrainingView: View {
 
     private enum Section: String, CaseIterable {
         case subject = "主語"
+        case append = "後乗せ"
         case verb = "動詞"
     }
 
@@ -155,6 +157,8 @@ struct TrainingView: View {
                     if section == .subject {
                         SubjectTrainingMenu(questions: subjectQuestions,
                                             perspectiveQuestionCount: subjectPerspectiveQuestions.count)
+                    } else if section == .append {
+                        AppendTrainingMenu(isAvailable: appendMaterial != nil)
                     } else {
                         Picker("教材の選び方", selection: $axis) {
                             ForEach(Axis.allCases, id: \.self) { item in
@@ -176,6 +180,7 @@ struct TrainingView: View {
             .task {
                 subjectQuestions = (try? ContentRepository.loadSubjectQuestions()) ?? []
                 subjectPerspectiveQuestions = (try? ContentRepository.loadSubjectPerspectiveQuestions()) ?? []
+                appendMaterial = try? AppendMaterial.load()
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { target in
@@ -191,6 +196,9 @@ struct TrainingView: View {
             }
             .navigationDestination(for: SubjectPerspectiveFormat.self) { format in
                 SubjectPerspectivePracticeView(questions: subjectPerspectiveQuestions, format: format)
+            }
+            .navigationDestination(for: AppendLevel.self) { level in
+                if let appendMaterial { AppendPracticeView(material: appendMaterial, level: level) }
             }
         }
         .foregroundStyle(ink)
