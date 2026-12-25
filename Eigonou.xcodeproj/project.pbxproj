@@ -39,6 +39,8 @@
 		A0000000000000000000007E /* content/output/starter-reading-assessment.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000007F /* content/output/starter-reading-assessment.json */; };
 		A000000000000000000000B0 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000B1 /* BookView.swift */; };
 		A000000000000000000000C0 /* StarterReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C1 /* StarterReview.swift */; };
+		A000000000000000000000C2 /* TodayPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C3 /* TodayPlan.swift */; };
+		A000000000000000000000D0 /* content/output/featured-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D1 /* content/output/featured-lessons.json */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -75,6 +77,8 @@
 		A0000000000000000000007F /* content/output/starter-reading-assessment.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-reading-assessment.json"; sourceTree = SOURCE_ROOT; };
 		A000000000000000000000B1 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
 		A000000000000000000000C1 /* StarterReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterReview.swift; sourceTree = "<group>"; };
+		A000000000000000000000C3 /* TodayPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPlan.swift; sourceTree = "<group>"; };
+		A000000000000000000000D1 /* content/output/featured-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/featured-lessons.json"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,6 +113,7 @@
 				A00000000000000000000024 /* HomeView.swift */,
 				A000000000000000000000B1 /* BookView.swift */,
 				A000000000000000000000C1 /* StarterReview.swift */,
+				A000000000000000000000C3 /* TodayPlan.swift */,
 				A00000000000000000000027 /* PracticeTabs.swift */,
 				A00000000000000000000012 /* StudyView.swift */,
 				A00000000000000000000013 /* Learning.swift */,
@@ -134,6 +139,7 @@
 				A0000000000000000000001D /* content/output/wikivoyage-lessons.json */,
 				A0000000000000000000001E /* content/output/business-lessons.json */,
 				A00000000000000000000025 /* content/output/lesson-series.json */,
+				A000000000000000000000D1 /* content/output/featured-lessons.json */,
 				A00000000000000000000051 /* content/output/collector-lessons.json */,
 				A00000000000000000000079 /* content/output/starter-course.json */,
 				A0000000000000000000007B /* content/output/starter-svo.json */,
@@ -231,6 +237,7 @@
 				A0000000000000000000000B /* content/output/wikivoyage-lessons.json in Resources */,
 				A0000000000000000000000C /* content/output/business-lessons.json in Resources */,
 				A0000000000000000000000F /* content/output/lesson-series.json in Resources */,
+				A000000000000000000000D0 /* content/output/featured-lessons.json in Resources */,
 				A00000000000000000000050 /* content/output/collector-lessons.json in Resources */,
 				A00000000000000000000052 /* content/masters/vocabulary.json in Resources */,
 				A00000000000000000000072 /* content/output/subject-questions.json in Resources */,
@@ -256,6 +263,7 @@
 				A0000000000000000000000E /* HomeView.swift in Sources */,
 				A000000000000000000000B0 /* BookView.swift in Sources */,
 				A000000000000000000000C0 /* StarterReview.swift in Sources */,
+				A000000000000000000000C2 /* TodayPlan.swift in Sources */,
 				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
 				A00000000000000000000003 /* Learning.swift in Sources */,
 				A0000000000000000000000D /* TrainingHistory.swift in Sources */,
@@ -298,7 +306,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -307,7 +315,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;

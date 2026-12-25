@@ -3,6 +3,8 @@ import SwiftUI
 /// 起動画面。続き・今日の学習・各タブへの入口をまとめる。
 struct HomeView: View {
     let repository: ContentRepository
+    let sprints: [StarterSprint]
+    let writing: [StarterWritingQuestion]
     @Binding var path: [Destination]
     let onHome: () -> Void
     let onStarter: () -> Void
@@ -12,6 +14,8 @@ struct HomeView: View {
     @AppStorage("lastSeriesID") private var lastSeriesID: String?
     @AppStorage("completedLessonID") private var completedLessonID: String?
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
+    @AppStorage(TodayPlan.storageKey) private var planData = Data()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var today: DailyTrainingHistory.Day?
     @State private var readingStage: StarterSprint.Stage?
     @State private var writingStage: StarterSprint.Stage?
@@ -22,11 +26,12 @@ struct HomeView: View {
         case practice(lessonID: String, seriesID: String?, mode: TrainingMode)
         case standalone
         case analytics
+        case today
     }
 
     private var lastLesson: Lesson? { lastLessonID.flatMap { repository.lesson(id: $0) } }
     private var lastSeries: LessonSeries? {
-        repository.series.first { $0.id == lastSeriesID && $0.lessonIDs.contains(lastLessonID ?? "") }
+        repository.series(id: lastSeriesID).flatMap { $0.lessonIDs.contains(lastLessonID ?? "") ? $0 : nil }
     }
     private var resumeLesson: Lesson? {
         guard let lastLesson, lastLesson.id == completedLessonID, let lastSeries else { return lastLesson }
@@ -48,6 +53,7 @@ struct HomeView: View {
                         Spacer()
                         HeaderButton(label: "設定", icon: "gearshape") { showingSettings = true }
                     }
+                    todayPlanCard
                     quickTraining
                     todayCard
                     practiceCards
@@ -60,14 +66,17 @@ struct HomeView: View {
             }
             .background(paper.ignoresSafeArea())
             .onAppear(perform: reload)
+            .onChange(of: scenePhase) { if scenePhase == .active { reload() } }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
                 case let .practice(id, seriesID, mode):
                     StudyView(repository: repository, initialLesson: repository.lesson(id: id),
-                              series: repository.series.first { $0.id == seriesID }, mode: mode, onHome: onHome)
+                              series: repository.series(id: seriesID), mode: mode, onHome: onHome)
                 case .standalone:
                     StudyView(repository: repository, onHome: onHome)
+                case .today:
+                    TodayView(repository: repository, sprints: sprints, writing: writing, onHome: onHome)
                 case .analytics:
                     AnalyticsView(repository: repository)
                         .navigationBarTitleDisplayMode(.inline)
@@ -78,6 +87,37 @@ struct HomeView: View {
         .sheet(isPresented: $showingSettings) { settingsSheet }
         .foregroundStyle(ink)
         .tint(ink)
+    }
+
+    /// 復習、スターター、読み物を順に進める入口。
+    private var todayPlanCard: some View {
+        let _ = scenePhase
+        let plan = TodayPlan(data: planData)
+        let remaining = plan.remaining(hasReview: reviewCount > 0)
+        let steps = remaining.map { step in
+            step == .review ? "復習\(min(reviewCount, TodayPlan.reviewLimit))問" : step.title
+        }
+        return Button {
+            path.append(.today)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: plan.isFinished ? "checkmark" : "play.fill")
+                    .font(.headline)
+                    .frame(width: 40, height: 40)
+                    .background(.white.opacity(0.45), in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(plan.isFinished ? "今日の10分 完了" : "今日の10分").font(.title3.bold())
+                    Text(plan.isFinished ? "もう一度やる" : (plan.done.isEmpty ? "" : "残り：") + steps.joined(separator: " → "))
+                        .font(.subheadline)
+                }
+                Spacer()
+                chevron
+            }
+            .padding(14)
+            .background(yellow, in: RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
     }
 
     private var quickTraining: some View {
@@ -93,8 +133,9 @@ struct HomeView: View {
             HStack(spacing: 12) {
                 Image(systemName: "play.fill")
                     .font(.headline)
-                    .frame(width: 34, height: 34)
-                    .background(.white.opacity(0.45), in: Circle())
+                    .frame(width: 40, height: 40)
+                    .background(muted, in: Circle())
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(lastLesson == nil ? "すぐ練習" : "続きから")
                         .font(.headline)
@@ -106,8 +147,7 @@ struct HomeView: View {
                 Spacer()
                 chevron
             }
-            .padding(12)
-            .background(yellow, in: RoundedRectangle(cornerRadius: 16))
+            .homeCard()
         }
         .buttonStyle(.plain)
     }
@@ -125,9 +165,9 @@ struct HomeView: View {
                 }
                 if let today {
                     HStack(alignment: .top, spacing: 8) {
-                        todayValue(today.readingSentences, unit: "文", label: "Reading")
-                        todayValue(today.writing.count, unit: "問", label: "Writing")
-                        todayValue(today.subject.count, unit: "問", label: "Subject")
+                        todayValue(today.readingSentences, unit: "文", label: "読む")
+                        todayValue(today.writing.count, unit: "問", label: "書く")
+                        todayValue(today.subject.count, unit: "問", label: "主語")
                         todayValue(today.starter.count, unit: "問", label: "スターター")
                     }
                 } else {
@@ -157,10 +197,10 @@ struct HomeView: View {
         VStack(spacing: 12) {
             entryCard("スターター", icon: "flag", action: onStarter) {
                 if readingStage == nil && writingStage == nil {
-                    Text("すべてのStageをクリアしました")
+                    Text("すべてのステージをクリアしました")
                 } else {
-                    Text("Reading：\(readingStage?.title ?? "クリア済み")")
-                    Text("Writing：\(writingStage?.title ?? "クリア済み")")
+                    Text("読む：\(readingStage?.title ?? "クリア済み")")
+                    Text("書く：\(writingStage?.title ?? "クリア済み")")
                 }
                 if reviewCount > 0 { Text("間違えた問題の復習：\(reviewCount)問") }
             }
@@ -302,30 +342,5 @@ private extension View {
             .background(.white, in: RoundedRectangle(cornerRadius: 16))
             .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(muted) }
             .contentShape(RoundedRectangle(cornerRadius: 16))
-    }
-}
-
-/// StarterView の @AppStorage と同じ保存キー。
-private extension StarterSprint.Stage {
-    var readingClearedKey: String {
-        switch self {
-        case .svo: "starterSVOStageCleared"
-        case .addedInformation: "starterAddedInformationStageCleared"
-        case .thoughts: "starterThoughtsStageCleared"
-        case .reasons: "starterReasonsStageCleared"
-        case .describing: "starterDescribingStageCleared"
-        case .purpose: "starterPurposeStageCleared"
-        }
-    }
-
-    var writingClearedKey: String {
-        switch self {
-        case .svo: "starterSVOWritingCleared"
-        case .addedInformation: "starterAddedInformationWritingCleared"
-        case .thoughts: "starterThoughtsWritingCleared"
-        case .reasons: "starterReasonsWritingCleared"
-        case .describing: "starterDescribingWritingCleared"
-        case .purpose: "starterPurposeWritingCleared"
-        }
     }
 }

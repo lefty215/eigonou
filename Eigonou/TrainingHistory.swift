@@ -1,16 +1,24 @@
 import Foundation
 
 enum TrainingMode: String, Codable, CaseIterable {
+    // 保存データに使う値なので変えない。画面には label を出す。
     case reading = "Reading"
     case writing = "Writing"
+
+    var label: String {
+        switch self {
+        case .reading: "読む"
+        case .writing: "書く"
+        }
+    }
 }
 
 enum SeriesCompletionFilter: String, CaseIterable {
     case all = "すべて"
-    case readingIncomplete = "Reading 未クリア"
-    case readingComplete = "Reading クリア済み"
-    case writingIncomplete = "Writing 未クリア"
-    case writingComplete = "Writing クリア済み"
+    case readingIncomplete = "読む 未クリア"
+    case readingComplete = "読む クリア済み"
+    case writingIncomplete = "書く 未クリア"
+    case writingComplete = "書く クリア済み"
 
     func includes(_ lessonIDs: [String], completed: [TrainingMode: Set<String>]) -> Bool {
         let mode: TrainingMode
@@ -34,9 +42,9 @@ enum PerceivedDifficulty: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .tooEasy: "Too easy\n簡単すぎた"
-        case .justRight: "Just right\nちょうど良かった"
-        case .tooHard: "Too hard\n難しかった"
+        case .tooEasy: "簡単すぎた"
+        case .justRight: "ちょうど良かった"
+        case .tooHard: "難しかった"
         }
     }
 }

@@ -1,5 +1,23 @@
 import SwiftUI
 
+/// シリーズの難しさの目安。1文あたりの平均語数だけで3段階に分ける。
+enum SeriesDifficulty: String {
+    case easy = "やさしい"
+    case normal = "ふつう"
+    case hard = "難しい"
+
+    init(texts: [String]) {
+        let words = texts.reduce(0) { $0 + $1.utf8.count { $0 == 32 } + 1 }
+        self = words < 16 * texts.count ? .easy : words < 21 * texts.count ? .normal : .hard
+    }
+}
+
+extension ContentRepository {
+    func difficulty(of series: LessonSeries) -> SeriesDifficulty {
+        SeriesDifficulty(texts: lessons(in: series).flatMap(sentences(in:)).map(\.text))
+    }
+}
+
 /// 読み物（記事シリーズ）の一覧。
 struct BookView: View {
     let repository: ContentRepository
@@ -30,6 +48,13 @@ struct BookView: View {
         }
         return seriesSortOrder.sorted(matches)
     }
+    /// ブックをまだ1本もクリアしていない人にすすめるシリーズ。
+    private var firstSeries: LessonSeries? {
+        guard genreID == nil, completionFilter == .all, let completedIDs else { return nil }
+        let cleared = completedIDs.values.reduce(into: Set<String>()) { $0.formUnion($1) }
+        guard repository.series.allSatisfy({ cleared.isDisjoint(with: $0.lessonIDs) }) else { return nil }
+        return repository.series.first { $0.id == "travel-english" }
+    }
     private var favoriteLessonIDs: Set<String> {
         (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
     }
@@ -48,6 +73,10 @@ struct BookView: View {
                         Spacer()
                         HeaderButton(label: "お気に入り", icon: "bookmark") { showingFavorites = true }
                     }
+
+                    if let firstSeries { firstSeriesCard(firstSeries) }
+
+                    if genreID == nil && completionFilter == .all { featuredShelves }
 
                     genrePicker
 
@@ -79,14 +108,14 @@ struct BookView: View {
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
                 case .series(let id):
-                    if let series = repository.series.first(where: { $0.id == id }) {
-                        SeriesView(series: series, repository: repository, genre: genreLabel(series.genreID)) { lesson, mode in
+                    if let series = repository.series(id: id) {
+                        SeriesView(series: series, repository: repository,
+                                   genre: repository.featured.contains { $0.id == id } ? "おすすめ" : genreLabel(series.genreID)) { lesson, mode in
                             open(lesson, in: series, mode: mode)
                         }
                     }
                 case let .practice(id, seriesID, mode):
-                    let series = repository.series.first { $0.id == seriesID }
-                    StudyView(repository: repository, initialLesson: repository.lesson(id: id), series: series,
+                    StudyView(repository: repository, initialLesson: repository.lesson(id: id), series: repository.series(id: seriesID),
                               mode: mode, onHome: onHome)
                 }
             }
@@ -95,6 +124,44 @@ struct BookView: View {
         .sheet(isPresented: $showingGenres) { genresSheet }
         .foregroundStyle(ink)
         .tint(ink)
+    }
+
+    /// 全レッスンから選んだ読み物を、テーマごとの棚で並べる。
+    private var featuredShelves: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Text("おすすめの読み物")
+                .font(.title3.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text("読みやすく、短くまとまったレッスンを選びました。")
+                .font(.subheadline)
+                .foregroundStyle(ink.opacity(0.8))
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(repository.featured) { shelf in
+                        Button {
+                            path.append(.series(shelf.id))
+                        } label: {
+                            VStack(alignment: .leading, spacing: 6) {
+                                SeriesCover(asset: shelf.cover, height: 104)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                                Text(shelf.title)
+                                    .font(.subheadline.bold())
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Text("\(shelf.lessonIDs.count)レッスン")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(ink.opacity(0.75))
+                            }
+                            .multilineTextAlignment(.leading)
+                            .frame(width: 168, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+            .scrollIndicators(.hidden)
+        }
     }
 
     private var genrePicker: some View {
@@ -152,7 +219,7 @@ struct BookView: View {
     }
 
     private var seriesHeading: some View {
-        Text("記事")
+        Text("すべての記事")
             .font(.title3.bold())
             .accessibilityAddTraits(.isHeader)
     }
@@ -290,8 +357,8 @@ struct BookView: View {
                     .font(.subheadline)
                     .foregroundStyle(ink.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
-                Text("\(series.lessonIDs.count)レッスン")
-                    .font(.caption)
+                Text("\(repository.difficulty(of: series).rawValue)・\(series.lessonIDs.count)レッスン")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(ink.opacity(0.75))
             }
             .padding(11)
@@ -302,6 +369,27 @@ struct BookView: View {
         .overlay {
             RoundedRectangle(cornerRadius: 16).strokeBorder(muted)
         }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func firstSeriesCard(_ series: LessonSeries) -> some View {
+        Button {
+            path.append(.series(series.id))
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("最初の1冊におすすめ").font(.caption.weight(.semibold))
+                    Text(series.title).font(.headline)
+                    Text("\(repository.difficulty(of: series).rawValue)・短い文が中心です").font(.subheadline)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right").accessibilityHidden(true)
+            }
+            .padding(14)
+            .background(yellow, in: RoundedRectangle(cornerRadius: 16))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
     }
 
@@ -365,7 +453,7 @@ private struct SeriesView: View {
             VStack(alignment: .leading, spacing: 15) {
                 SeriesCover(asset: series.cover, height: 182)
                     .clipShape(RoundedRectangle(cornerRadius: 18))
-                Text("\(genre)・\(lessons.count)レッスン")
+                Text("\(genre)・\(repository.difficulty(of: series).rawValue)・\(lessons.count)レッスン")
                     .font(.subheadline)
                     .foregroundStyle(ink.opacity(0.75))
                 Text(series.title)

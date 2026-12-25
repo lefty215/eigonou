@@ -7,7 +7,7 @@ struct PracticeModePicker: View {
     var body: some View {
         Picker("練習方法", selection: $mode) {
             ForEach(TrainingMode.allCases, id: \.self) { item in
-                Text(item.rawValue).tag(item)
+                Text(item.label).tag(item)
             }
         }
         .pickerStyle(.segmented)
@@ -15,9 +15,9 @@ struct PracticeModePicker: View {
 }
 
 private enum PracticeScope: String, CaseIterable {
-    case reading = "Reading"
-    case writing = "Writing"
-    case subject = "Subject"
+    case reading = "読む"
+    case writing = "書く"
+    case subject = "主語"
     case starter = "スターター"
 }
 
@@ -88,7 +88,7 @@ struct LessonPracticeList: View {
                             .foregroundStyle(.green)
                             .accessibilityHidden(true)
                     }
-                    Text(mode.rawValue)
+                    Text(mode.label)
                     Image(systemName: "chevron.right")
                         .font(.caption2.weight(.semibold))
                         .accessibilityHidden(true)
@@ -100,7 +100,7 @@ struct LessonPracticeList: View {
                 .background(mode == listMode ? yellow : muted, in: RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(lesson.title)、\(mode.rawValue)")
+            .accessibilityLabel("\(lesson.title)、\(mode.label)")
             .accessibilityValue(isCleared ? "クリア済み" : "未クリア")
         }
     }
@@ -119,8 +119,8 @@ struct TrainingView: View {
     @State private var completedIDs: [TrainingMode: Set<String>] = [:]
 
     private enum Section: String, CaseIterable {
-        case subject = "Subject"
-        case verb = "Verb"
+        case subject = "主語"
+        case verb = "動詞"
     }
 
     private struct Destination: Hashable {
@@ -310,16 +310,16 @@ struct AnalyticsView: View {
                     if !feedback.isEmpty { difficultyCard }
                 }
                 if writingLoadFailed {
-                    Text("Writingの記録を読み込めませんでした。")
+                    Text("書く練習の記録を読み込めませんでした。")
                     Button("再読み込み", action: reload)
                 } else if !writingAttempts.isEmpty {
                     writingCard
                 }
                 if subjectLoadFailed {
-                    Text("Subjectの記録を読み込めませんでした。")
+                    Text("主語の練習の記録を読み込めませんでした。")
                     Button("再読み込み", action: reload)
                 } else if unreadableSubjectCount > 0 {
-                    Text("読み込めなかったSubjectの記録が\(unreadableSubjectCount)件あります。")
+                    Text("読み込めなかった主語の練習の記録が\(unreadableSubjectCount)件あります。")
                         .font(.footnote)
                 }
                 if !loadFailed && !attempts.isEmpty {
@@ -331,7 +331,7 @@ struct AnalyticsView: View {
                             Text(repository.lesson(id: attempt.lessonID)?.title ?? attempt.lessonID)
                                 .font(.subheadline.weight(.bold))
                             if let quiz = attempt.quiz {
-                                Text("\(attempt.mode.rawValue)・\(quiz.correctCount)/\(quiz.questionCount)問正解")
+                                Text("\(attempt.mode.label)・\(quiz.correctCount)/\(quiz.questionCount)問正解")
                             } else {
                                 Text(attempt.mode == .reading ? "読了" : "練習完了")
                             }
@@ -389,7 +389,7 @@ struct AnalyticsView: View {
         let stats = WritingStatistics(attempts: writingAttempts)
         let groups = Dictionary(grouping: writingAttempts, by: \.wordCount)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Writing").font(.headline).accessibilityAddTraits(.isHeader)
+            Text("書く").font(.headline).accessibilityAddTraits(.isHeader)
             LabeledContent("最終確認の正答率", value: percent(stats.finalAccuracy))
             LabeledContent("初回完成正答率", value: percent(stats.firstFinalAccuracy))
             LabeledContent("途中確認なしの初回正答率", value: percent(stats.unassistedFirstAccuracy))

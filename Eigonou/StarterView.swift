@@ -40,7 +40,7 @@ struct StarterView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     NavigationLink(value: AssessmentDestination.reading) {
                         HStack {
-                            Label("Reading実力チェック", systemImage: "chart.bar.xaxis")
+                            Label("読む力チェック", systemImage: "chart.bar.xaxis")
                                 .font(.body.weight(.semibold))
                             Spacer()
                             Image(systemName: "chevron.right").accessibilityHidden(true)
@@ -103,10 +103,7 @@ struct StarterView: View {
     }
 
     private var reviewQuestions: [StarterReviewQuestion] {
-        let reading = ((try? sprints.get()) ?? []).flatMap { sprint in
-            sprint.questions.map { StarterReviewQuestion.reading($0, sprint.stage) }
-        }
-        return reading + ((try? writing.get()) ?? []).map { .writing($0) }
+        StarterReviewQuestion.all(sprints: (try? sprints.get()) ?? [], writing: (try? writing.get()) ?? [])
     }
 
     /// 復習する問題があるときだけ表示する。日付が変わったら件数を更新するため、scenePhaseも参照する。
@@ -159,8 +156,8 @@ struct StarterView: View {
                     }
                     if !expanded && (readingCleared(stage) || writingCleared(stage)) {
                         HStack(spacing: 12) {
-                            if readingCleared(stage) { clearedLabel("Readingクリア") }
-                            if writingCleared(stage) { clearedLabel("Writingクリア") }
+                            if readingCleared(stage) { clearedLabel("読む クリア") }
+                            if writingCleared(stage) { clearedLabel("書く クリア") }
                         }
                     }
                 }
@@ -196,14 +193,14 @@ struct StarterView: View {
     private func stageContent(_ stage: StarterSprint.Stage) -> some View {
         Text(stageDescription(stage))
         if !readingUnlocked(stage) {
-            Label("Stage \(stage.rawValue - 1)のReadingをクリアすると解放", systemImage: "lock")
+            Label("ステージ\(stage.rawValue - 1)の「読む」をクリアすると解放", systemImage: "lock")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         } else if case .success(let available) = sprints {
             HStack {
-                Text("Reading").font(.subheadline.weight(.semibold))
+                Text("読む").font(.subheadline.weight(.semibold))
                 Spacer()
-                if readingCleared(stage) { clearedLabel("Readingクリア") }
+                if readingCleared(stage) { clearedLabel("読む クリア") }
             }
             ForEach(available.filter { $0.stage == stage }) { sprint in
                 NavigationLink(value: SprintDestination(id: sprint.id)) {
@@ -231,12 +228,12 @@ struct StarterView: View {
             let sprintCount = questions.filter { $0.stage == stage }.count / StarterSprint.questionCount
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Writing").font(.subheadline.weight(.semibold))
+                    Text("書く").font(.subheadline.weight(.semibold))
                     Spacer()
-                    if writingCleared(stage) { clearedLabel("Writingクリア") }
+                    if writingCleared(stage) { clearedLabel("書く クリア") }
                 }
                 if !writingUnlocked(stage) {
-                    Label("Stage \(stage.rawValue - 1)のWritingをクリアすると解放", systemImage: "lock")
+                    Label("ステージ\(stage.rawValue - 1)の「書く」をクリアすると解放", systemImage: "lock")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
@@ -257,7 +254,7 @@ struct StarterView: View {
                 }
             }
         } else {
-            Text("Writingの問題を読み込めませんでした。").foregroundStyle(.secondary)
+            Text("「書く」の問題を読み込めませんでした。").foregroundStyle(.secondary)
         }
     }
 
@@ -315,7 +312,7 @@ struct StarterView: View {
     private func stageDescription(_ stage: StarterSprint.Stage) -> String {
         switch stage {
         case .svo: "「誰が・何をする・何に」を、英語の順番でつかむ。"
-        case .addedInformation: "SVOでつかんだ意味に「どこで」か「いつ」を一つ足す。"
+        case .addedInformation: "「誰が何をする」でつかんだ意味に「どこで」か「いつ」を一つ足す。"
         case .thoughts: "誰が考えていて、その内容では誰が何をするのかをつかむ。"
         case .reasons: "先に行動をつかみ、becauseの後ろで理由を受け取る。"
         case .describing: "人や物を先につかみ、後ろの説明で「どの人か・どの物か」をしぼる。"
@@ -526,7 +523,7 @@ private struct StarterPracticeView: View {
                     StudyButton("次のレッスン", highlighted: true, action: onDone)
                         .accessibilityHint(nextLessonTitle)
                 } else {
-                    StudyButton("Starterに戻る", highlighted: true, action: onDone)
+                    StudyButton("スターターに戻る", highlighted: true, action: onDone)
                 }
             }
             StudyButton("もう一度読む", action: start)
@@ -544,16 +541,18 @@ private struct StarterPracticeView: View {
     }
 }
 
-private struct StarterSprintView: View {
+struct StarterSprintView: View {
     @AppStorage(StarterReviewQueue.storageKey) private var reviewData = Data()
     @State private var session: StarterSprintSession
+    let today: TodayStepAction?
     let onClear: () -> Void
     let onContinue: (() -> Void)?
     let onNextStage: (() -> Void)?
 
-    init(sprint: StarterSprint, onClear: @escaping () -> Void,
+    init(sprint: StarterSprint, today: TodayStepAction? = nil, onClear: @escaping () -> Void,
          onContinue: (() -> Void)?, onNextStage: (() -> Void)?) {
         _session = State(initialValue: StarterSprintSession(sprint: sprint))
+        self.today = today
         self.onClear = onClear
         self.onContinue = onContinue
         self.onNextStage = onNextStage
@@ -582,6 +581,7 @@ private struct StarterSprintView: View {
             .onChange(of: session.phase) {
                 proxy.scrollTo("sprint-top", anchor: .top)
                 if session.passed { onClear() }
+                if session.phase == .finished { today?.onDone() }
                 if session.phase == .feedback {
                     var queue = StarterReviewQueue(data: reviewData)
                     let correct = session.answer == session.question.check.answer
@@ -634,7 +634,7 @@ private struct StarterSprintView: View {
 
     private var result: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label(session.passed ? "Stage \(session.sprint.stage.rawValue) クリア" : "スプリント完了",
+            Label(session.passed ? "ステージ\(session.sprint.stage.rawValue) クリア" : "スプリント完了",
                   systemImage: session.passed ? "checkmark.circle.fill" : "flag")
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
@@ -647,9 +647,11 @@ private struct StarterSprintView: View {
                 Text("クリアには\(StarterSprint.passingScore)問以上の正解が必要です。")
                     .foregroundStyle(.secondary)
             }
-            if let onContinue {
+            if let today {
+                StudyButton(today.nextTitle, highlighted: true, action: today.onNext)
+            } else if let onContinue {
                 let title = switch session.sprint.stage {
-                case .svo: "SVOをもう10問"
+                case .svo: "「誰が何をする」をもう10問"
                 case .addedInformation: "場所・時間をもう10問"
                 case .thoughts, .reasons, .describing, .purpose: "もう10問"
                 }
@@ -763,22 +765,25 @@ struct StarterReadingQuestionView: View {
     }
 }
 
-private struct StarterWritingSprintView: View {
+struct StarterWritingSprintView: View {
     @AppStorage(StarterReviewQueue.storageKey) private var reviewData = Data()
     @State private var session: StarterWritingSprintSession
     @State private var hasStarted = false
     @State private var explanation: Sentence?
     let stage: StarterSprint.Stage
     let number: Int
+    let today: TodayStepAction?
     let onClear: () -> Void
     let onContinue: (() -> Void)?
     let onNextStage: (() -> Void)?
 
-    init(questions: [StarterWritingQuestion], stage: StarterSprint.Stage, number: Int, onClear: @escaping () -> Void,
+    init(questions: [StarterWritingQuestion], stage: StarterSprint.Stage, number: Int,
+         today: TodayStepAction? = nil, onClear: @escaping () -> Void,
          onContinue: (() -> Void)?, onNextStage: (() -> Void)?) {
         _session = State(initialValue: StarterWritingSprintSession(questions: questions))
         self.stage = stage
         self.number = number
+        self.today = today
         self.onClear = onClear
         self.onContinue = onContinue
         self.onNextStage = onNextStage
@@ -792,7 +797,7 @@ private struct StarterWritingSprintView: View {
                         Text(stage.title).font(.title2.bold())
                             .accessibilityAddTraits(.isHeader)
                         Text(stage.writingInstruction)
-                        Text("途中でもCheckで語順を確認できます。全単語を並べて最初にCheckしたときの正誤を得点にします。")
+                        Text("途中でも「答え合わせ」で語順を確認できます。全単語を並べて最初に答え合わせしたときの正誤を得点にします。")
                         Text("\(session.questions.count)問中\(StarterSprint.passingScore)問以上でクリアです。")
                             .font(.subheadline)
                         StudyButton("スプリントを始める", highlighted: true, systemImage: "play") { hasStarted = true }
@@ -812,6 +817,7 @@ private struct StarterWritingSprintView: View {
                             saveStarterAttempt(question.id, mode: .writing, correct: attempt.firstFinalCorrect)
                             session.advance(with: attempt)
                             if session.passed { onClear() }
+                            if session.question == nil { today?.onDone() }
                         }
                         .id(question.id)
                     } else {
@@ -827,7 +833,7 @@ private struct StarterWritingSprintView: View {
         }
         .foregroundStyle(ink)
         .background(paper.ignoresSafeArea())
-        .navigationTitle("Writing スプリント\(number)")
+        .navigationTitle("書く スプリント\(number)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
         .sheet(item: $explanation) { sentence in
@@ -837,11 +843,11 @@ private struct StarterWritingSprintView: View {
 
     private var result: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label(session.passed ? "Stage \(stage.rawValue) Writing クリア" : "スプリント完了",
+            Label(session.passed ? "ステージ\(stage.rawValue) 書く クリア" : "スプリント完了",
                   systemImage: session.passed ? "checkmark.circle.fill" : "flag")
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
-            Text("初回の最終Checkで \(session.score) / \(session.questions.count)問正解")
+            Text("全単語を並べた最初の答え合わせで \(session.score) / \(session.questions.count)問正解")
                 .font(.title3.monospacedDigit())
             StarterReviewNotice(mistakes: session.questions.count - session.score)
             if !session.passed {
@@ -849,14 +855,18 @@ private struct StarterWritingSprintView: View {
                     .foregroundStyle(.secondary)
             }
             if session.passed, let onNextStage {
-                StudyButton("Stage \(stage.rawValue + 1)のWritingへ", highlighted: true, action: onNextStage)
+                StudyButton("ステージ\(stage.rawValue + 1)の「書く」へ", highlighted: true, action: onNextStage)
             }
-            if let onContinue {
-                StudyButton("Writingをもう10問", highlighted: !session.passed || onNextStage == nil, action: onContinue)
-            }
-            StudyButton("同じスプリントをやり直す", highlighted: onContinue == nil) {
-                session = StarterWritingSprintSession(questions: session.questions)
-                hasStarted = false
+            if let today {
+                StudyButton(today.nextTitle, highlighted: true, action: today.onNext)
+            } else {
+                if let onContinue {
+                    StudyButton("「書く」をもう10問", highlighted: !session.passed || onNextStage == nil, action: onContinue)
+                }
+                StudyButton("同じスプリントをやり直す", highlighted: onContinue == nil) {
+                    session = StarterWritingSprintSession(questions: session.questions)
+                    hasStarted = false
+                }
             }
         }
     }
@@ -866,8 +876,8 @@ extension StarterSprint.Stage {
     var writingInstruction: String {
         switch self {
         case .svo: "日本語を見て「誰が → 何をする → 何を・誰に」の順に単語を並べます。"
-        case .addedInformation: "日本語を見てSVOを組み立て、場所か時間を文末に一つ足します。"
-        case .thoughts: "「誰が思っているか」を最初に置き、思っている内容をSVOで続けます。"
+        case .addedInformation: "日本語を見て「誰が何をする」を組み立て、場所か時間を文末に一つ足します。"
+        case .thoughts: "「誰が思っているか」を最初に置き、思っている内容を「誰が何をする」の形で続けます。"
         case .reasons: "日本語を見て先に行動を組み立て、becauseの後ろに理由を続けます。"
         case .describing: "日本語を見て、人や物を先に置き、その説明をすぐ後ろに続けます。"
         case .purpose: "日本語を見て先に行動や相手を組み立て、最後にtoで目的やしてほしいことを足します。"
@@ -935,7 +945,7 @@ private struct StarterReadingAssessmentView: View {
         }
         .foregroundStyle(ink)
         .background(paper.ignoresSafeArea())
-        .navigationTitle("Reading実力チェック")
+        .navigationTitle("読む力チェック")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
     }
@@ -953,9 +963,9 @@ private struct StarterReadingAssessmentView: View {
             if let latest = history.results.last {
                 assessmentResult(latest, previous: history.results.dropLast().last)
             } else {
-                Text("今のReadingを確かめる").font(.title2.bold())
+                Text("今の読む力を確かめる").font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("Stage 1〜3の初見問題を各\(StarterReadingAssessment.questionsPerStage)問ずつ解きます。次回は別の問題で比べられます。")
+                Text("ステージ1〜3の初見問題を各\(StarterReadingAssessment.questionsPerStage)問ずつ解きます。次回は別の問題で比べられます。")
             }
             if history.nextForm(in: forms) != nil {
                 StudyButton(history.results.isEmpty ? "実力チェックを始める" : "別の問題で実力をチェック",
@@ -1009,7 +1019,7 @@ private struct StarterReadingAssessmentView: View {
             Text("実力チェックの結果").font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
             Text(previous == nil ? "初回の記録です。次回から前回との差が表示されます。"
-                 : "前回と今回で、同じStageの初見問題の正解数を比べます。")
+                 : "前回と今回で、同じステージの初見問題の正解数を比べます。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             ForEach(StarterReadingAssessment.stages, id: \.rawValue) { stage in
@@ -1031,10 +1041,10 @@ private struct StarterReadingAssessmentView: View {
             Text("次の練習").font(.headline).accessibilityAddTraits(.isHeader)
             Text(recommended.title)
             if available != recommended {
-                Text("このStageを解放するには、まずStage \(available.rawValue)のReadingを練習します。")
+                Text("このステージを解放するには、まずステージ\(available.rawValue)の「読む」を練習します。")
                     .font(.subheadline)
             }
-            StudyButton("Stage \(available.rawValue)のReadingへ", highlighted: true) { onPractice(available) }
+            StudyButton("ステージ\(available.rawValue)の「読む」へ", highlighted: true) { onPractice(available) }
         }
     }
 

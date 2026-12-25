@@ -21,7 +21,8 @@ struct EigonouApp: App {
             switch content {
             case .success(let repository):
                 TabView(selection: $selectedTab) {
-                    HomeView(repository: repository, path: $homePath, onHome: showHome,
+                    HomeView(repository: repository, sprints: (try? starterSprints.get()) ?? [],
+                             writing: (try? starterWriting.get()) ?? [], path: $homePath, onHome: showHome,
                              onStarter: { selectedTab = .starter },
                              onTraining: { selectedTab = .training },
                              onBook: showBook)

@@ -138,7 +138,7 @@
     "title": "トランプで学ぶ並べ替えの手順",
     "summary": "カードを順番に並べながら、コンピューターの考え方をつかむ。",
     "genreID": "technology",
-    "cover": "computer-science-intro",
+    "cover": "computer-science-reading",
     "lessonIDs": [
       "computer-science-reading-001",
       "computer-science-reading-004",
@@ -152,7 +152,7 @@
     "title": "AIが支える銀河文明",
     "summary": "高度なAIが支える銀河文明と、そこから分かれた人々について読む。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "culture-series-reading",
     "id": "culture-series-reading",
     "lessonIDs": [
       "collector-enwiki-21548766-1387499862-c1cd06a3a090e138-reading-010",
@@ -164,7 +164,7 @@
     "title": "「ポップ」はいつ生まれた？",
     "summary": "産業革命からポップの誕生まで、大衆文化の意味がどう変わってきたかを読む。",
     "genreID": "culture",
-    "cover": "higher-education-intro",
+    "cover": "popular-culture-reading",
     "id": "popular-culture-reading",
     "lessonIDs": [
       "collector-enwiki-18993927-1389046563-fc9bdf71339813a5-reading-009",
@@ -177,7 +177,7 @@
     "title": "機械は何を手がかりに見分ける？",
     "summary": "ニューラルネットワークと主成分分析から、機械がデータを扱う仕組みを読む。",
     "genreID": "technology",
-    "cover": "computer-science-intro",
+    "cover": "representation-learning-reading",
     "id": "representation-learning-reading",
     "lessonIDs": [
       "collector-enwiki-38870173-1387011412-a59611bde708f753-reading-025",
@@ -190,7 +190,7 @@
     "title": "祈りの食事、急ぐ食事",
     "summary": "宗教と食の決まりから、ファストフードまで。",
     "genreID": "food",
-    "cover": "japan-travel",
+    "cover": "collector-batch-food",
     "id": "collector-batch-food",
     "lessonIDs": [
       "collector-simplewiki-280-10973706-654a9b0646e5945b-reading-001",
@@ -214,7 +214,7 @@
     "title": "「農業」ということばの始まり",
     "summary": "語源と歴史をたどり、作物を育てる営みを知る。",
     "genreID": "agriculture",
-    "cover": "japan-travel",
+    "cover": "collector-batch-agriculture",
     "id": "collector-batch-agriculture",
     "lessonIDs": [
       "collector-simplewiki-71284-10193399-f91d9be9faf7ecb6-reading-001",
@@ -237,7 +237,7 @@
     "title": "これもアート？と思ったら",
     "summary": "文字で描く絵、目の錯覚、高額で売れる作品。美術の常識がゆれる。",
     "genreID": "art",
-    "cover": "higher-education-intro",
+    "cover": "collector-batch-art",
     "id": "collector-batch-art",
     "lessonIDs": [
       "collector-simplewiki-187804-9778363-97f6db7760d58d49-reading-004",
@@ -258,7 +258,7 @@
     "title": "道具からフィンテックまで",
     "summary": "技術ということばの意味と、人が作ってきたものの歴史。",
     "genreID": "technology",
-    "cover": "computer-science-intro",
+    "cover": "collector-batch-technology",
     "id": "collector-batch-technology",
     "lessonIDs": [
       "collector-simplewiki-15232-10991703-7aceada549eda2ab-reading-009",
@@ -281,7 +281,7 @@
     "title": "幻の喜劇映画を追って",
     "summary": "失われた『ユーモア・リスク』の謎と、個性的な映画たち。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "book-lost-film",
     "lessonIDs": [
       "collector-enwiki-2014595-1365911908-752fb1724125d3a8-reading-001",
       "collector-enwiki-2014595-1365911908-752fb1724125d3a8-reading-004",
@@ -308,7 +308,7 @@
     "title": "人類が畑を耕しはじめた日",
     "summary": "狩りから農業へ。暮らしを変えた新石器時代の大転換。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-first-farmers",
     "lessonIDs": [
       "collector-simplewiki-102433-11092793-7bc27c90633d9ac4-reading-001",
       "collector-simplewiki-102433-11092793-7bc27c90633d9ac4-reading-006",
@@ -339,7 +339,7 @@
     "title": "富山、高知、関東へ寄り道",
     "summary": "路面電車で桂浜へ、新幹線で富山へ。連休の旅のこつも読む。",
     "genreID": "travel",
-    "cover": "japan-travel",
+    "cover": "book-japan-detours",
     "lessonIDs": [
       "collector-enwikivoyage-36505-5357394-2dd08cf641f5bbbd-reading-004",
       "collector-enwikivoyage-36505-5357394-2dd08cf641f5bbbd-reading-009",
@@ -390,7 +390,7 @@
     "title": "11歳の失敗から生まれたアイス",
     "summary": "一晩置き忘れた飲み物が、ポプシクルという商品になるまで。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-popsicle",
     "lessonIDs": [
       "collector-enwiki-1159706-1388808375-11210949e25cc117-reading-002",
       "collector-enwiki-1159706-1388808375-11210949e25cc117-reading-006",
@@ -410,7 +410,7 @@
     "title": "コンピューターは冗談を言えるか",
     "summary": "だじゃれを作り、ジョークを見抜く。笑いに挑む計算機の研究。",
     "genreID": "technology",
-    "cover": "computer-science-intro",
+    "cover": "book-computer-jokes",
     "lessonIDs": [
       "collector-enwiki-14760591-1380375044-b62ab0b0a7ab168c-reading-001",
       "collector-enwiki-14760591-1380375044-b62ab0b0a7ab168c-reading-018",
@@ -429,7 +429,7 @@
     "title": "火星の岩、地球の土",
     "summary": "探査車が降りた赤い星と、足もとの土を調べる科学。",
     "genreID": "science",
-    "cover": "computer-science-intro",
+    "cover": "book-mars-and-earth",
     "lessonIDs": [
       "collector-simplewiki-399227-10493576-e42a4f18bc881135-reading-001",
       "collector-simplewiki-399227-10493576-e42a4f18bc881135-reading-004",
@@ -449,7 +449,7 @@
     "title": "空港の3文字を読み解く",
     "summary": "荷物の札に書かれたあの記号は、誰がどう決めているのか。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-airport-codes",
     "lessonIDs": [
       "collector-enwikivoyage-158179-5403461-c03a71cef8f9c0a2-reading-001",
       "collector-enwikivoyage-158179-5403461-c03a71cef8f9c0a2-reading-003",
@@ -476,7 +476,7 @@
     "title": "オランウータンの森へ",
     "summary": "トラ、クマ、テナガザル。アジアの野生動物とヨーロッパの古い森。",
     "genreID": "science",
-    "cover": "japan-travel",
+    "cover": "book-wild-asia",
     "lessonIDs": [
       "collector-enwikivoyage-159085-5339350-b497d93d9a7b6650-reading-001",
       "collector-enwikivoyage-159085-5339350-b497d93d9a7b6650-reading-004",
@@ -509,7 +509,7 @@
     "title": "海の向こうで結婚式を",
     "summary": "ビザの準備から招待客の旅費まで、海外で式を挙げるときに考えること。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-wedding-abroad",
     "lessonIDs": [
       "collector-enwikivoyage-131062-4948606-3416db3837dc3fd3-reading-001",
       "collector-enwikivoyage-131062-4948606-3416db3837dc3fd3-reading-005",
@@ -544,7 +544,7 @@
     "title": "大切な人を見送る旅",
     "summary": "急に決まる葬儀への旅。切符の取り方、服装、悔やみの伝え方を読む。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-farewell-journey",
     "lessonIDs": [
       "collector-enwikivoyage-167694-5232902-b47ff6b40fc90485-reading-001",
       "collector-enwikivoyage-167694-5232902-b47ff6b40fc90485-reading-005",
@@ -575,7 +575,7 @@
     "title": "バリ行きの船が出る港町",
     "summary": "ロンボク島の港町レンバル。乗り合い車と船の使い方をたどる。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-lombok-harbour",
     "lessonIDs": [
       "collector-enwikivoyage-19431-5235745-ec44364d45340ca6-reading-001",
       "collector-enwikivoyage-19431-5235745-ec44364d45340ca6-reading-003",
@@ -602,7 +602,7 @@
     "title": "スウェーデンを北へ、列車と車で",
     "summary": "有名な鉄道路線と国道E4号線。広い国を陸路で進む。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-sweden-overland",
     "lessonIDs": [
       "collector-enwikivoyage-127046-5437964-53e4a2e39cc0bc38-reading-001",
       "collector-enwikivoyage-127046-5437964-53e4a2e39cc0bc38-reading-005",
@@ -642,7 +642,7 @@
     "title": "長距離バスで国境を越える",
     "summary": "安い切符でドイツ、フランス、北欧へ。バス旅の選び方と乗り方。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-europe-by-bus",
     "lessonIDs": [
       "collector-enwikivoyage-154172-5436068-efea1022ed272078-reading-001",
       "collector-enwikivoyage-154172-5436068-efea1022ed272078-reading-003",
@@ -693,7 +693,7 @@
     "title": "信州の山と町を歩く",
     "summary": "中央アルプスの縦走路から、長野、茅野の町まで。",
     "genreID": "travel",
-    "cover": "japan-travel",
+    "cover": "book-shinshu-mountains",
     "lessonIDs": [
       "collector-enwikivoyage-7530-5429260-33529bbab67a484e-reading-001",
       "collector-enwikivoyage-7530-5429260-33529bbab67a484e-reading-004",
@@ -741,7 +741,7 @@
     "title": "南アフリカの海辺と野山へ",
     "summary": "ガーデンルートの町、野生の中のハイキング、岬の海に沈む船。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-south-africa-coast",
     "lessonIDs": [
       "collector-enwikivoyage-14629-5404070-605aa299efcb92f7-reading-001",
       "collector-enwikivoyage-14629-5404070-605aa299efcb92f7-reading-005",
@@ -784,7 +784,7 @@
     "title": "サハラの南へ",
     "summary": "中央アフリカ、サヘル、南アフリカ北西州。遠い土地への行き方と歩き方。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-africa-far",
     "lessonIDs": [
       "collector-enwikivoyage-135600-5446649-e63889614b411e39-reading-006",
       "collector-enwikivoyage-135600-5446649-e63889614b411e39-reading-011",
@@ -826,7 +826,7 @@
     "title": "ガイドと歩く、船でめぐる",
     "summary": "徒歩、バス、ボート、空から。ツアーの選び方と小さな町への寄り道。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-guided-tours",
     "lessonIDs": [
       "collector-enwikivoyage-125814-5397489-4aa89f3377dc902e-reading-001",
       "collector-enwikivoyage-125814-5397489-4aa89f3377dc902e-reading-006",
@@ -857,7 +857,7 @@
     "title": "フィルムカメラを旅の相棒に",
     "summary": "消えかけたフィルムの種類から、デジタルとの使い分けまで。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-film-camera",
     "lessonIDs": [
       "collector-enwikivoyage-128756-4919368-d5d0a8e2ec029ac0-reading-004",
       "collector-enwikivoyage-128756-4919368-d5d0a8e2ec029ac0-reading-008",
@@ -890,7 +890,7 @@
     "title": "ロシアから日本へ、鉄道と船で",
     "summary": "ハバロフスクから海を渡り、サハリンを南へ。日本を目指す長い道のり。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-sakhalin-route",
     "lessonIDs": [
       "collector-enwikivoyage-30286-5343611-8b47b42a3f5433b1-reading-006",
       "collector-enwikivoyage-30286-5343611-8b47b42a3f5433b1-reading-010",
@@ -919,7 +919,7 @@
     "title": "カルチャーショックの乗り越え方",
     "summary": "異国でとまどう理由と、帰国後にもう一度おとずれる違和感。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-culture-shock",
     "lessonIDs": [
       "collector-enwikivoyage-158785-5424890-015ec5900a3b039b-reading-001",
       "collector-enwikivoyage-158785-5424890-015ec5900a3b039b-reading-004",
@@ -949,7 +949,7 @@
     "title": "ヴェネト、リオハ、クラクフへ",
     "summary": "イタリアの水辺、スペインのワイン産地、ポーランドの劇場の町。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-europe-regions",
     "lessonIDs": [
       "collector-enwikivoyage-37819-5235422-8c80d8e70b10e345-reading-001",
       "collector-enwikivoyage-37819-5235422-8c80d8e70b10e345-reading-008",
@@ -995,7 +995,7 @@
     "title": "ブラジルの古い町とパラグアイ",
     "summary": "300年前の家並みが残る町から、開拓と移民の歴史まで。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-brazil-paraguay",
     "lessonIDs": [
       "collector-enwikivoyage-36095-5445086-84c8a6ee628c8ace-reading-001",
       "collector-enwikivoyage-36095-5445086-84c8a6ee628c8ace-reading-005",
@@ -1036,7 +1036,7 @@
     "title": "アーミッシュの暮らす町",
     "summary": "アーミッシュが多く住むランカスター郡。信仰、ことば、訪ねるときの礼儀。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-amish-country",
     "lessonIDs": [
       "collector-enwikivoyage-19010-5301895-a624201087ad2e24-reading-001",
       "collector-enwikivoyage-19010-5301895-a624201087ad2e24-reading-006",
@@ -1062,7 +1062,7 @@
     "title": "テーマパークからアラバマまで",
     "summary": "ヨーロッパの村を再現した遊園地、アラバマ、フロリダ、昔のアカディア。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-american-south",
     "lessonIDs": [
       "collector-enwikivoyage-5197-5115014-28c7959dc5936803-reading-002",
       "collector-enwikivoyage-5197-5115014-28c7959dc5936803-reading-010",
@@ -1095,7 +1095,7 @@
     "title": "兵役が旅を左右するとき",
     "summary": "兵役の義務がある人の海外渡航には、どんな制限がかかるのか。国ごとに読む。",
     "genreID": "travel",
-    "cover": "travel-english",
+    "cover": "book-military-duty",
     "lessonIDs": [
       "collector-enwikivoyage-177424-5236119-2c3a70139ec54c34-reading-001",
       "collector-enwikivoyage-177424-5236119-2c3a70139ec54c34-reading-003",
@@ -1119,7 +1119,7 @@
     "title": "ロシア、190の民族が住む国",
     "summary": "コーカサスの山から南部の町クラスノダールまで、多様な顔をたどる。",
     "genreID": "culture",
-    "cover": "higher-education-intro",
+    "cover": "book-russia-peoples",
     "lessonIDs": [
       "collector-enwikivoyage-163568-5292044-355eedc492261c4a-reading-001",
       "collector-enwikivoyage-163568-5292044-355eedc492261c4a-reading-004",
@@ -1164,7 +1164,7 @@
     "title": "座禅とポケモン、二つの日本",
     "summary": "寺で瞑想し、ゲームの町のモデルになった土地をめぐる。",
     "genreID": "culture",
-    "cover": "japan-travel",
+    "cover": "book-zen-and-pokemon",
     "lessonIDs": [
       "collector-enwikivoyage-21872-5151813-84c40ad865bbb6a9-reading-001",
       "collector-enwikivoyage-21872-5151813-84c40ad865bbb6a9-reading-006",
@@ -1191,7 +1191,7 @@
     "title": "相撲も野球も、日本で観る",
     "summary": "競馬、プロレス、ゴルフまで。日本のスポーツ観戦を案内する。",
     "genreID": "culture",
-    "cover": "sports-business",
+    "cover": "book-watching-sports-japan",
     "lessonIDs": [
       "collector-enwikivoyage-210112-5431980-b0c9e040ce0f4cac-reading-001",
       "collector-enwikivoyage-210112-5431980-b0c9e040ce0f4cac-reading-004",
@@ -1216,7 +1216,7 @@
     "title": "受けつがれる暮らしと祭り",
     "summary": "ロマ、マオリ、バロチスタン、モザンビーク。土地に根づく文化を知る。",
     "genreID": "culture",
-    "cover": "higher-education-intro",
+    "cover": "book-living-traditions",
     "lessonIDs": [
       "collector-enwikivoyage-29979-5415964-bda88c36d4221d8d-reading-001",
       "collector-enwikivoyage-29979-5415964-bda88c36d4221d8d-reading-005",
@@ -1264,7 +1264,7 @@
     "title": "中国・潮汕、歌劇と磁器の町",
     "summary": "潮州のことば、料理、刺繍。海外へ渡った人々の足跡も。",
     "genreID": "culture",
-    "cover": "higher-education-intro",
+    "cover": "book-chaoshan",
     "lessonIDs": [
       "collector-enwiki-82320735-1383153265-61868d97b23e3432-reading-001",
       "collector-enwiki-82320735-1383153265-61868d97b23e3432-reading-003",
@@ -1287,7 +1287,7 @@
     "title": "オーストラリアという国の始まり",
     "summary": "先に暮らしていた人々、植民地、そして一つの国へ。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-australia-story",
     "lessonIDs": [
       "collector-simplewiki-342-11049694-a0cf183e3090e3fb-reading-001",
       "collector-simplewiki-342-11049694-a0cf183e3090e3fb-reading-005",
@@ -1313,7 +1313,7 @@
     "title": "武士の世と、隠された信仰",
     "summary": "日本の古い時代の歩みと、禁じられたキリスト教の跡をたどる。",
     "genreID": "history",
-    "cover": "japan-travel",
+    "cover": "book-old-japan",
     "lessonIDs": [
       "collector-enwikivoyage-143722-5334365-a1d8a17723f06813-reading-001",
       "collector-enwikivoyage-143722-5334365-a1d8a17723f06813-reading-005",
@@ -1347,7 +1347,7 @@
     "title": "日本が植民地を持った時代",
     "summary": "台湾をはじめ、かつて日本が治めた土地と、その記憶に向き合う。",
     "genreID": "history",
-    "cover": "japan-travel",
+    "cover": "book-japanese-empire",
     "lessonIDs": [
       "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-002",
       "collector-enwikivoyage-178167-5200427-875b8ce84a54ec14-reading-005",
@@ -1370,7 +1370,7 @@
     "title": "戦いを研究する人たち",
     "summary": "軍事科学は何を調べるのか。戦争を学問として見つめる。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-science-of-war",
     "lessonIDs": [
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-002",
       "collector-simplewiki-369057-10794962-fa887edaf17ce65b-reading-007",
@@ -1399,7 +1399,7 @@
     "title": "ハリケーン・カトリーナの足どり",
     "summary": "発生から三度の上陸、消えるまで。巨大な嵐を日を追って読む。",
     "genreID": "history",
-    "cover": "computer-science-intro",
+    "cover": "book-hurricane-katrina",
     "lessonIDs": [
       "collector-simplewiki-78437-10921589-815328dd6aa422f4-reading-001",
       "collector-simplewiki-78437-10921589-815328dd6aa422f4-reading-005",
@@ -1424,7 +1424,7 @@
     "title": "イングランドはこうして生まれた",
     "summary": "アングロ・サクソン人、ヴァイキング、王たちの争い。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-making-of-england",
     "lessonIDs": [
       "collector-simplewiki-47507-11096428-8b9fb14b56873100-reading-001",
       "collector-simplewiki-47507-11096428-8b9fb14b56873100-reading-005",
@@ -1460,7 +1460,7 @@
     "title": "土の中から見つかった文化",
     "summary": "チェルニャホフの墓と陶器、中央アメリカ、古代アルメニア。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-lost-cultures",
     "lessonIDs": [
       "collector-enwiki-1780150-1387714144-b4fb71ea17b822e2-reading-001",
       "collector-enwiki-1780150-1387714144-b4fb71ea17b822e2-reading-004",
@@ -1499,7 +1499,7 @@
     "title": "人は歴史をどう語ってきたか",
     "summary": "『創世記』の始まりの物語から、声で残す記録まで。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-telling-history",
     "lessonIDs": [
       "collector-enwiki-45095066-1382438665-4a03ddc3b8d3dad9-reading-001",
       "collector-enwiki-45095066-1382438665-4a03ddc3b8d3dad9-reading-023",
@@ -1524,7 +1524,7 @@
     "title": "燃える物質「フロギストン」の謎",
     "summary": "物が燃えるのはなぜか。科学者たちが信じ、やがて捨てた説を追う。",
     "genreID": "science",
-    "cover": "computer-science-intro",
+    "cover": "book-phlogiston",
     "lessonIDs": [
       "collector-enwiki-23886-1376062306-8e2105fd9cec7871-reading-001",
       "collector-enwiki-23886-1376062306-8e2105fd9cec7871-reading-003",
@@ -1555,7 +1555,7 @@
     "title": "サフラン、三千年の旅",
     "summary": "野の花が貴重な香辛料になり、地中海からアジアへ広がるまで。",
     "genreID": "history",
-    "cover": "japan-travel",
+    "cover": "book-saffron",
     "lessonIDs": [
       "collector-simplewiki-178349-10307142-539a843745a29176-reading-001",
       "collector-simplewiki-178349-10307142-539a843745a29176-reading-003",
@@ -1578,7 +1578,7 @@
     "title": "モンゴル帝国と明王朝",
     "summary": "13世紀の大征服と帝国の分裂、そして明の皇帝たち。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-mongols-and-ming",
     "lessonIDs": [
       "collector-enwikivoyage-150274-5379046-d7e9d7e4af5001f2-reading-001",
       "collector-enwikivoyage-150274-5379046-d7e9d7e4af5001f2-reading-004",
@@ -1622,7 +1622,7 @@
     "title": "アフリカの王国と植民地の時代",
     "summary": "マリやスワヒリ海岸の国々から、二つの大戦まで。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-africa-history",
     "lessonIDs": [
       "collector-enwikivoyage-144944-5235834-aadaeb379065db4f-reading-001",
       "collector-enwikivoyage-144944-5235834-aadaeb379065db4f-reading-005",
@@ -1666,7 +1666,7 @@
     "title": "アメリカ憲法ができるまで",
     "summary": "対立する案、代議員たちの議論。一つの国の土台が決まるまで。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-us-constitution",
     "lessonIDs": [
       "collector-simplewiki-535878-11084593-c2c2d3a1c90d978f-reading-001",
       "collector-simplewiki-535878-11084593-c2c2d3a1c90d978f-reading-006",
@@ -1695,7 +1695,7 @@
     "title": "NHL、数チームからの大拡大",
     "summary": "わずか数チームで始まった氷上のリーグが広がるまでと、名選手アート・ロス。",
     "genreID": "entertainment",
-    "cover": "sports-business",
+    "cover": "book-nhl",
     "lessonIDs": [
       "collector-simplewiki-601368-9470912-13cccbb5e454d7d7-reading-001",
       "collector-simplewiki-601368-9470912-13cccbb5e454d7d7-reading-005",
@@ -1724,7 +1724,7 @@
     "title": "人形が教授の歴史クイズ番組",
     "summary": "YouTubeの『パペット・ヒストリー』と、テレビの科学・歴史・料理番組。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "book-puppet-history",
     "lessonIDs": [
       "collector-simplewiki-865680-10525938-f980b5685d31e515-reading-001",
       "collector-simplewiki-865680-10525938-f980b5685d31e515-reading-004",
@@ -1758,7 +1758,7 @@
     "title": "スペイン、帝国の栄光とその後",
     "summary": "中世の王国から海を越えた帝国、そして20世紀へ。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-spain",
     "lessonIDs": [
       "collector-simplewiki-346-10979524-86b592dc9757ca08-reading-002",
       "collector-simplewiki-346-10979524-86b592dc9757ca08-reading-007",
@@ -1783,7 +1783,7 @@
     "title": "王国を動かした女性たち",
     "summary": "マニプール王国の歴史に残る女性と、インドネシアの歩み。",
     "genreID": "history",
-    "cover": "higher-education-intro",
+    "cover": "book-manipur-indonesia",
     "lessonIDs": [
       "collector-simplewiki-843235-10964652-fa1af6b4a21cda5a-reading-001",
       "collector-simplewiki-843235-10964652-fa1af6b4a21cda5a-reading-005",
@@ -1808,7 +1808,7 @@
     "title": "知事とプロレス経営者、長官になる",
     "summary": "ソニー・パーデューとリンダ・マクマホン。二人の異色の経歴。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-governor-and-mogul",
     "lessonIDs": [
       "collector-simplewiki-566247-11076269-724f4729eec1cab7-reading-001",
       "collector-simplewiki-566247-11076269-724f4729eec1cab7-reading-006",
@@ -1843,7 +1843,7 @@
     "title": "アメリカを動かす役所と会議",
     "summary": "農務長官、上院の委員会、経営者の集まり。政策の裏側をのぞく。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-washington",
     "lessonIDs": [
       "collector-simplewiki-595498-10738614-8d07fb510db45913-reading-001",
       "collector-simplewiki-595498-10738614-8d07fb510db45913-reading-004",
@@ -1875,7 +1875,7 @@
     "title": "科学者が集まる場所",
     "summary": "ローマ教皇の科学アカデミーから、科学賞、学生の大会まで。",
     "genreID": "science",
-    "cover": "computer-science-intro",
+    "cover": "book-science-gatherings",
     "lessonIDs": [
       "collector-simplewiki-124190-10849121-b8cfa01e0e5c03c7-reading-001",
       "collector-simplewiki-124190-10849121-b8cfa01e0e5c03c7-reading-004",
@@ -1903,7 +1903,7 @@
     "title": "機械はどうやって学ぶのか",
     "summary": "前の経験を別の問題に生かし、似たものを見分ける。AIの学び方。",
     "genreID": "technology",
-    "cover": "computer-science-intro",
+    "cover": "book-how-machines-learn",
     "lessonIDs": [
       "collector-enwiki-3920550-1385829666-862fe4a048561215-reading-001",
       "collector-enwiki-3920550-1385829666-862fe4a048561215-reading-006",
@@ -1938,7 +1938,7 @@
     "title": "見えない飛行機、消えた会社",
     "summary": "ステルス技術、ウェブの科学、急成長して倒れた企業。技術の小さな話。",
     "genreID": "technology",
-    "cover": "technology-business",
+    "cover": "book-tech-stories",
     "lessonIDs": [
       "collector-enwiki-7777747-1355794178-22896cb20aa35742-reading-001",
       "collector-enwiki-7777747-1355794178-22896cb20aa35742-reading-004",
@@ -1977,7 +1977,7 @@
     "title": "人はなぜ笑うのか",
     "summary": "シュール、自虐、気まずさ、下ネタ。笑いのしくみを分解する。",
     "genreID": "humor",
-    "cover": "higher-education-intro",
+    "cover": "book-why-we-laugh",
     "lessonIDs": [
       "collector-enwiki-1592244-1389510755-31e19f2820778a98-reading-001",
       "collector-enwiki-1592244-1389510755-31e19f2820778a98-reading-004",
@@ -2019,7 +2019,7 @@
     "title": "信仰を笑ってもいい？",
     "summary": "モンティ・パイソンからユダヤの祭りプリムまで、宗教と笑いの関係。",
     "genreID": "humor",
-    "cover": "higher-education-intro",
+    "cover": "book-faith-and-jokes",
     "lessonIDs": [
       "collector-enwiki-9357007-1364462957-11fafda69a8c2d45-reading-001",
       "collector-enwiki-9357007-1364462957-11fafda69a8c2d45-reading-003",
@@ -2048,7 +2048,7 @@
     "title": "でたらめの中に形は現れる",
     "summary": "ラムゼー理論と数学の歴史。混沌にひそむ秩序を探す。",
     "genreID": "theory",
-    "cover": "computer-science-intro",
+    "cover": "book-order-in-chaos",
     "lessonIDs": [
       "collector-enwiki-157175-1376960031-d05c5626f247c884-reading-001",
       "collector-enwiki-157175-1376960031-d05c5626f247c884-reading-003",
@@ -2074,7 +2074,7 @@
     "title": "『リスクィ・ビジネス』の舞台裏",
     "summary": "あらすじから音楽、興行収入、残した影響まで、一本の映画を読む。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "book-risky-business",
     "lessonIDs": [
       "collector-enwiki-561226-1387060047-0c683b93245e6586-reading-001",
       "collector-enwiki-561226-1387060047-0c683b93245e6586-reading-004",
@@ -2100,7 +2100,7 @@
     "title": "科学と魔法が出会う物語",
     "summary": "『スター・トレック』の一話、氷と炎の世界、SFの中の科学。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "book-science-meets-magic",
     "lessonIDs": [
       "collector-enwiki-3203794-1360913413-1b9e3f8dde92d96a-reading-001",
       "collector-enwiki-3203794-1360913413-1b9e3f8dde92d96a-reading-005",
@@ -2138,7 +2138,7 @@
     "title": "ロックとポップの名盤案内",
     "summary": "サン・エティエンヌのアルバムから、アート・ロックの誕生まで。",
     "genreID": "entertainment",
-    "cover": "sf-movies",
+    "cover": "book-album-stories",
     "lessonIDs": [
       "collector-enwiki-2197330-1338900834-18ccc4f0e5a9c364-reading-001",
       "collector-enwiki-2197330-1338900834-18ccc4f0e5a9c364-reading-003",
@@ -2160,7 +2160,7 @@
     "title": "アートはどこまで広がる？",
     "summary": "収蔵品を持たない美術館、ゲーム、先住民の芸術賞。",
     "genreID": "art",
-    "cover": "higher-education-intro",
+    "cover": "book-art-outside",
     "lessonIDs": [
       "collector-simplewiki-318172-9095157-97dc75d012470a68-reading-001",
       "collector-simplewiki-318172-9095157-97dc75d012470a68-reading-004",
@@ -2178,7 +2178,7 @@
     "title": "科学はみんなのもの",
     "summary": "研究を世に伝える人、市民の調査、自然を集めた人々。",
     "genreID": "science",
-    "cover": "computer-science-intro",
+    "cover": "book-science-for-all",
     "lessonIDs": [
       "collector-simplewiki-56264-10900377-17d528a7ef15d71e-reading-001",
       "collector-simplewiki-56264-10900377-17d528a7ef15d71e-reading-004",
@@ -2221,7 +2221,7 @@
     "title": "畑と家畜の科学",
     "summary": "食べ物を育てる仕事は、環境とどう付き合っているのか。",
     "genreID": "agriculture",
-    "cover": "japan-travel",
+    "cover": "book-farm-science",
     "lessonIDs": [
       "collector-simplewiki-19-10996233-4aa3094009ba5333-reading-049",
       "collector-simplewiki-19-10996233-4aa3094009ba5333-reading-053",
@@ -2249,7 +2249,7 @@
     "title": "名馬の血統をたどる",
     "summary": "競走馬ディストーテッド・ユーモア。走り、そして名馬の父になる。",
     "genreID": "entertainment",
-    "cover": "sports-business",
+    "cover": "book-racehorse",
     "lessonIDs": [
       "collector-enwiki-5286917-1379525371-0ff4d4cba84b80c8-reading-002",
       "collector-enwiki-5286917-1379525371-0ff4d4cba84b80c8-reading-007",
@@ -2268,7 +2268,7 @@
     "title": "ファストフード対スローフード",
     "summary": "手軽さを選ぶか、時間をかけるか。機内食やチェーン店の話も。",
     "genreID": "food",
-    "cover": "japan-travel",
+    "cover": "book-fast-and-slow-food",
     "lessonIDs": [
       "collector-simplewiki-23692-11088740-1aea34e9766c184a-reading-006",
       "collector-simplewiki-23692-11088740-1aea34e9766c184a-reading-011",
@@ -2309,7 +2309,7 @@
     "title": "世界の食卓をひとめぐり",
     "summary": "韓国の食事作法、ベネズエラのチーズ、タイやイタリアの味。",
     "genreID": "food",
-    "cover": "japan-travel",
+    "cover": "book-world-table",
     "lessonIDs": [
       "collector-simplewiki-752428-9717988-ee4747cc1d90a02c-reading-001",
       "collector-simplewiki-752428-9717988-ee4747cc1d90a02c-reading-005",
@@ -2345,7 +2345,7 @@
     "title": "チョコレートはどこから来た？",
     "summary": "甘いお菓子の歴史と、魚、鶏肉、主食のこと。",
     "genreID": "food",
-    "cover": "japan-travel",
+    "cover": "book-chocolate-and-staples",
     "lessonIDs": [
       "collector-enwikivoyage-168090-5397622-94182b7ddababed0-reading-001",
       "collector-enwikivoyage-168090-5397622-94182b7ddababed0-reading-003",
@@ -2371,7 +2371,7 @@
     "title": "食べ物を腐らせない知恵",
     "summary": "干す、塩に漬ける、凍らせる。食中毒と食料不足にも向き合う。",
     "genreID": "food",
-    "cover": "japan-travel",
+    "cover": "book-keeping-food-safe",
     "lessonIDs": [
       "collector-simplewiki-253540-10967201-0f501948db97da99-reading-001",
       "collector-simplewiki-253540-10967201-0f501948db97da99-reading-009",
@@ -2400,7 +2400,7 @@
     "title": "バロッサ・バレー、ワインの休日",
     "summary": "オーストラリアのワイン産地で、飲んで食べて走る。",
     "genreID": "food",
-    "cover": "travel-english",
+    "cover": "book-barossa-wine",
     "lessonIDs": [
       "collector-enwikivoyage-2834-5424367-9cb33a5bf6e354a5-reading-001",
       "collector-enwikivoyage-2834-5424367-9cb33a5bf6e354a5-reading-003",
@@ -2426,7 +2426,7 @@
     "title": "MITもLSEも、大学の素顔",
     "summary": "世界の名門校と、学士・修士・MBAという学位の意味。",
     "genreID": "education",
-    "cover": "higher-education-intro",
+    "cover": "book-famous-universities",
     "lessonIDs": [
       "collector-simplewiki-117904-8161817-e506151728ad0d3b-reading-001",
       "collector-simplewiki-117904-8161817-e506151728ad0d3b-reading-005",
@@ -2458,7 +2458,7 @@
     "title": "世界の学校をのぞいてみる",
     "summary": "男女共学、遠隔授業、インドやキューバの教室。学び方はさまざま。",
     "genreID": "education",
-    "cover": "higher-education-intro",
+    "cover": "book-schools-worldwide",
     "lessonIDs": [
       "collector-simplewiki-517158-10865496-aaa40d4985ef8d49-reading-001",
       "collector-simplewiki-517158-10865496-aaa40d4985ef8d49-reading-003",
@@ -2502,7 +2502,7 @@
     "title": "学んだことが身につくとき",
     "summary": "知識を別の場面で使う力、体で覚える技、AIの教材。",
     "genreID": "education",
-    "cover": "higher-education-intro",
+    "cover": "book-learning-that-sticks",
     "lessonIDs": [
       "collector-enwiki-3744328-1383414150-32ef91d7afb03e1c-reading-001",
       "collector-enwiki-3744328-1383414150-32ef91d7afb03e1c-reading-004",
@@ -2533,7 +2533,7 @@
     "title": "売れる商品、通る提案",
     "summary": "商品の分類、事業のリスク、提案書の種類。商売の基本をつかむ。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-products-and-pitches",
     "lessonIDs": [
       "collector-enwiki-240410-1388741162-4ab8d60a6e1cc29c-reading-001",
       "collector-enwiki-240410-1388741162-4ab8d60a6e1cc29c-reading-006",
@@ -2566,7 +2566,7 @@
     "title": "MBAと大富豪",
     "summary": "経営を学ぶ人の学位と、「タイクーン」という呼び名の由来。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-managers-and-tycoons",
     "lessonIDs": [
       "collector-enwiki-58886-1390177358-6e75d605b32494d6-reading-001",
       "collector-enwiki-58886-1390177358-6e75d605b32494d6-reading-003",
@@ -2591,7 +2591,7 @@
     "title": "仕事の話はなぜ伝わらない？",
     "summary": "社内と社外のやりとり、伝達をさまたげる壁とその越え方。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-business-communication",
     "lessonIDs": [
       "collector-enwiki-2392115-1389636637-ceec04c7c987b75e-reading-001",
       "collector-enwiki-2392115-1389636637-ceec04c7c987b75e-reading-003",
@@ -2619,7 +2619,7 @@
     "title": "インドの経済紙をのぞく",
     "summary": "1975年創刊の『ビジネス・スタンダード』。編集長と歩みを読む。",
     "genreID": "business",
-    "cover": "technology-business",
+    "cover": "book-indian-newspaper",
     "lessonIDs": [
       "collector-enwiki-5516343-1385379739-722c25931f2a8e11-reading-001",
       "collector-enwiki-5516343-1385379739-722c25931f2a8e11-reading-004",

@@ -123,7 +123,13 @@ struct Question: Decodable, Identifiable {
 enum Axis: String, Codable, CaseIterable {
     case genre, verb, preposition
 
-    var label: String { rawValue.capitalized }
+    var label: String {
+        switch self {
+        case .genre: "ジャンル"
+        case .verb: "動詞"
+        case .preposition: "前置詞"
+        }
+    }
 }
 
 struct Category: Decodable, Identifiable, Equatable {
@@ -147,6 +153,8 @@ struct ContentRepository {
     let categories: [Category]
     let lessons: [Lesson]
     let series: [LessonSeries]
+    /// 全シリーズから選んだレッスンをテーマごとにまとめた棚。レッスン自体は元のシリーズにも残る。
+    let featured: [LessonSeries]
     private let lessonsByID: [String: Lesson]
     private let lessonSentences: [String: Sentence]
     private let lessonSources: [String: LessonSource]
@@ -172,6 +180,7 @@ struct ContentRepository {
         let vocabulary: VocabularyMaster = try load("vocabulary")
         let baseLessons: [Lesson] = try load("lessons")
         let series: [LessonSeries] = try load("lesson-series")
+        let featured: [LessonSeries] = try load("featured-lessons")
         let baseLessonSentences: [Sentence] = try load("lesson-sentences")
         let guides: SourcedLessons = try load("wikivoyage-lessons")
         let business: SourcedLessons = try load("business-lessons")
@@ -193,8 +202,8 @@ struct ContentRepository {
               sourceIDs.count == sources.count,
               sentenceIDs.isDisjoint(with: lessonSentenceIDs),
               lessonIDs.count == lessons.count,
-              Set(series.map(\.id)).count == series.count,
-              series.allSatisfy({ series in
+              Set((series + featured).map(\.id)).count == series.count + featured.count,
+              (series + featured).allSatisfy({ series in
                   let references = Set(series.lessonIDs)
                   return !references.isEmpty && references.count == series.lessonIDs.count &&
                       references.isSubset(of: lessonIDs) && genreIDs.contains(series.genreID)
@@ -236,6 +245,7 @@ struct ContentRepository {
         self.basicVocabulary = Set((vocabulary.lemmas + vocabulary.supplementaryLemmas).map { $0.lowercased() })
         self.lessons = lessons
         self.series = series
+        self.featured = featured
         self.lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
         self.lessonSentences = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, $0) })
         self.lessonSources = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0) })
@@ -246,6 +256,11 @@ struct ContentRepository {
     }
 
     func lesson(id: String) -> Lesson? { lessonsByID[id] }
+
+    /// 通常のシリーズと、おすすめの棚の両方から探す。
+    func series(id: String?) -> LessonSeries? {
+        series.first { $0.id == id } ?? featured.first { $0.id == id }
+    }
 
     func lessons(in series: LessonSeries) -> [Lesson] {
         series.lessonIDs.compactMap { lessonsByID[$0] }
@@ -413,12 +428,12 @@ struct StarterSprint: Decodable, Identifiable {
 
         var title: String {
             switch self {
-            case .svo: "Stage 1　SVO"
-            case .addedInformation: "Stage 2　場所・時間"
-            case .thoughts: "Stage 3　思っていること"
-            case .reasons: "Stage 4　理由をつなぐ"
-            case .describing: "Stage 5　後ろから説明する"
-            case .purpose: "Stage 6　目的を足す"
+            case .svo: "ステージ1　誰が何をする"
+            case .addedInformation: "ステージ2　場所・時間"
+            case .thoughts: "ステージ3　思っていること"
+            case .reasons: "ステージ4　理由をつなぐ"
+            case .describing: "ステージ5　後ろから説明する"
+            case .purpose: "ステージ6　目的を足す"
             }
         }
 

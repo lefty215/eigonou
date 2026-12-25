@@ -10,6 +10,10 @@ enum StarterReviewQuestion: Identifiable {
         case .writing(let question): question.id
         }
     }
+
+    static func all(sprints: [StarterSprint], writing: [StarterWritingQuestion]) -> [StarterReviewQuestion] {
+        sprints.flatMap { sprint in sprint.questions.map { .reading($0, sprint.stage) } } + writing.map { .writing($0) }
+    }
 }
 
 extension StarterReviewQueue {
@@ -42,6 +46,7 @@ struct StarterReviewView: View {
     @State private var results: [Bool] = []
 
     let available: [StarterReviewQuestion]
+    var today: TodayStepAction? = nil
     let onDone: () -> Void
 
     var body: some View {
@@ -68,7 +73,7 @@ struct StarterReviewView: View {
                         result
                     } else {
                         Text("今日復習する問題はありません。")
-                        StudyButton("スターターに戻る", highlighted: true, action: onDone)
+                        StudyButton(today?.nextTitle ?? "スターターに戻る", highlighted: true, action: onDone)
                     }
                 }
                 .id("review-top")
@@ -76,7 +81,10 @@ struct StarterReviewView: View {
                 .padding(18)
                 .frame(maxWidth: .infinity)
             }
-            .onChange(of: results.count) { proxy.scrollTo("review-top", anchor: .top) }
+            .onChange(of: results.count) {
+                proxy.scrollTo("review-top", anchor: .top)
+                if results.count == questions.count { today?.onDone() }
+            }
         }
         .foregroundStyle(ink)
         .background(paper.ignoresSafeArea())
@@ -98,10 +106,15 @@ struct StarterReviewView: View {
             if mistakes > 0 {
                 Text("間違えた\(mistakes)問は、\(StarterReviewQueue.intervals[0])日後にもう一度出ます。")
             }
-            if remaining > 0 {
-                StudyButton("残りの\(remaining)問も復習する", highlighted: true, action: start)
+            if let today {
+                StudyButton(today.nextTitle, highlighted: true, action: onDone)
             }
-            StudyButton("スターターに戻る", highlighted: remaining == 0, action: onDone)
+            if remaining > 0 {
+                StudyButton("残りの\(remaining)問も復習する", highlighted: today == nil, action: start)
+            }
+            if today == nil {
+                StudyButton("スターターに戻る", highlighted: remaining == 0, action: onDone)
+            }
         }
     }
 
@@ -111,7 +124,7 @@ struct StarterReviewView: View {
     }
 
     private func start() {
-        questions = Array(dueQuestions.prefix(StarterReviewQueue.sessionSize))
+        questions = Array(dueQuestions.prefix(today == nil ? StarterReviewQueue.sessionSize : TodayPlan.reviewLimit))
         results = []
     }
 

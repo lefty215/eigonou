@@ -32,6 +32,7 @@ struct StudyView: View {
     @State private var highestReadingLevel = 0
     let series: LessonSeries?
     let category: Category?
+    let today: TodayStepAction?
     let onHome: () -> Void
 
     private var matchingLessons: [Lesson] {
@@ -42,6 +43,8 @@ struct StudyView: View {
     private var lessonIndex: Int? { matchingLessons.firstIndex { $0.id == lessonID } }
     private var lesson: Lesson? { lessonID.flatMap { repository.lesson(id: $0) } }
     private var nextLesson: Lesson? { lessonIndex.flatMap { matchingLessons[safe: $0 + 1] } }
+    private var nextTitle: String { today?.nextTitle ?? "次のレッスン" }
+    private var onNext: (() -> Void)? { today?.onNext ?? nextLesson.map { next in { openLesson(next.id) } } }
     private var favoriteLessonIDs: Set<String> {
         (try? JSONDecoder().decode(Set<String>.self, from: storedFavorites)) ?? []
     }
@@ -52,11 +55,13 @@ struct StudyView: View {
     }
 
     init(repository: ContentRepository, initialLesson: Lesson? = nil, series: LessonSeries? = nil,
-         category: Category? = nil, mode: TrainingMode = .reading, onHome: @escaping () -> Void) {
+         category: Category? = nil, mode: TrainingMode = .reading,
+         today: TodayStepAction? = nil, onHome: @escaping () -> Void) {
         self.repository = repository
         self.series = series
         self.category = category
         self.mode = mode
+        self.today = today
         self.onHome = onHome
         _lessonID = State(initialValue: initialLesson?.id)
     }
@@ -114,7 +119,7 @@ struct StudyView: View {
                             onToggleFavorite: { toggleFavorite(lesson.id) },
                             restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
                             onRestart: restart,
-                            onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
+                            nextTitle: nextTitle, onNextLesson: onNext,
                             retrySave: completionSaveFailed ? { recordCompletion(lesson) } : nil
                         )
                         .id("lesson-review")
@@ -129,7 +134,7 @@ struct StudyView: View {
                             onToggleFavorite: { toggleFavorite(lesson.id) },
                             restartTitle: mode == .reading ? "もう一度読む" : "もう一度書く",
                             onRestart: restart,
-                            onNextLesson: nextLesson.map { next in { openLesson(next.id) } },
+                            nextTitle: nextTitle, onNextLesson: onNext,
                             onReview: onReview,
                             onRecord: { result, feedback in
                                 try recordTraining(lesson: lesson, result: result, feedback: feedback)
@@ -219,7 +224,7 @@ struct StudyView: View {
     }
 
     private var writingNextTitle: String {
-        guard let lesson, sentenceIndex == sentences.count - 1 else { return "Next" }
+        guard let lesson, sentenceIndex == sentences.count - 1 else { return "次へ" }
         return lesson.questions.isEmpty ? "練習を終える" : "確認テストへ"
     }
 
@@ -242,7 +247,7 @@ struct StudyView: View {
             lessonPosition
             if lesson != nil { Spacer() }
             Menu {
-                Picker("Level", selection: Binding(
+                Picker("チャンク", selection: Binding(
                     get: { level },
                     set: { newLevel in
                         guard level != newLevel else { return }
@@ -250,11 +255,11 @@ struct StudyView: View {
                     }
                 )) {
                     ForEach(1...chunkCount, id: \.self) { item in
-                        Text("Level \(item)").tag(item)
+                        Text("チャンク\(item)").tag(item)
                     }
                 }
             } label: {
-                Label("Level \(level)", systemImage: "chevron.down")
+                Label("チャンク\(level)", systemImage: "chevron.down")
                     .frame(minHeight: 44)
             }
             .tint(ink)
@@ -272,7 +277,7 @@ struct StudyView: View {
 
     private func writingLevelPicker(currentLevel: Int) -> some View {
         Menu {
-            Picker("Level", selection: Binding(
+            Picker("レベル", selection: Binding(
                 get: { currentLevel },
                 set: { level in
                     guard currentLevel != level,
@@ -281,11 +286,11 @@ struct StudyView: View {
                 }
             )) {
                 ForEach(Set(sentences.map(\.level)).sorted(), id: \.self) { level in
-                    Text("Level \(level)").tag(level)
+                    Text("レベル\(level)").tag(level)
                 }
             }
         } label: {
-            Label("Level \(currentLevel)", systemImage: "chevron.down")
+            Label("レベル\(currentLevel)", systemImage: "chevron.down")
                 .frame(minHeight: 44)
         }
         .tint(ink)
@@ -345,6 +350,7 @@ struct StudyView: View {
             feedback: feedback
         ))
         if result == nil || feedback != nil { completedLessonID = lesson.id }
+        today?.onDone()
     }
 
     private func recordCompletion(_ lesson: Lesson) {
@@ -441,21 +447,21 @@ private struct ReadingExercise<Header: View>: View {
 
             switch session.phase {
             case .ready:
-                StudyButton("Start", highlighted: true) { session.startTimedReading() }
+                StudyButton("はじめる", highlighted: true) { session.startTimedReading() }
             case .reading:
                 if session.stage != .timed {
-                    StudyButton("Next", highlighted: true) {
+                    StudyButton("次へ", highlighted: true) {
                         session.advance(automatically: false)
                     }
                 }
             case .judging:
                 HStack {
-                    StudyButton("× Not sure") { session.showExplanation() }
+                    StudyButton("× 分からない") { session.showExplanation() }
                         .accessibilityHint("この文の訳と解説を表示")
-                    StudyButton("○ Got it!", highlighted: true, action: onNext)
+                    StudyButton("○ 分かった", highlighted: true, action: onNext)
                 }
             case .explanation:
-                StudyButton("Try again", highlighted: true) {
+                StudyButton("もう一度", highlighted: true) {
                     session = ReadingSession(sentence: session.sentence, stage: session.stage)
                 }
             }
@@ -561,9 +567,9 @@ struct WritingExercise: View {
                 StudyButton(nextTitle, highlighted: true) { onNext(session.attempt) }
             } else {
                 HStack {
-                    StudyButton("Reset") { session.reset() }
+                    StudyButton("やり直す") { session.reset() }
                         .disabled(session.selected.isEmpty)
-                    StudyButton("Check", highlighted: true) {
+                    StudyButton("答え合わせ", highlighted: true) {
                         session.check()
                         if !isStarter { saveAttempt() }
                     }
@@ -737,6 +743,7 @@ private struct LessonReadingResult: View {
     let onToggleFavorite: () -> Void
     let restartTitle: String
     let onRestart: () -> Void
+    let nextTitle: String
     let onNextLesson: (() -> Void)?
     let retrySave: (() -> Void)?
 
@@ -750,7 +757,7 @@ private struct LessonReadingResult: View {
                 Text("学習履歴を保存できませんでした。").font(.footnote)
                 StudyButton("保存をやり直す", action: retrySave)
             }
-            if let onNextLesson { StudyButton("次のレッスン", highlighted: true, action: onNextLesson) }
+            if let onNextLesson { StudyButton(nextTitle, highlighted: true, action: onNextLesson) }
             StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
             StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加",
                         systemImage: isFavorite ? "bookmark.fill" : "bookmark", action: onToggleFavorite)
@@ -863,6 +870,7 @@ private struct LessonQuiz: View {
     let onToggleFavorite: () -> Void
     let restartTitle: String
     let onRestart: () -> Void
+    let nextTitle: String
     let onNextLesson: (() -> Void)?
     let onReview: () -> Void
     let onRecord: (QuizResult, DifficultyFeedback?) throws -> Void
@@ -897,7 +905,7 @@ private struct LessonQuiz: View {
                     if feedbackSaved {
                         LessonReviewButton(sentences: sentences, vocabulary: vocabulary).id("lesson-review")
                         if let onNextLesson {
-                            StudyButton("次のレッスン", highlighted: true, action: onNextLesson)
+                            StudyButton(nextTitle, highlighted: true, action: onNextLesson)
                         }
                         StudyButton(restartTitle, highlighted: onNextLesson == nil, action: onRestart)
                         StudyButton(isFavorite ? "お気に入りから外す" : "お気に入りに追加",
@@ -958,7 +966,7 @@ private struct LessonQuiz: View {
             }
             .frame(minHeight: 44)
         } else {
-            Text("How was it?").font(.headline)
+            Text("どうでしたか？").font(.headline)
             ForEach(PerceivedDifficulty.allCases, id: \.self) { choice in
                 StudyButton(choice.label) {
                     if choice == .justRight {

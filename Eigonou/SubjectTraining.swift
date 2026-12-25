@@ -11,11 +11,11 @@ enum SubjectSelection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .inanimate: "Inanimate"
-        case .it: "It"
-        case .there: "There"
-        case .gerund: "Gerund"
-        case .mixed: "Mixed"
+        case .inanimate: "人以外が主語"
+        case .it: "Itで始める"
+        case .there: "Thereで始める"
+        case .gerund: "動作が主語"
+        case .mixed: "まぜて練習"
         }
     }
 
@@ -400,7 +400,7 @@ struct SubjectPerspectivePracticeView: View {
                     prepareQuestion()
                 }
             } else {
-                StudyButton(format == .multiple ? "Check" : "言い方の例を見る", highlighted: true) {
+                StudyButton(format == .multiple ? "答え合わせ" : "言い方の例を見る", highlighted: true) {
                     submitted = true
                     switch format {
                     case .multiple:
