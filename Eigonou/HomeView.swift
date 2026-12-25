@@ -54,6 +54,7 @@ struct HomeView: View {
                         HeaderButton(label: "設定", icon: "gearshape") { showingSettings = true }
                     }
                     todayPlanCard
+                    levelCards
                     quickTraining
                     todayCard
                     practiceCards
@@ -118,6 +119,50 @@ struct HomeView: View {
             .background(yellow, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+    }
+
+    /// 読む・書くの今のレベル。
+    @ViewBuilder
+    private var levelCards: some View {
+        if let readingLevel = LevelTracker.shared.levels[.reading], let writingLevel = LevelTracker.shared.levels[.writing] {
+            Button { path.append(.analytics) } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    levelCard(readingLevel, mode: .reading)
+                    levelCard(writingLevel, mode: .writing)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func levelCard(_ level: PracticeLevel, mode: TrainingMode) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(mode.label).font(.subheadline)
+            Text("\(LevelProgress.label(level.current))レベル")
+                .font(.title2.bold())
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            ProgressView(value: level.progress).tint(yellow)
+            Group {
+                if level.answeredCount == 0 {
+                    Text("\(PracticeLevel.sourceLabel(level.current))はまだ0文")
+                } else {
+                    Text((level.answeredCount < PracticeLevel.windowSize ? "\(level.answeredCount)文" : "直近\(PracticeLevel.windowSize)文")
+                         + "のうち\(level.correctCount)文\(mode == .reading ? "読めた" : "正解")")
+                }
+                if let next = level.next {
+                    Text("\(PracticeLevel.promotionCount)文で\(LevelProgress.label(next))レベルへ")
+                }
+                if level.highest > level.current {
+                    Text("これまでの最高：\(LevelProgress.label(level.highest))レベル")
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(ink.opacity(0.75))
+            Spacer(minLength: 0)
+        }
+        .homeCard()
     }
 
     private var quickTraining: some View {
@@ -298,6 +343,7 @@ struct HomeView: View {
 
     private func reload() {
         let history = TrainingHistoryRepository()
+        LevelTracker.shared.load(sentences: repository.lessons.flatMap(repository.sentences(in:)), sprints: sprints, writing: writing)
         if let lessons = try? history.load().attempts,
            let writing = try? history.loadWriting().attempts,
            let subject = try? history.loadSubject().attempts,

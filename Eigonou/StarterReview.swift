@@ -22,9 +22,12 @@ extension StarterReviewQueue {
     }
 }
 
-/// 「今日の学習」と学習記録に数える。保存できなくても練習は続ける。
+/// 「今日の学習」と学習記録、レベルに数える。保存できなくても練習は続ける。
+@MainActor
 func saveStarterAttempt(_ id: String, mode: TrainingMode, correct: Bool) {
-    try? TrainingHistoryRepository().save(StarterAttempt(questionID: id, mode: mode, isCorrect: correct))
+    let attempt = StarterAttempt(questionID: id, mode: mode, isCorrect: correct)
+    try? TrainingHistoryRepository().save(attempt)
+    LevelTracker.shared.add(attempt)
 }
 
 /// スプリントの結果画面で、間違えた問題がいつ復習に出るかを知らせる。

@@ -43,6 +43,12 @@ struct EigonouApp: App {
                 .preferredColorScheme(.light)
                 .environment(admin)
                 .task { await admin.restore() }
+                .sheet(isPresented: Binding(get: { LevelTracker.shared.change != nil },
+                                            set: { if !$0 { LevelTracker.shared.change = nil } })) {
+                    if let (mode, change) = LevelTracker.shared.change {
+                        LevelChangeView(change: change, mode: mode) { LevelTracker.shared.change = nil }
+                    }
+                }
             case .failure:
                 ContentUnavailableView("教材を読み込めません", systemImage: "exclamationmark.triangle")
             }

@@ -263,10 +263,15 @@ struct TrainingView: View {
 }
 
 struct AnalyticsView: View {
+    /// 日別グラフ、累計、体感難易度、最近のレッスン。今は隠している。true にすると戻る。
+    private static let showsDetails = false
+
     let repository: ContentRepository
     private let history = TrainingHistoryRepository()
+    @State private var levelAnswers: [PracticeScope: [LevelProgress.Answer]] = [:]
     @State private var attempts: [TrainingAttempt] = []
     @State private var writingAttempts: [WritingAttempt] = []
+    @State private var unreadableReadingCount = 0
     @State private var subjectAttempts: [SubjectAttempt] = []
     @State private var subjectLoadFailed = false
     @State private var starterAttempts: [StarterAttempt] = []
@@ -278,6 +283,9 @@ struct AnalyticsView: View {
     @State private var loadFailed = false
     @State private var writingLoadFailed = false
 
+    private var unreadableTotal: Int {
+        unreadableCount + unreadableReadingCount + unreadableWritingCount + unreadableSubjectCount + unreadableStarterCount
+    }
     private var quizResults: [QuizResult] { attempts.compactMap(\.quiz) }
     private var answeredQuestions: Int { quizResults.reduce(0) { $0 + $1.questionCount } }
     private var accuracy: Double {
@@ -293,60 +301,11 @@ struct AnalyticsView: View {
                     .font(.largeTitle.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
 
-                DailyAnalyticsCard(lessons: attempts, writing: writingAttempts, subject: subjectAttempts,
-                                   starter: starterAttempts,
-                                   readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed,
-                                   subjectLoadFailed: subjectLoadFailed, starterLoadFailed: starterLoadFailed)
+                LevelProgressCard(answers: levelAnswers, onReload: reload)
 
-                if loadFailed {
-                    ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
-                    Button("再読み込み", action: reload)
-                } else if attempts.isEmpty && writingAttempts.isEmpty && subjectAttempts.isEmpty
-                            && starterAttempts.isEmpty && !writingLoadFailed && !subjectLoadFailed && !starterLoadFailed {
-                    ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
-                                           description: Text("レッスンを終えると、記録がここに表示されます。"))
-                } else if !attempts.isEmpty {
-                    statisticsCard
-                    if !feedback.isEmpty { difficultyCard }
-                }
-                if writingLoadFailed {
-                    Text("書く練習の記録を読み込めませんでした。")
-                    Button("再読み込み", action: reload)
-                } else if !writingAttempts.isEmpty {
-                    writingCard
-                }
-                if subjectLoadFailed {
-                    Text("主語の練習の記録を読み込めませんでした。")
-                    Button("再読み込み", action: reload)
-                } else if unreadableSubjectCount > 0 {
-                    Text("読み込めなかった主語の練習の記録が\(unreadableSubjectCount)件あります。")
-                        .font(.footnote)
-                }
-                if !loadFailed && !attempts.isEmpty {
-                    Text("最近のレッスン")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    ForEach(attempts.prefix(10), id: \.id) { attempt in
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(repository.lesson(id: attempt.lessonID)?.title ?? attempt.lessonID)
-                                .font(.subheadline.weight(.bold))
-                            if let quiz = attempt.quiz {
-                                Text("\(attempt.mode.label)・\(quiz.correctCount)/\(quiz.questionCount)問正解")
-                            } else {
-                                Text(attempt.mode == .reading ? "読了" : "練習完了")
-                            }
-                            if let completedAt = attempt.completedAt {
-                                Text(completedAt, format: .dateTime.month().day().hour().minute())
-                            }
-                        }
-                        .font(.subheadline)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 12))
-                    }
-                }
-                if unreadableCount + unreadableWritingCount + unreadableStarterCount > 0 {
-                    Text("\(unreadableCount + unreadableWritingCount + unreadableStarterCount)件の記録を読み込めませんでした。")
+                if Self.showsDetails { details }
+                if unreadableTotal > 0 {
+                    Text("\(unreadableTotal)件の記録を読み込めませんでした。")
                         .font(.footnote)
                 }
             }
@@ -358,6 +317,62 @@ struct AnalyticsView: View {
         .foregroundStyle(ink)
         .onAppear(perform: reload)
         .refreshable { reload() }
+    }
+
+    @ViewBuilder
+    private var details: some View {
+        DailyAnalyticsCard(lessons: attempts, writing: writingAttempts, subject: subjectAttempts,
+                           starter: starterAttempts,
+                           readingLoadFailed: loadFailed, writingLoadFailed: writingLoadFailed,
+                           subjectLoadFailed: subjectLoadFailed, starterLoadFailed: starterLoadFailed)
+
+        if loadFailed {
+            ContentUnavailableView("学習記録を読み込めませんでした", systemImage: "exclamationmark.triangle")
+            Button("再読み込み", action: reload)
+        } else if attempts.isEmpty && writingAttempts.isEmpty && subjectAttempts.isEmpty
+                    && starterAttempts.isEmpty && !writingLoadFailed && !subjectLoadFailed && !starterLoadFailed {
+            ContentUnavailableView("学習記録はまだありません", systemImage: "chart.bar",
+                                   description: Text("レッスンを終えると、記録がここに表示されます。"))
+        } else if !attempts.isEmpty {
+            statisticsCard
+            if !feedback.isEmpty { difficultyCard }
+        }
+        if writingLoadFailed {
+            Text("書く練習の記録を読み込めませんでした。")
+            Button("再読み込み", action: reload)
+        } else if !writingAttempts.isEmpty {
+            writingCard
+        }
+        if subjectLoadFailed {
+            Text("主語の練習の記録を読み込めませんでした。")
+            Button("再読み込み", action: reload)
+        } else if unreadableSubjectCount > 0 {
+            Text("読み込めなかった主語の練習の記録が\(unreadableSubjectCount)件あります。")
+                .font(.footnote)
+        }
+        if !loadFailed && !attempts.isEmpty {
+            Text("最近のレッスン")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(attempts.prefix(10), id: \.id) { attempt in
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(repository.lesson(id: attempt.lessonID)?.title ?? attempt.lessonID)
+                        .font(.subheadline.weight(.bold))
+                    if let quiz = attempt.quiz {
+                        Text("\(attempt.mode.label)・\(quiz.correctCount)/\(quiz.questionCount)問正解")
+                    } else {
+                        Text(attempt.mode == .reading ? "読了" : "練習完了")
+                    }
+                    if let completedAt = attempt.completedAt {
+                        Text(completedAt, format: .dateTime.month().day().hour().minute())
+                    }
+                }
+                .font(.subheadline)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            }
+        }
     }
 
     private var statisticsCard: some View {
@@ -429,6 +444,13 @@ struct AnalyticsView: View {
             loadFailed = true
         }
         do {
+            let loaded = try history.loadReading()
+            levelAnswers[.reading] = LevelProgress.answers(reading: loaded.attempts)
+            unreadableReadingCount = loaded.unreadableCount
+        } catch {
+            levelAnswers[.reading] = nil
+        }
+        do {
             let loaded = try history.loadWriting()
             writingAttempts = loaded.attempts
             unreadableWritingCount = loaded.unreadableCount
@@ -452,6 +474,152 @@ struct AnalyticsView: View {
         } catch {
             starterLoadFailed = true
         }
+        levelAnswers[.writing] = writingLoadFailed ? nil : LevelProgress.answers(
+            writing: writingAttempts, correctedCounts: LevelProgress.correctedCounts(repository.lessons.flatMap(repository.sentences(in:))))
+        levelAnswers[.subject] = subjectLoadFailed ? nil : (try? ContentRepository.loadSubjectQuestions()).map {
+            LevelProgress.answers(subject: subjectAttempts, questions: $0)
+        }
+        if !starterLoadFailed, let sprints = try? ContentRepository.loadStarterSprints().get(),
+           let writing = try? ContentRepository.loadStarterWriting().get() {
+            levelAnswers[.starter] = LevelProgress.answers(starter: starterAttempts, counts: LevelProgress.starterCounts(sprints: sprints, writing: writing))
+        } else {
+            levelAnswers[.starter] = nil
+        }
+    }
+}
+
+private struct LevelProgressCard: View {
+    /// 読み込めなかったものは入っていない。
+    let answers: [PracticeScope: [LevelProgress.Answer]]
+    let onReload: () -> Void
+    @State private var scope: PracticeScope = .reading
+    @State private var unit: LevelProgress.Unit = .fifty
+    @State private var selectedID: Int?
+
+    private var rateName: String { scope == .reading ? "読めた率" : "正答率" }
+    private var emptyText: String {
+        switch scope {
+        case .reading: "読む練習で1文ごとに答えると、ここに記録が出ます。"
+        case .writing: "書く練習で答え合わせをすると、ここに記録が出ます。"
+        case .subject: "主語の練習で答えると、ここに記録が出ます。"
+        case .starter: "スターターの問題に答えると、ここに記録が出ます。"
+        }
+    }
+
+    var body: some View {
+        let levels = LevelProgress.levels(from: answers[scope] ?? [], unit: unit)
+        let drawn = levels.filter { !$0.points.isEmpty }
+        let selected = drawn.first { $0.id == selectedID } ?? drawn.max { $0.count < $1.count }
+        VStack(alignment: .leading, spacing: 12) {
+            PracticeScopePicker(scope: $scope)
+            if let mode: TrainingMode = scope == .reading ? .reading : scope == .writing ? .writing : nil,
+               let level = LevelTracker.shared.levels[mode] {
+                HStack {
+                    Text("今：\(LevelProgress.label(level.current))レベル").font(.headline)
+                    Spacer()
+                    Text("最高：\(LevelProgress.label(level.highest))レベル").font(.subheadline)
+                }
+            }
+            if answers[scope] == nil {
+                Text("学習記録を読み込めませんでした。").font(.subheadline)
+                Button("再読み込み", action: onReload)
+            } else if levels.isEmpty {
+                Text(emptyText).font(.subheadline)
+            } else {
+                Text("単語数レベルごとの\(rateName)" + (selected.map { "（太い線：\($0.label)）" } ?? ""))
+                    .font(.footnote)
+                    .foregroundStyle(ink.opacity(0.72))
+                if let selected {
+                    chart(drawn, selected: selected)
+                } else {
+                    Text("同じレベルの文に\(LevelProgress.groupSize)問取り組むと、線が出ます。").font(.subheadline)
+                }
+                Picker("区切り", selection: $unit) {
+                    ForEach(LevelProgress.Unit.allCases) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                table(levels, selected: selected)
+            }
+        }
+        .padding(15)
+        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func chart(_ levels: [LevelProgress], selected: LevelProgress) -> some View {
+        let slots = unit.slotCount ?? (levels.flatMap(\.points).map(\.slot).max() ?? 0) + 1
+        let others = levels.filter { $0.id != selected.id }
+        return VStack(spacing: 4) {
+            Chart {
+                ForEach(others + [selected]) { level in
+                    let isSelected = level.id == selected.id
+                    ForEach(level.points) { point in
+                        LineMark(x: .value("区切り", point.slot), y: .value(rateName, point.percent),
+                                 series: .value("レベル", level.id))
+                            .lineStyle(StrokeStyle(lineWidth: isSelected ? 4 : 2, lineCap: .round, lineJoin: .round))
+                            .foregroundStyle(ink.opacity(isSelected ? 1 : 0.25))
+                        if isSelected || level.points.count == 1 {
+                            PointMark(x: .value("区切り", point.slot), y: .value(rateName, point.percent))
+                                .foregroundStyle(ink.opacity(isSelected ? 1 : 0.25))
+                        }
+                    }
+                }
+            }
+            .chartXScale(domain: 0...max(1, slots - 1), range: .plotDimension(padding: 8))
+            .chartYScale(domain: 0...100)
+            .chartXAxis(.hidden)
+            .chartYAxis {
+                AxisMarks(position: .leading, values: [0, 50, 100]) { axis in
+                    AxisGridLine()
+                    if let value = axis.as(Int.self) { AxisValueLabel { Text("\(value)%") } }
+                }
+            }
+            .frame(height: 180)
+            HStack {
+                Text(unit == .fifty ? "最初の50問" : unit == .week ? "5週前" : "6日前")
+                Spacer()
+                if unit != .fifty || slots > 1 {
+                    Text(unit == .fifty ? "\(slots * LevelProgress.groupSize)問" : unit == .week ? "今週" : "今日")
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(ink.opacity(0.72))
+            .padding(.leading, 34)
+        }
+    }
+
+    private func table(_ levels: [LevelProgress], selected: LevelProgress?) -> some View {
+        VStack(spacing: 0) {
+            row("レベル", "取り組んだ", "\(rateName)の変化")
+                .font(.caption)
+                .foregroundStyle(ink.opacity(0.72))
+            ForEach(levels) { level in
+                Divider()
+                Button { selectedID = level.id } label: {
+                    row(level.label, "\(level.count)文", change(level))
+                        .font(.subheadline.weight(level.id == selected?.id ? .bold : .regular))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(level.points.isEmpty)
+                .accessibilityAddTraits(level.id == selected?.id ? .isSelected : [])
+            }
+        }
+    }
+
+    private func row(_ level: String, _ count: String, _ change: String) -> some View {
+        HStack(spacing: 8) {
+            Text(level).frame(width: 76, alignment: .leading)
+            Text(count).frame(width: 72, alignment: .leading)
+            Text(change).frame(maxWidth: .infinity, alignment: .trailing)
+        }
+    }
+
+    private func change(_ level: LevelProgress) -> String {
+        if level.isNew { return "始めたばかり" }
+        guard let first = level.points.first, let last = level.points.last, first.slot != last.slot else { return "—" }
+        let difference = last.percent - first.percent
+        return "\(first.percent)% → \(last.percent)%（\(difference >= 0 ? "+" : "")\(difference)）"
     }
 }
 

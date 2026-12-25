@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 enum TrainingMode: String, Codable, CaseIterable {
     // 保存データに使う値なので変えない。画面には label を出す。
@@ -134,6 +135,8 @@ struct WritingAttempt: Codable {
     var isSolved: Bool { completionSeconds != nil }
     var firstFinalCorrect: Bool { isSolved && finalCheckCount == 1 }
     var unassistedFirstCorrect: Bool { firstFinalCorrect && partialChecks.isEmpty }
+    /// 途中確認も含めて、一度も間違いが出ずに完成した。
+    var solvedWithoutMistake: Bool { firstFinalCorrect && partialChecks.allSatisfy(\.isCorrect) }
 
     mutating func record(_ check: Check, isFinal: Bool, elapsedSeconds: Double, at date: Date = .now) {
         lastCheckedAt = date
@@ -144,6 +147,35 @@ struct WritingAttempt: Codable {
             partialChecks.append(check)
         }
     }
+}
+
+/// 読む練習で1文を読んだ記録。同じ文で「もう一度」や「解説を見る」を押した結果も、同じ記録に足していく。
+struct ReadingAttempt: Codable {
+    enum Response: String, Codable {
+        case understood
+        case again
+        case explained
+        case skipped
+    }
+
+    let id: UUID
+    let sentenceID: String
+    let wordCount: Int
+    let answeredAt: Date
+    private(set) var responses: [Response]
+
+    init(sentence: Sentence, response: Response, answeredAt: Date = .now) {
+        id = UUID()
+        sentenceID = sentence.id
+        wordCount = LevelProgress.wordCount(sentence.text)
+        self.answeredAt = answeredAt
+        responses = [response]
+    }
+
+    /// 最初の1回で分かった文だけを「読めた」とする。
+    var isRead: Bool { responses.first == .understood }
+
+    mutating func record(_ response: Response) { responses.append(response) }
 }
 
 struct SubjectAttempt: Codable {
@@ -317,6 +349,241 @@ struct WritingStatistics {
     }
 }
 
+/// 英文の単語数で分けたレベルごとの、読めた率・正答率の移り変わり。
+struct LevelProgress: Identifiable {
+    struct Answer {
+        let date: Date?
+        let wordCount: Int
+        let isCorrect: Bool
+    }
+
+    enum Unit: String, CaseIterable, Identifiable {
+        case fifty = "50問ごと"
+        case week = "週ごと"
+        case day = "日ごと"
+
+        var id: Self { self }
+        /// 週ごと・日ごとで表示する区切りの数。50問ごとは、たまった分をすべて出す。
+        var slotCount: Int? {
+            switch self {
+            case .fifty: nil
+            case .week: 6
+            case .day: 7
+            }
+        }
+    }
+
+    struct Point: Identifiable {
+        let slot: Int
+        let percent: Int
+        var id: Int { slot }
+    }
+
+    static let groupSize = 50
+    /// 週ごと・日ごとで、これより少ない区切りは率を出さない（仮）。
+    static let minimumPerSlot = 5
+
+    /// そのレベルの最小の単語数。
+    let id: Int
+    let count: Int
+    let points: [Point]
+
+    var label: String { Self.label(id) }
+
+    static func label(_ id: Int) -> String {
+        switch id {
+        case 21: "21語以上"
+        case 16: "16〜20語"
+        case 11: "11〜15語"
+        default: "\(id)語"
+        }
+    }
+
+    var isNew: Bool { count < Self.groupSize || (points.count < 2 && count < Self.groupSize * 2) }
+
+    /// 「—」のような記号だけの区切りは単語に数えない。
+    static func wordCount(_ text: String) -> Int {
+        text.split(whereSeparator: \.isWhitespace).count { $0.contains { $0.isLetter || $0.isNumber } }
+    }
+
+    /// 記号だけの区切りを含む文の、正しい単語数。
+    static func correctedCounts(_ sentences: [Sentence]) -> [String: Int] {
+        sentences.reduce(into: [:]) { counts, sentence in
+            let count = wordCount(sentence.text)
+            if count != sentence.text.split(whereSeparator: \.isWhitespace).count { counts[sentence.id] = count }
+        }
+    }
+
+    static func levelID(wordCount: Int) -> Int {
+        switch wordCount {
+        case 21...: 21
+        case 16...: 16
+        case 11...: 11
+        default: max(1, wordCount)
+        }
+    }
+
+    static func answers(reading: [ReadingAttempt]) -> [Answer] {
+        reading.map { Answer(date: $0.answeredAt, wordCount: $0.wordCount, isCorrect: $0.isRead) }
+    }
+
+    /// 最後まで並べて答え合わせした文だけを数える。
+    /// 以前の記録は記号も単語に数えていたので、correctedCounts（文IDごとの単語数）があればそちらを使う。
+    static func answers(writing: [WritingAttempt], correctedCounts: [String: Int] = [:]) -> [Answer] {
+        writing.filter { $0.finalCheckCount > 0 }.map {
+            Answer(date: $0.startedAt ?? $0.lastCheckedAt, wordCount: correctedCounts[$0.sentenceID] ?? $0.wordCount, isCorrect: $0.solvedWithoutMistake)
+        }
+    }
+
+    /// 主語とスターターの記録には単語数がないので、教材の英文から数える。教材から外れた問題は数えない。
+    static func answers(subject: [SubjectAttempt], questions: [SubjectQuestion]) -> [Answer] {
+        let counts = Dictionary(questions.map { ($0.id, wordCount($0.sentence)) }, uniquingKeysWith: { first, _ in first })
+        return subject.compactMap { attempt in
+            counts[attempt.questionID].map { Answer(date: attempt.answeredAt, wordCount: $0, isCorrect: attempt.isCorrect) }
+        }
+    }
+
+    static func starterCounts(sprints: [StarterSprint], writing: [StarterWritingQuestion]) -> [String: Int] {
+        let texts = sprints.flatMap(\.questions).map { ($0.id, $0.chunks) } + writing.map { ($0.id, $0.chunks) }
+        return Dictionary(texts.map { ($0.0, wordCount($0.1.joined(separator: " "))) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    static func answers(starter: [StarterAttempt], counts: [String: Int]) -> [Answer] {
+        starter.compactMap { attempt in
+            counts[attempt.questionID].map { Answer(date: attempt.answeredAt, wordCount: $0, isCorrect: attempt.isCorrect) }
+        }
+    }
+
+    static func levels(from answers: [Answer], unit: Unit, now: Date = .now, calendar: Calendar = .current) -> [Self] {
+        Dictionary(grouping: answers) { levelID(wordCount: $0.wordCount) }
+            .map { id, answers in
+                let slots = answers.count < groupSize ? [:] : slots(answers, unit: unit, now: now, calendar: calendar)
+                return Self(id: id, count: answers.count, points: slots.map { slot, group in
+                    let correct = group.count(where: \.isCorrect)
+                    return Point(slot: slot, percent: Int((Double(correct) / Double(group.count) * 100).rounded()))
+                }.sorted { $0.slot < $1.slot })
+            }
+            .sorted { $0.id < $1.id }
+    }
+
+    private static func slots(_ answers: [Answer], unit: Unit, now: Date, calendar: Calendar) -> [Int: [Answer]] {
+        guard let slotCount = unit.slotCount else {
+            let ordered = answers.sorted { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }
+            return (0..<ordered.count / groupSize).reduce(into: [:]) { slots, slot in
+                slots[slot] = Array(ordered[slot * groupSize..<(slot + 1) * groupSize])
+            }
+        }
+        func start(_ date: Date) -> Date {
+            unit == .week ? calendar.dateInterval(of: .weekOfYear, for: date)?.start ?? date : calendar.startOfDay(for: date)
+        }
+        let current = start(now)
+        let slots = Dictionary(grouping: answers.filter { $0.date != nil }) { answer in
+            let days = calendar.dateComponents([.day], from: start(answer.date ?? now), to: current).day ?? 0
+            return slotCount - 1 - (unit == .week ? Int((Double(days) / 7).rounded()) : days)
+        }
+        return slots.filter { (0..<slotCount).contains($0.key) && $0.value.count >= minimumPerSlot }
+    }
+}
+
+/// 練習の記録だけで上下する、読む・書くそれぞれのレベル。保存した記録を古い順に加えて求める。
+struct PracticeLevel {
+    /// 直近何文で見るか、上がる文数、下がる文数（いずれも仮）。
+    static let windowSize = 50
+    static let promotionCount = 45
+    static let demotionCount = 35
+    /// 4語以下の文は、まとめて最初のレベルに数える。
+    static let ids = Array(4...10) + [11, 16, 21]
+
+    /// 数える文を表す言葉。
+    static func sourceLabel(_ id: Int) -> String { (id == ids[0] ? "\(id)語以下" : LevelProgress.label(id)) + "の文" }
+
+    struct Change: Identifiable {
+        let id = UUID()
+        let isPromotion: Bool
+        /// 変化のもとになった文のレベルと、直近の文数、そのうち読めた（正解した）文数。
+        let sourceID: Int
+        let answeredCount: Int
+        let correctCount: Int
+        let level: PracticeLevel
+    }
+
+    private(set) var current = ids[0]
+    private(set) var highest = ids[0]
+    private var recent: [Int: [Bool]] = [:]
+
+    init(answers: [LevelProgress.Answer] = []) {
+        for answer in answers.sorted(by: { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }) { add(answer) }
+    }
+
+    var next: Int? { Self.neighbor(of: current, by: 1) }
+    var answeredCount: Int { recent[current, default: []].count }
+    var correctCount: Int { recent[current, default: []].count { $0 } }
+    var progress: Double { min(1, Double(correctCount) / Double(Self.promotionCount)) }
+
+    @discardableResult
+    mutating func add(_ answer: LevelProgress.Answer) -> Change? {
+        let id = max(Self.ids[0], LevelProgress.levelID(wordCount: answer.wordCount))
+        let window = Array((recent[id, default: []] + [answer.isCorrect]).suffix(Self.windowSize))
+        recent[id] = window
+        let correct = window.count { $0 }
+        if answer.isCorrect, id >= current, correct >= Self.promotionCount, let next = Self.neighbor(of: id, by: 1) {
+            current = next
+            highest = max(highest, next)
+            return Change(isPromotion: true, sourceID: id, answeredCount: window.count, correctCount: correct, level: self)
+        }
+        // 合格したはずのレベルで読めなくなったときだけ下げる。
+        if !answer.isCorrect, id == Self.neighbor(of: current, by: -1), window.count == Self.windowSize, correct < Self.demotionCount {
+            current = id
+            return Change(isPromotion: false, sourceID: id, answeredCount: window.count, correctCount: correct, level: self)
+        }
+        return nil
+    }
+
+    private static func neighbor(of id: Int, by offset: Int) -> Int? {
+        guard let index = ids.firstIndex(of: id), ids.indices.contains(index + offset) else { return nil }
+        return ids[index + offset]
+    }
+}
+
+/// 読む・書くの今のレベル。ブックとスターターの答えを合わせて数える。
+@MainActor
+@Observable
+final class LevelTracker {
+    static let shared = LevelTracker()
+
+    private(set) var levels: [TrainingMode: PracticeLevel] = [:]
+    /// 知らせていない昇格・降格。
+    var change: (mode: TrainingMode, change: PracticeLevel.Change)?
+    @ObservationIgnored private var starterCounts: [String: Int] = [:]
+
+    private init() {}
+
+    /// 保存した記録から求める。このときの上下は知らせない。
+    func load(sentences: [Sentence], sprints: [StarterSprint], writing questions: [StarterWritingQuestion]) {
+        guard levels.count < TrainingMode.allCases.count else { return }
+        let history = TrainingHistoryRepository()
+        starterCounts = LevelProgress.starterCounts(sprints: sprints, writing: questions)
+        guard let reading = try? history.loadReading().attempts, let writing = try? history.loadWriting().attempts,
+              let starter = try? history.loadStarter().attempts else { return }
+        func starterAnswers(_ mode: TrainingMode) -> [LevelProgress.Answer] {
+            LevelProgress.answers(starter: starter.filter { $0.mode == mode }, counts: starterCounts)
+        }
+        levels[.reading] = PracticeLevel(answers: LevelProgress.answers(reading: reading) + starterAnswers(.reading))
+        levels[.writing] = PracticeLevel(answers: LevelProgress.answers(
+            writing: writing, correctedCounts: LevelProgress.correctedCounts(sentences)) + starterAnswers(.writing))
+    }
+
+    func add(_ answers: [LevelProgress.Answer], mode: TrainingMode) {
+        for answer in answers {
+            if let change = levels[mode]?.add(answer) { self.change = (mode, change) }
+        }
+    }
+
+    func add(_ attempt: StarterAttempt) {
+        add(LevelProgress.answers(starter: [attempt], counts: starterCounts), mode: attempt.mode)
+    }
+}
+
 struct TrainingHistoryRepository {
     private let directory: URL?
 
@@ -331,6 +598,11 @@ struct TrainingHistoryRepository {
 
     func save(_ attempt: WritingAttempt) throws {
         let folder = try historyDirectory().appendingPathComponent("Writing", isDirectory: true)
+        try save(attempt, id: attempt.id, in: folder)
+    }
+
+    func save(_ attempt: ReadingAttempt) throws {
+        let folder = try historyDirectory().appendingPathComponent("Reading", isDirectory: true)
         try save(attempt, id: attempt.id, in: folder)
     }
 
@@ -376,6 +648,16 @@ struct TrainingHistoryRepository {
         decoder.dateDecodingStrategy = .iso8601
         let attempts = files.compactMap { file in
             try? decoder.decode(WritingAttempt.self, from: Data(contentsOf: file))
+        }
+        return (attempts, files.count - attempts.count)
+    }
+
+    func loadReading() throws -> (attempts: [ReadingAttempt], unreadableCount: Int) {
+        let files = try historyFiles(in: historyDirectory().appendingPathComponent("Reading", isDirectory: true))
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let attempts = files.compactMap { file in
+            try? decoder.decode(ReadingAttempt.self, from: Data(contentsOf: file))
         }
         return (attempts, files.count - attempts.count)
     }

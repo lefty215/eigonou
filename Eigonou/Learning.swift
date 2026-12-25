@@ -82,6 +82,11 @@ struct ReadingSession {
         return sentence.chunks.count - 1
     }
 
+    mutating func showExplanation() {
+        guard phase == .judging else { return }
+        phase = .explanation
+    }
+
     var visibleChunks: [String] {
         guard phase == .reading || (phase == .judging && stage != .timed) else { return [] }
         switch stage {
@@ -117,11 +122,6 @@ struct ReadingSession {
             }
         }
     }
-
-    mutating func showExplanation() {
-        guard phase == .judging else { return }
-        phase = .explanation
-    }
 }
 
 struct WritingSession {
@@ -154,7 +154,7 @@ struct WritingSession {
             $0.split(whereSeparator: \.isWhitespace).map { Self.trimPunctuation(String($0)).lowercased() }
         }.filter { $0.sorted() == expectedWords }
         answers = [expected] + alternatives
-        attempt = WritingAttempt(sentenceID: sentence.id, wordCount: original.count)
+        attempt = WritingAttempt(sentenceID: sentence.id, wordCount: LevelProgress.wordCount(sentence.text))
         let shuffled = original.shuffled()
         if shuffled == original, original.count > 1 {
             words = Array(shuffled.dropFirst()) + [shuffled[0]]

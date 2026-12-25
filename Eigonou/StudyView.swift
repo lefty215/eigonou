@@ -30,6 +30,8 @@ struct StudyView: View {
     @State private var correction: Sentence?
     @State private var completedReadingStages: Set<ReadingStage> = []
     @State private var highestReadingLevel = 0
+    /// 今の文の記録。「もう一度」や「解説を見る」を押したあと、次の文へ進むまで持っておく。
+    @State private var readingAttempt: ReadingAttempt?
     let series: LessonSeries?
     let category: Category?
     let today: TodayStepAction?
@@ -152,9 +154,9 @@ struct StudyView: View {
                                 after: previousReadingSentence,
                                 startingAtChunk: readingStartChunk,
                                 skipSharedPrefix: lesson == nil,
-                                paused: explanation != nil || correction != nil
-                            ) {
-                                advance(levelUp: true)
+                                paused: explanation != nil || correction != nil || LevelTracker.shared.change != nil
+                            ) { response in
+                                respond(response, to: sentence)
                             } header: { level in
                                 readingHeader(level: level, chunkCount: sentence.chunks.count)
                             }
@@ -167,7 +169,8 @@ struct StudyView: View {
                                 }
                                 .font(.subheadline.weight(.semibold))
                             WritingExercise(sentence: sentence, nextTitle: writingNextTitle,
-                                                onExplain: { explanation = sentence }) { _ in advance() }
+                                                onExplain: { explanation = sentence },
+                                                onFirstFinalCheck: { LevelTracker.shared.add(LevelProgress.answers(writing: [$0]), mode: .writing) }) { _ in advance() }
                             }
                         }
                     }
@@ -328,6 +331,22 @@ struct StudyView: View {
     private func resetReadingConditions() {
         completedReadingStages = []
         highestReadingLevel = 0
+        readingAttempt = nil
+    }
+
+    private func respond(_ response: ReadingAttempt.Response, to sentence: Sentence) {
+        var attempt = readingAttempt ?? ReadingAttempt(sentence: sentence, response: response)
+        let isFirst = readingAttempt == nil
+        if !isFirst { attempt.record(response) }
+        try? history.save(attempt)
+        if isFirst { LevelTracker.shared.add(LevelProgress.answers(reading: [attempt]), mode: .reading) }
+        switch response {
+        case .again, .explained:
+            readingAttempt = attempt
+        case .understood, .skipped:
+            readingAttempt = nil
+            advance(levelUp: true)
+        }
     }
 
     private func recordTraining(lesson: Lesson, result: QuizResult?, feedback: DifficultyFeedback?) throws {
@@ -407,17 +426,22 @@ private struct ReadingExercise<Header: View>: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var session: ReadingSession
     let paused: Bool
-    let onNext: () -> Void
+    let onRespond: (ReadingAttempt.Response) -> Void
     let header: (Int) -> Header
 
     init(sentence: Sentence, stage: ReadingStage, after previous: Sentence?, startingAtChunk: Int?,
-         skipSharedPrefix: Bool, paused: Bool, onNext: @escaping () -> Void,
+         skipSharedPrefix: Bool, paused: Bool, onRespond: @escaping (ReadingAttempt.Response) -> Void,
          @ViewBuilder header: @escaping (Int) -> Header) {
         _session = State(initialValue: ReadingSession(sentence: sentence, stage: stage, after: previous,
                                                       startingAtChunk: startingAtChunk, skipSharedPrefix: skipSharedPrefix))
         self.paused = paused
-        self.onNext = onNext
+        self.onRespond = onRespond
         self.header = header
+    }
+
+    private func readAgain() {
+        onRespond(.again)
+        session = ReadingSession(sentence: session.sentence, stage: session.stage)
     }
 
     private var isTimerRunning: Bool {
@@ -455,14 +479,22 @@ private struct ReadingExercise<Header: View>: View {
                     }
                 }
             case .judging:
-                HStack {
-                    StudyButton("× 分からない") { session.showExplanation() }
-                        .accessibilityHint("この文の訳と解説を表示")
-                    StudyButton("○ 分かった", highlighted: true, action: onNext)
+                VStack(spacing: 8) {
+                    StudyButton("分かった", highlighted: true) { onRespond(.understood) }
+                    StudyButton("もう一度", action: readAgain)
+                    StudyButton("分からないけど進む") { onRespond(.skipped) }
+                    Button("解説を見る") {
+                        onRespond(.explained)
+                        session.showExplanation()
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(ink.opacity(0.72))
+                    .frame(minHeight: 44)
                 }
             case .explanation:
-                StudyButton("もう一度", highlighted: true) {
-                    session = ReadingSession(sentence: session.sentence, stage: session.stage)
+                VStack(spacing: 8) {
+                    StudyButton("もう一度", highlighted: true, action: readAgain)
+                    StudyButton("進む") { onRespond(.skipped) }
                 }
             }
         }
@@ -502,6 +534,46 @@ private struct ReadingWords: View {
     }
 }
 
+/// レベルが上がった、または下がったことを知らせる。
+struct LevelChangeView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+    let change: PracticeLevel.Change
+    let mode: TrainingMode
+    let onDone: () -> Void
+
+    var body: some View {
+        let source = PracticeLevel.sourceLabel(change.sourceID)
+        let current = LevelProgress.label(change.level.current)
+        VStack(spacing: 14) {
+            Spacer()
+            VStack(spacing: 10) {
+                if change.isPromotion {
+                    Text("昇格！").font(.title2.bold()).foregroundStyle(.green)
+                    Text("\(current)レベル").font(.system(size: 44, weight: .heavy))
+                    Text("\(source)が、\(change.answeredCount)文のうち\(change.correctCount)文\(mode == .reading ? "読めました" : "正解でした")。")
+                } else {
+                    Text("\(current)レベルで固め直そう").font(.title.bold())
+                    Text("\(source)が、直近\(PracticeLevel.windowSize)文のうち\(change.correctCount)文になりました。"
+                         + (change.level.next.map { "\(PracticeLevel.promotionCount)文\(mode == .reading ? "読めたら" : "正解したら")、\(LevelProgress.label($0))レベルに戻ります。" } ?? ""))
+                    Text("これまでの最高：\(LevelProgress.label(change.level.highest))レベル").font(.subheadline)
+                }
+            }
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.6)
+            .scaleEffect(shown || reduceMotion ? 1 : 0.6)
+            Spacer()
+            StudyButton("続ける", highlighted: true, action: onDone)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(ink)
+        .background(paper.ignoresSafeArea())
+        .presentationDetents([.medium])
+        .onAppear { withAnimation(.spring(duration: 0.5, bounce: 0.45)) { shown = true } }
+    }
+}
+
 struct WritingExercise: View {
     @State private var session: WritingSession
     @State private var saveFailed = false
@@ -509,14 +581,17 @@ struct WritingExercise: View {
     let nextTitle: String
     let isStarter: Bool
     let onExplain: () -> Void
+    let onFirstFinalCheck: (WritingAttempt) -> Void
     let onNext: (WritingAttempt) -> Void
 
     init(sentence: Sentence, nextTitle: String, isStarter: Bool = false,
-         onExplain: @escaping () -> Void, onNext: @escaping (WritingAttempt) -> Void) {
+         onExplain: @escaping () -> Void, onFirstFinalCheck: @escaping (WritingAttempt) -> Void = { _ in },
+         onNext: @escaping (WritingAttempt) -> Void) {
         _session = State(initialValue: WritingSession(sentence: sentence))
         self.nextTitle = nextTitle
         self.isStarter = isStarter
         self.onExplain = onExplain
+        self.onFirstFinalCheck = onFirstFinalCheck
         self.onNext = onNext
     }
 
@@ -572,6 +647,9 @@ struct WritingExercise: View {
                     StudyButton("答え合わせ", highlighted: true) {
                         session.check()
                         if !isStarter { saveAttempt() }
+                        if session.feedback?.isFinal == true, session.attempt.finalCheckCount == 1 {
+                            onFirstFinalCheck(session.attempt)
+                        }
                     }
                         .disabled(!session.canCheck)
                 }
