@@ -30,9 +30,7 @@
 		A00000000000000000000061 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000066 /* FirebaseFirestore */; };
 		A00000000000000000000067 /* AdminEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000068 /* AdminEditing.swift */; };
 		A00000000000000000000070 /* SubjectTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000071 /* SubjectTraining.swift */; };
-		A000000000000000000000F0 /* AppendTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000F1 /* AppendTraining.swift */; };
 		A00000000000000000000072 /* content/output/subject-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000073 /* content/output/subject-questions.json */; };
-		A000000000000000000000F2 /* content/output/append-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000F3 /* content/output/append-questions.json */; };
 		A00000000000000000000074 /* content/output/subject-perspectives.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000075 /* content/output/subject-perspectives.json */; };
 		A00000000000000000000076 /* StarterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000077 /* StarterView.swift */; };
 		A00000000000000000000078 /* content/output/starter-course.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000079 /* content/output/starter-course.json */; };
@@ -42,9 +40,13 @@
 		A000000000000000000000B0 /* BookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000B1 /* BookView.swift */; };
 		A000000000000000000000C0 /* StarterReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C1 /* StarterReview.swift */; };
 		A000000000000000000000C2 /* TodayPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000C3 /* TodayPlan.swift */; };
+		A000000000000000000000D0 /* content/output/featured-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D1 /* content/output/featured-lessons.json */; };
 		A000000000000000000000E0 /* PromotionGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000E1 /* PromotionGuide.swift */; };
 		A000000000000000000000E2 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A000000000000000000000E3 /* FirebaseAppCheck */; };
-		A000000000000000000000D0 /* content/output/featured-lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D1 /* content/output/featured-lessons.json */; };
+		A000000000000000000000F0 /* AppendTraining.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000F1 /* AppendTraining.swift */; };
+		A000000000000000000000F2 /* content/output/append-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000F3 /* content/output/append-questions.json */; };
+		A00000000000000000000100 /* Ads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000101 /* Ads.swift */; };
+		A00000000000000000000102 /* LessonAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000103 /* LessonAccess.swift */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -72,9 +74,7 @@
 		A00000000000000000000055 /* FirebaseConfig */ = {isa = PBXFileReference; lastKnownFileType = folder; path = FirebaseConfig; sourceTree = "<group>"; };
 		A00000000000000000000068 /* AdminEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminEditing.swift; sourceTree = "<group>"; };
 		A00000000000000000000071 /* SubjectTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTraining.swift; sourceTree = "<group>"; };
-		A000000000000000000000F1 /* AppendTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppendTraining.swift; sourceTree = "<group>"; };
 		A00000000000000000000073 /* content/output/subject-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-questions.json"; sourceTree = SOURCE_ROOT; };
-		A000000000000000000000F3 /* content/output/append-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/append-questions.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000075 /* content/output/subject-perspectives.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/subject-perspectives.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000077 /* StarterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterView.swift; sourceTree = "<group>"; };
 		A00000000000000000000079 /* content/output/starter-course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/starter-course.json"; sourceTree = SOURCE_ROOT; };
@@ -84,9 +84,14 @@
 		A000000000000000000000B1 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
 		A000000000000000000000C1 /* StarterReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterReview.swift; sourceTree = "<group>"; };
 		A000000000000000000000C3 /* TodayPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayPlan.swift; sourceTree = "<group>"; };
+		A000000000000000000000D1 /* content/output/featured-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/featured-lessons.json"; sourceTree = SOURCE_ROOT; };
 		A000000000000000000000E1 /* PromotionGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionGuide.swift; sourceTree = "<group>"; };
 		A000000000000000000000E4 /* Eigonou.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Eigonou.entitlements; sourceTree = "<group>"; };
-		A000000000000000000000D1 /* content/output/featured-lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/featured-lessons.json"; sourceTree = SOURCE_ROOT; };
+		A000000000000000000000F1 /* AppendTraining.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppendTraining.swift; sourceTree = "<group>"; };
+		A000000000000000000000F3 /* content/output/append-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "content/output/append-questions.json"; sourceTree = SOURCE_ROOT; };
+		A00000000000000000000101 /* Ads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ads.swift; sourceTree = "<group>"; };
+		A00000000000000000000103 /* LessonAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonAccess.swift; sourceTree = "<group>"; };
+		A00000000000000000000104 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +129,8 @@
 				A000000000000000000000C1 /* StarterReview.swift */,
 				A000000000000000000000C3 /* TodayPlan.swift */,
 				A000000000000000000000E1 /* PromotionGuide.swift */,
+				A00000000000000000000103 /* LessonAccess.swift */,
+				A00000000000000000000101 /* Ads.swift */,
 				A000000000000000000000E4 /* Eigonou.entitlements */,
 				A00000000000000000000027 /* PracticeTabs.swift */,
 				A00000000000000000000012 /* StudyView.swift */,
@@ -136,6 +143,7 @@
 				A00000000000000000000015 /* Assets.xcassets */,
 				A00000000000000000000055 /* FirebaseConfig */,
 				A0000000000000000000001A /* Eigonou/App.xcconfig */,
+				A00000000000000000000104 /* Info.plist */,
 			);
 			path = Eigonou;
 			sourceTree = "<group>";
@@ -280,6 +288,8 @@
 				A000000000000000000000C0 /* StarterReview.swift in Sources */,
 				A000000000000000000000C2 /* TodayPlan.swift in Sources */,
 				A000000000000000000000E0 /* PromotionGuide.swift in Sources */,
+				A00000000000000000000102 /* LessonAccess.swift in Sources */,
+				A00000000000000000000100 /* Ads.swift in Sources */,
 				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
 				A00000000000000000000003 /* Learning.swift in Sources */,
 				A0000000000000000000000D /* TrainingHistory.swift in Sources */,
@@ -323,7 +333,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -332,7 +342,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;

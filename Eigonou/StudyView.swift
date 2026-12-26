@@ -2,11 +2,40 @@ import SwiftUI
 import NaturalLanguage
 import UIKit
 
-let paper = Color(red: 1, green: 0.976, blue: 0.906)
-let yellow = Color(red: 1, green: 0.816, blue: 0)
-let muted = Color(red: 0.94, green: 0.90, blue: 0.81)
-let ink = Color(red: 0.094, green: 0.133, blue: 0.208)
-private let underlineColor = Color(red: 0.57, green: 0.34, blue: 0)
+let paper = Color.white
+/// 枠線と、選んでいないものの地。
+let muted = Color(red: 0.910, green: 0.910, blue: 0.929)
+let ink = Color(red: 0.169, green: 0.169, blue: 0.212)
+/// 黒板の色。アイコンと、画面で一番目立たせるところだけに使う。
+let board = Color(red: 0.137, green: 0.318, blue: 0.247)
+/// 次へ進むボタンと「書く」。
+let mint = Color(red: 0.784, green: 0.918, blue: 0.831)
+/// 選んでいるものと「読む」。
+let sky = Color(red: 0.769, green: 0.890, blue: 0.965)
+let lemon = Color(red: 0.984, green: 0.914, blue: 0.627)
+let pink = Color(red: 0.976, green: 0.827, blue: 0.871)
+/// 白地に置く棒は、薄い色だと見えにくいので濃くする。
+let skyBar = Color(red: 0.549, green: 0.776, blue: 0.918)
+let mintBar = Color(red: 0.561, green: 0.816, blue: 0.647)
+/// 英文の中で、今出た部分や足した部分を示す文字と線。
+let accentText = Color(red: 0.690, green: 0.278, blue: 0.416)
+
+/// 白い画面に置くカードの地。枠線がないと背景に溶ける。
+struct CardSurface: View {
+    var fill = Color.white
+    let cornerRadius: CGFloat
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius)
+            .fill(fill)
+            .overlay { RoundedRectangle(cornerRadius: cornerRadius).strokeBorder(muted) }
+    }
+}
+
+extension TrainingMode {
+    var color: Color { self == .writing ? mint : sky }
+    var barColor: Color { self == .writing ? mintBar : skyBar }
+}
 
 struct StudyView: View {
     @Environment(AdminSession.self) private var admin
@@ -26,6 +55,7 @@ struct StudyView: View {
     @State private var exercise = UUID()
     @State private var showingCompletion = false
     @State private var completionSaveFailed = false
+    @State private var showsResultAd = false
     @State private var explanation: Sentence?
     @State private var correction: Sentence?
     @State private var completedReadingStages: Set<ReadingStage> = []
@@ -44,6 +74,8 @@ struct StudyView: View {
     }
     private var lessonIndex: Int? { matchingLessons.firstIndex { $0.id == lessonID } }
     private var lesson: Lesson? { lessonID.flatMap { repository.lesson(id: $0) } }
+    /// ブックから開いたレッスンだけを数える。トレーニングではシリーズがない。
+    private var isLocked: Bool { series != nil && lessonID.map(LessonAccess.shared.isLocked) == true }
     private var nextLesson: Lesson? { lessonIndex.flatMap { matchingLessons[safe: $0 + 1] } }
     private var nextTitle: String { today?.nextTitle ?? "次のレッスン" }
     private var onNext: (() -> Void)? { today?.onNext ?? nextLesson.map { next in { openLesson(next.id) } } }
@@ -110,7 +142,10 @@ struct StudyView: View {
                 if let lesson {
                     lessonHeader(lesson).id("study-top")
                 }
-                if showingCompletion, let lesson {
+                if isLocked, let lesson {
+                    LockedLessonView(lessonID: lesson.id, onUnlock: rememberLesson)
+                        .id(lesson.id)
+                } else if showingCompletion, let lesson {
                     if lesson.questions.isEmpty {
                         LessonReadingResult(
                             title: mode == .reading ? "読了" : "練習完了",
@@ -184,6 +219,9 @@ struct StudyView: View {
                 if let previousReadingSentence, mode == .reading, !showingCompletion {
                     StudyButton("前の文の解説") { explanation = previousReadingSentence }
                 }
+                if showingCompletion, showsResultAd, !isLocked {
+                    ResultAd().id(exercise)
+                }
             }
             .frame(maxWidth: 560)
             .padding(18)
@@ -223,7 +261,7 @@ struct StudyView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+        .background(mode.color, in: RoundedRectangle(cornerRadius: 12))
     }
 
     private var writingNextTitle: String {
@@ -318,6 +356,7 @@ struct StudyView: View {
 
     private func rememberLesson() {
         guard let lessonID else { return }
+        if series != nil, !LessonAccess.shared.open(lessonID) { return }
         lastLessonID = lessonID
         lastSeriesID = series?.id
         lastPracticeMode = mode
@@ -368,7 +407,10 @@ struct StudyView: View {
             finishedAt: result == nil ? .now : nil,
             feedback: feedback
         ))
-        if result == nil || feedback != nil { completedLessonID = lesson.id }
+        if result == nil || feedback != nil {
+            completedLessonID = lesson.id
+            showsResultAd = true
+        }
         today?.onDone()
     }
 
@@ -387,6 +429,7 @@ struct StudyView: View {
         previousReadingSentence = nil
         showingCompletion = false
         completionSaveFailed = false
+        showsResultAd = false
         exercise = UUID()
     }
 
@@ -481,8 +524,8 @@ private struct ReadingExercise<Header: View>: View {
             case .judging:
                 VStack(spacing: 8) {
                     StudyButton("分かった", highlighted: true) { onRespond(.understood) }
-                    StudyButton("もう一度", action: readAgain)
-                    StudyButton("分からないけど進む") { onRespond(.skipped) }
+                    StudyButton("もう一度", highlighted: true, tint: lemon, action: readAgain)
+                    StudyButton("分からないけど進む", highlighted: true, tint: pink) { onRespond(.skipped) }
                     Button("解説を見る") {
                         onRespond(.explained)
                         session.showExplanation()
@@ -493,7 +536,7 @@ private struct ReadingExercise<Header: View>: View {
                 }
             case .explanation:
                 VStack(spacing: 8) {
-                    StudyButton("もう一度", highlighted: true, action: readAgain)
+                    StudyButton("もう一度", highlighted: true, tint: lemon, action: readAgain)
                     StudyButton("進む") { onRespond(.skipped) }
                 }
             }
@@ -525,7 +568,7 @@ private struct ReadingWords: View {
         WordRow(horizontalSpacing: wordSpacing, verticalSpacing: lineSpacing) {
             ForEach(words.indices, id: \.self) { index in
                 Text(String(words[index]))
-                    .underline(index >= (firstNewWordIndex ?? words.count), color: underlineColor)
+                    .underline(index >= (firstNewWordIndex ?? words.count), color: accentText)
                     .font(.title.weight(.semibold))
             }
         }
@@ -626,7 +669,7 @@ struct WritingExercise: View {
             }
             .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
             .padding(8)
-            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .background(CardSurface(cornerRadius: 12))
             .accessibilityLabel("解答欄")
 
             WordRow {
@@ -685,7 +728,7 @@ struct WritingExercise: View {
             return position <= mistake ? position < mistake : nil
         }
         let background = mark.map { $0 ? Color.green.opacity(0.28) : Color.red.opacity(0.28) }
-            ?? (selected ? yellow : muted)
+            ?? (selected ? sky : muted)
         return Button(action: action) {
             Text(word.text)
                 .font(.body.weight(.semibold))
@@ -854,7 +897,7 @@ private struct LessonReadingResult: View {
             }
         }
         .padding(18)
-        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+        .background(CardSurface(cornerRadius: 16))
     }
 }
 
@@ -900,7 +943,7 @@ private struct LessonReviewButton: View {
                                 sentence.text, vocabulary: vocabulary
                             ))
                             .padding(14)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                            .background(CardSurface(cornerRadius: 12))
                         }
                     }
                     .frame(maxWidth: 560)
@@ -977,7 +1020,7 @@ private struct LessonQuiz: View {
             Text("確認テスト").font(.title2.weight(.bold))
             Text(question.question).font(.headline)
             ForEach(question.choices.indices, id: \.self) { choice in
-                StudyButton(question.choices[choice], highlighted: selectedChoice == choice) {
+                StudyButton(question.choices[choice], highlighted: selectedChoice == choice, tint: sky) {
                     answer(choice, for: question)
                 }
                 .allowsHitTesting(selectedChoice == nil)
@@ -1014,7 +1057,7 @@ private struct LessonQuiz: View {
             }
         }
         .padding(18)
-        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+        .background(CardSurface(cornerRadius: 16))
         .onChange(of: feedbackSaved) { _, saved in
             if saved { onReview() }
         }
@@ -1030,7 +1073,7 @@ private struct LessonQuiz: View {
                 .font(.subheadline)
             ForEach(DifficultyAxis.allCases, id: \.self) { axis in
                 let selected = reasons.contains(axis)
-                StudyButton(axis.label(for: feeling), highlighted: selected) {
+                StudyButton(axis.label(for: feeling), highlighted: selected, tint: sky) {
                     if selected {
                         reasons.remove(axis)
                     } else {
@@ -1040,7 +1083,7 @@ private struct LessonQuiz: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
             if feeling == .tooEasy {
-                StudyButton("確認テストの問題が簡単だった", highlighted: quizWasEasy) {
+                StudyButton("確認テストの問題が簡単だった", highlighted: quizWasEasy, tint: sky) {
                     quizWasEasy.toggle()
                 }
                 .accessibilityAddTraits(quizWasEasy ? .isSelected : [])
@@ -1106,12 +1149,15 @@ struct StudyButton: View {
     @Environment(\.isEnabled) private var isEnabled
     let title: String
     let highlighted: Bool
+    let tint: Color
     let systemImage: String?
     let action: () -> Void
 
-    init(_ title: String, highlighted: Bool = false, systemImage: String? = nil, action: @escaping () -> Void) {
+    init(_ title: String, highlighted: Bool = false, tint: Color = mint, systemImage: String? = nil,
+         action: @escaping () -> Void) {
         self.title = title
         self.highlighted = highlighted
+        self.tint = tint
         self.systemImage = systemImage
         self.action = action
     }
@@ -1125,7 +1171,7 @@ struct StudyButton: View {
                 .font(.body.weight(.semibold))
                 .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity, minHeight: 48)
-                .background(highlighted ? yellow : .white, in: RoundedRectangle(cornerRadius: 12))
+                .background(highlighted ? tint : .white, in: RoundedRectangle(cornerRadius: 12))
                 .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(muted) }
                 .opacity(isEnabled ? 1 : 0.5)
         }
@@ -1175,7 +1221,7 @@ private extension View {
     func studyCard(alignment: Alignment = .leading) -> some View {
         frame(maxWidth: .infinity, minHeight: 150, alignment: alignment)
             .padding(20)
-            .background(.white, in: RoundedRectangle(cornerRadius: 16))
+            .background(CardSurface(cornerRadius: 16))
     }
 }
 

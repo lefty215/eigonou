@@ -37,6 +37,25 @@ struct BookView: View {
         }
         return seriesSortOrder.sorted(matches, in: repository)
     }
+    private enum GridEntry: Identifiable {
+        case series(LessonSeries)
+        case ad(Int)
+
+        var id: String {
+            switch self {
+            case .series(let series): series.id
+            case .ad(let index): "ad-\(index)"
+            }
+        }
+    }
+    /// 10冊ごとに広告を1枠はさむ。
+    private var gridItems: [GridEntry] {
+        visibleSeries.enumerated().flatMap { index, series -> [GridEntry] in
+            let count = index + 1
+            guard Ads.isAvailable, count.isMultiple(of: BookAdSlot.interval) else { return [.series(series)] }
+            return [.series(series), .ad(count / BookAdSlot.interval)]
+        }
+    }
     /// ブックをまだ1本もクリアしていない人にすすめるシリーズ。
     private var firstSeries: LessonSeries? {
         guard genreID == nil, completionFilter == .all, let completedIDs else { return nil }
@@ -75,13 +94,18 @@ struct BookView: View {
                         ContentUnavailableView("条件に合うシリーズがありません", systemImage: "books.vertical")
                     } else {
                         LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
-                            ForEach(visibleSeries) { series in
-                                Button {
-                                    path.append(.series(series.id))
-                                } label: {
-                                    seriesCard(series)
+                            ForEach(gridItems) { item in
+                                switch item {
+                                case .series(let series):
+                                    Button {
+                                        path.append(.series(series.id))
+                                    } label: {
+                                        seriesCard(series)
+                                    }
+                                    .buttonStyle(.plain)
+                                case .ad(let index):
+                                    BookAdCard(index: index)
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -375,7 +399,7 @@ struct BookView: View {
                 Image(systemName: "chevron.right").accessibilityHidden(true)
             }
             .padding(14)
-            .background(yellow, in: RoundedRectangle(cornerRadius: 16))
+            .background(lemon, in: RoundedRectangle(cornerRadius: 16))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -452,7 +476,11 @@ private struct SeriesView: View {
                     .font(.body)
                 Text("クリア状況").font(.subheadline.weight(.semibold))
                 PracticeModePicker(mode: $mode)
-                LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode, onOpen: onOpen)
+                if let note = LessonAccess.shared.note {
+                    Text(note).font(.subheadline)
+                }
+                LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode,
+                                   isLocked: LessonAccess.shared.isLocked, onOpen: onOpen)
             }
             .frame(maxWidth: 560)
             .padding(18)
@@ -494,7 +522,7 @@ struct SeriesCover: View {
                     .foregroundStyle(ink)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 5)
-                    .background(yellow, in: Capsule())
+                    .background(lemon, in: Capsule())
                     .padding(8)
             }
     }

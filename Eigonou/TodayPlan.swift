@@ -147,7 +147,7 @@ struct TodayView: View {
                 }
                 .font(.caption.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 28)
-                .background(step == current ? yellow : muted, in: Capsule())
+                .background(step == current ? mint : muted, in: Capsule())
             }
         }
         .frame(maxWidth: 560)

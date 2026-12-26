@@ -24,7 +24,7 @@
 ## 出すときの準備
 1. 請求先をつないでBlazeにし、受付プログラムを公開する。
 2. iOS：FirebaseでApp Attestを登録し、Releaseのビルド設定に `CODE_SIGN_ENTITLEMENTS = Eigonou/Eigonou.entitlements` を足す（ファイルは用意済み。今はまだ使っていない）。
-3. Android：FirebaseにAndroid版を追加し、`google-services.json` を `app/` に置く。Play Integrityを登録する。
+3. Android：FirebaseにAndroid版を追加し、`google-services.json` を `app/` に置く（2026-12-26に済み）。Play Integrityを登録する（まだ）。
 4. プライバシーポリシーと、両ストアの申告を済ませる。
 5. 両アプリの `isReleased` / `IS_RELEASED` を true にする。
 

@@ -42,6 +42,7 @@ struct EigonouApp: App {
                 .tint(ink)
                 .preferredColorScheme(.light)
                 .environment(admin)
+                .task { Ads.start() }
                 .task { await admin.restore() }
                 .sheet(isPresented: Binding(get: { LevelTracker.shared.change != nil },
                                             set: { if !$0 { LevelTracker.shared.change = nil } })) {

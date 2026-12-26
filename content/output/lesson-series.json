@@ -2631,5 +2631,105 @@
       "collector-enwiki-5516343-1385379739-722c25931f2a8e11-reading-027"
     ],
     "latestLessonAddedAt": "2026-12-13T03:05:54+00:00"
+  },
+  {
+    "id": "book-key-in-old-book",
+    "title": "古い本から落ちた鍵",
+    "summary": "古本にはさまっていた小さな鍵。持ち主を探して、海辺のホテルへ。",
+    "genreID": "story",
+    "cover": "book-key-in-old-book",
+    "lessonIDs": [
+      "book-key-in-old-book-01",
+      "book-key-in-old-book-02",
+      "book-key-in-old-book-03",
+      "book-key-in-old-book-04",
+      "book-key-in-old-book-05",
+      "book-key-in-old-book-06",
+      "book-key-in-old-book-07",
+      "book-key-in-old-book-08",
+      "book-key-in-old-book-09",
+      "book-key-in-old-book-10"
+    ],
+    "latestLessonAddedAt": "2026-12-26T04:00:00+00:00"
+  },
+  {
+    "id": "book-cat-letters",
+    "title": "ネコが運んでくる手紙",
+    "summary": "夜の窓に来たネコの首に、小さなメモ。書いているのは誰？",
+    "genreID": "story",
+    "cover": "book-cat-letters",
+    "lessonIDs": [
+      "book-cat-letters-01",
+      "book-cat-letters-02",
+      "book-cat-letters-03",
+      "book-cat-letters-04",
+      "book-cat-letters-05",
+      "book-cat-letters-06",
+      "book-cat-letters-07",
+      "book-cat-letters-08",
+      "book-cat-letters-09",
+      "book-cat-letters-10"
+    ],
+    "latestLessonAddedAt": "2026-12-26T04:00:00+00:00"
+  },
+  {
+    "id": "book-message-from-tomorrow",
+    "title": "明日から届くメッセージ",
+    "summary": "朝7時、自分の番号から届く予言。信じていいのか？",
+    "genreID": "story",
+    "cover": "book-message-from-tomorrow",
+    "lessonIDs": [
+      "book-message-from-tomorrow-01",
+      "book-message-from-tomorrow-02",
+      "book-message-from-tomorrow-03",
+      "book-message-from-tomorrow-04",
+      "book-message-from-tomorrow-05",
+      "book-message-from-tomorrow-06",
+      "book-message-from-tomorrow-07",
+      "book-message-from-tomorrow-08",
+      "book-message-from-tomorrow-09",
+      "book-message-from-tomorrow-10"
+    ],
+    "latestLessonAddedAt": "2026-12-26T04:00:00+00:00"
+  },
+  {
+    "id": "book-small-apartment",
+    "title": "小さな部屋の新しい毎日",
+    "summary": "ひとり暮らしの始まり。失敗して笑って、部屋が家になるまで。",
+    "genreID": "daily",
+    "cover": "book-small-apartment",
+    "lessonIDs": [
+      "book-small-apartment-01",
+      "book-small-apartment-02",
+      "book-small-apartment-03",
+      "book-small-apartment-04",
+      "book-small-apartment-05",
+      "book-small-apartment-06",
+      "book-small-apartment-07",
+      "book-small-apartment-08",
+      "book-small-apartment-09",
+      "book-small-apartment-10"
+    ],
+    "latestLessonAddedAt": "2026-12-26T04:00:00+00:00"
+  },
+  {
+    "id": "book-first-solo-trip",
+    "title": "はじめてのひとり旅",
+    "summary": "船で島へ。壊れた自転車と迷い道が、思わぬ出会いにつながる。",
+    "genreID": "travel",
+    "cover": "book-first-solo-trip",
+    "lessonIDs": [
+      "book-first-solo-trip-01",
+      "book-first-solo-trip-02",
+      "book-first-solo-trip-03",
+      "book-first-solo-trip-04",
+      "book-first-solo-trip-05",
+      "book-first-solo-trip-06",
+      "book-first-solo-trip-07",
+      "book-first-solo-trip-08",
+      "book-first-solo-trip-09",
+      "book-first-solo-trip-10"
+    ],
+    "latestLessonAddedAt": "2026-12-26T04:00:00+00:00"
   }
 ]

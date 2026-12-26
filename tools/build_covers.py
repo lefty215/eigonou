@@ -4,8 +4,9 @@
 下の表に「シリーズID: 大きい絵, 背景の絵」を書き、色はジャンルごとの色を少しずつずらして決める。
 
 使い方: python3 tools/build_covers.py            （macOS のみ。swift を使って描く）
+        python3 tools/build_covers.py ID [ID...]  （指定したシリーズの表紙だけを描く）
 """
-import colorsys, json, re, subprocess, tempfile, zipfile
+import colorsys, json, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,6 +96,11 @@ MOTIFS = {
     "book-managers-and-tycoons": "business_center paid",
     "book-business-communication": "forum mail",
     "book-indian-newspaper": "newspaper currency_rupee",
+    "book-key-in-old-book": "vpn_key menu_book",
+    "book-cat-letters": "pets mail",
+    "book-message-from-tomorrow": "sms update",
+    "book-small-apartment": "chair local_laundry_service",
+    "book-first-solo-trip": "directions_bike sailing",
     "pick-trouble-on-trips": "luggage question_mark",
     "pick-streets-of-japan": "temple_buddhist help",
     "pick-on-the-road": "hiking terrain",
@@ -159,6 +165,8 @@ def main():
             if s["id"] not in MOTIFS:
                 continue
             variant = seen[s["genreID"]] = seen.get(s["genreID"], -1) + 1
+            if sys.argv[1:] and s["id"] not in sys.argv[1:]:
+                continue
             a, b = MOTIFS[s["id"]].split()
             svg = Path(tmp, s["id"] + ".svg")
             svg.write_text(cover_svg(icon(jar, a), icon(jar, b), colors[s["genreID"]], variant))

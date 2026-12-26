@@ -95,7 +95,7 @@ struct SubjectTrainingMenu: View {
                             .font(.headline)
                             .padding(.vertical, 12)
                             .frame(maxWidth: .infinity, minHeight: 48)
-                            .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                            .background(mint, in: RoundedRectangle(cornerRadius: 14))
                     }
                     .buttonStyle(.plain)
                 }
@@ -115,7 +115,7 @@ struct SubjectTrainingMenu: View {
                             .multilineTextAlignment(.center)
                             .padding(12)
                             .frame(maxWidth: .infinity, minHeight: 94)
-                            .background(selection == item ? yellow : .white, in: RoundedRectangle(cornerRadius: 16))
+                            .background(CardSurface(fill: selection == item ? sky : .white, cornerRadius: 16))
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(selection == item ? .isSelected : [])
@@ -131,7 +131,7 @@ struct SubjectTrainingMenu: View {
                         .font(.headline)
                         .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                        .background(mint, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
                 .disabled(!selection.isAvailable(in: questions))
@@ -174,6 +174,7 @@ struct SubjectPracticeView: View {
                     Text("\(deck.count)問中\(correctCount)問正解")
                     StudyButton("もう一度練習", highlighted: true, action: start)
                     StudyButton("練習の選択に戻る") { dismiss() }
+                    ResultAd()
                 }
             }
             .frame(maxWidth: 560, alignment: .leading)
@@ -209,7 +210,7 @@ struct SubjectPracticeView: View {
                     Image(systemName: showsHint ? "lightbulb.fill" : "lightbulb")
                         .font(.headline)
                         .frame(width: 44, height: 44)
-                        .background(showsHint ? yellow : .white, in: Circle())
+                        .background(showsHint ? lemon : muted, in: Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(showsHint ? "ヒントを隠す" : "ヒントを表示")
@@ -234,7 +235,7 @@ struct SubjectPracticeView: View {
                     }
                     .padding(12)
                     .frame(minHeight: 48)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                    .background(CardSurface(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
                 .accessibilityValue(correct ? "正解" : incorrect ? "選んだ不正解" : "")
@@ -248,7 +249,7 @@ struct SubjectPracticeView: View {
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(cornerRadius: 12))
                 if saveFailed {
                     Text("回答の記録を保存できませんでした。").font(.subheadline)
                     Button("保存を再試行") { save(attempt) }.buttonStyle(.bordered)
@@ -261,7 +262,7 @@ struct SubjectPracticeView: View {
                         .font(.headline)
                         .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                        .background(mint, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
                 .disabled(saveFailed)
@@ -346,6 +347,7 @@ struct SubjectPerspectivePracticeView: View {
                     }
                     StudyButton("もう一度練習", highlighted: true, action: start)
                     StudyButton("練習の選択に戻る") { dismiss() }
+                    ResultAd()
                 }
             }
             .frame(maxWidth: 560, alignment: .leading)
@@ -376,7 +378,7 @@ struct SubjectPerspectivePracticeView: View {
                 }
                 .frame(minHeight: 44)
                 .padding(.horizontal, 12)
-                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(cornerRadius: 12))
             }
 
             if submitted {
@@ -388,7 +390,7 @@ struct SubjectPerspectivePracticeView: View {
                             Text(sentence)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(12)
-                                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                                .background(CardSurface(cornerRadius: 12))
                         }
                     }
                 } else {
@@ -434,7 +436,7 @@ struct SubjectPerspectivePracticeView: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .background(CardSurface(cornerRadius: 12))
             .accessibilityElement(children: .combine)
         } else {
             Button {
@@ -452,7 +454,7 @@ struct SubjectPerspectivePracticeView: View {
                 }
                 .padding(12)
                 .frame(minHeight: 48)
-                .background(isSelected ? yellow : .white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(fill: isSelected ? sky : .white, cornerRadius: 12))
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])

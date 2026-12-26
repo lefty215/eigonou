@@ -884,5 +884,1422 @@
         ]
       }
     ]
+  },
+  {
+    "id": "book-key-in-old-book-01",
+    "title": "本から落ちた鍵",
+    "sentenceIDs": [
+      "book-key-in-old-book-01-01",
+      "book-key-in-old-book-01-02",
+      "book-key-in-old-book-01-03",
+      "book-key-in-old-book-01-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-01-quiz",
+        "pattern": "fact",
+        "question": "本から落ちてきたものは？",
+        "choices": [
+          "ローズという人の写真",
+          "12という番号のある小さな鍵",
+          "12ページ分の手紙"
+        ],
+        "correctAnswer": 1,
+        "explanation": "2・3文目に、小さな鍵が落ち、そこに12という番号があったと書かれています。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-01-02",
+          "book-key-in-old-book-01-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-02",
+    "title": "店の主人の話",
+    "sentenceIDs": [
+      "book-key-in-old-book-02-01",
+      "book-key-in-old-book-02-02",
+      "book-key-in-old-book-02-03",
+      "book-key-in-old-book-02-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-02-quiz",
+        "pattern": "integration",
+        "question": "本はどこから来たものだった？",
+        "choices": [
+          "店の主人の家",
+          "今も客でにぎわうホテル",
+          "30年前に閉まった古いホテル"
+        ],
+        "correctAnswer": 2,
+        "explanation": "3文目で古いホテルから来たと分かり、4文目でそのホテルは30年前に閉まったと分かります。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-02-03",
+          "book-key-in-old-book-02-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-03",
+    "title": "海辺のホテル",
+    "sentenceIDs": [
+      "book-key-in-old-book-03-01",
+      "book-key-in-old-book-03-02",
+      "book-key-in-old-book-03-03",
+      "book-key-in-old-book-03-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-03-quiz",
+        "pattern": "inference",
+        "question": "誰かが花の世話をしていると思えたのはなぜ？",
+        "choices": [
+          "窓に明かりがついていたから",
+          "閉まったホテルなのに、庭がきれいだったから",
+          "花を売る店がホテルの中にあったから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "窓は暗いのに庭はきれいでした。そこから、今も誰かが世話をしていると分かります。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-03-02",
+          "book-key-in-old-book-03-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-04",
+    "title": "帽子の老人",
+    "sentenceIDs": [
+      "book-key-in-old-book-04-01",
+      "book-key-in-old-book-04-02",
+      "book-key-in-old-book-04-03",
+      "book-key-in-old-book-04-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-04-quiz",
+        "pattern": "inference",
+        "question": "鍵を見たトーマスの様子から考えられることは？",
+        "choices": [
+          "鍵にまったく興味がない",
+          "その鍵に心当たりがある",
+          "鍵を盗まれて怒っている"
+        ],
+        "correctAnswer": 1,
+        "explanation": "ホテルで働いていた彼は、鍵を見て表情を変え、座り込みました。何かを思い出したと考えられます。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-04-02",
+          "book-key-in-old-book-04-03",
+          "book-key-in-old-book-04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-05",
+    "title": "毎年夏に来た客",
+    "sentenceIDs": [
+      "book-key-in-old-book-05-01",
+      "book-key-in-old-book-05-02",
+      "book-key-in-old-book-05-03",
+      "book-key-in-old-book-05-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-05-quiz",
+        "pattern": "integration",
+        "question": "ローズとトーマスについて、本文に合うものは？",
+        "choices": [
+          "本の話をする友だちだったが、ローズは突然いなくなった",
+          "毎年夏にけんかをしていた",
+          "トーマスが客で、ローズがホテルで働いていた"
+        ],
+        "correctAnswer": 0,
+        "explanation": "二人は毎晩本の話をする友だちでしたが、ある夏、ローズは別れも言わずに去りました。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-05-01",
+          "book-key-in-old-book-05-03",
+          "book-key-in-old-book-05-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-06",
+    "title": "12号室の前で",
+    "sentenceIDs": [
+      "book-key-in-old-book-06-01",
+      "book-key-in-old-book-06-02",
+      "book-key-in-old-book-06-03",
+      "book-key-in-old-book-06-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-06-quiz",
+        "pattern": "cause-and-effect",
+        "question": "鍵で部屋の扉を開けられなかったのはなぜ？",
+        "choices": [
+          "鍵が扉には小さすぎたから",
+          "鍵の番号が違っていたから",
+          "扉がもう壊れていたから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "3文目に、鍵は扉には小さすぎたとあります。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-06-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-07",
+    "title": "窓辺の机",
+    "sentenceIDs": [
+      "book-key-in-old-book-07-01",
+      "book-key-in-old-book-07-02",
+      "book-key-in-old-book-07-03",
+      "book-key-in-old-book-07-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-07-quiz",
+        "pattern": "sequence",
+        "question": "手紙が見つかるまでの流れは？",
+        "choices": [
+          "机を動かすと、下から手紙が出てきた",
+          "鍵を回すと机の引き出しが開き、中に手紙があった",
+          "窓を開けると、手紙が飛び込んできた"
+        ],
+        "correctAnswer": 1,
+        "explanation": "小さな錠に鍵を差して回すと、引き出しが開きました。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-07-02",
+          "book-key-in-old-book-07-03",
+          "book-key-in-old-book-07-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-08",
+    "title": "ローズの手紙",
+    "sentenceIDs": [
+      "book-key-in-old-book-08-01",
+      "book-key-in-old-book-08-02",
+      "book-key-in-old-book-08-03",
+      "book-key-in-old-book-08-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-08-quiz",
+        "pattern": "cause-and-effect",
+        "question": "ローズが急に帰ったのはなぜ？",
+        "choices": [
+          "トーマスとけんかをしたから",
+          "鍵をなくしてしまったから",
+          "母親がひどい病気だったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "2・3文目に、母親が病気で、その夜のうちに帰る必要があったと書かれています。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-08-02",
+          "book-key-in-old-book-08-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-09",
+    "title": "30年後の返事",
+    "sentenceIDs": [
+      "book-key-in-old-book-09-01",
+      "book-key-in-old-book-09-02",
+      "book-key-in-old-book-09-03",
+      "book-key-in-old-book-09-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-09-quiz",
+        "pattern": "inference",
+        "question": "トーマスが30年間、手紙に気づかなかったのはなぜ？",
+        "choices": [
+          "手紙が別の人に届いていたから",
+          "手紙の字が読めなかったから",
+          "鍵の入った本を、ローズが去ってから開かなかったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "鍵はお気に入りの本に残されていましたが、彼はその本を開きませんでした。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-09-01"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-10",
+    "title": "海辺の夏",
+    "sentenceIDs": [
+      "book-key-in-old-book-10-01",
+      "book-key-in-old-book-10-02",
+      "book-key-in-old-book-10-03",
+      "book-key-in-old-book-10-04"
+    ],
+    "questions": [
+      {
+        "id": "book-key-in-old-book-10-quiz",
+        "pattern": "integration",
+        "question": "トーマスが手紙を書いた結果、どうなった？",
+        "choices": [
+          "ローズが彼を覚えていて、この夏に会うことになった",
+          "ローズはもうその住所にいなかった",
+          "返事が来る前に、トーマスが引っ越した"
+        ],
+        "correctAnswer": 0,
+        "explanation": "ローズは同じ場所に住み、彼を覚えていました。二人は夏に海辺で一緒に本を読みます。",
+        "evidenceSentenceIDs": [
+          "book-key-in-old-book-10-03",
+          "book-key-in-old-book-10-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-01",
+    "title": "首輪のメモ",
+    "sentenceIDs": [
+      "book-cat-letters-01-01",
+      "book-cat-letters-01-02",
+      "book-cat-letters-01-03",
+      "book-cat-letters-01-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-01-quiz",
+        "pattern": "fact",
+        "question": "メモには何が書かれていた？",
+        "choices": [
+          "飼い主の住所",
+          "ネコの好きな食べ物",
+          "ネコの名前"
+        ],
+        "correctAnswer": 2,
+        "explanation": "4文目に、ネコの名前がマイロだと書いてあったとあります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-01-03",
+          "book-cat-letters-01-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-02",
+    "title": "裏に書いた返事",
+    "sentenceIDs": [
+      "book-cat-letters-02-01",
+      "book-cat-letters-02-02",
+      "book-cat-letters-02-03",
+      "book-cat-letters-02-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-02-quiz",
+        "pattern": "sequence",
+        "question": "「私」は返事を書いたあと、どうした？",
+        "choices": [
+          "メモをマイロの首輪に結んだ",
+          "メモを持って飼い主の家へ行った",
+          "メモを窓に貼った"
+        ],
+        "correctAnswer": 0,
+        "explanation": "3文目に、メモを首輪に結んだとあります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-02-01",
+          "book-cat-letters-02-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-03",
+    "title": "次の夜の9時",
+    "sentenceIDs": [
+      "book-cat-letters-03-01",
+      "book-cat-letters-03-02",
+      "book-cat-letters-03-03",
+      "book-cat-letters-03-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-03-quiz",
+        "pattern": "integration",
+        "question": "新しいメモの内容は？",
+        "choices": [
+          "魚を与えないでほしいという頼み",
+          "魚のお礼と、一日についての質問",
+          "ネコを返してほしいという頼み"
+        ],
+        "correctAnswer": 1,
+        "explanation": "3文目に魚のお礼、4文目に一日についての質問が書かれています。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-03-03",
+          "book-cat-letters-03-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-04",
+    "title": "名前のない友だち",
+    "sentenceIDs": [
+      "book-cat-letters-04-01",
+      "book-cat-letters-04-02",
+      "book-cat-letters-04-03",
+      "book-cat-letters-04-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-04-quiz",
+        "pattern": "integration",
+        "question": "手紙の相手について分かっていることは？",
+        "choices": [
+          "ピアノの先生で、名前も分かっている",
+          "音楽が好きだが、名前は分からない",
+          "仕事を探していて、音楽は嫌い"
+        ],
+        "correctAnswer": 1,
+        "explanation": "相手は音楽が大好きですが、メモに名前はありませんでした。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-04-03",
+          "book-cat-letters-04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-05",
+    "title": "隣のヒルさん",
+    "sentenceIDs": [
+      "book-cat-letters-05-01",
+      "book-cat-letters-05-02",
+      "book-cat-letters-05-03",
+      "book-cat-letters-05-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-05-quiz",
+        "pattern": "inference",
+        "question": "ヒルさんがピアノを見ていたとき、「私」はどう受け取った？",
+        "choices": [
+          "ピアノを買いたいのだと思った",
+          "一緒に歌いたいのだと思った",
+          "音がうるさくて迷惑なのだと思った"
+        ],
+        "correctAnswer": 2,
+        "explanation": "4文目に、自分の音楽が彼にはうるさすぎると思ったとあります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-05-03",
+          "book-cat-letters-05-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-06",
+    "title": "来ない夜",
+    "sentenceIDs": [
+      "book-cat-letters-06-01",
+      "book-cat-letters-06-02",
+      "book-cat-letters-06-03",
+      "book-cat-letters-06-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-06-quiz",
+        "pattern": "inference",
+        "question": "朝、魚が残っていたことから分かるのは？",
+        "choices": [
+          "マイロは魚が嫌いになった",
+          "マイロは家の中で寝ていた",
+          "マイロは夜の間に来なかった"
+        ],
+        "correctAnswer": 2,
+        "explanation": "魚が手つかずで残っていたので、マイロは夜の間も来なかったと分かります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-06-01",
+          "book-cat-letters-06-03",
+          "book-cat-letters-06-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-07",
+    "title": "マイロを探して",
+    "sentenceIDs": [
+      "book-cat-letters-07-01",
+      "book-cat-letters-07-02",
+      "book-cat-letters-07-03",
+      "book-cat-letters-07-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-07-quiz",
+        "pattern": "fact",
+        "question": "マイロはどこで見つかった？",
+        "choices": [
+          "ヒルさんの家の裏",
+          "「私」の家の窓の下",
+          "近くの公園"
+        ],
+        "correctAnswer": 0,
+        "explanation": "2・3文目に、ヒルさんの家の裏にいたとあります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-07-02",
+          "book-cat-letters-07-03",
+          "book-cat-letters-07-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-08",
+    "title": "台所からの声",
+    "sentenceIDs": [
+      "book-cat-letters-08-01",
+      "book-cat-letters-08-02",
+      "book-cat-letters-08-03",
+      "book-cat-letters-08-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-08-quiz",
+        "pattern": "cause-and-effect",
+        "question": "ヒルさんが戸口に出てこなかったのはなぜ？",
+        "choices": [
+          "「私」に会いたくなかったから",
+          "外でマイロを探していたから",
+          "足を痛めて床から動けなかったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "3文目に、足を痛めて床にいたとあります。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-08-01",
+          "book-cat-letters-08-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-09",
+    "title": "机の上のメモ",
+    "sentenceIDs": [
+      "book-cat-letters-09-01",
+      "book-cat-letters-09-02",
+      "book-cat-letters-09-03",
+      "book-cat-letters-09-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-09-quiz",
+        "pattern": "integration",
+        "question": "手紙を書いていたのは誰で、なぜ黙っていた？",
+        "choices": [
+          "ヒルさんで、「私」に怒っていた",
+          "ヒルさんで、恥ずかしくて言えなかった",
+          "ヒルさんの友だちで、頼まれて書いていた"
+        ],
+        "correctAnswer": 1,
+        "explanation": "机の上の字がメモと同じでした。ヒルさんは恥ずかしくて言えなかったと話しました。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-09-02",
+          "book-cat-letters-09-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-10",
+    "title": "夜9時の音楽",
+    "sentenceIDs": [
+      "book-cat-letters-10-01",
+      "book-cat-letters-10-02",
+      "book-cat-letters-10-03",
+      "book-cat-letters-10-04"
+    ],
+    "questions": [
+      {
+        "id": "book-cat-letters-10-quiz",
+        "pattern": "inference",
+        "question": "マイロがもうメモを運ばないのはなぜだと考えられる？",
+        "choices": [
+          "二人が直接会って過ごすようになったから",
+          "ヒルさんが遠くへ引っ越したから",
+          "マイロが道を忘れてしまったから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "ヒルさんは毎晩9時に来て、一緒に音楽を楽しんでいます。メモはもう必要ありません。",
+        "evidenceSentenceIDs": [
+          "book-cat-letters-10-02",
+          "book-cat-letters-10-03",
+          "book-cat-letters-10-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-01",
+    "title": "朝7時の知らせ",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-01-01",
+      "book-message-from-tomorrow-01-02",
+      "book-message-from-tomorrow-01-03",
+      "book-message-from-tomorrow-01-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-01-quiz",
+        "pattern": "cause-and-effect",
+        "question": "「私」がメッセージを見て笑ったのはなぜ？",
+        "choices": [
+          "友だちの冗談だと知っていたから",
+          "傘を持てと言われたが、空は晴れていたから",
+          "傘をもう持っていたから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "3文目で傘を勧められ、4文目で空が青かったから笑ったとあります。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-01-03",
+          "book-message-from-tomorrow-01-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-02",
+    "title": "昼の大雨",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-02-01",
+      "book-message-from-tomorrow-02-02",
+      "book-message-from-tomorrow-02-03",
+      "book-message-from-tomorrow-02-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-02-quiz",
+        "pattern": "inference",
+        "question": "「私」がメッセージを読み返したのはなぜだと考えられる？",
+        "choices": [
+          "雨で字が消えてしまったから",
+          "傘の値段が書いてあったから",
+          "書かれていたとおりに雨が降ったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "傘を持てというメッセージのあと、本当に大雨になりました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-02-01",
+          "book-message-from-tomorrow-02-02",
+          "book-message-from-tomorrow-02-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-03",
+    "title": "止まる電車",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-03-01",
+      "book-message-from-tomorrow-03-02",
+      "book-message-from-tomorrow-03-03",
+      "book-message-from-tomorrow-03-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-03-quiz",
+        "pattern": "integration",
+        "question": "2回目のメッセージで、「私」の行動はどう変わった？",
+        "choices": [
+          "また笑って、いつもの電車に乗った",
+          "仕事を休んで家にいた",
+          "信じてバスに乗り、電車の停止を避けた"
+        ],
+        "correctAnswer": 2,
+        "explanation": "今度は信じてバスに乗りました。電車は本当に2時間止まりました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-03-02",
+          "book-message-from-tomorrow-03-03",
+          "book-message-from-tomorrow-03-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-04",
+    "title": "あなたは誰？",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-04-01",
+      "book-message-from-tomorrow-04-02",
+      "book-message-from-tomorrow-04-03",
+      "book-message-from-tomorrow-04-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-04-quiz",
+        "pattern": "fact",
+        "question": "メッセージを書いていたのは誰だという返事だった？",
+        "choices": [
+          "昨日会った友だち",
+          "電話会社の人",
+          "1日後の自分"
+        ],
+        "correctAnswer": 2,
+        "explanation": "3文目に、書いたのは1日後の自分だとあります。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-04-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-05",
+    "title": "便利な一週間",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-05-01",
+      "book-message-from-tomorrow-05-02",
+      "book-message-from-tomorrow-05-03",
+      "book-message-from-tomorrow-05-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-05-quiz",
+        "pattern": "main-idea",
+        "question": "この一週間の「私」に起きた変化は？",
+        "choices": [
+          "楽になったが、自分で考えなくなった",
+          "忙しくなり、メッセージを読まなくなった",
+          "財布をなくし、仕事もやめた"
+        ],
+        "correctAnswer": 0,
+        "explanation": "メッセージのおかげで生活は楽になりましたが、自分で考えるのをやめていました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-05-01",
+          "book-message-from-tomorrow-05-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-06",
+    "title": "何も来ない朝",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-06-01",
+      "book-message-from-tomorrow-06-02",
+      "book-message-from-tomorrow-06-03",
+      "book-message-from-tomorrow-06-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-06-quiz",
+        "pattern": "inference",
+        "question": "「私」が不安になったのはなぜ？",
+        "choices": [
+          "悪い知らせのメッセージが届いたから",
+          "電話を家に忘れてきたから",
+          "明日の自分に何かあったのかもしれないと考えたから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "メッセージが来ないので、自分に悪いことが起こるのではと考えました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-06-01",
+          "book-message-from-tomorrow-06-03",
+          "book-message-from-tomorrow-06-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-07",
+    "title": "妹の誕生日",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-07-01",
+      "book-message-from-tomorrow-07-02",
+      "book-message-from-tomorrow-07-03",
+      "book-message-from-tomorrow-07-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-07-quiz",
+        "pattern": "cause-and-effect",
+        "question": "エマが電話をかけてきたのはなぜ？",
+        "choices": [
+          "「私」にメッセージを送ったから",
+          "誕生日のパーティーに「私」が来ていなかったから",
+          "「私」の誕生日を祝うため"
+        ],
+        "correctAnswer": 1,
+        "explanation": "その日はエマの誕生日で、みんなが待っていました。「私」は忘れていました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-07-03",
+          "book-message-from-tomorrow-07-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-08",
+    "title": "川に落ちた電話",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-08-01",
+      "book-message-from-tomorrow-08-02",
+      "book-message-from-tomorrow-08-03",
+      "book-message-from-tomorrow-08-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-08-quiz",
+        "pattern": "inference",
+        "question": "金曜日の朝にメッセージが来なかった理由は？",
+        "choices": [
+          "明日の自分は、もう電話を持っていなかったから",
+          "明日の自分が怒っていたから",
+          "電話会社が休みだったから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "電話は川に落ちました。翌日の自分には、メッセージを送る電話がなかったのです。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-08-02",
+          "book-message-from-tomorrow-08-03",
+          "book-message-from-tomorrow-08-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-09",
+    "title": "自分で決めた夜",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-09-01",
+      "book-message-from-tomorrow-09-02",
+      "book-message-from-tomorrow-09-03",
+      "book-message-from-tomorrow-09-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-09-quiz",
+        "pattern": "inference",
+        "question": "最後の文が表していることは？",
+        "choices": [
+          "誰も「私」と話してくれなかった",
+          "メッセージに頼らず、自分で過ごした夜だった",
+          "エマが「私」に命令ばかりしていた"
+        ],
+        "correctAnswer": 1,
+        "explanation": "電話をなくした「私」は、誰の指示も受けずに楽しい夜を過ごしました。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-09-03",
+          "book-message-from-tomorrow-09-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-10",
+    "title": "新しい電話",
+    "sentenceIDs": [
+      "book-message-from-tomorrow-10-01",
+      "book-message-from-tomorrow-10-02",
+      "book-message-from-tomorrow-10-03",
+      "book-message-from-tomorrow-10-04"
+    ],
+    "questions": [
+      {
+        "id": "book-message-from-tomorrow-10-quiz",
+        "pattern": "intention",
+        "question": "「私」がメッセージを送るのをやめたのはなぜ？",
+        "choices": [
+          "明日を先に知るより、自分で確かめたいから",
+          "新しい電話の使い方が分からないから",
+          "雨がもうやんでしまったから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "4文目に、明日を自分の目で見たいとあります。",
+        "evidenceSentenceIDs": [
+          "book-message-from-tomorrow-10-02",
+          "book-message-from-tomorrow-10-03",
+          "book-message-from-tomorrow-10-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-01",
+    "title": "引っ越しの日",
+    "sentenceIDs": [
+      "book-small-apartment-01-01",
+      "book-small-apartment-01-02",
+      "book-small-apartment-01-03",
+      "book-small-apartment-01-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-01-quiz",
+        "pattern": "inference",
+        "question": "箱の上で夕食を食べたのはなぜだと考えられる？",
+        "choices": [
+          "箱の中に料理が入っていたから",
+          "いすが10個もあって狭かったから",
+          "まだテーブルがなかったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "引っ越したばかりで、あったのは10個の箱と一つのいすだけでした。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-01-01",
+          "book-small-apartment-01-02",
+          "book-small-apartment-01-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-02",
+    "title": "左右の靴下",
+    "sentenceIDs": [
+      "book-small-apartment-02-01",
+      "book-small-apartment-02-02",
+      "book-small-apartment-02-03",
+      "book-small-apartment-02-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-02-quiz",
+        "pattern": "cause-and-effect",
+        "question": "左右違う靴下をはいてしまったのはなぜだと考えられる？",
+        "choices": [
+          "靴下を一足しか持っていないから",
+          "寝坊して、急いで支度をしたから",
+          "電車で靴下を買ったから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "目覚ましが鳴らず、仕事の20分前に起きて急いで出かけました。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-02-01",
+          "book-small-apartment-02-02",
+          "book-small-apartment-02-03",
+          "book-small-apartment-02-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-03",
+    "title": "買い忘れ",
+    "sentenceIDs": [
+      "book-small-apartment-03-01",
+      "book-small-apartment-03-02",
+      "book-small-apartment-03-03",
+      "book-small-apartment-03-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-03-quiz",
+        "pattern": "inference",
+        "question": "「私」が笑ったのはなぜ？",
+        "choices": [
+          "袋の中のケーキがつぶれていたから",
+          "買いに行った牛乳だけを忘れていたから",
+          "店の人が牛乳をおまけしてくれたから"
+        ],
+        "correctAnswer": 1,
+        "explanation": "牛乳を買いに行ったのに、袋の中に牛乳だけがありませんでした。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-03-01",
+          "book-small-apartment-03-03",
+          "book-small-apartment-03-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-04",
+    "title": "甘いカレー",
+    "sentenceIDs": [
+      "book-small-apartment-04-01",
+      "book-small-apartment-04-02",
+      "book-small-apartment-04-03",
+      "book-small-apartment-04-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-04-quiz",
+        "pattern": "inference",
+        "question": "カレーが甘くなった原因は？",
+        "choices": [
+          "塩と間違えて砂糖を入れたから",
+          "母の作り方が甘いカレーだったから",
+          "リンゴをたくさん入れたから"
+        ],
+        "correctAnswer": 0,
+        "explanation": "塩と砂糖の箱が同じで、今は箱に名前を書いています。取り違えたと考えられます。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-04-02",
+          "book-small-apartment-04-03",
+          "book-small-apartment-04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-05",
+    "title": "隣の部屋の人",
+    "sentenceIDs": [
+      "book-small-apartment-05-01",
+      "book-small-apartment-05-02",
+      "book-small-apartment-05-03",
+      "book-small-apartment-05-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-05-quiz",
+        "pattern": "fact",
+        "question": "二人は何を交換した？",
+        "choices": [
+          "オレンジとケーキ",
+          "オレンジとカレー",
+          "牛乳とカレー"
+        ],
+        "correctAnswer": 1,
+        "explanation": "3文目で女性がオレンジをくれ、4文目で「私」がカレーをあげました。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-05-03",
+          "book-small-apartment-05-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-06",
+    "title": "雨の日の写真",
+    "sentenceIDs": [
+      "book-small-apartment-06-01",
+      "book-small-apartment-06-02",
+      "book-small-apartment-06-03",
+      "book-small-apartment-06-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-06-quiz",
+        "pattern": "integration",
+        "question": "古い箱から出てきたものは？",
+        "choices": [
+          "母親が書いた手紙",
+          "洗い忘れた服",
+          "親友と写った、6歳のころの写真"
+        ],
+        "correctAnswer": 2,
+        "explanation": "3文目に写真を見つけたこと、4文目に親友と自分が6歳だったことが書かれています。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-06-03",
+          "book-small-apartment-06-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-07",
+    "title": "3年ぶりの電話",
+    "sentenceIDs": [
+      "book-small-apartment-07-01",
+      "book-small-apartment-07-02",
+      "book-small-apartment-07-03",
+      "book-small-apartment-07-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-07-quiz",
+        "pattern": "integration",
+        "question": "写真を送った結果、どうなった？",
+        "choices": [
+          "ケンから3年後に返事が来た",
+          "ケンの電話が壊れて話せなかった",
+          "久しぶりにケンと電話で長く話した"
+        ],
+        "correctAnswer": 2,
+        "explanation": "ケンは5分後に電話をくれ、3年近く話していなかった二人は電池が切れるまで話しました。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-07-02",
+          "book-small-apartment-07-03",
+          "book-small-apartment-07-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-08",
+    "title": "消えた鍵",
+    "sentenceIDs": [
+      "book-small-apartment-08-01",
+      "book-small-apartment-08-02",
+      "book-small-apartment-08-03",
+      "book-small-apartment-08-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-08-quiz",
+        "pattern": "fact",
+        "question": "鍵はどこにあった？",
+        "choices": [
+          "ドアに差したままだった",
+          "かばんの底",
+          "隣の人の部屋"
+        ],
+        "correctAnswer": 0,
+        "explanation": "4文目に、鍵はまだドアにあったとあります。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-08-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-09",
+    "title": "朝の散歩",
+    "sentenceIDs": [
+      "book-small-apartment-09-01",
+      "book-small-apartment-09-02",
+      "book-small-apartment-09-03",
+      "book-small-apartment-09-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-09-quiz",
+        "pattern": "inference",
+        "question": "最後の文から考えられることは？",
+        "choices": [
+          "昨日のパンを家から持ってきた",
+          "焼きたてのパンを買った",
+          "パン屋はまだ開いていなかった"
+        ],
+        "correctAnswer": 1,
+        "explanation": "パン屋を見つけたあと、手の中のパンがまだ温かかったので、焼きたてを買ったと考えられます。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-09-03",
+          "book-small-apartment-09-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-10",
+    "title": "ケンが来た日",
+    "sentenceIDs": [
+      "book-small-apartment-10-01",
+      "book-small-apartment-10-02",
+      "book-small-apartment-10-03",
+      "book-small-apartment-10-04"
+    ],
+    "questions": [
+      {
+        "id": "book-small-apartment-10-quiz",
+        "pattern": "main-idea",
+        "question": "引っ越した日と比べて、どう変わった？",
+        "choices": [
+          "部屋が狭くなり、引っ越したくなった",
+          "カレーがさらに甘くなった",
+          "家具がそろい、部屋を自分の家と感じるようになった"
+        ],
+        "correctAnswer": 2,
+        "explanation": "いすとテーブルがそろい、カレーも上手に作れて、部屋が自分の家だと感じられました。",
+        "evidenceSentenceIDs": [
+          "book-small-apartment-10-02",
+          "book-small-apartment-10-03",
+          "book-small-apartment-10-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-01",
+    "title": "ひとりで出発",
+    "sentenceIDs": [
+      "book-first-solo-trip-01-01",
+      "book-first-solo-trip-01-02",
+      "book-first-solo-trip-01-03",
+      "book-first-solo-trip-01-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-01-quiz",
+        "pattern": "inference",
+        "question": "出発するときの「私」の気持ちは？",
+        "choices": [
+          "家族と離れるのがつらくて泣いていた",
+          "初めてのひとり旅にわくわくしていた",
+          "荷物が重くて行くのをやめたかった"
+        ],
+        "correctAnswer": 1,
+        "explanation": "かばんは重くても心は軽かったとあり、旅を楽しみにしている様子が分かります。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-01-02",
+          "book-first-solo-trip-01-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-02",
+    "title": "船で会った女の子",
+    "sentenceIDs": [
+      "book-first-solo-trip-02-01",
+      "book-first-solo-trip-02-02",
+      "book-first-solo-trip-02-03",
+      "book-first-solo-trip-02-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-02-quiz",
+        "pattern": "fact",
+        "question": "女の子が「私」にすすめたのは？",
+        "choices": [
+          "おじいさんの魚のスープ",
+          "おじいさんの船に乗ること",
+          "島で一番大きなホテル"
+        ],
+        "correctAnswer": 0,
+        "explanation": "4文目に、おじいさんの魚のスープを食べてみるように言ったとあります。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-02-03",
+          "book-first-solo-trip-02-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-03",
+    "title": "お湯の出ない宿",
+    "sentenceIDs": [
+      "book-first-solo-trip-03-01",
+      "book-first-solo-trip-03-02",
+      "book-first-solo-trip-03-03",
+      "book-first-solo-trip-03-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-03-quiz",
+        "pattern": "cause-and-effect",
+        "question": "宿の主人がお茶を持ってきたのはなぜ？",
+        "choices": [
+          "星を見る会の案内",
+          "お湯が出なかったおわび",
+          "港で買ったお茶を売るため"
+        ],
+        "correctAnswer": 1,
+        "explanation": "お湯が出ない夜に、主人は謝ってお茶を持ってきました。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-03-02",
+          "book-first-solo-trip-03-03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-04",
+    "title": "借りた自転車",
+    "sentenceIDs": [
+      "book-first-solo-trip-04-01",
+      "book-first-solo-trip-04-02",
+      "book-first-solo-trip-04-03",
+      "book-first-solo-trip-04-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-04-quiz",
+        "pattern": "fact",
+        "question": "自転車に何が起きた？",
+        "choices": [
+          "タイヤの空気が抜けた",
+          "チェーンが外れた",
+          "浜辺で盗まれた"
+        ],
+        "correctAnswer": 1,
+        "explanation": "3文目で変な音がして、4文目でチェーンが外れました。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-04-03",
+          "book-first-solo-trip-04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-05",
+    "title": "止まってくれたトラック",
+    "sentenceIDs": [
+      "book-first-solo-trip-05-01",
+      "book-first-solo-trip-05-02",
+      "book-first-solo-trip-05-03",
+      "book-first-solo-trip-05-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-05-quiz",
+        "pattern": "inference",
+        "question": "老人が首を横に振ったのはどういう意味？",
+        "choices": [
+          "自転車は直せない",
+          "道を知らない",
+          "お金はいらない"
+        ],
+        "correctAnswer": 2,
+        "explanation": "「私」がお金を払おうとしたときのしぐさなので、受け取らないという意味です。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-05-03",
+          "book-first-solo-trip-05-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-06",
+    "title": "山の中の迷い道",
+    "sentenceIDs": [
+      "book-first-solo-trip-06-01",
+      "book-first-solo-trip-06-02",
+      "book-first-solo-trip-06-03",
+      "book-first-solo-trip-06-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-06-quiz",
+        "pattern": "integration",
+        "question": "道に迷った「私」は、何を頼りに進んだ？",
+        "choices": [
+          "道の標識",
+          "電話の地図",
+          "水の音"
+        ],
+        "correctAnswer": 2,
+        "explanation": "標識はなく電話も通じなかったので、水の音をたどりました。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-06-02",
+          "book-first-solo-trip-06-03",
+          "book-first-solo-trip-06-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-07",
+    "title": "地図にない滝",
+    "sentenceIDs": [
+      "book-first-solo-trip-07-01",
+      "book-first-solo-trip-07-02",
+      "book-first-solo-trip-07-03",
+      "book-first-solo-trip-07-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-07-quiz",
+        "pattern": "inference",
+        "question": "最後の文で「私」が言いたいことは？",
+        "choices": [
+          "迷ったおかげで、よい場所に出会えた",
+          "地図のとおりに進むべきだった",
+          "次は正しい道を人に聞きたい"
+        ],
+        "correctAnswer": 0,
+        "explanation": "迷った先で、地図にない美しい滝を見つけました。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-07-01",
+          "book-first-solo-trip-07-02",
+          "book-first-solo-trip-07-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-08",
+    "title": "港のそばの小さな家",
+    "sentenceIDs": [
+      "book-first-solo-trip-08-01",
+      "book-first-solo-trip-08-02",
+      "book-first-solo-trip-08-03",
+      "book-first-solo-trip-08-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-08-quiz",
+        "pattern": "integration",
+        "question": "ドアを開けた老人は誰だった？",
+        "choices": [
+          "自転車を直してくれた人で、女の子のおじいさん",
+          "宿の主人で、女の子の父親",
+          "船の運転手で、トラックの持ち主の友だち"
+        ],
+        "correctAnswer": 0,
+        "explanation": "トラックの老人は自転車を直した人で、船の女の子のおじいさんでもありました。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-08-03",
+          "book-first-solo-trip-08-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-09",
+    "title": "にぎやかな夕食",
+    "sentenceIDs": [
+      "book-first-solo-trip-09-01",
+      "book-first-solo-trip-09-02",
+      "book-first-solo-trip-09-03",
+      "book-first-solo-trip-09-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-09-quiz",
+        "pattern": "sequence",
+        "question": "「私」が一日の話をしたあと、二人はどうした？",
+        "choices": [
+          "驚いて、滝を見に出かけた",
+          "笑って、スープのおかわりをくれた",
+          "自転車の代金を求めた"
+        ],
+        "correctAnswer": 1,
+        "explanation": "4文目に、笑って2杯目をくれたとあります。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-09-03",
+          "book-first-solo-trip-09-04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-10",
+    "title": "港の見送り",
+    "sentenceIDs": [
+      "book-first-solo-trip-10-01",
+      "book-first-solo-trip-10-02",
+      "book-first-solo-trip-10-03",
+      "book-first-solo-trip-10-04"
+    ],
+    "questions": [
+      {
+        "id": "book-first-solo-trip-10-quiz",
+        "pattern": "inference",
+        "question": "「私」が家族を連れてきたいのはなぜだと考えられる？",
+        "choices": [
+          "ひとりでは船に乗れなかったから",
+          "島で家族の仕事が見つかったから",
+          "島の人たちとの出会いがうれしかったから"
+        ],
+        "correctAnswer": 2,
+        "explanation": "見送りに来て、ずっと手を振ってくれた二人との出会いから、また来たいと思ったと考えられます。",
+        "evidenceSentenceIDs": [
+          "book-first-solo-trip-10-02",
+          "book-first-solo-trip-10-03",
+          "book-first-solo-trip-10-04"
+        ]
+      }
+    ]
   }
 ]

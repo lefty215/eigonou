@@ -47,7 +47,7 @@ struct StarterView: View {
                         }
                         .padding(.horizontal, 14)
                         .frame(minHeight: 54)
-                        .background(yellow, in: RoundedRectangle(cornerRadius: 12))
+                        .background(sky, in: RoundedRectangle(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
                     reviewRow
@@ -123,7 +123,7 @@ struct StarterView: View {
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 54)
-                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(cornerRadius: 12))
             }
             .buttonStyle(.plain)
         } else if let next = queue.nextDue {
@@ -212,7 +212,7 @@ struct StarterView: View {
                     }
                     .padding(.horizontal, 14)
                     .frame(minHeight: 54)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                    .background(CardSurface(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
             }
@@ -247,7 +247,7 @@ struct StarterView: View {
                             }
                             .padding(.horizontal, 14)
                             .frame(minHeight: 54)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                            .background(CardSurface(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                     }
@@ -393,7 +393,7 @@ struct StarterView: View {
                         }
                         .padding(.horizontal, 14)
                         .frame(minHeight: 54)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                        .background(CardSurface(cornerRadius: 12))
                     }
                     .buttonStyle(.plain)
                 }
@@ -457,7 +457,7 @@ private struct StarterPracticeView: View {
                     .pickerStyle(.menu)
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                    .background(CardSurface(cornerRadius: 12))
                     StudyButton("開始", highlighted: true, systemImage: "play", action: start)
                 } else if let chunk = currentChunk {
                     Text("\(chunk.sentenceNumber) / \(lesson.sentences.count) 文")
@@ -467,7 +467,7 @@ private struct StarterPracticeView: View {
                         .font(.title2.weight(.semibold))
                         .padding(20)
                         .frame(maxWidth: .infinity, minHeight: 144)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+                        .background(CardSurface(cornerRadius: 16))
                     if pace == .manual {
                         StudyButton("次へ", highlighted: true) { position += 1 }
                     } else {
@@ -509,7 +509,7 @@ private struct StarterPracticeView: View {
             if let check = lesson.check {
                 Text(check.question).font(.headline)
                 ForEach(check.choices.indices, id: \.self) { index in
-                    StudyButton(check.choices[index], highlighted: answer == index) { answer = index }
+                    StudyButton(check.choices[index], highlighted: answer == index, tint: sky) { answer = index }
                         .disabled(answer != nil)
                 }
                 if let answer {
@@ -626,7 +626,7 @@ struct StarterSprintView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .background(CardSurface(cornerRadius: 12))
             Text("1文ずつ意味を確認します。全\(session.sprint.questions.count)問中\(StarterSprint.passingScore)問以上でクリアです。")
             StudyButton("スプリントを始める", highlighted: true, systemImage: "play") { session.start() }
         }
@@ -661,6 +661,7 @@ struct StarterSprintView: View {
                     session = StarterSprintSession(sprint: session.sprint)
                 }
             }
+            ResultAd()
         }
     }
 }
@@ -694,7 +695,7 @@ struct StarterReadingQuestionView: View {
                 .font(.title2.weight(.semibold))
                 .padding(20)
                 .frame(maxWidth: .infinity, minHeight: 124)
-                .background(.white, in: RoundedRectangle(cornerRadius: 16))
+                .background(CardSurface(cornerRadius: 16))
             if session.isLastChunk {
                 Toggle("単語はわかる", isOn: $session.knowsWords).tint(ink)
                 StudyButton("意味はだいたいわかった", highlighted: true) {
@@ -738,7 +739,7 @@ struct StarterReadingQuestionView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white, in: RoundedRectangle(cornerRadius: 12))
+            .background(CardSurface(cornerRadius: 12))
             if !correct && session.knowsWords {
                 Text(readingHint)
                     .font(.subheadline)
@@ -868,6 +869,7 @@ struct StarterWritingSprintView: View {
                     hasStarted = false
                 }
             }
+            ResultAd()
         }
     }
 }
@@ -995,7 +997,7 @@ private struct StarterReadingAssessmentView: View {
                     .font(.title2.weight(.semibold))
                     .padding(20)
                     .frame(maxWidth: .infinity, minHeight: 124)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 16))
+                    .background(CardSurface(cornerRadius: 16))
                 StudyButton(attempt.chunkIndex == question.chunks.count - 1 ? "問題へ" : "次へ", highlighted: true) {
                     save { $0.advance(in: form) }
                 }
@@ -1036,7 +1038,7 @@ private struct StarterReadingAssessmentView: View {
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(cornerRadius: 12))
             }
             Text("次の練習").font(.headline).accessibilityAddTraits(.isHeader)
             Text(recommended.title)

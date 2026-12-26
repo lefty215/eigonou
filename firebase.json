@@ -1,4 +1,5 @@
 {
   "firestore": {"rules": "firestore.rules"},
+  "hosting": {"public": "site", "ignore": ["**/.*"]},
   "functions": [{"source": "functions", "codebase": "default", "ignore": ["node_modules", "test", "*.log"]}]
 }

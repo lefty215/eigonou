@@ -118,6 +118,7 @@ struct StarterReviewView: View {
             if today == nil {
                 StudyButton("スターターに戻る", highlighted: remaining == 0, action: onDone)
             }
+            ResultAd()
         }
     }
 

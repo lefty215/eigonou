@@ -108,7 +108,7 @@ struct HomeView: View {
                 Image(systemName: plan.isFinished ? "checkmark" : "play.fill")
                     .font(.headline)
                     .frame(width: 40, height: 40)
-                    .background(.white.opacity(0.45), in: Circle())
+                    .background(.white.opacity(0.18), in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(plan.isFinished ? "今日の10分 完了" : "今日の10分").font(.title3.bold())
@@ -119,7 +119,8 @@ struct HomeView: View {
                 chevron
             }
             .padding(14)
-            .background(yellow, in: RoundedRectangle(cornerRadius: 16))
+            .foregroundStyle(.white)
+            .background(board, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
     }
@@ -146,7 +147,7 @@ struct HomeView: View {
                 .font(.title2.bold())
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            ProgressView(value: level.progress).tint(yellow)
+            ProgressView(value: level.progress).tint(mode.barColor)
             Group {
                 if level.answeredCount == 0 {
                     Text("\(PracticeLevel.sourceLabel(level.current))はまだ0文")
@@ -182,7 +183,7 @@ struct HomeView: View {
                 Image(systemName: "play.fill")
                     .font(.headline)
                     .frame(width: 40, height: 40)
-                    .background(muted, in: Circle())
+                    .background(sky, in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(lastLesson == nil ? "すぐ練習" : "続きから")
@@ -243,7 +244,7 @@ struct HomeView: View {
 
     private var practiceCards: some View {
         VStack(spacing: 12) {
-            entryCard("スターター", icon: "flag", action: onStarter) {
+            entryCard("スターター", icon: "flag", color: lemon, action: onStarter) {
                 if readingStage == nil && writingStage == nil {
                     Text("すべてのステージをクリアしました")
                 } else {
@@ -252,13 +253,13 @@ struct HomeView: View {
                 }
                 if reviewCount > 0 { Text("間違えた問題の復習：\(reviewCount)問") }
             }
-            entryCard("トレーニング", icon: "dumbbell", action: onTraining) {
-                Text("主語、後乗せ、動詞・前置詞別の練習")
+            entryCard("トレーニング", icon: "dumbbell", color: mint, action: onTraining) {
+                Text("主語、動詞、句の練習")
             }
         }
     }
 
-    private func entryCard<Detail: View>(_ title: String, icon: String, action: @escaping () -> Void,
+    private func entryCard<Detail: View>(_ title: String, icon: String, color: Color, action: @escaping () -> Void,
                                          @ViewBuilder detail: () -> Detail) -> some View {
         let detail = detail()
         return Button(action: action) {
@@ -266,7 +267,7 @@ struct HomeView: View {
                 Image(systemName: icon)
                     .font(.headline)
                     .frame(width: 40, height: 40)
-                    .background(muted, in: Circle())
+                    .background(color, in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title).font(.headline)

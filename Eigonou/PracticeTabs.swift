@@ -38,6 +38,7 @@ struct LessonPracticeList: View {
     let lessons: [Lesson]
     let completedIDs: [TrainingMode: Set<String>]
     let listMode: TrainingMode
+    var isLocked: (String) -> Bool = { _ in false }
     let onOpen: (Lesson, TrainingMode) -> Void
 
     var body: some View {
@@ -62,7 +63,7 @@ struct LessonPracticeList: View {
 
     private func row(_ lesson: Lesson, number: Int) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("レッスン \(number)")
+            Text("レッスン \(number)" + (isLocked(lesson.id) ? "・広告を見ると開けます" : ""))
                 .font(.caption)
                 .foregroundStyle(ink.opacity(0.75))
             Text(lesson.title).font(.headline)
@@ -73,7 +74,7 @@ struct LessonPracticeList: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+        .background(CardSurface(cornerRadius: 12))
     }
 
     private func modeButtons(for lesson: Lesson) -> some View {
@@ -97,7 +98,7 @@ struct LessonPracticeList: View {
                 .fixedSize(horizontal: true, vertical: false)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .padding(.horizontal, 10)
-                .background(mode == listMode ? yellow : muted, in: RoundedRectangle(cornerRadius: 8))
+                .background(mode == listMode ? mode.color : muted, in: RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(lesson.title)、\(mode.label)")
@@ -115,30 +116,28 @@ struct TrainingView: View {
     @State private var subjectPerspectiveQuestions: [SubjectPerspectiveQuestion] = []
     @State private var appendMaterial: AppendMaterial?
     @State private var mode: TrainingMode = .reading
-    @State private var axis: Axis = .verb
-    @State private var categoryIDs: [Axis: String] = [:]
+    @State private var verbID: String?
     @State private var completedIDs: [TrainingMode: Set<String>] = [:]
 
     private enum Section: String, CaseIterable {
         case subject = "主語"
-        case append = "後乗せ"
         case verb = "動詞"
+        case append = "句"
     }
 
     private struct Destination: Hashable {
         let mode: TrainingMode
-        let axis: Axis
-        let categoryID: String
+        let verbID: String
         let lessonID: String?
     }
 
-    private var categories: [Category] { repository.categories.filter { $0.axis == axis } }
+    private var verbs: [Category] { repository.categories.filter { $0.axis == .verb } }
 
-    private var category: Category? {
-        if let selected = categories.first(where: { $0.id == categoryIDs[axis] }) { return selected }
-        return categories.first {
+    private var verb: Category? {
+        if let selected = verbs.first(where: { $0.id == verbID }) { return selected }
+        return verbs.first {
             !repository.lessons(matching: $0).isEmpty || !repository.standaloneSentences(for: $0).isEmpty
-        } ?? categories.first
+        } ?? verbs.first
     }
 
     var body: some View {
@@ -160,15 +159,9 @@ struct TrainingView: View {
                     } else if section == .append {
                         AppendTrainingMenu(isAvailable: appendMaterial != nil)
                     } else {
-                        Picker("教材の選び方", selection: $axis) {
-                            ForEach(Axis.allCases, id: \.self) { item in
-                                Text(item.label).tag(item)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        categoryPicker
+                        verbPicker
                         PracticeModePicker(mode: $mode)
-                        if let category { lessonChoices(for: category) }
+                        if let verb { lessonChoices(for: verb) }
                     }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
@@ -184,7 +177,7 @@ struct TrainingView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { target in
-                let category = repository.categories.first { $0.axis == target.axis && $0.id == target.categoryID }
+                let category = verbs.first { $0.id == target.verbID }
                 let lesson = target.lessonID.flatMap { repository.lesson(id: $0) }
                 StudyView(repository: repository, initialLesson: lesson, category: category, mode: target.mode) {
                     path = NavigationPath()
@@ -197,8 +190,8 @@ struct TrainingView: View {
             .navigationDestination(for: SubjectPerspectiveFormat.self) { format in
                 SubjectPerspectivePracticeView(questions: subjectPerspectiveQuestions, format: format)
             }
-            .navigationDestination(for: AppendLevel.self) { level in
-                if let appendMaterial { AppendPracticeView(material: appendMaterial, level: level) }
+            .navigationDestination(for: AppendPractice.self) { practice in
+                if let appendMaterial { AppendPracticeView(material: appendMaterial, practice: practice) }
             }
         }
         .foregroundStyle(ink)
@@ -210,29 +203,20 @@ struct TrainingView: View {
         }
     }
 
-    private var categoryPicker: some View {
+    private var verbPicker: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 10) {
-                ForEach(categories) { item in
-                    let selected = category?.id == item.id
+                ForEach(verbs) { item in
+                    let selected = verb?.id == item.id
                     Button {
-                        categoryIDs[axis] = item.id
+                        verbID = item.id
                     } label: {
-                        VStack(spacing: 4) {
-                            if let icon = item.icon {
-                                Image(systemName: icon)
-                                    .font(.title3.weight(.semibold))
-                                    .accessibilityHidden(true)
-                            }
-                            Text(item.label).font(.subheadline.weight(.semibold))
-                            if let label = item.japaneseLabel {
-                                Text(label).font(.caption)
-                            }
-                        }
-                        .padding(.horizontal, 13)
-                        .padding(.vertical, 8)
-                        .frame(minHeight: 44)
-                        .background(selected ? yellow : .white, in: RoundedRectangle(cornerRadius: 14))
+                        Text(item.label)
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 8)
+                            .frame(minHeight: 44)
+                            .background(CardSurface(fill: selected ? sky : .white, cornerRadius: 14))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(selected ? .isSelected : [])
@@ -240,7 +224,6 @@ struct TrainingView: View {
             }
         }
         .scrollIndicators(.hidden)
-        .id(axis)
     }
 
     @ViewBuilder
@@ -248,11 +231,11 @@ struct TrainingView: View {
         let lessons = repository.lessons(matching: category)
         let sentences = repository.standaloneSentences(for: category)
         if !sentences.isEmpty {
-            NavigationLink(value: Destination(mode: mode, axis: axis, categoryID: category.id, lessonID: nil)) {
+            NavigationLink(value: Destination(mode: mode, verbID: category.id, lessonID: nil)) {
                 Label("単文で練習", systemImage: "play.fill")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                    .background(mint, in: RoundedRectangle(cornerRadius: 14))
             }
             .buttonStyle(.plain)
         }
@@ -261,7 +244,7 @@ struct TrainingView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             LessonPracticeList(lessons: lessons, completedIDs: completedIDs, listMode: mode) { lesson, practiceMode in
-                path.append(Destination(mode: practiceMode, axis: axis, categoryID: category.id, lessonID: lesson.id))
+                path.append(Destination(mode: practiceMode, verbID: category.id, lessonID: lesson.id))
             }
         }
         if sentences.isEmpty && lessons.isEmpty {
@@ -378,7 +361,7 @@ struct AnalyticsView: View {
                 .font(.subheadline)
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.white, in: RoundedRectangle(cornerRadius: 12))
+                .background(CardSurface(cornerRadius: 12))
             }
         }
     }
@@ -394,7 +377,7 @@ struct AnalyticsView: View {
             }
         }
         .padding(15)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .background(CardSurface(cornerRadius: 14))
     }
 
     private var difficultyCard: some View {
@@ -405,7 +388,7 @@ struct AnalyticsView: View {
             LabeledContent("難しかった", value: "\(feedback.filter { $0.feeling == .tooHard }.count)")
         }
         .padding(15)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .background(CardSurface(cornerRadius: 14))
     }
 
     private var writingCard: some View {
@@ -431,7 +414,7 @@ struct AnalyticsView: View {
             }
         }
         .padding(15)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .background(CardSurface(cornerRadius: 14))
     }
 
     private func percent(_ value: Double?) -> String {
@@ -550,7 +533,7 @@ private struct LevelProgressCard: View {
             }
         }
         .padding(15)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .background(CardSurface(cornerRadius: 14))
     }
 
     private func chart(_ levels: [LevelProgress], selected: LevelProgress) -> some View {
@@ -781,7 +764,7 @@ private struct DailyAnalyticsCard: View {
             }
         }
         .padding(15)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .background(CardSurface(cornerRadius: 14))
     }
 
     private func points(for metric: Metric, days: [DailyTrainingHistory.Day]) -> [Point] {
@@ -799,7 +782,7 @@ private struct DailyAnalyticsCard: View {
         Chart(points) { point in
             if metric.isVolume {
                 BarMark(x: .value("学習日", point.date, unit: .day), y: .value(metric.rawValue, point.value))
-                    .foregroundStyle(yellow)
+                    .foregroundStyle(skyBar)
             } else {
                 LineMark(x: .value("学習日", point.date, unit: .day), y: .value(metric.rawValue, point.value),
                          series: .value("連続区間", point.segment))

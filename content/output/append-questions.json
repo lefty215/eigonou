@@ -1656,7 +1656,7 @@
     {
       "id": "append-noun-88",
       "kind": "noun",
-      "core": "She keeps a diary",
+      "core": "She has kept a diary",
       "steps": [
         {
           "cue": "英語で",
@@ -1855,7 +1855,7 @@
           "group": "down"
         },
         {
-          "cue": "外へ",
+          "cue": "庭へ",
           "answer": "to the yard",
           "wrong": "at the yard",
           "group": "to"
@@ -2277,6 +2277,785 @@
           "answer": "until midnight",
           "wrong": "by midnight",
           "group": "until"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-121",
+      "kind": "noun",
+      "core": "I drank a cup",
+      "steps": [
+        {
+          "cue": "お茶を",
+          "answer": "of tea",
+          "wrong": "from tea",
+          "group": "of"
+        },
+        {
+          "cue": "朝食のときに",
+          "answer": "at breakfast",
+          "wrong": "on breakfast",
+          "group": "at-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-122",
+      "kind": "noun",
+      "core": "I know the name",
+      "steps": [
+        {
+          "cue": "その歌の",
+          "answer": "of the song",
+          "wrong": "from the song",
+          "group": "of"
+        },
+        {
+          "cue": "映画の中の",
+          "answer": "in the movie",
+          "wrong": "on the movie",
+          "group": "in"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-123",
+      "kind": "noun",
+      "core": "We reached the top",
+      "steps": [
+        {
+          "cue": "山の",
+          "answer": "of the mountain",
+          "wrong": "from the mountain",
+          "group": "of"
+        },
+        {
+          "cue": "正午に",
+          "answer": "at noon",
+          "wrong": "on noon",
+          "group": "at-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-124",
+      "kind": "noun",
+      "core": "He ate a piece",
+      "steps": [
+        {
+          "cue": "ケーキを",
+          "answer": "of cake",
+          "wrong": "from cake",
+          "group": "of"
+        },
+        {
+          "cue": "フォークで",
+          "answer": "with a fork",
+          "wrong": "by a fork",
+          "group": "with-tool"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-125",
+      "kind": "noun",
+      "core": "She showed me a photo",
+      "steps": [
+        {
+          "cue": "家族の",
+          "answer": "of her family",
+          "wrong": "about her family",
+          "group": "of"
+        },
+        {
+          "cue": "スマホで",
+          "answer": "on her phone",
+          "wrong": "in her phone",
+          "group": "on"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-126",
+      "kind": "noun",
+      "core": "I read the first page",
+      "steps": [
+        {
+          "cue": "その本の",
+          "answer": "of the book",
+          "wrong": "at the book",
+          "group": "of"
+        },
+        {
+          "cue": "電車の中で",
+          "answer": "on the train",
+          "wrong": "at the train",
+          "group": "on"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-127",
+      "kind": "noun",
+      "core": "This is a map",
+      "steps": [
+        {
+          "cue": "町の",
+          "answer": "of the town",
+          "wrong": "about the town",
+          "group": "of"
+        },
+        {
+          "cue": "旅行者のための",
+          "answer": "for visitors",
+          "wrong": "at visitors",
+          "group": "for"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-128",
+      "kind": "noun",
+      "core": "He bought a bottle",
+      "steps": [
+        {
+          "cue": "水を",
+          "answer": "of water",
+          "wrong": "from water",
+          "group": "of"
+        },
+        {
+          "cue": "店で",
+          "answer": "at the store",
+          "wrong": "to the store",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-129",
+      "kind": "noun",
+      "core": "I sat at the back",
+      "steps": [
+        {
+          "cue": "教室の",
+          "answer": "of the classroom",
+          "wrong": "from the classroom",
+          "group": "of"
+        },
+        {
+          "cue": "友だちと",
+          "answer": "with my friends",
+          "wrong": "by my friends",
+          "group": "with"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-130",
+      "kind": "noun",
+      "core": "I forgot the name",
+      "steps": [
+        {
+          "cue": "彼女の犬の",
+          "answer": "of her dog",
+          "wrong": "about her dog",
+          "group": "of"
+        },
+        {
+          "cue": "話の途中で",
+          "answer": "during our talk",
+          "wrong": "while our talk",
+          "group": "during"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-131",
+      "kind": "noun",
+      "core": "She is the captain",
+      "steps": [
+        {
+          "cue": "チームの",
+          "answer": "of the team",
+          "wrong": "from the team",
+          "group": "of"
+        },
+        {
+          "cue": "私の学校で",
+          "answer": "at my school",
+          "wrong": "on my school",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-132",
+      "kind": "noun",
+      "core": "I took care",
+      "steps": [
+        {
+          "cue": "妹の",
+          "answer": "of my sister",
+          "wrong": "about my sister",
+          "group": "of"
+        },
+        {
+          "cue": "2日間",
+          "answer": "for two days",
+          "wrong": "since two days",
+          "group": "for-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-133",
+      "kind": "noun",
+      "core": "She was proud",
+      "steps": [
+        {
+          "cue": "娘を",
+          "answer": "of her daughter",
+          "wrong": "by her daughter",
+          "group": "of"
+        },
+        {
+          "cue": "卒業式で",
+          "answer": "at the ceremony",
+          "wrong": "to the ceremony",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-134",
+      "kind": "noun",
+      "core": "This table was made",
+      "steps": [
+        {
+          "cue": "木で",
+          "answer": "of wood",
+          "wrong": "at wood",
+          "group": "of"
+        },
+        {
+          "cue": "父によって",
+          "answer": "by my father",
+          "wrong": "from my father",
+          "group": "by"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-135",
+      "kind": "noun",
+      "core": "The box was full",
+      "steps": [
+        {
+          "cue": "古い本で",
+          "answer": "of old books",
+          "wrong": "with old books",
+          "group": "of"
+        },
+        {
+          "cue": "祖父からもらった",
+          "answer": "from my grandfather",
+          "wrong": "by my grandfather",
+          "group": "from"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-136",
+      "kind": "noun",
+      "core": "I had never heard",
+      "steps": [
+        {
+          "cue": "そのバンドのことを",
+          "answer": "of that band",
+          "wrong": "for that band",
+          "group": "of"
+        },
+        {
+          "cue": "コンサートの前は",
+          "answer": "before the concert",
+          "wrong": "until the concert",
+          "group": "before"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-137",
+      "kind": "noun",
+      "core": "I met one",
+      "steps": [
+        {
+          "cue": "友だちの1人に",
+          "answer": "of my friends",
+          "wrong": "from my friends",
+          "group": "of"
+        },
+        {
+          "cue": "スーパーで",
+          "answer": "at the supermarket",
+          "wrong": "on the supermarket",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-138",
+      "kind": "noun",
+      "core": "We need a lot",
+      "steps": [
+        {
+          "cue": "時間が",
+          "answer": "of time",
+          "wrong": "with time",
+          "group": "of"
+        },
+        {
+          "cue": "この計画に",
+          "answer": "for this plan",
+          "wrong": "to this plan",
+          "group": "for"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-139",
+      "kind": "noun",
+      "core": "He told me",
+      "steps": [
+        {
+          "cue": "新しい仕事について",
+          "answer": "about his new job",
+          "wrong": "for his new job",
+          "group": "about"
+        },
+        {
+          "cue": "昼食のときに",
+          "answer": "at lunch",
+          "wrong": "in lunch",
+          "group": "at-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-140",
+      "kind": "noun",
+      "core": "I read a book",
+      "steps": [
+        {
+          "cue": "日本の鳥について",
+          "answer": "about birds in Japan",
+          "wrong": "to birds in Japan",
+          "group": "about"
+        },
+        {
+          "cue": "バスの中で",
+          "answer": "on the bus",
+          "wrong": "at the bus",
+          "group": "on"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-141",
+      "kind": "noun",
+      "core": "We talked",
+      "steps": [
+        {
+          "cue": "天気について",
+          "answer": "about the weather",
+          "wrong": "for the weather",
+          "group": "about"
+        },
+        {
+          "cue": "10分間",
+          "answer": "for ten minutes",
+          "wrong": "since ten minutes",
+          "group": "for-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-142",
+      "kind": "noun",
+      "core": "She is worried",
+      "steps": [
+        {
+          "cue": "息子を",
+          "answer": "about her son",
+          "wrong": "at her son",
+          "group": "about"
+        },
+        {
+          "cue": "テストの前で",
+          "answer": "before his test",
+          "wrong": "until his test",
+          "group": "before"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-143",
+      "kind": "noun",
+      "core": "I asked the teacher",
+      "steps": [
+        {
+          "cue": "宿題について",
+          "answer": "about the homework",
+          "wrong": "to the homework",
+          "group": "about"
+        },
+        {
+          "cue": "授業のあとに",
+          "answer": "after class",
+          "wrong": "behind class",
+          "group": "after"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-144",
+      "kind": "noun",
+      "core": "They made a film",
+      "steps": [
+        {
+          "cue": "戦争について",
+          "answer": "about the war",
+          "wrong": "with the war",
+          "group": "about"
+        },
+        {
+          "cue": "2015年に",
+          "answer": "in 2015",
+          "wrong": "at 2015",
+          "group": "in-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-145",
+      "kind": "noun",
+      "core": "He complained",
+      "steps": [
+        {
+          "cue": "騒音のことで",
+          "answer": "about the noise",
+          "wrong": "to the noise",
+          "group": "about"
+        },
+        {
+          "cue": "隣の人に",
+          "answer": "to his neighbor",
+          "wrong": "for his neighbor",
+          "group": "to"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-146",
+      "kind": "noun",
+      "core": "I know a lot",
+      "steps": [
+        {
+          "cue": "車について",
+          "answer": "about cars",
+          "wrong": "for cars",
+          "group": "about"
+        },
+        {
+          "cue": "父から聞いて",
+          "answer": "from my father",
+          "wrong": "by my father",
+          "group": "from"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-147",
+      "kind": "noun",
+      "core": "She wrote a letter",
+      "steps": [
+        {
+          "cue": "旅行について",
+          "answer": "about her trip",
+          "wrong": "at her trip",
+          "group": "about"
+        },
+        {
+          "cue": "祖母に",
+          "answer": "to her grandmother",
+          "wrong": "at her grandmother",
+          "group": "to"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-148",
+      "kind": "noun",
+      "core": "He is nervous",
+      "steps": [
+        {
+          "cue": "面接のことで",
+          "answer": "about the interview",
+          "wrong": "by the interview",
+          "group": "about"
+        },
+        {
+          "cue": "金曜日の",
+          "answer": "on Friday",
+          "wrong": "in Friday",
+          "group": "on-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-149",
+      "kind": "noun",
+      "core": "We had a meeting",
+      "steps": [
+        {
+          "cue": "予算について",
+          "answer": "about the budget",
+          "wrong": "with the budget",
+          "group": "about"
+        },
+        {
+          "cue": "朝に",
+          "answer": "in the morning",
+          "wrong": "at the morning",
+          "group": "in-time"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-150",
+      "kind": "noun",
+      "core": "There was a story",
+      "steps": [
+        {
+          "cue": "火事についての",
+          "answer": "about the fire",
+          "wrong": "from the fire",
+          "group": "about"
+        },
+        {
+          "cue": "新聞に",
+          "answer": "in the newspaper",
+          "wrong": "on the newspaper",
+          "group": "in"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-151",
+      "kind": "noun",
+      "core": "I had a question",
+      "steps": [
+        {
+          "cue": "値段について",
+          "answer": "about the price",
+          "wrong": "to the price",
+          "group": "about"
+        },
+        {
+          "cue": "店員さんへの",
+          "answer": "for the clerk",
+          "wrong": "at the clerk",
+          "group": "for"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-152",
+      "kind": "noun",
+      "core": "The children learned",
+      "steps": [
+        {
+          "cue": "宇宙について",
+          "answer": "about space",
+          "wrong": "by space",
+          "group": "about"
+        },
+        {
+          "cue": "学校で",
+          "answer": "at school",
+          "wrong": "on school",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-153",
+      "kind": "noun",
+      "core": "He forgot",
+      "steps": [
+        {
+          "cue": "予定のことを",
+          "answer": "about our plan",
+          "wrong": "from our plan",
+          "group": "about"
+        },
+        {
+          "cue": "週末の",
+          "answer": "for the weekend",
+          "wrong": "since the weekend",
+          "group": "for"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-154",
+      "kind": "noun",
+      "core": "She got an email",
+      "steps": [
+        {
+          "cue": "会議について",
+          "answer": "about the meeting",
+          "wrong": "by the meeting",
+          "group": "about"
+        },
+        {
+          "cue": "上司から",
+          "answer": "from her boss",
+          "wrong": "by her boss",
+          "group": "from"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-155",
+      "kind": "noun",
+      "core": "I am waiting",
+      "steps": [
+        {
+          "cue": "姉を",
+          "answer": "for my sister",
+          "wrong": "about my sister",
+          "group": "for"
+        },
+        {
+          "cue": "駅で",
+          "answer": "at the station",
+          "wrong": "to the station",
+          "group": "at"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-156",
+      "kind": "noun",
+      "core": "He was listening",
+      "steps": [
+        {
+          "cue": "ラジオを",
+          "answer": "to the radio",
+          "wrong": "about the radio",
+          "group": "to"
+        },
+        {
+          "cue": "台所で",
+          "answer": "in the kitchen",
+          "wrong": "on the kitchen",
+          "group": "in"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-157",
+      "kind": "noun",
+      "core": "She looked",
+      "steps": [
+        {
+          "cue": "時計を",
+          "answer": "at the clock",
+          "wrong": "about the clock",
+          "group": "at"
+        },
+        {
+          "cue": "授業中に",
+          "answer": "during the lesson",
+          "wrong": "while the lesson",
+          "group": "during"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-158",
+      "kind": "noun",
+      "core": "I have been interested",
+      "steps": [
+        {
+          "cue": "歴史に",
+          "answer": "in history",
+          "wrong": "about history",
+          "group": "in"
+        },
+        {
+          "cue": "子どものころから",
+          "answer": "since childhood",
+          "wrong": "for childhood",
+          "group": "since"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-159",
+      "kind": "noun",
+      "core": "He is good",
+      "steps": [
+        {
+          "cue": "数学が",
+          "answer": "at math",
+          "wrong": "about math",
+          "group": "at"
+        },
+        {
+          "cue": "年のわりに",
+          "answer": "for his age",
+          "wrong": "to his age",
+          "group": "for"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-160",
+      "kind": "noun",
+      "core": "The town is famous",
+      "steps": [
+        {
+          "cue": "温泉で",
+          "answer": "for its hot springs",
+          "wrong": "about its hot springs",
+          "group": "for"
+        },
+        {
+          "cue": "日本で",
+          "answer": "in Japan",
+          "wrong": "at Japan",
+          "group": "in"
+        }
+      ]
+    },
+    {
+      "id": "append-noun-161",
+      "kind": "noun",
+      "core": "Our plan depends",
+      "steps": [
+        {
+          "cue": "天気に",
+          "answer": "on the weather",
+          "wrong": "about the weather",
+          "group": "on"
+        },
+        {
+          "cue": "土曜日の",
+          "answer": "on Saturday",
+          "wrong": "at Saturday",
+          "group": "on-time"
         }
       ]
     },
@@ -4620,7 +5399,7 @@
     {
       "id": "append-clause-34",
       "kind": "clause",
-      "core": "He explained",
+      "core": "He talked",
       "steps": [
         {
           "cue": "私に",
@@ -5232,8 +6011,8 @@
       "steps": [
         {
           "cue": "双眼鏡で",
-          "answer": "through the glasses",
-          "wrong": "among the glasses",
+          "answer": "through my binoculars",
+          "wrong": "among my binoculars",
           "group": "through"
         },
         {
@@ -12912,6 +13691,58 @@
           "answer": "from going in",
           "wrong": "from go in",
           "group": "from-ing"
+        }
+      ]
+    },
+    {
+      "id": "append-similar-198",
+      "kind": "similar",
+      "core": "He drank a glass",
+      "steps": [
+        {
+          "cue": "牛乳を",
+          "answer": "of milk",
+          "wrong": "from milk",
+          "group": "of"
+        }
+      ]
+    },
+    {
+      "id": "append-similar-199",
+      "kind": "similar",
+      "core": "I like the color",
+      "steps": [
+        {
+          "cue": "この車の",
+          "answer": "of this car",
+          "wrong": "at this car",
+          "group": "of"
+        }
+      ]
+    },
+    {
+      "id": "append-similar-200",
+      "kind": "similar",
+      "core": "I read a story",
+      "steps": [
+        {
+          "cue": "犬についての",
+          "answer": "about a dog",
+          "wrong": "to a dog",
+          "group": "about"
+        }
+      ]
+    },
+    {
+      "id": "append-similar-201",
+      "kind": "similar",
+      "core": "Tell me",
+      "steps": [
+        {
+          "cue": "あなたの町について",
+          "answer": "about your town",
+          "wrong": "for your town",
+          "group": "about"
         }
       ]
     }

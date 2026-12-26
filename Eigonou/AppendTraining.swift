@@ -20,7 +20,30 @@ enum AppendLevel: String, CaseIterable, Hashable {
     }
 }
 
-/// 後乗せトレーニングの問題。短い文に続きを足していく。
+/// 1回の練習の選び方。難しさで選ぶか、前置詞を1つに絞る。
+enum AppendPractice: Hashable {
+    case level(AppendLevel)
+    case preposition(String)
+
+    /// 絞って練習できる前置詞。どれも1回分より多くの文がある。
+    static let prepositions = ["in", "on", "at", "to", "for", "of", "with", "by", "from", "about"]
+
+    var title: String {
+        switch self {
+        case .level(let level): level.rawValue
+        case .preposition(let word): word
+        }
+    }
+
+    var sentenceCount: Int {
+        switch self {
+        case .level(let level): level.sentenceCount
+        case .preposition: 10
+        }
+    }
+}
+
+/// 句トレーニングの問題。短い文に続きを足していく。
 struct AppendQuestion: Decodable, Identifiable {
     /// 足す言葉の種類。基本は、文の中でいちばん長い続きに合わせる。
     enum Kind: String, Decodable, CaseIterable {
@@ -33,12 +56,27 @@ struct AppendQuestion: Decodable, Identifiable {
         let wrong: String
         /// 間違えたときに出す似た例を探す鍵。
         let group: String
+
+        /// 答えの前置詞。group は「in-time」のように、前置詞のあとに使い方が付く。
+        var preposition: String { String(group.prefix { $0 != "-" }) }
+        var wrongFirstWord: String { String(wrong.prefix { $0 != " " }) }
     }
 
     let id: String
     let kind: Kind
     let core: String
     let steps: [Step]
+
+    /// その前置詞が答えで、違う言葉と見分ける文。
+    func asks(_ preposition: String) -> Bool {
+        steps.contains { $0.preposition == preposition && $0.wrongFirstWord != preposition }
+    }
+
+    /// その前置詞が、答えではなく間違いの選択肢として出る文。
+    func distracts(with preposition: String) -> Bool {
+        steps.allSatisfy { $0.preposition != preposition }
+            && steps.contains { $0.wrongFirstWord == preposition }
+    }
 }
 
 struct AppendMaterial: Decodable {
@@ -64,15 +102,20 @@ struct AppendMaterial: Decodable {
     }
 
     /// 1回分の文。基本は短い名詞から始め、だんだん長い続きにする。上級も短い文から出す。
-    func practiceDeck(_ level: AppendLevel) -> [AppendQuestion] {
-        switch level {
-        case .basic:
+    /// 前置詞を絞ったときは、いつも同じ答えにならないよう、それが間違いになる文も混ぜる。
+    func practiceDeck(_ practice: AppendPractice) -> [AppendQuestion] {
+        switch practice {
+        case .level(.basic):
             let counts: [(kind: AppendQuestion.Kind, count: Int)] = [(.noun, 4), (.ing, 3), (.clause, 3)]
             return counts.flatMap { item in
                 Self.pick(item.count, from: sentences.filter { $0.kind == item.kind })
             }
-        case .advanced:
-            return Self.pick(level.sentenceCount, from: advanced)
+        case .level(.advanced):
+            return Self.pick(practice.sentenceCount, from: advanced)
+        case .preposition(let word):
+            let asking = sentences.filter { $0.asks(word) }.shuffled().prefix(6)
+            let distracting = sentences.filter { $0.distracts(with: word) }.shuffled().prefix(4)
+            return (asking + distracting).shuffled()
         }
     }
 
@@ -91,27 +134,50 @@ struct AppendMaterial: Decodable {
 
 struct AppendTrainingMenu: View {
     let isAvailable: Bool
-    @State private var level: AppendLevel = .basic
+    @State private var mode: Mode = .basic
+    @State private var preposition = AppendPractice.prepositions[0]
+
+    private enum Mode: String, CaseIterable {
+        case basic = "基本"
+        case advanced = "上級"
+        case preposition = "前置詞"
+    }
+
+    private var practice: AppendPractice {
+        switch mode {
+        case .basic: .level(.basic)
+        case .advanced: .level(.advanced)
+        case .preposition: .preposition(preposition)
+        }
+    }
+
+    private var summary: String {
+        switch practice {
+        case .level(let level): level.summary
+        case .preposition: "1つ選んで、ほかの前置詞と見分ける"
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 17) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("後乗せトレーニング").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Text(level.summary).font(.subheadline)
+                Text("句トレーニング").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text(summary).font(.subheadline)
             }
-            Picker("難しさ", selection: $level) {
-                ForEach(AppendLevel.allCases, id: \.self) { item in
+            Picker("練習の選び方", selection: $mode) {
+                ForEach(Mode.allCases, id: \.self) { item in
                     Text(item.rawValue).tag(item)
                 }
             }
             .pickerStyle(.segmented)
+            if mode == .preposition { prepositionPicker }
             if isAvailable {
-                NavigationLink(value: level) {
-                    Label("\(level.sentenceCount)文で練習", systemImage: "play.circle")
+                NavigationLink(value: practice) {
+                    Label("\(practice.sentenceCount)文で練習", systemImage: "play.circle")
                         .font(.headline)
                         .padding(.vertical, 12)
                         .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(yellow, in: RoundedRectangle(cornerRadius: 14))
+                        .background(mint, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
             } else {
@@ -119,11 +185,30 @@ struct AppendTrainingMenu: View {
             }
         }
     }
+
+    private var prepositionPicker: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 60), spacing: 10)], spacing: 10) {
+            ForEach(AppendPractice.prepositions, id: \.self) { word in
+                Button {
+                    preposition = word
+                } label: {
+                    Text(word)
+                        .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(CardSurface(fill: preposition == word ? sky : .white, cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(preposition == word ? .isSelected : [])
+            }
+        }
+    }
 }
 
 struct AppendPracticeView: View {
     let material: AppendMaterial
-    let level: AppendLevel
+    let practice: AppendPractice
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var queue: [AppendQuestion] = []
@@ -148,6 +233,7 @@ struct AppendPracticeView: View {
                     Text("一度で正解：\(correctCount)問").font(.title3)
                     StudyButton("もう一度", highlighted: true, action: start)
                     StudyButton("練習の選択に戻る") { dismiss() }
+                    ResultAd()
                 } else if let question = queue.first {
                     questionPanel(question, step: question.steps[stepIndex])
                 }
@@ -159,7 +245,7 @@ struct AppendPracticeView: View {
         .foregroundStyle(ink)
         .background(paper.ignoresSafeArea())
         .toolbar(.visible, for: .navigationBar)
-        .navigationTitle("後乗せ・\(level.rawValue)")
+        .navigationTitle("句・\(practice.title)")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { if queue.isEmpty && !isFinished { start() } }
         // 選ぶたびに少し待って、自動で次へ進む。画面を閉じると止まる。
@@ -185,7 +271,7 @@ struct AppendPracticeView: View {
             .font(.subheadline.monospacedDigit())
             sentenceText(question)
                 .font(.title.bold())
-                .frame(maxWidth: .infinity, minHeight: level == .basic ? 124 : 210, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: practice == .level(.advanced) ? 210 : 124, alignment: .topLeading)
                 .accessibilityAddTraits(.isHeader)
             Text("＋ \(step.cue)").font(.title3)
             ForEach(choices, id: \.self) { choice in
@@ -201,7 +287,7 @@ struct AppendPracticeView: View {
     private func sentenceText(_ question: AppendQuestion) -> Text {
         let added = question.steps.prefix(stepIndex).reduce(question.core) { $0 + " " + $1.answer }
         guard picked != nil else { return Text(added) }
-        let last = Text(" " + question.steps[stepIndex].answer).foregroundStyle(appendedColor)
+        let last = Text(" " + question.steps[stepIndex].answer).foregroundStyle(accentText)
         return Text("\(Text(added))\(last)\(stepIndex == question.steps.count - 1 ? "." : "")")
     }
 
@@ -234,7 +320,7 @@ struct AppendPracticeView: View {
     }
 
     private func start() {
-        queue = material.practiceDeck(level)
+        queue = material.practiceDeck(practice)
         stepIndex = 0
         usedGroups = []
         pendingSimilar = []
@@ -295,5 +381,3 @@ struct AppendPracticeView: View {
         self.startedAt = nil
     }
 }
-
-private let appendedColor = Color(red: 0.57, green: 0.34, blue: 0)

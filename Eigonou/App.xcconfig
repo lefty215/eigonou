@@ -11,3 +11,11 @@ PRODUCT_BUNDLE_IDENTIFIER = com.hiromats.eigonou
 PRODUCT_NAME = $(TARGET_NAME)
 SUPPORTED_PLATFORMS = iphoneos iphonesimulator
 TARGETED_DEVICE_FAMILY = 1,2
+INFOPLIST_FILE = Eigonou/Info.plist
+
+// 広告（AdMob）の本番のID。4つそろうまで、配布用のビルドには広告もレッスンの制限も出ない。
+// アプリIDは空だとSDKが止まるので、もらうまではGoogleの見本を入れておく。
+ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511
+ADMOB_REWARDED_ID =
+ADMOB_NATIVE_ID =
+ADMOB_BANNER_ID =

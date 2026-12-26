@@ -3104,5 +3104,4464 @@
     ],
     "explanation": "there はお祭りの場。too で店主も同じ場所にいたことが分かります。",
     "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-01-01",
+    "text": "I bought an old book at a small shop.",
+    "translation": "小さな店で古い本を買いました。",
+    "chunks": [
+      "I bought an old book",
+      "at a small shop."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "at a small shop が買った場所を足します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-01-02",
+    "text": "At home, a little key fell from it.",
+    "translation": "家に帰ると、小さな鍵がその本から落ちてきました。",
+    "chunks": [
+      "At home,",
+      "a little key",
+      "fell from it."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at",
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "it は買った本を指します。fell は fall の過去形です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-01-03",
+    "text": "There was a number 12 on the key.",
+    "translation": "鍵には12という番号がありました。",
+    "chunks": [
+      "There was a number 12",
+      "on the key."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "There was 〜 は「〜があった」。on the key が番号のあった場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-01-04",
+    "text": "The last page had one name, Rose.",
+    "translation": "最後のページには、ローズという名前が一つありました。",
+    "chunks": [
+      "The last page",
+      "had one name,",
+      "Rose."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "one name のすぐ後ろに、その名前 Rose を並べています。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-02-01",
+    "text": "The next day, I went back to the shop.",
+    "translation": "次の日、私はその店へ戻りました。",
+    "chunks": [
+      "The next day,",
+      "I went back",
+      "to the shop."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "go back to 〜 は「〜へ戻る」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-02-02",
+    "text": "The owner looked at the key for a long time.",
+    "translation": "店の主人は長い間、その鍵を見つめました。",
+    "chunks": [
+      "The owner looked at the key",
+      "for a long time."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at",
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "for a long time は「長い間」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-02-03",
+    "text": "He said the book came from an old hotel.",
+    "translation": "その本は古いホテルから来たものだ、と主人は言いました。",
+    "chunks": [
+      "He said",
+      "the book came",
+      "from an old hotel."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "noun_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "said の後ろが、主人の話した内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-02-04",
+    "text": "The hotel closed its doors thirty years ago.",
+    "translation": "そのホテルは30年前に営業をやめていました。",
+    "chunks": [
+      "The hotel closed its doors",
+      "thirty years ago."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "close its doors はここでは「営業をやめる」という意味です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-03-01",
+    "text": "I found the hotel near the sea.",
+    "translation": "私は海の近くでそのホテルを見つけました。",
+    "chunks": [
+      "I found the hotel",
+      "near the sea."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "near the sea が見つけた場所を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-03-02",
+    "text": "The windows were dark, but the garden was beautiful.",
+    "translation": "窓は暗かったのですが、庭はきれいでした。",
+    "chunks": [
+      "The windows were dark,",
+      "but the garden",
+      "was beautiful."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "but が、暗い窓ときれいな庭を対比させています。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-03-03",
+    "text": "Someone still took care of the flowers.",
+    "translation": "誰かが今も花の世話をしていました。",
+    "chunks": [
+      "Someone still took care",
+      "of the flowers."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "take care of 〜 は「〜の世話をする」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-03-04",
+    "text": "Then I saw an old man with a hat.",
+    "translation": "そのとき、帽子をかぶった老人が見えました。",
+    "chunks": [
+      "Then I saw an old man",
+      "with a hat."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with a hat は老人の様子を説明します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-04-01",
+    "text": "The old man told me his name was Thomas.",
+    "translation": "老人は、自分の名前はトーマスだと教えてくれました。",
+    "chunks": [
+      "The old man told me",
+      "his name was Thomas."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "told me の後ろが、教えてくれた内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-04-02",
+    "text": "He worked at the hotel when he was young.",
+    "translation": "彼は若いころ、そのホテルで働いていました。",
+    "chunks": [
+      "He worked at the hotel",
+      "when he was young."
+    ],
+    "level": 7,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "adverbial_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "when 以下が、働いていた時期を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-04-03",
+    "text": "I showed him the key in my hand.",
+    "translation": "私は手に持った鍵を彼に見せました。",
+    "chunks": [
+      "I showed him the key",
+      "in my hand."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "show 人 物 の順で「人に物を見せる」となります。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-04-04",
+    "text": "His face changed, and he sat down slowly.",
+    "translation": "彼の表情が変わり、ゆっくりと腰を下ろしました。",
+    "chunks": [
+      "His face changed,",
+      "and he sat down slowly."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、起きたことを順番につないでいます。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-05-01",
+    "text": "Thomas said Rose was a guest in Room 12.",
+    "translation": "ローズは12号室の客だった、とトーマスは言いました。",
+    "chunks": [
+      "Thomas said",
+      "Rose was a guest",
+      "in Room 12."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "noun_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "said の後ろが、トーマスの話した内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-05-02",
+    "text": "She came every summer and read by the window.",
+    "translation": "彼女は毎年夏に来て、窓辺で本を読んでいました。",
+    "chunks": [
+      "She came every summer",
+      "and read",
+      "by the window."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "by the window は「窓のそばで」です。この read は過去形です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-05-03",
+    "text": "They became friends and talked about books every night.",
+    "translation": "二人は友だちになり、毎晩、本の話をしました。",
+    "chunks": [
+      "They became friends",
+      "and talked about books",
+      "every night."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "and が became と talked をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-05-04",
+    "text": "One summer, she left without saying goodbye.",
+    "translation": "ある夏、彼女はさよならも言わずに去りました。",
+    "chunks": [
+      "One summer,",
+      "she left",
+      "without saying goodbye."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "gerund",
+      "prepositional_phrase"
+    ],
+    "explanation": "without 〜ing は「〜しないで」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-06-01",
+    "text": "We went into the hotel through the back door.",
+    "translation": "私たちは裏口からホテルに入りました。",
+    "chunks": [
+      "We went into the hotel",
+      "through the back door."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "through the back door が通った場所を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-06-02",
+    "text": "Room 12 was at the end of the hall.",
+    "translation": "12号室は廊下の突き当たりにありました。",
+    "chunks": [
+      "Room 12 was",
+      "at the end of the hall."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at",
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "at the end of the hall は「廊下の端に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-06-03",
+    "text": "The key was too small for the door.",
+    "translation": "鍵は、その扉には小さすぎました。",
+    "chunks": [
+      "The key was too small",
+      "for the door."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "too small for 〜 は「〜には小さすぎる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-06-04",
+    "text": "So what did the little key open?",
+    "translation": "では、この小さな鍵は何を開けるものだったのでしょう。",
+    "chunks": [
+      "So what",
+      "did the little key open?"
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "what は open の相手をたずねています。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-07-01",
+    "text": "There was a small desk by the window.",
+    "translation": "窓のそばに小さな机がありました。",
+    "chunks": [
+      "There was a small desk",
+      "by the window."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "by the window が机のある場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-07-02",
+    "text": "It had one drawer with a tiny lock.",
+    "translation": "その机には、小さな錠の付いた引き出しが一つありました。",
+    "chunks": [
+      "It had one drawer",
+      "with a tiny lock."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with a tiny lock が引き出しを説明します。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "drawer",
+        "meaning": "引き出し"
+      },
+      {
+        "term": "tiny",
+        "meaning": "とても小さい"
+      }
+    ]
+  },
+  {
+    "id": "book-key-in-old-book-07-03",
+    "text": "I put the key in and turned it.",
+    "translation": "私は鍵を差し込んで、回しました。",
+    "chunks": [
+      "I put the key in",
+      "and turned it."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "put"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "put 〜 in は「〜を中に入れる」。turned it の it も鍵です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-07-04",
+    "text": "The drawer opened, and we found a letter.",
+    "translation": "引き出しが開き、私たちは手紙を見つけました。",
+    "chunks": [
+      "The drawer opened,",
+      "and we found a letter."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、開いたことと見つけたことをつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-08-01",
+    "text": "The letter had Thomas's name on the front.",
+    "translation": "手紙の表にはトーマスの名前がありました。",
+    "chunks": [
+      "The letter had Thomas's name",
+      "on the front."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on the front は「表に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-08-02",
+    "text": "Rose wrote that her mother was very sick.",
+    "translation": "ローズは、母親がひどい病気だと書いていました。",
+    "chunks": [
+      "Rose wrote",
+      "that her mother was very sick."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "that 以下が、手紙に書かれた内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-08-03",
+    "text": "She had to go home that same night.",
+    "translation": "彼女はその夜のうちに家へ帰らなければなりませんでした。",
+    "chunks": [
+      "She had to go home",
+      "that same night."
+    ],
+    "level": 3,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "modal"
+    ],
+    "explanation": "had to 〜 は「〜しなければならなかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-08-04",
+    "text": "She left the key in his favorite book.",
+    "translation": "彼女は、彼のお気に入りの本に鍵を残していました。",
+    "chunks": [
+      "She left the key",
+      "in his favorite book."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "この left は「残した」という意味です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-09-01",
+    "text": "He never opened that book after she left.",
+    "translation": "彼女が去ったあと、彼は一度もその本を開きませんでした。",
+    "chunks": [
+      "He never opened that book",
+      "after she left."
+    ],
+    "level": 7,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "after 以下が時を表します。never は「一度も〜ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-09-02",
+    "text": "Thomas read the letter again and again.",
+    "translation": "トーマスは何度も何度も手紙を読みました。",
+    "chunks": [
+      "Thomas read the letter",
+      "again and again."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "again and again は「何度も」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-09-03",
+    "text": "There was an address at the bottom of the letter.",
+    "translation": "手紙の一番下に、住所がありました。",
+    "chunks": [
+      "There was an address",
+      "at the bottom of the letter."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at",
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "at the bottom of 〜 は「〜の一番下に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-09-04",
+    "text": "I told him it was not too late.",
+    "translation": "まだ遅すぎることはない、と私は彼に言いました。",
+    "chunks": [
+      "I told him",
+      "it was not too late."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "told him の後ろが、伝えた内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-10-01",
+    "text": "Thomas wrote to Rose that same evening.",
+    "translation": "トーマスはその日の夕方、ローズに手紙を書きました。",
+    "chunks": [
+      "Thomas wrote to Rose",
+      "that same evening."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "write to 〜 は「〜に手紙を書く」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-10-02",
+    "text": "Two weeks later, he called me with news.",
+    "translation": "2週間後、彼は知らせがあると電話をくれました。",
+    "chunks": [
+      "Two weeks later,",
+      "he called me",
+      "with news."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with news は「知らせを持って」という感じです。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-10-03",
+    "text": "Rose still lived there, and she remembered him.",
+    "translation": "ローズは今もそこに住んでいて、彼を覚えていました。",
+    "chunks": [
+      "Rose still lived there,",
+      "and she remembered him."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "there は手紙にあった住所を指します。",
+    "standalone": false
+  },
+  {
+    "id": "book-key-in-old-book-10-04",
+    "text": "This summer, they will read together by the sea.",
+    "translation": "この夏、二人は海辺で一緒に本を読みます。",
+    "chunks": [
+      "This summer,",
+      "they will read together",
+      "by the sea."
+    ],
+    "level": 3,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "modal",
+      "prepositional_phrase"
+    ],
+    "explanation": "will が、これからのことを表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-01-01",
+    "text": "A gray cat came to my window one night.",
+    "translation": "ある夜、灰色のネコがうちの窓に来ました。",
+    "chunks": [
+      "A gray cat came",
+      "to my window",
+      "one night."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "to my window がネコの来た場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-01-02",
+    "text": "It had a red collar around its neck.",
+    "translation": "首に赤い首輪をしていました。",
+    "chunks": [
+      "It had a red collar",
+      "around its neck."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "around its neck は「首のまわりに」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "collar",
+        "meaning": "首輪"
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-01-03",
+    "text": "A small note was tied to the collar.",
+    "translation": "首輪には小さなメモが結びつけられていました。",
+    "chunks": [
+      "A small note was tied",
+      "to the collar."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "passive",
+      "prepositional_phrase"
+    ],
+    "explanation": "was tied to 〜 は「〜に結ばれていた」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-01-04",
+    "text": "It said the cat's name was Milo.",
+    "translation": "メモには、ネコの名前はマイロだと書いてありました。",
+    "chunks": [
+      "It said",
+      "the cat's name was Milo."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "It はメモを指します。said の後ろが、書いてあった内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-02-01",
+    "text": "I wrote a short answer on the back.",
+    "translation": "私は裏に短い返事を書きました。",
+    "chunks": [
+      "I wrote a short answer",
+      "on the back."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on the back は、メモの「裏に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-02-02",
+    "text": "I said Milo was welcome at my house.",
+    "translation": "マイロならうちでいつでも歓迎します、と書きました。",
+    "chunks": [
+      "I said",
+      "Milo was welcome at my house."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "noun_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "be welcome は「歓迎される」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-02-03",
+    "text": "Then I tied the note to his collar.",
+    "translation": "それから、そのメモを彼の首輪に結びました。",
+    "chunks": [
+      "Then I tied the note",
+      "to his collar."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "tie 〜 to … は「〜を…に結ぶ」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-02-04",
+    "text": "He ate some fish and went out again.",
+    "translation": "彼は魚を食べて、また出ていきました。",
+    "chunks": [
+      "He ate some fish",
+      "and went out again."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、二つの行動を順番につなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-03-01",
+    "text": "Milo came back the next night at nine.",
+    "translation": "マイロは次の夜の9時に戻ってきました。",
+    "chunks": [
+      "Milo came back",
+      "the next night at nine."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "come back は「戻ってくる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-03-02",
+    "text": "There was a new note on his collar.",
+    "translation": "首輪には新しいメモがありました。",
+    "chunks": [
+      "There was a new note",
+      "on his collar."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "There was 〜 で、新しいメモがあったことを伝えます。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-03-03",
+    "text": "The writer thanked me for the fish.",
+    "translation": "書いた人は、魚のお礼を言っていました。",
+    "chunks": [
+      "The writer thanked me",
+      "for the fish."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "thank 人 for 〜 は「〜のことで人に感謝する」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-03-04",
+    "text": "The writer also asked me about my day.",
+    "translation": "その人はまた、私の一日についてもたずねていました。",
+    "chunks": [
+      "The writer also asked me",
+      "about my day."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "ask 人 about 〜 は「人に〜についてたずねる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-04-01",
+    "text": "After that, we wrote to each other every night.",
+    "translation": "それから、私たちは毎晩、手紙をやりとりしました。",
+    "chunks": [
+      "After that,",
+      "we wrote to each other",
+      "every night."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "each other は「お互い」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-04-02",
+    "text": "I wrote about my work and my old piano.",
+    "translation": "私は仕事のことや、古いピアノのことを書きました。",
+    "chunks": [
+      "I wrote about my work",
+      "and my old piano."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "and が my work と my old piano を並べています。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-04-03",
+    "text": "The writer loved music and knew many songs.",
+    "translation": "書いた人は音楽が大好きで、たくさんの曲を知っていました。",
+    "chunks": [
+      "The writer loved music",
+      "and knew many songs."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が loved と knew をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-04-04",
+    "text": "But the notes never had a name.",
+    "translation": "けれども、メモに名前があったことは一度もありませんでした。",
+    "chunks": [
+      "But the notes",
+      "never had a name."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "never は「一度も〜ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-05-01",
+    "text": "My neighbor, Mr. Hill, was a quiet man.",
+    "translation": "隣に住むヒルさんは、物静かな人でした。",
+    "chunks": [
+      "My neighbor, Mr. Hill,",
+      "was a quiet man."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "My neighbor のすぐ後ろに、その名前を並べています。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-05-02",
+    "text": "He never smiled or said hello to me.",
+    "translation": "彼は私に笑いかけることも、あいさつすることもありませんでした。",
+    "chunks": [
+      "He never smiled",
+      "or said hello to me."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "never が smiled と said の両方を打ち消します。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-05-03",
+    "text": "One day, he looked at my piano through the window.",
+    "translation": "ある日、彼は窓ごしに私のピアノを見ていました。",
+    "chunks": [
+      "One day,",
+      "he looked at my piano",
+      "through the window."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "through the window は「窓ごしに」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-05-04",
+    "text": "I thought my music was too loud for him.",
+    "translation": "私の音楽がうるさすぎるのだと思いました。",
+    "chunks": [
+      "I thought",
+      "my music was too loud",
+      "for him."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "noun_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "thought の後ろが、思った内容です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-06-01",
+    "text": "One rainy night, Milo did not come.",
+    "translation": "ある雨の夜、マイロは来ませんでした。",
+    "chunks": [
+      "One rainy night,",
+      "Milo did not come."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "did not come で「来なかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-06-02",
+    "text": "I waited by the window until midnight.",
+    "translation": "私は夜中の12時まで窓のそばで待ちました。",
+    "chunks": [
+      "I waited by the window",
+      "until midnight."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "until 〜 は「〜までずっと」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-06-03",
+    "text": "I left some fish outside, just in case.",
+    "translation": "念のため、外に魚を置いておきました。",
+    "chunks": [
+      "I left some fish outside,",
+      "just in case."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "just in case は「念のため」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-06-04",
+    "text": "In the morning, the fish was still there.",
+    "translation": "朝になっても、魚はまだそこにありました。",
+    "chunks": [
+      "In the morning,",
+      "the fish was still there."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "still は「まだ」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-07-01",
+    "text": "The next day, I went out to find him.",
+    "translation": "次の日、私は彼を探しに出ました。",
+    "chunks": [
+      "The next day,",
+      "I went out",
+      "to find him."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "to find him が、出かけた目的です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-07-02",
+    "text": "I heard a weak sound behind Mr. Hill's house.",
+    "translation": "ヒルさんの家の裏で、弱々しい音が聞こえました。",
+    "chunks": [
+      "I heard a weak sound",
+      "behind Mr. Hill's house."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "behind 〜 は「〜の後ろで」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-07-03",
+    "text": "Milo was there, and he was wet and cold.",
+    "translation": "マイロはそこにいて、ぬれて冷えきっていました。",
+    "chunks": [
+      "Milo was there,",
+      "and he was wet and cold."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "there はヒルさんの家の裏を指します。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-07-04",
+    "text": "Why was he sitting by Mr. Hill's door?",
+    "translation": "なぜ彼は、ヒルさんの家の戸のそばに座っていたのでしょう。",
+    "chunks": [
+      "Why was he sitting",
+      "by Mr. Hill's door?"
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "was sitting は「座っていた」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-08-01",
+    "text": "I knocked on the door, but nobody answered.",
+    "translation": "戸をたたきましたが、誰も答えませんでした。",
+    "chunks": [
+      "I knocked on the door,",
+      "but nobody answered."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "knock on 〜 は「〜をたたく」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-08-02",
+    "text": "Then I heard a voice from the kitchen.",
+    "translation": "そのとき、台所から声が聞こえました。",
+    "chunks": [
+      "Then I heard a voice",
+      "from the kitchen."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "from the kitchen が声の出どころです。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-08-03",
+    "text": "Mr. Hill was on the floor with a bad leg.",
+    "translation": "ヒルさんが足を痛めて、床に倒れていました。",
+    "chunks": [
+      "Mr. Hill was on the floor",
+      "with a bad leg."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on",
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with a bad leg は「足を痛めた状態で」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-08-04",
+    "text": "I called for help and stayed with him.",
+    "translation": "私は助けを呼んで、彼のそばにいました。",
+    "chunks": [
+      "I called for help",
+      "and stayed with him."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for",
+      "with"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "call for help は「助けを呼ぶ」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-09-01",
+    "text": "I saw a pen and paper on his table.",
+    "translation": "彼のテーブルの上に、ペンと紙が見えました。",
+    "chunks": [
+      "I saw a pen and paper",
+      "on his table."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on his table がペンと紙のあった場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-09-02",
+    "text": "The writing was the same as in the notes.",
+    "translation": "その字は、メモの字と同じでした。",
+    "chunks": [
+      "The writing was the same",
+      "as in the notes."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "the same as 〜 は「〜と同じ」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-09-03",
+    "text": "I looked at him, and his face turned red.",
+    "translation": "私が彼を見ると、彼の顔は赤くなりました。",
+    "chunks": [
+      "I looked at him,",
+      "and his face turned red."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "turn red は「赤くなる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-09-04",
+    "text": "He said he was too shy to tell me.",
+    "translation": "恥ずかしくて言えなかったんだ、と彼は言いました。",
+    "chunks": [
+      "He said",
+      "he was too shy to tell me."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause",
+      "infinitive"
+    ],
+    "explanation": "too 〜 to … は「〜すぎて…できない」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "shy",
+        "meaning": "恥ずかしがりの"
+      }
+    ]
+  },
+  {
+    "id": "book-cat-letters-10-01",
+    "text": "Mr. Hill came home from the hospital last week.",
+    "translation": "ヒルさんは先週、病院から家に帰ってきました。",
+    "chunks": [
+      "Mr. Hill came home",
+      "from the hospital last week."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "from the hospital が、帰ってくる前にいた場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-10-02",
+    "text": "Now he visits me every evening at nine.",
+    "translation": "今では毎晩9時に、彼がうちに来ます。",
+    "chunks": [
+      "Now he visits me",
+      "every evening at nine."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "visits は、今の習慣を表しています。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-10-03",
+    "text": "I play the piano, and he sings old songs.",
+    "translation": "私がピアノを弾き、彼が古い歌を歌います。",
+    "chunks": [
+      "I play the piano,",
+      "and he sings old songs."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、二人のすることを並べています。",
+    "standalone": false
+  },
+  {
+    "id": "book-cat-letters-10-04",
+    "text": "Milo sleeps between us and carries no more notes.",
+    "translation": "マイロは私たちの間で眠り、もうメモは運びません。",
+    "chunks": [
+      "Milo sleeps between us",
+      "and carries no more notes."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "no more 〜 は「もう〜ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-01-01",
+    "text": "I got a message at seven in the morning.",
+    "translation": "朝の7時にメッセージが届きました。",
+    "chunks": [
+      "I got a message",
+      "at seven in the morning."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "get"
+    ],
+    "prepositions": [
+      "in",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "at seven が時刻、in the morning が時間帯です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-01-02",
+    "text": "It came from my own phone number.",
+    "translation": "それは私自身の電話番号から届いていました。",
+    "chunks": [
+      "It came from my own phone number."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "my own 〜 は「自分自身の〜」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-01-03",
+    "text": "It told me to take an umbrella today.",
+    "translation": "今日は傘を持っていくように、と書いてありました。",
+    "chunks": [
+      "It told me",
+      "to take an umbrella today."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "tell 人 to 〜 は「人に〜するように言う」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "umbrella",
+        "meaning": "傘"
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-01-04",
+    "text": "The sky was blue, so I laughed.",
+    "translation": "空は青かったので、私は笑いました。",
+    "chunks": [
+      "The sky was blue,",
+      "so I laughed."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "so の前が理由、後ろが結果です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-02-01",
+    "text": "At noon, heavy rain began to fall.",
+    "translation": "正午に、激しい雨が降り始めました。",
+    "chunks": [
+      "At noon,",
+      "heavy rain began to fall."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "began to 〜 は「〜し始めた」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-02-02",
+    "text": "Everyone ran, but I had no umbrella.",
+    "translation": "みんな走りましたが、私には傘がありませんでした。",
+    "chunks": [
+      "Everyone ran,",
+      "but I had no umbrella."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "no umbrella で「傘が一本もない」となります。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-02-03",
+    "text": "I got very wet and went home early.",
+    "translation": "私はずぶぬれになって、早く家に帰りました。",
+    "chunks": [
+      "I got very wet",
+      "and went home early."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "get",
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "get wet は「ぬれる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-02-04",
+    "text": "I read the strange message one more time.",
+    "translation": "私はその奇妙なメッセージをもう一度読みました。",
+    "chunks": [
+      "I read the strange message",
+      "one more time."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "one more time は「もう一度」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-03-01",
+    "text": "The next morning, another message arrived at seven.",
+    "translation": "次の朝、7時にまたメッセージが届きました。",
+    "chunks": [
+      "The next morning,",
+      "another message arrived",
+      "at seven."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "another は「もう一つの」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-03-02",
+    "text": "It said my usual train would stop today.",
+    "translation": "いつもの電車が今日は止まる、と書いてありました。",
+    "chunks": [
+      "It said",
+      "my usual train would stop today."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause",
+      "modal"
+    ],
+    "explanation": "would は、これから起きることを過去の話の中で表しています。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-03-03",
+    "text": "This time, I believed it and took a bus.",
+    "translation": "今度は信じて、バスに乗りました。",
+    "chunks": [
+      "This time,",
+      "I believed it",
+      "and took a bus."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "take a bus は「バスに乗る」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-03-04",
+    "text": "The train stopped for two hours that morning.",
+    "translation": "その朝、電車は2時間止まりました。",
+    "chunks": [
+      "The train stopped",
+      "for two hours that morning."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "for two hours は続いた時間を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-04-01",
+    "text": "I wrote back and asked who it was.",
+    "translation": "私は返信して、誰なのかとたずねました。",
+    "chunks": [
+      "I wrote back",
+      "and asked who it was."
+    ],
+    "level": 11,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "embedded_question"
+    ],
+    "explanation": "who it was は「それが誰なのか」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-04-02",
+    "text": "The answer came in less than a minute.",
+    "translation": "返事は1分もたたずに来ました。",
+    "chunks": [
+      "The answer came",
+      "in less than a minute."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "less than 〜 は「〜より少ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-04-03",
+    "text": "It said the writer was me, one day later.",
+    "translation": "書いたのは1日後の私だ、とありました。",
+    "chunks": [
+      "It said",
+      "the writer was me,",
+      "one day later."
+    ],
+    "level": 6,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "one day later が「1日後の」と me に説明を足します。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-04-04",
+    "text": "My hands went cold as I read it.",
+    "translation": "それを読んで、私の手は冷たくなりました。",
+    "chunks": [
+      "My hands went cold",
+      "as I read it."
+    ],
+    "level": 7,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "as は「〜しながら、〜するとき」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-05-01",
+    "text": "The messages helped me every day that week.",
+    "translation": "その週は毎日、メッセージが私を助けてくれました。",
+    "chunks": [
+      "The messages helped me",
+      "every day that week."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "every day that week は「その週の毎日」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-05-02",
+    "text": "I found my lost wallet under a seat.",
+    "translation": "私は座席の下で、なくした財布を見つけました。",
+    "chunks": [
+      "I found my lost wallet",
+      "under a seat."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "lost は「なくした」と財布を説明します。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "wallet",
+        "meaning": "財布"
+      }
+    ]
+  },
+  {
+    "id": "book-message-from-tomorrow-05-03",
+    "text": "I knew every question before an important meeting.",
+    "translation": "大事な会議の前に、質問を全部知っていました。",
+    "chunks": [
+      "I knew every question",
+      "before an important meeting."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "before 〜 は「〜の前に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-05-04",
+    "text": "Life was easy, but I stopped thinking for myself.",
+    "translation": "生活は楽でしたが、私は自分で考えるのをやめていました。",
+    "chunks": [
+      "Life was easy,",
+      "but I stopped thinking for myself."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination",
+      "gerund"
+    ],
+    "explanation": "stop 〜ing は「〜するのをやめる」。for myself は「自分で」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-06-01",
+    "text": "On Friday, no message came at seven.",
+    "translation": "金曜日、7時になってもメッセージは来ませんでした。",
+    "chunks": [
+      "On Friday,",
+      "no message came at seven."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "on",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "no message で「メッセージが一つも〜ない」となります。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-06-02",
+    "text": "I checked my phone again and again.",
+    "translation": "私は何度も電話を確かめました。",
+    "chunks": [
+      "I checked my phone",
+      "again and again."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "again and again は「何度も」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-06-03",
+    "text": "Why was there no message from tomorrow?",
+    "translation": "なぜ明日からのメッセージがないのでしょう。",
+    "chunks": [
+      "Why was there",
+      "no message from tomorrow?"
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "there was 〜 を、たずねる形にした文です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-06-04",
+    "text": "Maybe something bad was going to happen to me.",
+    "translation": "もしかすると、私に何か悪いことが起こるのかもしれません。",
+    "chunks": [
+      "Maybe something bad",
+      "was going to happen to me."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "something bad は「何か悪いこと」。happen to 〜 は「〜の身に起こる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-07-01",
+    "text": "I was afraid, so I stayed in my room.",
+    "translation": "私は怖くて、部屋に閉じこもっていました。",
+    "chunks": [
+      "I was afraid,",
+      "so I stayed in my room."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "so の前が理由、後ろが結果です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-07-02",
+    "text": "At six, my sister Emma called me.",
+    "translation": "6時に、妹のエマが電話をかけてきました。",
+    "chunks": [
+      "At six,",
+      "my sister Emma called me."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "my sister のすぐ後ろに、その名前を並べています。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-07-03",
+    "text": "It was her birthday, and everyone was waiting.",
+    "translation": "その日は彼女の誕生日で、みんなが待っていました。",
+    "chunks": [
+      "It was her birthday,",
+      "and everyone was waiting."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "was waiting は「待っていた」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-07-04",
+    "text": "I was so afraid that I forgot her party.",
+    "translation": "怖さのあまり、私は彼女のパーティーを忘れていました。",
+    "chunks": [
+      "I was so afraid",
+      "that I forgot her party."
+    ],
+    "level": 7,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "so 〜 that … は「とても〜なので…」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-08-01",
+    "text": "I ran to the station in the dark.",
+    "translation": "私は暗い中、駅まで走りました。",
+    "chunks": [
+      "I ran to the station",
+      "in the dark."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in the dark は「暗い中で」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-08-02",
+    "text": "On the way, I dropped my phone.",
+    "translation": "途中で、電話を落としてしまいました。",
+    "chunks": [
+      "On the way,",
+      "I dropped my phone."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on the way は「途中で」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-08-03",
+    "text": "It fell into the river and disappeared.",
+    "translation": "電話は川に落ちて、見えなくなりました。",
+    "chunks": [
+      "It fell into the river",
+      "and disappeared."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "fall into 〜 は「〜の中に落ちる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-08-04",
+    "text": "Now I knew why no message came.",
+    "translation": "なぜメッセージが来なかったのか、これで分かりました。",
+    "chunks": [
+      "Now I knew",
+      "why no message came."
+    ],
+    "level": 11,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "embedded_question"
+    ],
+    "explanation": "why 以下が「なぜ〜か」という内容をまとめています。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-09-01",
+    "text": "I laughed and ran to Emma's house.",
+    "translation": "私は笑って、エマの家まで走りました。",
+    "chunks": [
+      "I laughed",
+      "and ran to Emma's house."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "and が laughed と ran をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-09-02",
+    "text": "She opened the door with a big smile.",
+    "translation": "彼女は満面の笑みでドアを開けてくれました。",
+    "chunks": [
+      "She opened the door",
+      "with a big smile."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "with a big smile は「大きな笑顔で」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-09-03",
+    "text": "We ate cake and talked until late.",
+    "translation": "私たちはケーキを食べて、遅くまで話しました。",
+    "chunks": [
+      "We ate cake",
+      "and talked until late."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "until late は「遅くまで」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-09-04",
+    "text": "Nobody told me what to do that night.",
+    "translation": "その夜、私に何をすべきか教える人はいませんでした。",
+    "chunks": [
+      "Nobody told me",
+      "what to do that night."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "do"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "what to do は「何をすべきか」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-10-01",
+    "text": "A week later, I bought a new phone.",
+    "translation": "1週間後、私は新しい電話を買いました。",
+    "chunks": [
+      "A week later,",
+      "I bought a new phone."
+    ],
+    "level": 1,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "a week later は「1週間後」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-10-02",
+    "text": "I began a message to myself about the rain.",
+    "translation": "私は雨について、自分あてのメッセージを書き始めました。",
+    "chunks": [
+      "I began a message to myself",
+      "about the rain."
+    ],
+    "level": 2,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to",
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "to myself は「自分に向けて」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-10-03",
+    "text": "Then I stopped and put the phone away.",
+    "translation": "それから手を止めて、電話をしまいました。",
+    "chunks": [
+      "Then I stopped",
+      "and put the phone away."
+    ],
+    "level": 5,
+    "genres": [
+      "story"
+    ],
+    "verbs": [
+      "put"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "put 〜 away は「〜をしまう」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-message-from-tomorrow-10-04",
+    "text": "I want to see tomorrow with my own eyes.",
+    "translation": "明日のことは、自分の目で見たいのです。",
+    "chunks": [
+      "I want to see tomorrow",
+      "with my own eyes."
+    ],
+    "level": 4,
+    "genres": [
+      "story"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "with"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "want to 〜 は「〜したい」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-01-01",
+    "text": "I moved into a small apartment last Sunday.",
+    "translation": "この前の日曜日、小さなアパートに引っ越しました。",
+    "chunks": [
+      "I moved into a small apartment",
+      "last Sunday."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "move into 〜 は「〜に引っ越す」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-01-02",
+    "text": "There were ten boxes and only one chair.",
+    "translation": "箱が10個と、いすが一つだけありました。",
+    "chunks": [
+      "There were ten boxes",
+      "and only one chair."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "only one は「たった一つの」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-01-03",
+    "text": "I ate dinner on a box by the window.",
+    "translation": "窓のそばで、箱の上で夕食を食べました。",
+    "chunks": [
+      "I ate dinner on a box",
+      "by the window."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on",
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on a box と by the window が、食べた場所を順に足します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-01-04",
+    "text": "The room was small, but I liked it.",
+    "translation": "部屋は狭かったけれど、気に入りました。",
+    "chunks": [
+      "The room was small,",
+      "but I liked it."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "it は部屋を指します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-02-01",
+    "text": "My alarm did not ring on Monday morning.",
+    "translation": "月曜日の朝、目覚ましが鳴りませんでした。",
+    "chunks": [
+      "My alarm did not ring",
+      "on Monday morning."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "ring は「鳴る」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "alarm",
+        "meaning": "目覚まし"
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-02-02",
+    "text": "I woke up only twenty minutes before work.",
+    "translation": "目が覚めたのは、仕事のわずか20分前でした。",
+    "chunks": [
+      "I woke up",
+      "only twenty minutes before work."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "twenty minutes before 〜 は「〜の20分前」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-02-03",
+    "text": "I put on my shoes and ran outside.",
+    "translation": "私は靴をはいて、外へ走り出ました。",
+    "chunks": [
+      "I put on my shoes",
+      "and ran outside."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "put"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "put on 〜 は「〜を身につける」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-02-04",
+    "text": "On the train, I noticed two different socks.",
+    "translation": "電車の中で、左右違う靴下に気づきました。",
+    "chunks": [
+      "On the train,",
+      "I noticed two different socks."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "two different socks は「種類の違う2枚の靴下」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "socks",
+        "meaning": "靴下"
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-03-01",
+    "text": "I went to the store to buy some milk.",
+    "translation": "牛乳を買いに店へ行きました。",
+    "chunks": [
+      "I went to the store",
+      "to buy some milk."
+    ],
+    "level": 4,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "infinitive",
+      "prepositional_phrase"
+    ],
+    "explanation": "to buy 〜 が、行った目的です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-03-02",
+    "text": "I bought bread, apples, and a big cake.",
+    "translation": "パンとリンゴと、大きなケーキを買いました。",
+    "chunks": [
+      "I bought bread, apples,",
+      "and a big cake."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "三つの物を並べ、最後の前に and を置きます。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-03-03",
+    "text": "At home, I opened my bag and laughed.",
+    "translation": "家で袋を開けて、笑ってしまいました。",
+    "chunks": [
+      "At home,",
+      "I opened my bag",
+      "and laughed."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "and が opened と laughed をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-03-04",
+    "text": "I had everything except the milk.",
+    "translation": "牛乳以外は、全部ありました。",
+    "chunks": [
+      "I had everything",
+      "except the milk."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "except 〜 は「〜を除いて」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-04-01",
+    "text": "I tried to make my mother's curry.",
+    "translation": "母のカレーを作ってみました。",
+    "chunks": [
+      "I tried to make",
+      "my mother's curry."
+    ],
+    "level": 4,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "make"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "try to 〜 は「〜しようとする」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "curry",
+        "meaning": "カレー"
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-04-02",
+    "text": "It looked good, but it tasted very sweet.",
+    "translation": "見た目はよかったのですが、とても甘い味がしました。",
+    "chunks": [
+      "It looked good,",
+      "but it tasted very sweet."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "taste sweet は「甘い味がする」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-04-03",
+    "text": "The salt and sugar were in the same boxes.",
+    "translation": "塩と砂糖が、同じ形の箱に入っていました。",
+    "chunks": [
+      "The salt and sugar",
+      "were in the same boxes."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "ここの the same は「見た目が同じ」という意味です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-04-04",
+    "text": "Now I write the names on the boxes.",
+    "translation": "今では、箱に名前を書いています。",
+    "chunks": [
+      "Now I write the names",
+      "on the boxes."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "now と現在形で、今の習慣を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-05-01",
+    "text": "Someone knocked on my door on Saturday.",
+    "translation": "土曜日に、誰かがうちのドアをたたきました。",
+    "chunks": [
+      "Someone knocked on my door",
+      "on Saturday."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "knock on 〜 は「〜をたたく」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-05-02",
+    "text": "It was the woman from the next room.",
+    "translation": "隣の部屋の女性でした。",
+    "chunks": [
+      "It was the woman",
+      "from the next room."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "from the next room が、どの女性かを説明します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-05-03",
+    "text": "She gave me some oranges from her parents' farm.",
+    "translation": "彼女は、ご両親の農園でとれたオレンジをくれました。",
+    "chunks": [
+      "She gave me some oranges",
+      "from her parents' farm."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "give 人 物 の順で「人に物をあげる」となります。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-05-04",
+    "text": "I gave her some of my curry.",
+    "translation": "私は彼女にカレーを分けてあげました。",
+    "chunks": [
+      "I gave her",
+      "some of my curry."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "some of 〜 は「〜のいくらか」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-06-01",
+    "text": "It rained all day, so I stayed home.",
+    "translation": "一日中雨だったので、家にいました。",
+    "chunks": [
+      "It rained all day,",
+      "so I stayed home."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "so の前が理由、後ろが結果です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-06-02",
+    "text": "I cleaned the room and washed my clothes.",
+    "translation": "部屋を掃除して、服を洗いました。",
+    "chunks": [
+      "I cleaned the room",
+      "and washed my clothes."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、二つの家事をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-06-03",
+    "text": "Then I found a photo in an old box.",
+    "translation": "そのとき、古い箱の中に写真を見つけました。",
+    "chunks": [
+      "Then I found a photo",
+      "in an old box."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in an old box が見つけた場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-06-04",
+    "text": "My best friend and I were six years old.",
+    "translation": "写真の中の親友と私は、6歳でした。",
+    "chunks": [
+      "My best friend and I",
+      "were six years old."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "主語は My best friend and I の二人です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-07-01",
+    "text": "I sent the photo to my friend Ken.",
+    "translation": "私は友だちのケンに、その写真を送りました。",
+    "chunks": [
+      "I sent the photo",
+      "to my friend Ken."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "send 〜 to … は「〜を…に送る」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-07-02",
+    "text": "He called me back five minutes later.",
+    "translation": "5分後、彼が電話をくれました。",
+    "chunks": [
+      "He called me back",
+      "five minutes later."
+    ],
+    "level": 1,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "call 人 back は「人に折り返し電話する」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-07-03",
+    "text": "We had not talked for almost three years.",
+    "translation": "私たちは3年近く話していませんでした。",
+    "chunks": [
+      "We had not talked",
+      "for almost three years."
+    ],
+    "level": 3,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "perfect",
+      "prepositional_phrase"
+    ],
+    "explanation": "had not talked は、その時までずっと話していなかったことを表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-07-04",
+    "text": "We talked until my phone ran out of power.",
+    "translation": "私の電話の電池が切れるまで話しました。",
+    "chunks": [
+      "We talked",
+      "until my phone ran out of power."
+    ],
+    "level": 7,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "adverbial_clause",
+      "prepositional_phrase"
+    ],
+    "explanation": "run out of 〜 は「〜がなくなる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-08-01",
+    "text": "One night, I could not find my key.",
+    "translation": "ある夜、鍵が見つかりませんでした。",
+    "chunks": [
+      "One night,",
+      "I could not find my key."
+    ],
+    "level": 3,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "modal"
+    ],
+    "explanation": "could not find で「見つけられなかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-08-02",
+    "text": "I looked in my bag and all my pockets.",
+    "translation": "かばんの中も、ポケットも全部見ました。",
+    "chunks": [
+      "I looked in my bag",
+      "and all my pockets."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "in が my bag と all my pockets の両方にかかります。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-08-03",
+    "text": "My neighbor came home and found me outside.",
+    "translation": "隣の人が帰ってきて、外にいる私を見つけました。",
+    "chunks": [
+      "My neighbor came home",
+      "and found me outside."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "outside は、私がいた場所を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-08-04",
+    "text": "The key was still in my door.",
+    "translation": "鍵はドアに差したままでした。",
+    "chunks": [
+      "The key was still",
+      "in my door."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "still は「まだ」。鍵がずっとそこにあったことを表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-09-01",
+    "text": "I got up early and went for a walk.",
+    "translation": "早起きして、散歩に出かけました。",
+    "chunks": [
+      "I got up early",
+      "and went for a walk."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "get",
+      "go"
+    ],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "go for a walk は「散歩に行く」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-09-02",
+    "text": "The streets were quiet, and the air was cool.",
+    "translation": "通りは静かで、空気はひんやりしていました。",
+    "chunks": [
+      "The streets were quiet,",
+      "and the air was cool."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、通りと空気の様子を並べます。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-09-03",
+    "text": "I found a small bakery near the park.",
+    "translation": "公園の近くに、小さなパン屋を見つけました。",
+    "chunks": [
+      "I found a small bakery",
+      "near the park."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "near the park がパン屋の場所です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "bakery",
+        "meaning": "パン屋"
+      }
+    ]
+  },
+  {
+    "id": "book-small-apartment-09-04",
+    "text": "The bread was still warm in my hands.",
+    "translation": "手に持ったパンは、まだ温かでした。",
+    "chunks": [
+      "The bread was still warm",
+      "in my hands."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "still warm は「まだ温かい」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-10-01",
+    "text": "Ken came to see my new apartment today.",
+    "translation": "今日、ケンが私の新しい部屋を見に来ました。",
+    "chunks": [
+      "Ken came to see",
+      "my new apartment today."
+    ],
+    "level": 4,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "come to see は「見に来る」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-10-02",
+    "text": "I had two chairs and a real table now.",
+    "translation": "今では、いすが二つと、ちゃんとしたテーブルがありました。",
+    "chunks": [
+      "I had two chairs",
+      "and a real table now."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "a real table は、箱ではない「本物のテーブル」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-10-03",
+    "text": "We ate curry, and it was not sweet.",
+    "translation": "私たちはカレーを食べました。今度は甘くありませんでした。",
+    "chunks": [
+      "We ate curry,",
+      "and it was not sweet."
+    ],
+    "level": 5,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "it はカレーを指します。",
+    "standalone": false
+  },
+  {
+    "id": "book-small-apartment-10-04",
+    "text": "This room finally feels like my home.",
+    "translation": "この部屋が、ようやく自分の家だと感じられます。",
+    "chunks": [
+      "This room finally",
+      "feels like my home."
+    ],
+    "level": 2,
+    "genres": [
+      "daily"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "feel like 〜 は「〜のように感じられる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-01-01",
+    "text": "I took a week off and left alone.",
+    "translation": "1週間の休みを取って、ひとりで出かけました。",
+    "chunks": [
+      "I took a week off",
+      "and left alone."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "take a week off は「1週間休みを取る」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-01-02",
+    "text": "It was my first trip without my family.",
+    "translation": "家族のいない、初めての旅でした。",
+    "chunks": [
+      "It was my first trip",
+      "without my family."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "without 〜 は「〜なしの」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-01-03",
+    "text": "My bag was heavy, but my heart was light.",
+    "translation": "かばんは重かったけれど、心は軽やかでした。",
+    "chunks": [
+      "My bag was heavy,",
+      "but my heart was light."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "heavy と light を対比させています。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-01-04",
+    "text": "The boat to the island left at eight.",
+    "translation": "島へ行く船は8時に出ました。",
+    "chunks": [
+      "The boat to the island",
+      "left at eight."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at",
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "to the island が、どの船かを説明します。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-02-01",
+    "text": "The sea was calm, and the sun was warm.",
+    "translation": "海は穏やかで、日差しは暖かでした。",
+    "chunks": [
+      "The sea was calm,",
+      "and the sun was warm."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が、海と太陽の様子を並べます。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-02-02",
+    "text": "A girl next to me offered me some candy.",
+    "translation": "隣にいた女の子が、あめをすすめてくれました。",
+    "chunks": [
+      "A girl next to me",
+      "offered me some candy."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "next to me が、どの女の子かを説明します。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "candy",
+        "meaning": "あめ"
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-02-03",
+    "text": "She said her grandfather was a fisherman there.",
+    "translation": "おじいさんがその島の漁師なのだ、と彼女は言いました。",
+    "chunks": [
+      "She said",
+      "her grandfather was a fisherman there."
+    ],
+    "level": 6,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "noun_clause"
+    ],
+    "explanation": "there は船の行き先の島を指します。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "fisherman",
+        "meaning": "漁師"
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-02-04",
+    "text": "She told me to try his fish soup.",
+    "translation": "おじいさんの魚のスープを食べてみて、と彼女は言いました。",
+    "chunks": [
+      "She told me",
+      "to try his fish soup."
+    ],
+    "level": 4,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "infinitive"
+    ],
+    "explanation": "tell 人 to 〜 は「人に〜するように言う」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-03-01",
+    "text": "My room had a view of the harbor.",
+    "translation": "私の部屋からは港が見えました。",
+    "chunks": [
+      "My room had a view",
+      "of the harbor."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "have"
+    ],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "a view of 〜 は「〜の眺め」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "harbor",
+        "meaning": "港"
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-03-02",
+    "text": "But there was no hot water that night.",
+    "translation": "けれども、その夜はお湯が出ませんでした。",
+    "chunks": [
+      "But there was no hot water",
+      "that night."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "there was no 〜 は「〜がなかった」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-03-03",
+    "text": "The owner said sorry and brought me tea.",
+    "translation": "宿の主人は謝って、お茶を持ってきてくれました。",
+    "chunks": [
+      "The owner said sorry",
+      "and brought me tea."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "bring 人 物 の順で「人に物を持ってくる」となります。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-03-04",
+    "text": "We sat outside and watched the stars.",
+    "translation": "私たちは外に座って、星を眺めました。",
+    "chunks": [
+      "We sat outside",
+      "and watched the stars."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "and が sat と watched をつなぎます。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-04-01",
+    "text": "The next morning, I rented an old bike.",
+    "translation": "次の朝、私は古い自転車を借りました。",
+    "chunks": [
+      "The next morning,",
+      "I rented an old bike."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "rent は、お金を払って「借りる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-04-02",
+    "text": "The road went up and down along the sea.",
+    "translation": "道は海沿いに、上ったり下ったりしていました。",
+    "chunks": [
+      "The road went up and down",
+      "along the sea."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "go"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "along the sea は「海に沿って」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-04-03",
+    "text": "After an hour, the bike made a strange noise.",
+    "translation": "1時間後、自転車が変な音を立てました。",
+    "chunks": [
+      "After an hour,",
+      "the bike made a strange noise."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "make"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "make a noise は「音を立てる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-04-04",
+    "text": "The chain came off near an empty beach.",
+    "translation": "人けのない浜辺の近くで、チェーンが外れました。",
+    "chunks": [
+      "The chain came off",
+      "near an empty beach."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "come off は「外れる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-05-01",
+    "text": "I could not fix the chain by myself.",
+    "translation": "私はひとりではチェーンを直せませんでした。",
+    "chunks": [
+      "I could not fix the chain",
+      "by myself."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "modal",
+      "prepositional_phrase"
+    ],
+    "explanation": "by myself は「ひとりで」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-05-02",
+    "text": "An old man stopped his truck beside me.",
+    "translation": "老人が、私の横にトラックを止めました。",
+    "chunks": [
+      "An old man stopped his truck",
+      "beside me."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "beside 〜 は「〜の横に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-05-03",
+    "text": "He fixed the bike in only two minutes.",
+    "translation": "彼はたった2分で自転車を直しました。",
+    "chunks": [
+      "He fixed the bike",
+      "in only two minutes."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "in two minutes は、直すのにかかった時間です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-05-04",
+    "text": "I tried to pay, but he shook his head.",
+    "translation": "お金を払おうとしましたが、彼は首を横に振りました。",
+    "chunks": [
+      "I tried to pay,",
+      "but he shook his head."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination",
+      "infinitive"
+    ],
+    "explanation": "shake one's head は「首を横に振る」、つまり断るしぐさです。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-06-01",
+    "text": "I took a small road into the hills.",
+    "translation": "私は山の中へ続く細い道を進みました。",
+    "chunks": [
+      "I took a small road",
+      "into the hills."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "take"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "take a road は「道を行く」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-06-02",
+    "text": "Soon there were no houses and no signs.",
+    "translation": "まもなく、家も標識もなくなりました。",
+    "chunks": [
+      "Soon there were no houses",
+      "and no signs."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "no が houses と signs のそれぞれに付いています。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-06-03",
+    "text": "My phone did not work there, either.",
+    "translation": "そこでは電話も通じませんでした。",
+    "chunks": [
+      "My phone did not work",
+      "there, either."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "not 〜 either は「〜もまた…ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-06-04",
+    "text": "I followed the sound of water down the hill.",
+    "translation": "私は水の音をたどって、坂を下りました。",
+    "chunks": [
+      "I followed the sound of water",
+      "down the hill."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "the sound of water は「水の音」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-07-01",
+    "text": "At the end, I found a beautiful waterfall.",
+    "translation": "その先で、美しい滝を見つけました。",
+    "chunks": [
+      "At the end,",
+      "I found a beautiful waterfall."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "at the end は、道の「終わりに」です。",
+    "standalone": false,
+    "vocabulary": [
+      {
+        "term": "waterfall",
+        "meaning": "滝"
+      }
+    ]
+  },
+  {
+    "id": "book-first-solo-trip-07-02",
+    "text": "It was not on my map at all.",
+    "translation": "それは私の地図にはまったく載っていませんでした。",
+    "chunks": [
+      "It was not",
+      "on my map at all."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on",
+      "at"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "not 〜 at all は「まったく〜ない」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-07-03",
+    "text": "I put my feet in the cold water.",
+    "translation": "私は冷たい水に足をひたしました。",
+    "chunks": [
+      "I put my feet",
+      "in the cold water."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "put"
+    ],
+    "prepositions": [
+      "in"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "put 〜 in … は「〜を…の中に入れる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-07-04",
+    "text": "Sometimes a wrong road is the right one.",
+    "translation": "間違った道が、正しい道になることもあります。",
+    "chunks": [
+      "Sometimes a wrong road",
+      "is the right one."
+    ],
+    "level": 1,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "svo"
+    ],
+    "explanation": "one は road の代わりです。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-08-01",
+    "text": "That evening, I looked for the fish soup.",
+    "translation": "その日の夕方、私は例の魚のスープを探しました。",
+    "chunks": [
+      "That evening,",
+      "I looked for the fish soup."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "for"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "look for 〜 は「〜を探す」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-08-02",
+    "text": "The place was a small house by the harbor.",
+    "translation": "その店は、港のそばの小さな家でした。",
+    "chunks": [
+      "The place was a small house",
+      "by the harbor."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "by"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "by the harbor が家のある場所です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-08-03",
+    "text": "The old man from the truck opened the door.",
+    "translation": "トラックの老人がドアを開けました。",
+    "chunks": [
+      "The old man from the truck",
+      "opened the door."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "from the truck が、どの老人かを説明します。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-08-04",
+    "text": "He was the grandfather of the girl from the boat.",
+    "translation": "彼は、船で会った女の子のおじいさんだったのです。",
+    "chunks": [
+      "He was the grandfather",
+      "of the girl from the boat."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "of",
+      "from"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "of と from が、後ろから順に説明を足します。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-09-01",
+    "text": "The soup was hot and full of fresh fish.",
+    "translation": "スープは熱々で、新鮮な魚がたっぷり入っていました。",
+    "chunks": [
+      "The soup was hot",
+      "and full of fresh fish."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "of"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "full of 〜 は「〜でいっぱいの」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-09-02",
+    "text": "The girl asked about my day on the island.",
+    "translation": "女の子は、島での一日についてたずねました。",
+    "chunks": [
+      "The girl asked",
+      "about my day on the island."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on",
+      "about"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "ask about 〜 は「〜についてたずねる」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-09-03",
+    "text": "I told them about the chain and the waterfall.",
+    "translation": "私は二人に、チェーンのことと滝のことを話しました。",
+    "chunks": [
+      "I told them about the chain",
+      "and the waterfall."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "about"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "about が the chain と the waterfall の両方にかかります。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-09-04",
+    "text": "They laughed and gave me a second bowl.",
+    "translation": "二人は笑って、おかわりを一杯くれました。",
+    "chunks": [
+      "They laughed",
+      "and gave me a second bowl."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "give"
+    ],
+    "prepositions": [],
+    "grammar": [
+      "coordination"
+    ],
+    "explanation": "a second bowl は「2杯目」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-10-01",
+    "text": "I left the island on the last morning.",
+    "translation": "最後の日の朝、私は島を離れました。",
+    "chunks": [
+      "I left the island",
+      "on the last morning."
+    ],
+    "level": 2,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [
+      "on"
+    ],
+    "grammar": [
+      "prepositional_phrase"
+    ],
+    "explanation": "on the last morning は「最後の朝に」です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-10-02",
+    "text": "The girl and her grandfather came to the harbor.",
+    "translation": "女の子とおじいさんが港に来てくれました。",
+    "chunks": [
+      "The girl and her grandfather",
+      "came to the harbor."
+    ],
+    "level": 5,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [
+      "come"
+    ],
+    "prepositions": [
+      "to"
+    ],
+    "grammar": [
+      "coordination",
+      "prepositional_phrase"
+    ],
+    "explanation": "and でつながった二人が主語です。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-10-03",
+    "text": "They waved until the boat was far away.",
+    "translation": "二人は、船が遠くなるまで手を振ってくれました。",
+    "chunks": [
+      "They waved",
+      "until the boat was far away."
+    ],
+    "level": 7,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "adverbial_clause"
+    ],
+    "explanation": "until 以下が、手を振り続けた時間を表します。",
+    "standalone": false
+  },
+  {
+    "id": "book-first-solo-trip-10-04",
+    "text": "Next summer, I will bring my family here.",
+    "translation": "来年の夏は、家族をここへ連れてきます。",
+    "chunks": [
+      "Next summer,",
+      "I will bring my family here."
+    ],
+    "level": 3,
+    "genres": [
+      "travel"
+    ],
+    "verbs": [],
+    "prepositions": [],
+    "grammar": [
+      "modal"
+    ],
+    "explanation": "bring 〜 here は「〜をここへ連れてくる」です。",
+    "standalone": false
   }
 ]
