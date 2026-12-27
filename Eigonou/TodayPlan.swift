@@ -80,7 +80,7 @@ enum TodaySprint {
             }
         }
         let current = stages.first { !readingCleared($0) }
-        return sprints.filter { current == nil || $0.stage == current }
+        return sprints.filter { current == nil ? $0.stage != nil : $0.stage == current }
             .min { lastPlayed($0.questions.last?.id) < lastPlayed($1.questions.last?.id) }
             .map { .reading($0) }
     }
@@ -168,10 +168,14 @@ struct TodayView: View {
             switch sprint {
             case .reading(let sprint):
                 StarterSprintView(sprint: sprint, today: action,
-                                  onClear: { UserDefaults.standard.set(true, forKey: sprint.stage.readingClearedKey) },
+                                  onClear: {
+                                      if let stage = sprint.stage {
+                                          UserDefaults.standard.set(true, forKey: stage.readingClearedKey)
+                                      }
+                                  },
                                   onContinue: nil, onNextStage: nil)
             case let .writing(questions, stage, number):
-                StarterWritingSprintView(questions: questions, stage: stage, number: number, today: action,
+                StarterWritingSprintView(questions: questions, number: number, today: action,
                                          onClear: { UserDefaults.standard.set(true, forKey: stage.writingClearedKey) },
                                          onContinue: nil, onNextStage: nil)
             case nil:
@@ -261,6 +265,8 @@ extension StarterSprint.Stage {
         case .reasons: "starterReasonsStageCleared"
         case .describing: "starterDescribingStageCleared"
         case .purpose: "starterPurposeStageCleared"
+        case .longSubject: "starterLongSubjectStageCleared"
+        case .combined: "starterCombinedStageCleared"
         }
     }
 
@@ -272,6 +278,8 @@ extension StarterSprint.Stage {
         case .reasons: "starterReasonsWritingCleared"
         case .describing: "starterDescribingWritingCleared"
         case .purpose: "starterPurposeWritingCleared"
+        case .longSubject: "starterLongSubjectWritingCleared"
+        case .combined: "starterCombinedWritingCleared"
         }
     }
 }

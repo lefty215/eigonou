@@ -430,7 +430,19 @@ extension ContentRepository {
     }
 }
 
-struct StarterSprint: Decodable, Identifiable {
+/// 練習の始めの説明や、間違えたときのヒントに使う言葉。本編のステージと、スピンアウトの段で共用する。
+struct StarterTopic: Decodable {
+    let title: String
+    /// 名前の前に銅の冠を付ける。
+    let crowned: Bool
+    let instruction: String
+    let example: String
+    let exampleMeaning: String
+    let hint: String
+    let writingInstruction: String
+}
+
+struct StarterSprint: Identifiable {
     enum Stage: Int, Decodable, CaseIterable, Hashable {
         case svo = 1
         case addedInformation = 2
@@ -438,6 +450,8 @@ struct StarterSprint: Decodable, Identifiable {
         case reasons = 4
         case describing = 5
         case purpose = 6
+        case longSubject = 7
+        case combined = 8
 
         var title: String {
             switch self {
@@ -447,10 +461,20 @@ struct StarterSprint: Decodable, Identifiable {
             case .reasons: "ステージ4　理由をつなぐ"
             case .describing: "ステージ5　後ろから説明する"
             case .purpose: "ステージ6　目的を足す"
+            case .longSubject: "ステージ7　長い主語をつかむ"
+            case .combined: "ステージ8　全部を合わせる"
             }
         }
 
-        var chunkCount: Int { self == .svo ? 3 : 4 }
+        /// 1文を区切る数。ステージ7からは、少しずつ長くなるので幅がある。
+        var chunkCounts: ClosedRange<Int> {
+            switch self {
+            case .svo: 3...3
+            case .addedInformation, .thoughts, .reasons, .describing, .purpose: 4...4
+            case .longSubject: 3...7
+            case .combined: 4...9
+            }
+        }
     }
 
     struct Question: Decodable, Identifiable {
@@ -464,18 +488,169 @@ struct StarterSprint: Decodable, Identifiable {
     static let passingScore = 9
 
     let id: String
-    let stage: Stage
+    /// 本編のステージ。スピンアウトは nil。
+    let stage: Stage?
+    let topic: StarterTopic
     let title: String
     let questions: [Question]
 }
 
+extension StarterSprint: Decodable {
+    private enum CodingKeys: String, CodingKey { case id, stage, title, questions }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        let stage = try values.decode(Stage.self, forKey: .stage)
+        self.init(id: try values.decode(String.self, forKey: .id), stage: stage, topic: stage.topic,
+                  title: try values.decode(String.self, forKey: .title),
+                  questions: try values.decode([Question].self, forKey: .questions))
+    }
+}
+
+extension StarterSprint.Stage {
+    var topic: StarterTopic {
+        func topic(_ instruction: String, _ example: String, _ meaning: String, hint: String, writing: String) -> StarterTopic {
+            StarterTopic(title: title, crowned: rawValue >= Self.longSubject.rawValue, instruction: instruction,
+                         example: example, exampleMeaning: meaning, hint: hint, writingInstruction: writing)
+        }
+        return switch self {
+        case .svo:
+            topic("「誰が → 何をする → 何を・誰に」の順に意味を受け取ります。",
+                  "I / read / the book.", "私が → 読む → その本を",
+                  hint: "最初のチャンクが誰を表しているかを押さえて、動作と対象を続けてみましょう。",
+                  writing: "日本語を見て「誰が → 何をする → 何を・誰に」の順に単語を並べます。")
+        case .addedInformation:
+            topic("誰が何をしたかを頭に残して、最後の「どこで」か「いつ」を足します。",
+                  "I / found / my keys / under the bed.", "鍵を見つけた → ベッドの下で",
+                  hint: "誰が何をしたかを頭に残し、最後のチャンクが場所と時間のどちらを表すか考えてみましょう。",
+                  writing: "日本語を見て「誰が何をする」を組み立て、場所か時間を文末に一つ足します。")
+        case .thoughts:
+            topic("考えている人をつかみ、その人が思っている内容を後ろから受け取ります。",
+                  "I think / the boy / likes / the book.", "私が思う → 男の子がその本を気に入っている",
+                  hint: "思っている人と、その内容の中で動作をする人を順に押さえてみましょう。",
+                  writing: "「誰が思っているか」を最初に置き、思っている内容を「誰が何をする」の形で続けます。")
+        case .reasons:
+            topic("何をしたかをつかみ、becauseの後ろで理由を受け取ります。",
+                  "I / took / the bus / because it was raining.", "バスに乗った → 雨が降っていたから",
+                  hint: "becauseの前で行動をつかみ、後ろでその理由を確かめましょう。",
+                  writing: "日本語を見て先に行動を組み立て、becauseの後ろに理由を続けます。")
+        case .describing:
+            topic("人や物をつかみ、後ろの説明でどの人・どの物かをしぼります。",
+                  "I / know / the man / who lives next door.", "男性を知っている → 隣に住んでいる人",
+                  hint: "後ろの説明が、どの人・どの物についてのものか確かめましょう。",
+                  writing: "日本語を見て、人や物を先に置き、その説明をすぐ後ろに続けます。")
+        case .purpose:
+            topic("何をしたかをつかみ、toの後ろで目的やしてほしいことを受け取ります。",
+                  "I / went / to the shop / to buy milk.", "店に行った → 牛乳を買うために",
+                  hint: "toの後ろの動作が何のためか、誰がする動作かを確かめましょう。",
+                  writing: "日本語を見て先に行動や相手を組み立て、最後にtoで目的やしてほしいことを足します。")
+        case .longSubject:
+            topic("人や物の説明が終わるまで主語をためて、そのあとの「どうした」につなぎます。",
+                  "The girl / by the window / was sick.", "窓のそばの女の子が → 具合が悪かった",
+                  hint: "どこまでが主語で、どれがその主語の動作や様子かを確かめましょう。",
+                  writing: "日本語を見て、人や物とその説明を先に全部置き、そのあとに「どうした」を続けます。")
+        case .combined:
+            topic("ここまでの形が1つの文にまとまって出ます。前から1つずつ足していきます。",
+                  "She / went / to the shop / to buy milk / because her mother was sick.", "店へ行った → 牛乳を買うために → お母さんの具合が悪かったから",
+                  hint: "誰の話かをつかみ直しながら、場所、目的、理由を1つずつ足してみましょう。",
+                  writing: "日本語を見て「誰が・どうした」を先に置き、場所、目的、理由を後ろに足していきます。")
+        }
+    }
+}
+
+/// 本編のステージ6から枝分かれする、横に広げるシリーズ。教材の `starter-spinouts.json` に足すと、画面にも増える。
+struct StarterSpinout: Decodable, Identifiable {
+    struct Step: Decodable {
+        private struct WritingItem: Decodable {
+            let id: String
+            let chunks: [String]
+            let meaning: String
+            let acceptedAnswers: [String]?
+        }
+
+        private enum CodingKeys: String, CodingKey { case reading, writing }
+
+        let topic: StarterTopic
+        let reading: [StarterSprint]
+        let writing: [StarterWritingSprint]
+
+        init(from decoder: Decoder) throws {
+            let topic = try StarterTopic(from: decoder)
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            let questions = try values.decode([StarterSprint.Question].self, forKey: .reading)
+            let items = try values.decode([WritingItem].self, forKey: .writing)
+            self.topic = topic
+            reading = questions.inSprints.enumerated().map { index, group in
+                StarterSprint(id: "sprint-" + group[0].id, stage: nil, topic: topic,
+                              title: "スプリント\(index + 1)", questions: group)
+            }
+            writing = StarterWritingSprint.make(items.map {
+                StarterWritingQuestion(id: $0.id, chunks: $0.chunks, meaning: $0.meaning, stage: nil, topic: topic,
+                                       acceptedAnswers: $0.acceptedAnswers, showsJapanese: true)
+            })
+        }
+    }
+
+    let id: String
+    let title: String
+    let description: String
+    let steps: [Step]
+
+    static let chunkCounts = 2...14
+
+    var readingSprints: [StarterSprint] { steps.flatMap(\.reading) }
+    var writingSprints: [StarterWritingSprint] { steps.flatMap(\.writing) }
+}
+
+/// ステージに入らない「書く」のスプリント（スピンアウトと、日本語なし）。
+struct StarterWritingSprint: Identifiable {
+    let id: String
+    let number: Int
+    let questions: [StarterWritingQuestion]
+
+    static func make(_ questions: [StarterWritingQuestion]) -> [Self] {
+        questions.inSprints.enumerated().map { Self(id: "sprint-" + $1[0].id, number: $0 + 1, questions: $1) }
+    }
+}
+
+private extension Array {
+    /// 1スプリントの問題数ずつに分ける。
+    var inSprints: [[Element]] {
+        stride(from: 0, to: count, by: StarterSprint.questionCount).map {
+            Array(self[$0..<Swift.min($0 + StarterSprint.questionCount, count)])
+        }
+    }
+}
+
 extension ContentRepository {
+    static func loadStarterSpinouts(bundle: Bundle = .main) -> Result<[StarterSpinout], Swift.Error> {
+        Result {
+            guard let url = bundle.url(forResource: "starter-spinouts", withExtension: "json") else {
+                throw Error.missingResource("starter-spinouts")
+            }
+            let series = try JSONDecoder().decode([StarterSpinout].self, from: Data(contentsOf: url))
+            guard Set(series.map(\.id)).count == series.count,
+                  series.allSatisfy({ item in
+                      !item.steps.isEmpty && item.steps.allSatisfy { !$0.reading.isEmpty && !$0.writing.isEmpty }
+                          && item.writingSprints.allSatisfy { $0.questions.count == StarterSprint.questionCount }
+                  }) else {
+                throw Error.invalidContent
+            }
+            return series
+        }
+    }
+
+    /// 本編のステージと、スピンアウトの「読む」。
     static func loadStarterSprints(bundle: Bundle = .main) -> Result<[StarterSprint], Swift.Error> {
         Result {
-            guard let url = bundle.url(forResource: "starter-svo", withExtension: "json") else {
-                throw Error.missingResource("starter-svo")
-            }
-            let sprints = try JSONDecoder().decode([StarterSprint].self, from: Data(contentsOf: url))
+            let spinouts = try loadStarterSpinouts(bundle: bundle).get()
+            // ステージ7からは別のファイル。同じ教材を読むAndroid版が、対応するまで読み込みに失敗しないようにするため。
+            let sprints = try ["starter-svo", "starter-advanced-reading"].flatMap { name in
+                guard let url = bundle.url(forResource: name, withExtension: "json") else {
+                    throw Error.missingResource(name)
+                }
+                return try JSONDecoder().decode([StarterSprint].self, from: Data(contentsOf: url))
+            } + spinouts.flatMap(\.readingSprints)
             let questions = sprints.flatMap(\.questions)
             guard sprints.filter({ $0.stage == .svo }).count >= 2,
                   StarterSprint.Stage.allCases.allSatisfy({ stage in sprints.contains { $0.stage == stage } }),
@@ -484,7 +659,7 @@ extension ContentRepository {
                   Set(questions.map { $0.chunks.joined(separator: " ") }).count == questions.count,
                   sprints.allSatisfy({ sprint in
                       sprint.questions.count == StarterSprint.questionCount && sprint.questions.allSatisfy { question in
-                          question.chunks.count == sprint.stage.chunkCount &&
+                          (sprint.stage?.chunkCounts ?? StarterSpinout.chunkCounts).contains(question.chunks.count) &&
                           question.chunks.allSatisfy { !$0.isEmpty } &&
                           !question.meaning.isEmpty && !question.check.question.isEmpty &&
                           Set(question.check.choices).count == 3 &&
@@ -498,16 +673,47 @@ extension ContentRepository {
     }
 }
 
-struct StarterWritingQuestion: Decodable {
+struct StarterWritingQuestion {
     let id: String
     let chunks: [String]
     let meaning: String
-    let stage: StarterSprint.Stage
+    /// 本編のステージ。スピンアウトと、日本語なしは nil。
+    let stage: StarterSprint.Stage?
+    let topic: StarterTopic
+    /// 正解にする別の語順。なければ省く。
+    let acceptedAnswers: [String]?
+    /// false なら、解き終えるまで日本語を出さない。
+    let showsJapanese: Bool
 
     var sentence: Sentence {
         Sentence(id: id, text: chunks.joined(separator: " "), translation: meaning, chunks: chunks,
-                 level: stage.rawValue, genres: [], verbs: [], prepositions: [], usages: nil, grammar: [],
-                 explanation: "", acceptedAnswers: nil, sourceID: nil, standalone: false, vocabulary: nil)
+                 level: stage?.rawValue ?? 0, genres: [], verbs: [], prepositions: [], usages: nil, grammar: [],
+                 explanation: "", acceptedAnswers: acceptedAnswers, sourceID: nil, standalone: false, vocabulary: nil)
+    }
+}
+
+extension StarterWritingQuestion: Decodable {
+    private enum CodingKeys: String, CodingKey { case id, chunks, meaning, stage, acceptedAnswers }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        let stage = try values.decode(StarterSprint.Stage.self, forKey: .stage)
+        self.init(id: try values.decode(String.self, forKey: .id),
+                  chunks: try values.decode([String].self, forKey: .chunks),
+                  meaning: try values.decode(String.self, forKey: .meaning), stage: stage, topic: stage.topic,
+                  acceptedAnswers: try values.decodeIfPresent([String].self, forKey: .acceptedAnswers),
+                  showsJapanese: true)
+    }
+
+    static let noJapaneseTopic = StarterTopic(
+        title: "日本語なしで書く", crowned: false, instruction: "", example: "", exampleMeaning: "", hint: "",
+        writingInstruction: "日本語は出ません。並んだ単語だけで、意味の通る英文を1つ作ります。大文字の単語から始まります。"
+    )
+
+    /// 本編の文を、日本語を出さずに解く問題にする。記録と復習は、元の問題と分ける。
+    var withoutJapanese: Self {
+        Self(id: "no-japanese-" + id, chunks: chunks, meaning: meaning, stage: nil, topic: Self.noJapaneseTopic,
+             acceptedAnswers: acceptedAnswers, showsJapanese: false)
     }
 }
 
@@ -550,7 +756,7 @@ extension ContentRepository {
                       StarterReadingAssessment.stages.allSatisfy { stage in
                           form.items.filter { $0.stage == stage }.count == StarterReadingAssessment.questionsPerStage
                       } && form.items.allSatisfy { question in
-                          question.chunks.count == question.stage.chunkCount
+                          question.stage.chunkCounts.contains(question.chunks.count)
                               && question.chunks.allSatisfy { !$0.isEmpty }
                               && !question.check.question.isEmpty
                               && question.check.choices.count == 3 && Set(question.check.choices).count == 3
@@ -563,25 +769,39 @@ extension ContentRepository {
         }
     }
 
+    /// 本編のステージと、スピンアウトの「書く」。最後に、日本語なしの問題が続く。
     static func loadStarterWriting(bundle: Bundle = .main) -> Result<[StarterWritingQuestion], Swift.Error> {
         Result {
-            guard let url = bundle.url(forResource: "starter-writing", withExtension: "json") else {
-                throw Error.missingResource("starter-writing")
+            let spinouts = try loadStarterSpinouts(bundle: bundle).get()
+            let main = try ["starter-writing", "starter-advanced-writing"].flatMap { name in
+                guard let url = bundle.url(forResource: name, withExtension: "json") else {
+                    throw Error.missingResource(name)
+                }
+                return try JSONDecoder().decode([StarterWritingQuestion].self, from: Data(contentsOf: url))
             }
-            let questions = try JSONDecoder().decode([StarterWritingQuestion].self, from: Data(contentsOf: url))
+            guard let url = bundle.url(forResource: "starter-writing-no-japanese", withExtension: "json") else {
+                throw Error.missingResource("starter-writing-no-japanese")
+            }
+            // 並べ方が1つに決まる文だけを選んだ、本編の問題のIDの一覧。
+            let selected = try JSONDecoder().decode([String].self, from: Data(contentsOf: url))
+            let byID = Dictionary(main.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let noJapanese = selected.compactMap { byID[$0]?.withoutJapanese }
+            let questions = main + spinouts.flatMap(\.writingSprints).flatMap(\.questions)
             let byStage = Dictionary(grouping: questions, by: \.stage)
             guard StarterSprint.Stage.allCases.allSatisfy({ stage in
                       byStage[stage]?.count.isMultiple(of: StarterSprint.questionCount) == true
                   }),
+                  noJapanese.count == selected.count, Set(selected).count == selected.count,
+                  selected.count.isMultiple(of: StarterSprint.questionCount),
                   Set(questions.map(\.id)).count == questions.count,
                   Set(questions.map { $0.sentence.text }).count == questions.count,
                   questions.allSatisfy({ question in
-                      question.chunks.count == question.stage.chunkCount &&
+                      (question.stage?.chunkCounts ?? StarterSpinout.chunkCounts).contains(question.chunks.count) &&
                       question.chunks.allSatisfy { !$0.isEmpty } && !question.meaning.isEmpty
                   }) else {
                 throw Error.invalidContent
             }
-            return questions
+            return questions + noJapanese
         }
     }
 }

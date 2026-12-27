@@ -52,6 +52,8 @@ enum Ads {
 @Observable
 final class LessonAccess {
     static let shared = LessonAccess()
+    /// マスターアカウントでは、全部のレッスンを開く。無料の残りは減らさない。
+    var opensAll = false
 
     private var allowance: LessonAllowance {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(allowance), forKey: LessonAllowance.storageKey) }
@@ -66,10 +68,11 @@ final class LessonAccess {
         }
     }
 
-    func isLocked(_ id: String) -> Bool { Ads.isAvailable && !allowance.canOpen(id) }
+    func isLocked(_ id: String) -> Bool { !opensAll && Ads.isAvailable && !allowance.canOpen(id) }
 
     /// 開いたことを記録する。広告を見ないと開けないときは false。
     func open(_ id: String) -> Bool {
+        if opensAll { return true }
         guard !isLocked(id) else { return false }
         if !allowance.isOpened(id) { allowance.open(id, free: !Ads.isAvailable) }
         if Ads.isAvailable, allowance.remaining <= 1 { RewardedAds.shared.prepare() }
@@ -89,7 +92,7 @@ final class LessonAccess {
 
     /// 残りが少なくなってから、ブックに出す案内。
     var note: String? {
-        guard Ads.isAvailable else { return nil }
+        guard Ads.isAvailable, !opensAll else { return nil }
         if allowance.freeRemaining > 20 { return nil }
         if allowance.freeRemaining > 0 { return "無料で開けるレッスン：あと\(allowance.remaining)" }
         if allowance.extra > 0 { return "広告で開けるレッスン：あと\(allowance.extra)" }

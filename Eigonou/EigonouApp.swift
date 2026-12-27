@@ -7,6 +7,7 @@ struct EigonouApp: App {
     private let starterSprints = ContentRepository.loadStarterSprints()
     private let starterWriting = ContentRepository.loadStarterWriting()
     private let starterAssessments = ContentRepository.loadStarterReadingAssessments()
+    private let starterSpinouts = (try? ContentRepository.loadStarterSpinouts().get()) ?? []
     @State private var admin = AdminSession()
     @State private var homePath: [HomeView.Destination] = []
     @State private var bookPath: [BookView.Destination] = []
@@ -29,7 +30,7 @@ struct EigonouApp: App {
                         .tabItem { Label("ホーム", systemImage: "house") }
                         .tag(AppTab.home)
                     StarterView(course: starterCourse, sprints: starterSprints, writing: starterWriting,
-                                assessments: starterAssessments)
+                                assessments: starterAssessments, spinouts: starterSpinouts)
                         .tabItem { Label("スターター", systemImage: "flag") }
                         .tag(AppTab.starter)
                     TrainingView(repository: repository, onHome: showHome)
@@ -44,6 +45,7 @@ struct EigonouApp: App {
                 .environment(admin)
                 .task { Ads.start() }
                 .task { await admin.restore() }
+                .onChange(of: admin.isAdmin, initial: true) { LessonAccess.shared.opensAll = admin.isAdmin }
                 .sheet(isPresented: Binding(get: { LevelTracker.shared.change != nil },
                                             set: { if !$0 { LevelTracker.shared.change = nil } })) {
                     if let (mode, change) = LevelTracker.shared.change {

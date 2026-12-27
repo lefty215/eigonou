@@ -484,9 +484,12 @@ private struct LevelProgressCard: View {
     let answers: [PracticeScope: [LevelProgress.Answer]]
     let onReload: () -> Void
     @State private var scope: PracticeScope = .reading
-    @State private var unit: LevelProgress.Unit = .fifty
+    @State private var chosenUnit: LevelProgress.Unit = .fifty
+    @State private var showsVolume = false
     @State private var selectedID: Int?
 
+    /// 50問ごとの学習量はどの棒も同じ高さになるので、日ごとで見せる。
+    private var unit: LevelProgress.Unit { showsVolume && chosenUnit == .fifty ? .day : chosenUnit }
     private var rateName: String { scope == .reading ? "読めた率" : "正答率" }
     private var emptyText: String {
         switch scope {
@@ -517,15 +520,26 @@ private struct LevelProgressCard: View {
             } else if levels.isEmpty {
                 Text(emptyText).font(.subheadline)
             } else {
-                Text("単語数レベルごとの\(rateName)" + (selected.map { "（\($0.points.count > 1 ? "太い線" : "濃い点")：\($0.label)）" } ?? ""))
-                    .font(.footnote)
-                    .foregroundStyle(ink.opacity(0.72))
-                chart(drawn, selected: selected)
-                Picker("区切り", selection: $unit) {
-                    ForEach(LevelProgress.Unit.allCases) { Text($0.rawValue).tag($0) }
+                Picker("グラフ", selection: $showsVolume) {
+                    Text(rateName).tag(false)
+                    Text("学習量").tag(true)
                 }
                 .pickerStyle(.segmented)
-                table(levels, selected: selected)
+                Text(showsVolume ? "取り組んだ文の数" : "単語数レベルごとの\(rateName)" + (selected.map { "（\($0.points.count > 1 ? "太い線" : "濃い点")：\($0.label)）" } ?? ""))
+                    .font(.footnote)
+                    .foregroundStyle(ink.opacity(0.72))
+                if showsVolume {
+                    volumeChart(LevelProgress.volumes(from: answers[scope] ?? [], unit: unit))
+                } else {
+                    chart(drawn, selected: selected)
+                }
+                Picker("区切り", selection: Binding(get: { unit }, set: { chosenUnit = $0 })) {
+                    ForEach(LevelProgress.Unit.allCases.filter { !showsVolume || $0 != .fifty }) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                // 学習量のグラフはレベルを分けないので、行を選べなくする。
+                table(levels, selected: showsVolume ? nil : selected)
+                    .allowsHitTesting(!showsVolume)
             }
         }
         .padding(15)
@@ -571,6 +585,33 @@ private struct LevelProgressCard: View {
             .font(.caption)
             .foregroundStyle(ink.opacity(0.72))
             .padding(.leading, 34)
+        }
+    }
+
+    private func volumeChart(_ volumes: [Int: Int]) -> some View {
+        let slots = unit.slotCount ?? 1
+        return VStack(spacing: 4) {
+            Chart {
+                RuleMark(y: .value("文の数", 0)).foregroundStyle(ink.opacity(0.25)).lineStyle(StrokeStyle(lineWidth: 1))
+                ForEach(volumes.sorted { $0.key < $1.key }, id: \.key) { slot, count in
+                    BarMark(x: .value("区切り", slot), y: .value("文の数", count), width: .fixed(26))
+                        .foregroundStyle(scope == .writing ? mintBar : skyBar)
+                        .annotation(position: .top) { Text("\(count)").font(.caption).foregroundStyle(ink) }
+                }
+            }
+            .chartXScale(domain: -0.5...Double(slots) - 0.5)
+            .chartYScale(domain: 0...Double(max(1, volumes.values.max() ?? 0)) * 1.15)
+            .chartXAxis(.hidden)
+            .chartYAxis(.hidden)
+            .frame(height: 180)
+            HStack(spacing: 0) {
+                ForEach(0..<slots, id: \.self) { slot in
+                    Text(slot == 0 ? (unit == .week ? "5週前" : "6日前") : slot == slots - 1 ? (unit == .week ? "今週" : "今日") : "")
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(ink.opacity(0.72))
         }
     }
 

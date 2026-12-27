@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum StarterReviewQuestion: Identifiable {
-    case reading(StarterSprint.Question, StarterSprint.Stage)
+    case reading(StarterSprint.Question, StarterTopic)
     case writing(StarterWritingQuestion)
 
     var id: String {
@@ -12,7 +12,7 @@ enum StarterReviewQuestion: Identifiable {
     }
 
     static func all(sprints: [StarterSprint], writing: [StarterWritingQuestion]) -> [StarterReviewQuestion] {
-        sprints.flatMap { sprint in sprint.questions.map { .reading($0, sprint.stage) } } + writing.map { .writing($0) }
+        sprints.flatMap { sprint in sprint.questions.map { .reading($0, sprint.topic) } } + writing.map { .writing($0) }
     }
 }
 
@@ -60,8 +60,8 @@ struct StarterReviewView: View {
                         let nextTitle = results.count + 1 == questions.count ? "結果を見る" : "次の問題へ"
                         let progress = "\(results.count + 1) / \(questions.count) 問"
                         switch questions[results.count] {
-                        case let .reading(question, stage):
-                            StarterReadingReview(question: question, stage: stage, progress: progress, nextTitle: nextTitle,
+                        case let .reading(question, topic):
+                            StarterReadingReview(question: question, topic: topic, progress: progress, nextTitle: nextTitle,
                                                  onAnswer: { record(question.id, mode: .reading, correct: $0) },
                                                  onNext: { results.append($0) })
                                 .id(question.id)
@@ -147,9 +147,9 @@ private struct StarterReadingReview: View {
     let onAnswer: (Bool) -> Void
     let onNext: (Bool) -> Void
 
-    init(question: StarterSprint.Question, stage: StarterSprint.Stage, progress: String, nextTitle: String,
+    init(question: StarterSprint.Question, topic: StarterTopic, progress: String, nextTitle: String,
          onAnswer: @escaping (Bool) -> Void, onNext: @escaping (Bool) -> Void) {
-        var session = StarterSprintSession(sprint: StarterSprint(id: question.id, stage: stage, title: "",
+        var session = StarterSprintSession(sprint: StarterSprint(id: question.id, stage: nil, topic: topic, title: "",
                                                                 questions: [question]))
         session.start()
         _session = State(initialValue: session)
@@ -182,10 +182,11 @@ private struct StarterWritingReview: View {
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
             WritingExercise(sentence: question.sentence, nextTitle: nextTitle, isStarter: true,
+                            showsTranslation: question.showsJapanese,
                             onExplain: { explanation = question.sentence }) { onNext($0.firstFinalCorrect) }
         }
         .sheet(item: $explanation) { sentence in
-            StarterWritingExplanation(sentence: sentence, stage: question.stage) { explanation = nil }
+            StarterWritingExplanation(sentence: sentence, topic: question.topic) { explanation = nil }
         }
     }
 }

@@ -1,0 +1,2034 @@
+[
+  {
+    "id": "starter-writing-long-subject-01",
+    "chunks": [
+      "The boy",
+      "by the door",
+      "was tired."
+    ],
+    "meaning": "ドアのそばの男の子は、疲れていました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-02",
+    "chunks": [
+      "The woman",
+      "in the car",
+      "is my aunt."
+    ],
+    "meaning": "車の中の女性は、私のおばです。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-03",
+    "chunks": [
+      "The bag",
+      "on the chair",
+      "is old."
+    ],
+    "meaning": "椅子の上のかばんは、古いです。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-04",
+    "chunks": [
+      "The cat",
+      "under the bed",
+      "was sick."
+    ],
+    "meaning": "ベッドの下の猫は、具合が悪かったです。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-05",
+    "chunks": [
+      "The school",
+      "near the river",
+      "is new."
+    ],
+    "meaning": "川の近くの学校は、新しいです。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-06",
+    "chunks": [
+      "The girl",
+      "with the red shoes",
+      "was late."
+    ],
+    "meaning": "赤い靴の女の子は、遅刻しました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-07",
+    "chunks": [
+      "The phone",
+      "in my room",
+      "is broken."
+    ],
+    "meaning": "私の部屋の電話は、壊れています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-08",
+    "chunks": [
+      "The man",
+      "at the gate",
+      "was angry."
+    ],
+    "meaning": "門の所にいる男性は、怒っていました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-09",
+    "chunks": [
+      "The shop",
+      "by the station",
+      "is small."
+    ],
+    "meaning": "駅のそばの店は、小さいです。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-10",
+    "chunks": [
+      "The students",
+      "in the park",
+      "were happy."
+    ],
+    "meaning": "公園の学生たちは、うれしそうでした。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-11",
+    "chunks": [
+      "The girl",
+      "in the kitchen",
+      "called",
+      "my name."
+    ],
+    "meaning": "台所の女の子が、私の名前を呼びました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-12",
+    "chunks": [
+      "The boy",
+      "with the black hat",
+      "knows",
+      "my brother."
+    ],
+    "meaning": "黒い帽子の男の子は、私の兄（弟）を知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-13",
+    "chunks": [
+      "The cat",
+      "behind the shop",
+      "ate",
+      "my fish."
+    ],
+    "meaning": "店の裏の猫が、私の魚を食べました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-14",
+    "chunks": [
+      "The man",
+      "next to my father",
+      "lost",
+      "his key."
+    ],
+    "meaning": "父の隣の男性が、鍵をなくしました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-15",
+    "chunks": [
+      "The girl",
+      "on the train",
+      "dropped",
+      "her book."
+    ],
+    "meaning": "電車に乗っていた女の子が、本を落としました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-16",
+    "chunks": [
+      "The birds",
+      "in the garden",
+      "sing",
+      "every day."
+    ],
+    "meaning": "庭の鳥たちは、毎日歌います。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-17",
+    "chunks": [
+      "The people",
+      "in this house",
+      "speak",
+      "French."
+    ],
+    "meaning": "この家の人々は、フランス語を話します。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-18",
+    "chunks": [
+      "The news",
+      "from my son",
+      "made",
+      "me sad."
+    ],
+    "meaning": "息子からの知らせで、私は悲しくなりました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-19",
+    "chunks": [
+      "The bag",
+      "under the desk",
+      "has",
+      "my lunch."
+    ],
+    "meaning": "机の下のかばんには、私の昼食が入っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-20",
+    "chunks": [
+      "The woman",
+      "with three cats",
+      "lives",
+      "near us."
+    ],
+    "meaning": "猫を3匹飼っている女性は、私たちの近くに住んでいます。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-21",
+    "chunks": [
+      "I think",
+      "the boy",
+      "by the door",
+      "is sick."
+    ],
+    "meaning": "私は、ドアのそばの男の子は具合が悪いと思います。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-22",
+    "chunks": [
+      "He says",
+      "the woman",
+      "in the car",
+      "is a teacher."
+    ],
+    "meaning": "彼は、車の中の女性は先生だと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-23",
+    "chunks": [
+      "We know",
+      "the bag",
+      "on the chair",
+      "is yours."
+    ],
+    "meaning": "私たちは、椅子の上のかばんがあなたのものだと知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-24",
+    "chunks": [
+      "She thinks",
+      "that the cat",
+      "under the bed",
+      "is hungry."
+    ],
+    "meaning": "彼女は、ベッドの下の猫はお腹がすいていると思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-25",
+    "chunks": [
+      "My brother says",
+      "the park",
+      "near the school",
+      "is quiet."
+    ],
+    "meaning": "兄（弟）は、学校の近くの公園は静かだと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-26",
+    "chunks": [
+      "I hope",
+      "the man",
+      "at the gate",
+      "is my uncle."
+    ],
+    "meaning": "私は、門の所にいる男性がおじだといいなと思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-27",
+    "chunks": [
+      "They think",
+      "the phone",
+      "on the desk",
+      "is broken."
+    ],
+    "meaning": "彼らは、机の上の電話は壊れていると思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-28",
+    "chunks": [
+      "The nurse says",
+      "that the boy",
+      "with the blue hat",
+      "is fine."
+    ],
+    "meaning": "看護師は、青い帽子の男の子は大丈夫だと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-29",
+    "chunks": [
+      "I thought",
+      "the girl",
+      "next to you",
+      "was your sister."
+    ],
+    "meaning": "私は、あなたの隣の女の子はあなたの姉（妹）だと思っていました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-30",
+    "chunks": [
+      "My mother said",
+      "the house",
+      "by the sea",
+      "was too big."
+    ],
+    "meaning": "母は、海のそばの家は大きすぎると言いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-31",
+    "chunks": [
+      "I think",
+      "the woman",
+      "in the kitchen",
+      "broke",
+      "the plate."
+    ],
+    "meaning": "私は、台所の女性が皿を割ったと思います。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-32",
+    "chunks": [
+      "He knows",
+      "the boy",
+      "with the black bag",
+      "likes",
+      "his sister."
+    ],
+    "meaning": "彼は、黒いかばんの男の子が自分の姉（妹）を好きだと知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-33",
+    "chunks": [
+      "We heard",
+      "the girls",
+      "in the next room",
+      "won",
+      "the race."
+    ],
+    "meaning": "私たちは、隣の部屋の女の子たちがレースに勝ったと聞きました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-34",
+    "chunks": [
+      "She says",
+      "that the man",
+      "on the train",
+      "took",
+      "her phone."
+    ],
+    "meaning": "彼女は、電車に乗っていた男性が彼女の携帯電話を持っていったと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-35",
+    "chunks": [
+      "My father thinks",
+      "the cat",
+      "behind the house",
+      "ate",
+      "the fish."
+    ],
+    "meaning": "父は、家の裏の猫が魚を食べたと思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-36",
+    "chunks": [
+      "I hope",
+      "the children",
+      "in that school",
+      "have",
+      "enough books."
+    ],
+    "meaning": "私は、あの学校の子どもたちに十分な本があることを願っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-37",
+    "chunks": [
+      "The teacher said",
+      "the shop",
+      "near the park",
+      "sells",
+      "old books."
+    ],
+    "meaning": "先生は、公園の近くの店は古い本を売っていると言いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-38",
+    "chunks": [
+      "They know",
+      "that the woman",
+      "with three cats",
+      "lives",
+      "near here."
+    ],
+    "meaning": "彼らは、猫を3匹飼っている女性がこの近くに住んでいると知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-39",
+    "chunks": [
+      "My sister thought",
+      "the box",
+      "on the table",
+      "was",
+      "for her."
+    ],
+    "meaning": "姉（妹）は、テーブルの上の箱は自分あてだと思いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-40",
+    "chunks": [
+      "I heard",
+      "the man",
+      "next to the driver",
+      "speaks",
+      "French."
+    ],
+    "meaning": "私は、運転手の隣の男性がフランス語を話すと聞きました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-41",
+    "chunks": [
+      "The boy",
+      "who was sleeping",
+      "by the window",
+      "didn't hear",
+      "the bell."
+    ],
+    "meaning": "窓のそばで眠っていた男の子は、ベルの音が聞こえませんでした。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The boy by the window who was sleeping didn't hear the bell."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-42",
+    "chunks": [
+      "The girl",
+      "who was running",
+      "in the park",
+      "lost",
+      "her watch."
+    ],
+    "meaning": "公園で走っていた女の子は、時計をなくしました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The girl in the park who was running lost her watch."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-43",
+    "chunks": [
+      "The man",
+      "who was sitting",
+      "next to me",
+      "forgot",
+      "his hat."
+    ],
+    "meaning": "私の隣に座っていた男性は、帽子を忘れました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The man next to me who was sitting forgot his hat."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-44",
+    "chunks": [
+      "The teacher",
+      "who lives",
+      "near the park",
+      "knows",
+      "my son."
+    ],
+    "meaning": "公園の近くに住んでいる先生は、私の息子を知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-45",
+    "chunks": [
+      "The dog",
+      "that was sleeping",
+      "on the floor",
+      "didn't see",
+      "the cat."
+    ],
+    "meaning": "床の上で眠っていた犬は、猫に気づきませんでした。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The dog on the floor that was sleeping didn't see the cat."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-46",
+    "chunks": [
+      "The girls",
+      "who were talking",
+      "in the kitchen",
+      "didn't know",
+      "the story."
+    ],
+    "meaning": "台所で話していた女の子たちは、その話を知りませんでした。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The girls in the kitchen who were talking didn't know the story."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-47",
+    "chunks": [
+      "The nurse",
+      "who was sleeping",
+      "in her room",
+      "didn't hear",
+      "the noise."
+    ],
+    "meaning": "自分の部屋で眠っていた看護師は、その音が聞こえませんでした。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The nurse in her room who was sleeping didn't hear the noise."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-48",
+    "chunks": [
+      "The boy",
+      "who was singing",
+      "on the stage",
+      "is",
+      "my best friend."
+    ],
+    "meaning": "舞台で歌っていた男の子は、私の親友です。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The boy on the stage who was singing is my best friend."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-49",
+    "chunks": [
+      "The woman",
+      "who was sitting",
+      "by the gate",
+      "gave",
+      "me a flower."
+    ],
+    "meaning": "門のそばに座っていた女性が、私に花をくれました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The woman by the gate who was sitting gave me a flower."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-50",
+    "chunks": [
+      "The children",
+      "who were playing",
+      "in the street",
+      "left",
+      "this morning."
+    ],
+    "meaning": "通りで遊んでいた子どもたちは、今朝いなくなりました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The children in the street who were playing left this morning."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-51",
+    "chunks": [
+      "The teacher thought",
+      "the boy",
+      "who was sleeping",
+      "by the window",
+      "was sick."
+    ],
+    "meaning": "先生は、窓のそばで眠っていた男の子は具合が悪いと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The teacher thought the boy by the window who was sleeping was sick."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-52",
+    "chunks": [
+      "I think",
+      "the woman",
+      "who is standing",
+      "at the door",
+      "is his mother."
+    ],
+    "meaning": "私は、ドアの所に立っている女性は彼のお母さんだと思います。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "I think the woman at the door who is standing is his mother."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-53",
+    "chunks": [
+      "My sister says",
+      "the man",
+      "who works",
+      "at the shop",
+      "is very kind."
+    ],
+    "meaning": "姉（妹）は、店で働いている男性はとても親切だと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-54",
+    "chunks": [
+      "We thought",
+      "the girl",
+      "who was sitting",
+      "in the park",
+      "was lost."
+    ],
+    "meaning": "私たちは、公園に座っていた女の子は迷子だと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "We thought the girl in the park who was sitting was lost."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-55",
+    "chunks": [
+      "He knows",
+      "the ticket",
+      "that I found",
+      "in the car",
+      "is not mine."
+    ],
+    "meaning": "彼は、私が車の中で見つけた切符が私のものではないと知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-56",
+    "chunks": [
+      "She thought",
+      "the cat",
+      "that was sleeping",
+      "under the tree",
+      "was sick."
+    ],
+    "meaning": "彼女は、木の下で眠っていた猫は具合が悪いと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "She thought the cat under the tree that was sleeping was sick."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-57",
+    "chunks": [
+      "The doctor said",
+      "the boys",
+      "who were running",
+      "in the rain",
+      "were cold."
+    ],
+    "meaning": "医師は、雨の中を走っていた男の子たちは寒がっていると言いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The doctor said the boys in the rain who were running were cold."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-58",
+    "chunks": [
+      "I hope",
+      "the wall",
+      "that he built",
+      "by the river",
+      "is strong."
+    ],
+    "meaning": "私は、彼が川のそばに造った壁が丈夫であることを願っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-59",
+    "chunks": [
+      "My father thought",
+      "the woman",
+      "who was waiting",
+      "for the train",
+      "was my mother."
+    ],
+    "meaning": "父は、電車を待っていた女性は母だと思いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-60",
+    "chunks": [
+      "They say",
+      "the soup",
+      "that he makes",
+      "on Friday",
+      "is the best."
+    ],
+    "meaning": "その人たちは、彼が金曜日に作るスープが一番だと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-61",
+    "chunks": [
+      "The teacher thought",
+      "the boy",
+      "who was sleeping",
+      "by the door",
+      "didn't hear",
+      "the bell."
+    ],
+    "meaning": "先生は、ドアのそばで眠っていた男の子はベルの音が聞こえなかったのだと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The teacher thought the boy by the door who was sleeping didn't hear the bell."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-62",
+    "chunks": [
+      "I think",
+      "the girl",
+      "who was running",
+      "in the street",
+      "missed",
+      "the bus."
+    ],
+    "meaning": "私は、通りを走っていた女の子はバスに乗り遅れたのだと思います。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "I think the girl in the street who was running missed the bus."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-63",
+    "chunks": [
+      "He said",
+      "the girl",
+      "who was sitting",
+      "next to me",
+      "took",
+      "my book."
+    ],
+    "meaning": "彼は、私の隣に座っていた女の子が私の本を持っていったと言いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "He said the girl next to me who was sitting took my book."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-64",
+    "chunks": [
+      "We know",
+      "the man",
+      "who lives",
+      "near the park",
+      "teaches",
+      "music."
+    ],
+    "meaning": "私たちは、公園の近くに住んでいる男性が音楽を教えていると知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-65",
+    "chunks": [
+      "She thinks",
+      "the boys",
+      "who were talking",
+      "in the kitchen",
+      "know",
+      "the answer."
+    ],
+    "meaning": "彼女は、台所で話していた男の子たちが答えを知っていると思っています。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "She thinks the boys in the kitchen who were talking know the answer."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-66",
+    "chunks": [
+      "My mother says",
+      "the woman",
+      "who works",
+      "at the station",
+      "was",
+      "a famous singer."
+    ],
+    "meaning": "母は、駅で働いている女性は有名な歌手だったと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-67",
+    "chunks": [
+      "I heard",
+      "the boy",
+      "who was singing",
+      "on the stage",
+      "is",
+      "your brother."
+    ],
+    "meaning": "私は、舞台で歌っていた男の子はあなたの兄（弟）だと聞きました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "I heard the boy on the stage who was singing is your brother."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-68",
+    "chunks": [
+      "They thought",
+      "the man",
+      "who was sleeping",
+      "in the park",
+      "needed",
+      "a doctor."
+    ],
+    "meaning": "彼らは、公園で眠っていた男性には医師が必要だと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "They thought the man in the park who was sleeping needed a doctor."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-69",
+    "chunks": [
+      "The girl said",
+      "the dog",
+      "that was sleeping",
+      "on her bed",
+      "ate",
+      "the cake."
+    ],
+    "meaning": "女の子は、自分のベッドで眠っていた犬がケーキを食べたと言いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The girl said the dog on her bed that was sleeping ate the cake."
+    ]
+  },
+  {
+    "id": "starter-writing-long-subject-70",
+    "chunks": [
+      "I believe",
+      "the flowers",
+      "that I sent",
+      "to my mother",
+      "made",
+      "her happy."
+    ],
+    "meaning": "私は、母に送った花が母を喜ばせたと信じています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-71",
+    "chunks": [
+      "The woman",
+      "by the window",
+      "thinks",
+      "the boy",
+      "is sick."
+    ],
+    "meaning": "窓のそばの女性は、男の子は具合が悪いと思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-72",
+    "chunks": [
+      "The boy",
+      "who was reading",
+      "said",
+      "the story",
+      "was sad."
+    ],
+    "meaning": "本を読んでいた男の子は、その物語は悲しいと言いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-73",
+    "chunks": [
+      "The man",
+      "in the garden",
+      "knows",
+      "the girl",
+      "broke the plate."
+    ],
+    "meaning": "庭の男性は、女の子が皿を割ったと知っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-74",
+    "chunks": [
+      "The student",
+      "who came late",
+      "thought",
+      "the teacher",
+      "was angry."
+    ],
+    "meaning": "遅れて来た学生は、先生は怒っていると思いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-75",
+    "chunks": [
+      "The girl",
+      "next to me",
+      "thinks",
+      "the woman",
+      "with the dog",
+      "is a doctor."
+    ],
+    "meaning": "私の隣の女の子は、犬を連れた女性は医師だと思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-76",
+    "chunks": [
+      "The driver",
+      "who helped me",
+      "said",
+      "the shop",
+      "near the school",
+      "was very good."
+    ],
+    "meaning": "私を助けてくれた運転手は、学校の近くの店はとても良いと言いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-77",
+    "chunks": [
+      "The woman",
+      "who lives next door",
+      "says",
+      "the cat",
+      "that ate my fish",
+      "is hers."
+    ],
+    "meaning": "隣に住んでいる女性は、私の魚を食べた猫は自分の猫だと言っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-78",
+    "chunks": [
+      "The boy",
+      "who was crying",
+      "thought",
+      "the train",
+      "that goes home",
+      "was gone."
+    ],
+    "meaning": "泣いていた男の子は、家に帰る電車は行ってしまったと思いました。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-79",
+    "chunks": [
+      "My uncle",
+      "who works at night",
+      "thinks",
+      "the birds",
+      "that sing early",
+      "are too loud."
+    ],
+    "meaning": "夜に働いているおじは、朝早く鳴く鳥たちはうるさすぎると思っています。",
+    "stage": 7
+  },
+  {
+    "id": "starter-writing-long-subject-80",
+    "chunks": [
+      "The man",
+      "who was sitting",
+      "by the gate",
+      "thought",
+      "the boy",
+      "by the river",
+      "was lost."
+    ],
+    "meaning": "門のそばに座っていた男性は、川のそばの男の子は迷子だと思いました。",
+    "stage": 7,
+    "acceptedAnswers": [
+      "The man by the gate who was sitting thought the boy by the river was lost."
+    ]
+  },
+  {
+    "id": "starter-writing-all-together-01",
+    "chunks": [
+      "She",
+      "closed",
+      "the window",
+      "in her room",
+      "because it was cold."
+    ],
+    "meaning": "寒かったので、彼女は自分の部屋の窓を閉めました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-02",
+    "chunks": [
+      "I",
+      "left",
+      "the office",
+      "at five",
+      "because I was tired."
+    ],
+    "meaning": "疲れていたので、私は5時に職場を出ました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-03",
+    "chunks": [
+      "We",
+      "played",
+      "a game",
+      "in the kitchen",
+      "because it was raining."
+    ],
+    "meaning": "雨が降っていたので、私たちは台所でゲームをしました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-04",
+    "chunks": [
+      "My mother",
+      "opened",
+      "the shop",
+      "at noon",
+      "because she was busy."
+    ],
+    "meaning": "忙しかったので、母は正午に店を開けました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-05",
+    "chunks": [
+      "The girl",
+      "slept",
+      "on the train",
+      "because the trip was long."
+    ],
+    "meaning": "旅が長かったので、女の子は電車の中で眠りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-06",
+    "chunks": [
+      "He",
+      "went",
+      "to the river",
+      "to catch fish."
+    ],
+    "meaning": "魚を捕るために、彼は川へ行きました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-07",
+    "chunks": [
+      "They",
+      "came",
+      "to my house",
+      "to eat dinner."
+    ],
+    "meaning": "夕食を食べるために、彼らは私の家へ来ました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-08",
+    "chunks": [
+      "My brother",
+      "ran",
+      "to the station",
+      "to meet his friend."
+    ],
+    "meaning": "友達を迎えるために、兄（弟）は駅へ走りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-09",
+    "chunks": [
+      "I",
+      "sat",
+      "under the tree",
+      "to read my book."
+    ],
+    "meaning": "自分の本を読むために、私は木の下に座りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-10",
+    "chunks": [
+      "The students",
+      "stayed",
+      "at school",
+      "to help the teacher."
+    ],
+    "meaning": "先生を手伝うために、学生たちは学校に残りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-11",
+    "chunks": [
+      "I think",
+      "she",
+      "went",
+      "to the market",
+      "to buy fish."
+    ],
+    "meaning": "私は、彼女は魚を買いに市場へ行ったのだと思います。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-12",
+    "chunks": [
+      "He says",
+      "the girl",
+      "stayed",
+      "at home",
+      "because she was sick."
+    ],
+    "meaning": "彼は、女の子は具合が悪かったので家にいたと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-13",
+    "chunks": [
+      "My father thinks",
+      "my sister",
+      "is",
+      "in the kitchen",
+      "to help my mother."
+    ],
+    "meaning": "父は、姉（妹）は母を手伝うために台所にいると思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-14",
+    "chunks": [
+      "We know",
+      "he",
+      "left",
+      "early",
+      "because his son was sick."
+    ],
+    "meaning": "私たちは、息子の具合が悪かったので彼が早く帰ったと知っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-15",
+    "chunks": [
+      "She said",
+      "the train",
+      "stopped",
+      "on the bridge",
+      "because of the rain."
+    ],
+    "meaning": "彼女は、電車が雨のために橋の上で止まったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-16",
+    "chunks": [
+      "I heard",
+      "your brother",
+      "moved",
+      "to Japan",
+      "to study science."
+    ],
+    "meaning": "私は、あなたの兄（弟）が理科を勉強するために日本へ引っ越したと聞きました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-17",
+    "chunks": [
+      "The doctor said",
+      "he",
+      "needs",
+      "a quiet room",
+      "because he sleeps badly."
+    ],
+    "meaning": "医師は、彼はよく眠れないので静かな部屋が必要だと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-18",
+    "chunks": [
+      "They think",
+      "the woman",
+      "came",
+      "here",
+      "to sell her house."
+    ],
+    "meaning": "彼らは、女性が自分の家を売るためにここへ来たと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-19",
+    "chunks": [
+      "My mother said",
+      "the cat",
+      "ran",
+      "to the door",
+      "to meet me."
+    ],
+    "meaning": "母は、猫が私を迎えるためにドアへ走ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-20",
+    "chunks": [
+      "I hope",
+      "you",
+      "come",
+      "to the park",
+      "to see my dog."
+    ],
+    "meaning": "私は、あなたが私の犬を見に公園へ来てくれるといいなと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-21",
+    "chunks": [
+      "The boy",
+      "who was late",
+      "ran",
+      "to school",
+      "because he had a test."
+    ],
+    "meaning": "遅れていた男の子は、試験があったので学校へ走りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-22",
+    "chunks": [
+      "The woman",
+      "by the window",
+      "closed",
+      "her eyes",
+      "because the sun was bright."
+    ],
+    "meaning": "窓のそばの女性は、日差しがまぶしかったので目を閉じました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-23",
+    "chunks": [
+      "The girl",
+      "who lost her key",
+      "waited",
+      "at the door",
+      "because her father was out."
+    ],
+    "meaning": "鍵をなくした女の子は、お父さんが出かけていたので、ドアの所で待ちました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-24",
+    "chunks": [
+      "The man",
+      "who lives next door",
+      "sold",
+      "his boat",
+      "because he needed money."
+    ],
+    "meaning": "隣に住んでいる男性は、お金が必要だったので船を売りました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-25",
+    "chunks": [
+      "The children",
+      "in this school",
+      "like",
+      "the park",
+      "because it is big."
+    ],
+    "meaning": "この学校の子どもたちは、大きいのでその公園が好きです。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-26",
+    "chunks": [
+      "The cat",
+      "that caught the bird",
+      "is",
+      "under the bed",
+      "because it is afraid."
+    ],
+    "meaning": "鳥を捕まえた猫は、怖がってベッドの下にいます。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-27",
+    "chunks": [
+      "The bread",
+      "that you made",
+      "was gone",
+      "by noon",
+      "because everyone loved it."
+    ],
+    "meaning": "あなたが作ったパンは、みんなが気に入ったので、昼までになくなりました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-28",
+    "chunks": [
+      "The driver",
+      "who helped my son",
+      "works",
+      "at night",
+      "because he likes quiet roads."
+    ],
+    "meaning": "息子を助けてくれた運転手は、静かな道が好きなので夜に働いています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-29",
+    "chunks": [
+      "The shop",
+      "near the school",
+      "opens",
+      "early",
+      "because many students come."
+    ],
+    "meaning": "学校の近くの店は、多くの学生が来るので早く開きます。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-30",
+    "chunks": [
+      "The girl",
+      "I met yesterday",
+      "speaks",
+      "English",
+      "because her father is from Canada."
+    ],
+    "meaning": "私が昨日会った女の子は、お父さんがカナダ出身なので英語を話します。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-31",
+    "chunks": [
+      "The woman",
+      "who lives next door",
+      "went",
+      "to the shop",
+      "to buy flowers."
+    ],
+    "meaning": "隣に住んでいる女性は、花を買うために店へ行きました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-32",
+    "chunks": [
+      "The boy",
+      "with the blue bag",
+      "came",
+      "to my house",
+      "to return my book."
+    ],
+    "meaning": "青いかばんの男の子は、私の本を返すために私の家へ来ました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-33",
+    "chunks": [
+      "The man",
+      "who was waiting",
+      "at the station",
+      "bought",
+      "a map",
+      "to find the school."
+    ],
+    "meaning": "駅で待っていた男性は、学校を見つけるために地図を買いました。",
+    "stage": 8,
+    "acceptedAnswers": [
+      "The man at the station who was waiting bought a map to find the school."
+    ]
+  },
+  {
+    "id": "starter-writing-all-together-34",
+    "chunks": [
+      "The children",
+      "who came early",
+      "moved",
+      "the table",
+      "to clean the room."
+    ],
+    "meaning": "早く来た子どもたちは、部屋を掃除するためにテーブルを動かしました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-35",
+    "chunks": [
+      "The girl",
+      "who was sleeping",
+      "by the door",
+      "got up",
+      "to answer the phone."
+    ],
+    "meaning": "ドアのそばで眠っていた女の子は、電話に出るために起きました。",
+    "stage": 8,
+    "acceptedAnswers": [
+      "The girl by the door who was sleeping got up to answer the phone."
+    ]
+  },
+  {
+    "id": "starter-writing-all-together-36",
+    "chunks": [
+      "The nurse",
+      "who helped my father",
+      "told",
+      "him",
+      "to stay in bed."
+    ],
+    "meaning": "父を助けてくれた看護師は、父に寝ているように言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-37",
+    "chunks": [
+      "The woman",
+      "in the white car",
+      "stopped",
+      "at the gate",
+      "to call her son."
+    ],
+    "meaning": "白い車の女性は、息子に電話するために門の所で止まりました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-38",
+    "chunks": [
+      "My friend",
+      "who lives near me",
+      "gets up",
+      "at six",
+      "to run in the park."
+    ],
+    "meaning": "私の近くに住んでいる友達は、公園で走るために6時に起きます。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-39",
+    "chunks": [
+      "The cat",
+      "that lives",
+      "in our garden",
+      "comes",
+      "to the door",
+      "to drink milk."
+    ],
+    "meaning": "うちの庭に住んでいる猫は、牛乳を飲むためにドアへ来ます。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-40",
+    "chunks": [
+      "The doctor",
+      "we love",
+      "came",
+      "back to town",
+      "to help us."
+    ],
+    "meaning": "私たちの大好きな医師は、私たちを助けるために町へ戻ってきました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-41",
+    "chunks": [
+      "He said",
+      "the boy",
+      "by the door",
+      "went",
+      "home",
+      "because he was tired."
+    ],
+    "meaning": "彼は、ドアのそばの男の子は疲れていたので家に帰ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-42",
+    "chunks": [
+      "I think",
+      "the woman",
+      "who called you",
+      "wants",
+      "to buy your house."
+    ],
+    "meaning": "私は、あなたに電話した女性はあなたの家を買いたいのだと思います。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-43",
+    "chunks": [
+      "My father says",
+      "the girl",
+      "who lives next door",
+      "studies",
+      "at night",
+      "because the house is quiet."
+    ],
+    "meaning": "父は、隣に住んでいる女の子は家が静かなので夜に勉強していると言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-44",
+    "chunks": [
+      "We heard",
+      "the man",
+      "who helped us",
+      "moved",
+      "to Canada",
+      "to teach music."
+    ],
+    "meaning": "私たちは、助けてくれた男性が音楽を教えるためにカナダへ引っ越したと聞きました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-45",
+    "chunks": [
+      "She thinks",
+      "the cat",
+      "that was in the kitchen",
+      "ran",
+      "to the garden",
+      "to follow me."
+    ],
+    "meaning": "彼女は、台所にいた猫は私についていくために庭へ走ったのだと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-46",
+    "chunks": [
+      "The teacher thought",
+      "the girl",
+      "who was late",
+      "missed",
+      "the train",
+      "because of the snow."
+    ],
+    "meaning": "先生は、遅れた女の子は雪のせいで電車に乗り遅れたのだと思いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-47",
+    "chunks": [
+      "My mother says",
+      "the room",
+      "that she uses",
+      "is cold",
+      "because the window is broken."
+    ],
+    "meaning": "母は、自分が使っている部屋は窓が壊れているので寒いと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-48",
+    "chunks": [
+      "I know",
+      "the boy",
+      "who sits by me",
+      "comes",
+      "early",
+      "to talk with the teacher."
+    ],
+    "meaning": "私は、隣に座っている男の子が先生と話すために早く来ると知っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-49",
+    "chunks": [
+      "They say",
+      "the old woman",
+      "in that house",
+      "sings",
+      "every night",
+      "to remember her son."
+    ],
+    "meaning": "その人たちは、あの家のおばあさんは息子を思い出すために毎晩歌うと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-50",
+    "chunks": [
+      "He thinks",
+      "the box",
+      "that I sent",
+      "got wet",
+      "because it was raining."
+    ],
+    "meaning": "彼は、私が送った箱は雨が降っていたのでぬれたのだと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-51",
+    "chunks": [
+      "The boy",
+      "who lives next door",
+      "said",
+      "he went",
+      "to the shop",
+      "to buy bread."
+    ],
+    "meaning": "隣に住んでいる男の子は、パンを買いに店へ行ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-52",
+    "chunks": [
+      "The woman",
+      "in the garden",
+      "thinks",
+      "the children",
+      "are",
+      "at home",
+      "because it is cold."
+    ],
+    "meaning": "庭の女性は、寒いので子どもたちは家にいると思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-53",
+    "chunks": [
+      "The girl",
+      "who broke the plate",
+      "says",
+      "she was running",
+      "to open the door."
+    ],
+    "meaning": "皿を割った女の子は、ドアを開けるために走っていたと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-54",
+    "chunks": [
+      "The man",
+      "who sold his car",
+      "told us",
+      "he needed",
+      "money",
+      "to help his mother."
+    ],
+    "meaning": "車を売った男性は、お母さんを助けるためにお金が必要だったと私たちに言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-55",
+    "chunks": [
+      "The boy",
+      "by the gate",
+      "said",
+      "the teacher",
+      "went",
+      "home",
+      "because her son was sick."
+    ],
+    "meaning": "門のそばの男の子は、先生は息子の具合が悪かったので家に帰ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-56",
+    "chunks": [
+      "My uncle",
+      "who works at night",
+      "says",
+      "he drinks",
+      "tea",
+      "to feel warm."
+    ],
+    "meaning": "夜に働いているおじは、体を温めるためにお茶を飲むと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-57",
+    "chunks": [
+      "The girl",
+      "who came late",
+      "said",
+      "the bus",
+      "stopped",
+      "because a dog was on the road."
+    ],
+    "meaning": "遅れて来た女の子は、犬が道にいたのでバスが止まったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-58",
+    "chunks": [
+      "The teacher",
+      "with the red hat",
+      "thinks",
+      "we stayed",
+      "at school",
+      "to clean the room."
+    ],
+    "meaning": "赤い帽子の先生は、私たちが部屋を掃除するために学校に残ったと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-59",
+    "chunks": [
+      "The man",
+      "who helped my brother",
+      "said",
+      "he stopped",
+      "because my brother was crying."
+    ],
+    "meaning": "兄（弟）を助けてくれた男性は、兄（弟）が泣いていたので止まったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-60",
+    "chunks": [
+      "The girls",
+      "who were playing",
+      "in the garden",
+      "knew",
+      "the woman",
+      "was angry",
+      "because of the noise."
+    ],
+    "meaning": "庭で遊んでいた女の子たちは、女性が騒音のために怒っていると知っていました。",
+    "stage": 8,
+    "acceptedAnswers": [
+      "The girls in the garden who were playing knew the woman was angry because of the noise."
+    ]
+  },
+  {
+    "id": "starter-writing-all-together-61",
+    "chunks": [
+      "The boy",
+      "by the window",
+      "says",
+      "the woman",
+      "who sold the car",
+      "moved",
+      "to Canada",
+      "to find work."
+    ],
+    "meaning": "窓のそばの男の子は、車を売った女性は仕事を探すためにカナダへ引っ越したと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-62",
+    "chunks": [
+      "My aunt",
+      "who lives in Japan",
+      "thinks",
+      "the house",
+      "by the river",
+      "is cheap",
+      "because it is old."
+    ],
+    "meaning": "日本に住んでいるおばは、川のそばの家は古いので安いと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-63",
+    "chunks": [
+      "The man",
+      "who called me",
+      "said",
+      "the cat",
+      "that I lost",
+      "was sleeping",
+      "in his car."
+    ],
+    "meaning": "私に電話してきた男性は、私がなくした猫が彼の車の中で眠っていると言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-64",
+    "chunks": [
+      "The nurse",
+      "in the next room",
+      "thinks",
+      "the girl",
+      "who was crying",
+      "went home",
+      "to see her father."
+    ],
+    "meaning": "隣の部屋の看護師は、泣いていた女の子はお父さんに会うために家に帰ったと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-65",
+    "chunks": [
+      "The girl",
+      "who found the bag",
+      "said",
+      "the man",
+      "on the bus",
+      "was happy",
+      "because his key was in it."
+    ],
+    "meaning": "かばんを見つけた女の子は、バスの男性は鍵が中にあったので喜んでいたと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-66",
+    "chunks": [
+      "My brother",
+      "who loves music",
+      "says",
+      "the song",
+      "we heard",
+      "was written",
+      "to thank a friend."
+    ],
+    "meaning": "音楽が大好きな兄（弟）は、私たちが聞いた歌は友達に感謝するために書かれたと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-67",
+    "chunks": [
+      "The woman",
+      "at the gate",
+      "knows",
+      "the boy",
+      "with two dogs",
+      "comes",
+      "to see the horses."
+    ],
+    "meaning": "門の所の女性は、犬を2匹連れた男の子が馬を見るために来ると知っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-68",
+    "chunks": [
+      "The doctor",
+      "who was talking",
+      "with my mother",
+      "said",
+      "the child",
+      "in the blue coat",
+      "needed",
+      "help."
+    ],
+    "meaning": "母と話していた医師は、青いコートの子どもには助けが必要だと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-69",
+    "chunks": [
+      "The students",
+      "who won the race",
+      "think",
+      "the woman",
+      "who taught them",
+      "is sad",
+      "because they are leaving."
+    ],
+    "meaning": "レースに勝った学生たちは、教えてくれた女性は自分たちが去るので悲しんでいると思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-70",
+    "chunks": [
+      "The old man",
+      "by the river",
+      "said",
+      "the road",
+      "that we took",
+      "was built",
+      "to help the farmers."
+    ],
+    "meaning": "川のそばのおじいさんは、私たちが通った道は農家の人たちを助けるために造られたと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-71",
+    "chunks": [
+      "The boy",
+      "who lives next door",
+      "said",
+      "he went",
+      "to the shop",
+      "to buy milk",
+      "because his mother was sick."
+    ],
+    "meaning": "隣に住んでいる男の子は、お母さんの具合が悪かったので、牛乳を買いに店へ行ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-72",
+    "chunks": [
+      "The woman",
+      "by the gate",
+      "thought",
+      "the girl",
+      "went",
+      "to the river",
+      "to swim",
+      "because it was hot."
+    ],
+    "meaning": "門のそばの女性は、女の子は暑かったので泳ぎに川へ行ったのだと思いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-73",
+    "chunks": [
+      "My friend",
+      "who works here",
+      "says",
+      "she walks",
+      "to work",
+      "to save money",
+      "because she wants a bike."
+    ],
+    "meaning": "ここで働いている友達は、自転車が欲しいので、お金を節約するために歩いて仕事に行くと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-74",
+    "chunks": [
+      "The student",
+      "who came late",
+      "said",
+      "he stopped",
+      "at the station",
+      "to help a man",
+      "because he was lost."
+    ],
+    "meaning": "遅れて来た学生は、男性が道に迷っていたので、助けるために駅で止まったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-75",
+    "chunks": [
+      "The girl",
+      "with the black hat",
+      "thinks",
+      "the shop",
+      "opens",
+      "at seven",
+      "to sell bread",
+      "because people start work early."
+    ],
+    "meaning": "黒い帽子の女の子は、人々が早く仕事を始めるので、店はパンを売るために7時に開くと思っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-76",
+    "chunks": [
+      "The man",
+      "who helped us",
+      "said",
+      "he came",
+      "to this town",
+      "to write songs",
+      "because it was quiet."
+    ],
+    "meaning": "私たちを助けてくれた男性は、静かなので、歌を書くためにこの町へ来たと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-77",
+    "chunks": [
+      "The woman",
+      "in the red car",
+      "says",
+      "she waited",
+      "at the school",
+      "to take her son home",
+      "because it was dark."
+    ],
+    "meaning": "赤い車の女性は、暗かったので、息子を連れて帰るために学校で待っていたと言っています。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-78",
+    "chunks": [
+      "My sister",
+      "who hates rain",
+      "said",
+      "she ran",
+      "to the car",
+      "to get her hat",
+      "because the sky was black."
+    ],
+    "meaning": "雨が大嫌いな姉（妹）は、空が真っ黒だったので、帽子を取りに車へ走ったと言いました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-79",
+    "chunks": [
+      "The boy",
+      "by the window",
+      "knew",
+      "his mother",
+      "went",
+      "to the garden",
+      "to call the cat",
+      "because dinner was ready."
+    ],
+    "meaning": "窓のそばの男の子は、夕食の用意ができたので、お母さんが猫を呼びに庭へ行ったと知っていました。",
+    "stage": 8
+  },
+  {
+    "id": "starter-writing-all-together-80",
+    "chunks": [
+      "The teacher",
+      "who lives near me",
+      "thinks",
+      "people",
+      "should walk",
+      "to work",
+      "to stay well",
+      "because the air is clean."
+    ],
+    "meaning": "私の近くに住んでいる先生は、空気がきれいなので、元気でいるために歩いて仕事に行くとよいと思っています。",
+    "stage": 8
+  }
+]

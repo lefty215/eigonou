@@ -1,0 +1,3364 @@
+[
+  {
+    "id": "starter-long-subject-1",
+    "title": "スプリント1",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-01",
+        "chunks": [
+          "The girl",
+          "by the window",
+          "was sick."
+        ],
+        "meaning": "窓のそばの女の子は、具合が悪かったです。",
+        "check": {
+          "question": "具合が悪かったのは誰ですか？",
+          "choices": [
+            "窓のそばの女の子",
+            "ドアのそばの女の子",
+            "窓のそばの男の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-02",
+        "chunks": [
+          "The man",
+          "in the car",
+          "is my uncle."
+        ],
+        "meaning": "車の中の男性は、私のおじです。",
+        "check": {
+          "question": "話し手のおじはどこにいますか？",
+          "choices": [
+            "家の中",
+            "車の中",
+            "車のそば"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-03",
+        "chunks": [
+          "The book",
+          "on the desk",
+          "is new."
+        ],
+        "meaning": "机の上の本は、新しいです。",
+        "check": {
+          "question": "新しいのは何ですか？",
+          "choices": [
+            "机",
+            "かばんの中の本",
+            "机の上の本"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-04",
+        "chunks": [
+          "The dog",
+          "under the table",
+          "was hungry."
+        ],
+        "meaning": "テーブルの下の犬は、お腹がすいていました。",
+        "check": {
+          "question": "お腹がすいていたのは誰ですか？",
+          "choices": [
+            "テーブルの下の犬",
+            "椅子の上の犬",
+            "テーブルの下の猫"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-05",
+        "chunks": [
+          "The shop",
+          "near the station",
+          "is closed."
+        ],
+        "meaning": "駅の近くの店は、閉まっています。",
+        "check": {
+          "question": "閉まっているのは何ですか？",
+          "choices": [
+            "駅",
+            "駅の近くの店",
+            "学校の近くの店"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-06",
+        "chunks": [
+          "The boy",
+          "with the red hat",
+          "was late."
+        ],
+        "meaning": "赤い帽子の男の子は、遅刻しました。",
+        "check": {
+          "question": "遅刻したのは誰ですか？",
+          "choices": [
+            "青い帽子の男の子",
+            "赤い帽子の女の子",
+            "赤い帽子の男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-07",
+        "chunks": [
+          "The key",
+          "in my bag",
+          "is old."
+        ],
+        "meaning": "私のかばんの中の鍵は、古いです。",
+        "check": {
+          "question": "古いのは何ですか？",
+          "choices": [
+            "鍵",
+            "かばん",
+            "鍵とかばんの両方"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-08",
+        "chunks": [
+          "The woman",
+          "at the door",
+          "was angry."
+        ],
+        "meaning": "ドアの所にいる女性は、怒っていました。",
+        "check": {
+          "question": "怒っていたのは誰ですか？",
+          "choices": [
+            "窓の所の女性",
+            "ドアの所の女性",
+            "ドアの所の男性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-09",
+        "chunks": [
+          "The house",
+          "by the river",
+          "is big."
+        ],
+        "meaning": "川のそばの家は、大きいです。",
+        "check": {
+          "question": "大きいのは何ですか？",
+          "choices": [
+            "川",
+            "駅のそばの家",
+            "川のそばの家"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-10",
+        "chunks": [
+          "The children",
+          "in the garden",
+          "were happy."
+        ],
+        "meaning": "庭の子どもたちは、うれしそうでした。",
+        "check": {
+          "question": "うれしそうだったのは誰ですか？",
+          "choices": [
+            "庭の子どもたち",
+            "教室の子どもたち",
+            "庭の先生たち"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-2",
+    "title": "スプリント2",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-11",
+        "chunks": [
+          "The man",
+          "in the kitchen",
+          "called",
+          "my name."
+        ],
+        "meaning": "台所の男性が、私の名前を呼びました。",
+        "check": {
+          "question": "名前を呼んだのは誰ですか？",
+          "choices": [
+            "台所の男性",
+            "話し手",
+            "庭の男性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-12",
+        "chunks": [
+          "The girl",
+          "with the blue bag",
+          "knows",
+          "my sister."
+        ],
+        "meaning": "青いかばんの女の子は、私の姉（妹）を知っています。",
+        "check": {
+          "question": "話し手の姉（妹）を知っているのは誰ですか？",
+          "choices": [
+            "青い帽子の女の子",
+            "青いかばんの女の子",
+            "話し手の友達"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-13",
+        "chunks": [
+          "The dog",
+          "behind the house",
+          "ate",
+          "my shoe."
+        ],
+        "meaning": "家の裏の犬が、私の靴を食べました。",
+        "check": {
+          "question": "靴を食べたのは誰ですか？",
+          "choices": [
+            "家の中の犬",
+            "家の裏の猫",
+            "家の裏の犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-14",
+        "chunks": [
+          "The boy",
+          "next to the teacher",
+          "lost",
+          "his ticket."
+        ],
+        "meaning": "先生の隣の男の子が、切符をなくしました。",
+        "check": {
+          "question": "切符をなくしたのは誰ですか？",
+          "choices": [
+            "先生の隣の男の子",
+            "先生",
+            "先生の前の女の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-15",
+        "chunks": [
+          "The woman",
+          "on the bus",
+          "dropped",
+          "her phone."
+        ],
+        "meaning": "バスに乗っていた女性が、携帯電話を落としました。",
+        "check": {
+          "question": "携帯電話を落としたのは誰ですか？",
+          "choices": [
+            "バスの運転手",
+            "バスに乗っていた女性",
+            "電車に乗っていた女性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-16",
+        "chunks": [
+          "The bird",
+          "in the tree",
+          "sings",
+          "every morning."
+        ],
+        "meaning": "木にいる鳥は、毎朝歌います。",
+        "check": {
+          "question": "毎朝歌うのは誰ですか？",
+          "choices": [
+            "川にいる鳥",
+            "木の下の男の子",
+            "木にいる鳥"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-17",
+        "chunks": [
+          "The students",
+          "in this room",
+          "speak",
+          "English."
+        ],
+        "meaning": "この部屋の学生たちは、英語を話します。",
+        "check": {
+          "question": "英語を話すのは誰ですか？",
+          "choices": [
+            "この部屋の学生たち",
+            "隣の部屋の学生たち",
+            "この部屋の先生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-18",
+        "chunks": [
+          "The letter",
+          "from my aunt",
+          "made",
+          "me happy."
+        ],
+        "meaning": "おばからの手紙で、私はうれしくなりました。",
+        "check": {
+          "question": "うれしくなったのは誰ですか？",
+          "choices": [
+            "おば",
+            "話し手",
+            "母"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-19",
+        "chunks": [
+          "The box",
+          "under the bed",
+          "has",
+          "old photos."
+        ],
+        "meaning": "ベッドの下の箱には、古い写真が入っています。",
+        "check": {
+          "question": "古い写真はどこに入っていますか？",
+          "choices": [
+            "机の上の箱",
+            "ベッドの下のかばん",
+            "ベッドの下の箱"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-20",
+        "chunks": [
+          "The man",
+          "with two dogs",
+          "lives",
+          "near the park."
+        ],
+        "meaning": "犬を2匹連れた男性は、公園の近くに住んでいます。",
+        "check": {
+          "question": "公園の近くに住んでいるのは誰ですか？",
+          "choices": [
+            "犬を2匹連れた男性",
+            "犬を1匹連れた男性",
+            "犬を2匹連れた女性"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-3",
+    "title": "スプリント3",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-21",
+        "chunks": [
+          "I think",
+          "the girl",
+          "by the window",
+          "is sick."
+        ],
+        "meaning": "私は、窓のそばの女の子は具合が悪いと思います。",
+        "check": {
+          "question": "話し手は、誰の具合が悪いと思っていますか？",
+          "choices": [
+            "窓のそばの女の子",
+            "ドアのそばの女の子",
+            "窓のそばの男の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-22",
+        "chunks": [
+          "She says",
+          "the man",
+          "in the car",
+          "is a doctor."
+        ],
+        "meaning": "彼女は、車の中の男性は医師だと言っています。",
+        "check": {
+          "question": "彼女は、誰が医師だと言っていますか？",
+          "choices": [
+            "家の中の男性",
+            "車の中の男性",
+            "車の中の女性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-23",
+        "chunks": [
+          "We know",
+          "the book",
+          "on the desk",
+          "is yours."
+        ],
+        "meaning": "私たちは、机の上の本があなたのものだと知っています。",
+        "check": {
+          "question": "机の上の本は誰のものですか？",
+          "choices": [
+            "話し手たち",
+            "先生",
+            "聞き手（あなた）"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-24",
+        "chunks": [
+          "He thinks",
+          "that the dog",
+          "under the table",
+          "is hungry."
+        ],
+        "meaning": "彼は、テーブルの下の犬はお腹がすいていると思っています。",
+        "check": {
+          "question": "お腹がすいていると思われているのは誰ですか？",
+          "choices": [
+            "テーブルの下の犬",
+            "彼",
+            "テーブルの下の猫"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-25",
+        "chunks": [
+          "My sister says",
+          "the shop",
+          "near the station",
+          "is good."
+        ],
+        "meaning": "姉（妹）は、駅の近くの店は良いと言っています。",
+        "check": {
+          "question": "姉（妹）は、どの店が良いと言っていますか？",
+          "choices": [
+            "学校の近くの店",
+            "駅の近くの店",
+            "駅の中の店"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-26",
+        "chunks": [
+          "I hope",
+          "the woman",
+          "at the door",
+          "is my aunt."
+        ],
+        "meaning": "私は、ドアの所にいる女性がおばだといいなと思っています。",
+        "check": {
+          "question": "話し手は、誰がおばだといいなと思っていますか？",
+          "choices": [
+            "窓の所の女性",
+            "車の中の女性",
+            "ドアの所の女性"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-27",
+        "chunks": [
+          "They think",
+          "the key",
+          "in my bag",
+          "is theirs."
+        ],
+        "meaning": "彼らは、私のかばんの中の鍵が自分たちのものだと思っています。",
+        "check": {
+          "question": "彼らは、鍵が誰のものだと思っていますか？",
+          "choices": [
+            "彼ら自身",
+            "話し手",
+            "先生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-28",
+        "chunks": [
+          "The nurse says",
+          "that the child",
+          "with the red hat",
+          "is fine."
+        ],
+        "meaning": "看護師は、赤い帽子の子どもは大丈夫だと言っています。",
+        "check": {
+          "question": "大丈夫だと言っているのは誰ですか？",
+          "choices": [
+            "赤い帽子の子ども",
+            "看護師",
+            "医師"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-29",
+        "chunks": [
+          "I thought",
+          "the boy",
+          "next to you",
+          "was your brother."
+        ],
+        "meaning": "私は、あなたの隣の男の子はあなたの兄（弟）だと思っていました。",
+        "check": {
+          "question": "話し手は、誰が聞き手の兄（弟）だと思っていましたか？",
+          "choices": [
+            "話し手の隣の男の子",
+            "聞き手の友達の兄（弟）",
+            "聞き手の隣の男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-30",
+        "chunks": [
+          "My father said",
+          "the house",
+          "by the river",
+          "was too small."
+        ],
+        "meaning": "父は、川のそばの家は小さすぎると言いました。",
+        "check": {
+          "question": "父は、どの家が小さすぎると言いましたか？",
+          "choices": [
+            "川のそばの家",
+            "駅のそばの家",
+            "丘の上の家"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-4",
+    "title": "スプリント4",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-31",
+        "chunks": [
+          "I think",
+          "the man",
+          "in the kitchen",
+          "broke",
+          "the cup."
+        ],
+        "meaning": "私は、台所の男性がカップを割ったと思います。",
+        "check": {
+          "question": "話し手は、誰がカップを割ったと思っていますか？",
+          "choices": [
+            "台所の男性",
+            "庭の男性",
+            "台所の女性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-32",
+        "chunks": [
+          "She knows",
+          "the girl",
+          "with the blue bag",
+          "likes",
+          "her brother."
+        ],
+        "meaning": "彼女は、青いかばんの女の子が自分の兄（弟）を好きだと知っています。",
+        "check": {
+          "question": "彼女の兄（弟）を好きなのは誰ですか？",
+          "choices": [
+            "彼女",
+            "青いかばんの女の子",
+            "赤いかばんの女の子"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-33",
+        "chunks": [
+          "We heard",
+          "the students",
+          "in the next room",
+          "won",
+          "the game."
+        ],
+        "meaning": "私たちは、隣の部屋の学生たちが試合に勝ったと聞きました。",
+        "check": {
+          "question": "試合に勝ったのは誰ですか？",
+          "choices": [
+            "話し手たち",
+            "隣の部屋の先生",
+            "隣の部屋の学生たち"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-34",
+        "chunks": [
+          "He says",
+          "that the woman",
+          "on the bus",
+          "took",
+          "his bag."
+        ],
+        "meaning": "彼は、バスに乗っていた女性が彼のかばんを持っていったと言っています。",
+        "check": {
+          "question": "彼は、かばんを持っていったのは誰だと言っていますか？",
+          "choices": [
+            "バスに乗っていた女性",
+            "バスの運転手",
+            "電車に乗っていた女性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-35",
+        "chunks": [
+          "My mother thinks",
+          "the dog",
+          "behind the house",
+          "ate",
+          "the meat."
+        ],
+        "meaning": "母は、家の裏の犬が肉を食べたと思っています。",
+        "check": {
+          "question": "母は、誰が肉を食べたと思っていますか？",
+          "choices": [
+            "家の裏の猫",
+            "家の裏の犬",
+            "話し手"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-36",
+        "chunks": [
+          "I hope",
+          "the people",
+          "in that house",
+          "have",
+          "enough food."
+        ],
+        "meaning": "私は、あの家の人々に十分な食べ物があることを願っています。",
+        "check": {
+          "question": "話し手は、誰に食べ物があることを願っていますか？",
+          "choices": [
+            "話し手の家族",
+            "あの店の人々",
+            "あの家の人々"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-37",
+        "chunks": [
+          "The driver said",
+          "the road",
+          "near the school",
+          "was",
+          "closed."
+        ],
+        "meaning": "運転手は、学校の近くの道は通行止めだと言いました。",
+        "check": {
+          "question": "運転手は、どの道が通行止めだと言いましたか？",
+          "choices": [
+            "学校の近くの道",
+            "駅の近くの道",
+            "学校の中の道"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-38",
+        "chunks": [
+          "They know",
+          "that the man",
+          "with two dogs",
+          "lives",
+          "next door."
+        ],
+        "meaning": "彼らは、犬を2匹連れた男性が隣に住んでいると知っています。",
+        "check": {
+          "question": "隣に住んでいるのは誰ですか？",
+          "choices": [
+            "彼ら",
+            "犬を2匹連れた男性",
+            "犬を2匹連れた女性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-39",
+        "chunks": [
+          "My brother thought",
+          "the letter",
+          "on the table",
+          "was",
+          "for him."
+        ],
+        "meaning": "兄（弟）は、テーブルの上の手紙は自分あてだと思いました。",
+        "check": {
+          "question": "兄（弟）は、手紙が誰あてだと思いましたか？",
+          "choices": [
+            "話し手",
+            "母",
+            "兄（弟）自身"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-40",
+        "chunks": [
+          "I heard",
+          "the boy",
+          "next to the teacher",
+          "speaks",
+          "three languages."
+        ],
+        "meaning": "私は、先生の隣の男の子が3つの言語を話すと聞きました。",
+        "check": {
+          "question": "話し手は、誰が3つの言語を話すと聞きましたか？",
+          "choices": [
+            "先生の隣の男の子",
+            "先生",
+            "先生の前の女の子"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-5",
+    "title": "スプリント5",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-41",
+        "chunks": [
+          "The girl",
+          "who was sleeping",
+          "by the window",
+          "didn't hear",
+          "the teacher."
+        ],
+        "meaning": "窓のそばで眠っていた女の子は、先生の声が聞こえませんでした。",
+        "check": {
+          "question": "聞こえなかったのは誰ですか？",
+          "choices": [
+            "窓のそばで眠っていた女の子",
+            "先生",
+            "窓のそばに立っていた男の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-42",
+        "chunks": [
+          "The man",
+          "who was running",
+          "in the rain",
+          "missed",
+          "the last bus."
+        ],
+        "meaning": "雨の中を走っていた男性は、最終バスに乗り遅れました。",
+        "check": {
+          "question": "この男性に何が起きましたか？",
+          "choices": [
+            "最終バスに乗れた",
+            "最終バスに乗り遅れた",
+            "雨の中で転んだ"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-43",
+        "chunks": [
+          "The boy",
+          "who was sitting",
+          "next to me",
+          "forgot",
+          "his book."
+        ],
+        "meaning": "私の隣に座っていた男の子は、本を忘れました。",
+        "check": {
+          "question": "本を忘れたのは誰ですか？",
+          "choices": [
+            "話し手",
+            "先生",
+            "話し手の隣の男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-44",
+        "chunks": [
+          "The woman",
+          "who lives",
+          "near the station",
+          "teaches",
+          "my son."
+        ],
+        "meaning": "駅の近くに住んでいる女性は、私の息子に教えています。",
+        "check": {
+          "question": "教えているのは誰ですか？",
+          "choices": [
+            "駅の近くに住んでいる女性",
+            "話し手の息子",
+            "駅で働いている女性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-45",
+        "chunks": [
+          "The cat",
+          "that was sleeping",
+          "on my bed",
+          "didn't see",
+          "the dog."
+        ],
+        "meaning": "私のベッドで眠っていた猫は、犬に気づきませんでした。",
+        "check": {
+          "question": "気づかなかったのは誰ですか？",
+          "choices": [
+            "犬",
+            "猫",
+            "話し手"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-46",
+        "chunks": [
+          "The students",
+          "who were talking",
+          "in the hall",
+          "didn't know",
+          "the answer."
+        ],
+        "meaning": "廊下で話していた学生たちは、答えを知りませんでした。",
+        "check": {
+          "question": "答えを知らなかったのは誰ですか？",
+          "choices": [
+            "教室で話していた学生たち",
+            "廊下にいた先生",
+            "廊下で話していた学生たち"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-47",
+        "chunks": [
+          "The driver",
+          "who was sleeping",
+          "in his car",
+          "didn't hear",
+          "the phone."
+        ],
+        "meaning": "車の中で眠っていた運転手は、電話の音が聞こえませんでした。",
+        "check": {
+          "question": "運転手はなぜ電話に気づかなかったと考えられますか？",
+          "choices": [
+            "眠っていたから",
+            "運転していたから",
+            "電話をなくしたから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-48",
+        "chunks": [
+          "The girl",
+          "who was dancing",
+          "on the stage",
+          "is",
+          "my best friend."
+        ],
+        "meaning": "舞台で踊っていた女の子は、私の親友です。",
+        "check": {
+          "question": "話し手の親友は何をしていましたか？",
+          "choices": [
+            "舞台で歌っていた",
+            "舞台で踊っていた",
+            "舞台を見ていた"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-49",
+        "chunks": [
+          "The old man",
+          "who was sitting",
+          "by the river",
+          "gave",
+          "me some bread."
+        ],
+        "meaning": "川のそばに座っていたおじいさんが、私にパンをくれました。",
+        "check": {
+          "question": "パンをもらったのは誰ですか？",
+          "choices": [
+            "おじいさん",
+            "話し手の友達",
+            "話し手"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-50",
+        "chunks": [
+          "The birds",
+          "that were singing",
+          "in our garden",
+          "left",
+          "this morning."
+        ],
+        "meaning": "庭で歌っていた鳥たちは、今朝いなくなりました。",
+        "check": {
+          "question": "今朝いなくなったのは誰ですか？",
+          "choices": [
+            "庭で歌っていた鳥たち",
+            "庭で眠っていた猫たち",
+            "公園で歌っていた鳥たち"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-6",
+    "title": "スプリント6",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-51",
+        "chunks": [
+          "The teacher thought",
+          "the girl",
+          "who was sleeping",
+          "by the window",
+          "was sick."
+        ],
+        "meaning": "先生は、窓のそばで眠っていた女の子は具合が悪いと思いました。",
+        "check": {
+          "question": "具合が悪いと思われたのは誰ですか？",
+          "choices": [
+            "窓のそばで眠っていた女の子",
+            "先生",
+            "窓のそばに立っていた男の子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-52",
+        "chunks": [
+          "I think",
+          "the man",
+          "who is standing",
+          "at the gate",
+          "is her father."
+        ],
+        "meaning": "私は、門の所に立っている男性は彼女のお父さんだと思います。",
+        "check": {
+          "question": "話し手は、誰が彼女の父だと思っていますか？",
+          "choices": [
+            "門の所に座っている男性",
+            "門の所に立っている男性",
+            "駅に立っている男性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-53",
+        "chunks": [
+          "My brother says",
+          "the woman",
+          "who works",
+          "at the bank",
+          "is very kind."
+        ],
+        "meaning": "兄（弟）は、銀行で働いている女性はとても親切だと言っています。",
+        "check": {
+          "question": "とても親切だと言っているのは誰ですか？",
+          "choices": [
+            "銀行で働いている女性",
+            "話し手",
+            "兄（弟）"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-54",
+        "chunks": [
+          "We thought",
+          "the boy",
+          "who was playing",
+          "in the park",
+          "was lost."
+        ],
+        "meaning": "私たちは、公園で遊んでいた男の子は迷子だと思いました。",
+        "check": {
+          "question": "私たちは、男の子についてどう思いましたか？",
+          "choices": [
+            "迷子だ",
+            "疲れている",
+            "お腹がすいている"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-55",
+        "chunks": [
+          "She knows",
+          "the book",
+          "that I found",
+          "on the bus",
+          "is not mine."
+        ],
+        "meaning": "彼女は、私がバスで見つけた本が私のものではないと知っています。",
+        "check": {
+          "question": "彼女は何を知っていますか？",
+          "choices": [
+            "本が彼女のものではないこと",
+            "本が話し手のものではないこと",
+            "本がバスで読まれたこと"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-56",
+        "chunks": [
+          "He thought",
+          "that the dog",
+          "that was sitting",
+          "under the tree",
+          "was dead."
+        ],
+        "meaning": "彼は、木の下に座っていた犬は死んでいると思いました。",
+        "check": {
+          "question": "彼は、どの犬のことを考えましたか？",
+          "choices": [
+            "木の下で食べていた犬",
+            "車の下に座っていた犬",
+            "木の下に座っていた犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-57",
+        "chunks": [
+          "The nurse said",
+          "the children",
+          "who were swimming",
+          "in the river",
+          "were cold."
+        ],
+        "meaning": "看護師は、川で泳いでいた子どもたちは寒がっていると言いました。",
+        "check": {
+          "question": "寒がっていたのは誰ですか？",
+          "choices": [
+            "川で泳いでいた子どもたち",
+            "看護師",
+            "川を見ていた子どもたち"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-58",
+        "chunks": [
+          "I hope",
+          "the house",
+          "that he built",
+          "on the hill",
+          "is strong."
+        ],
+        "meaning": "私は、彼が丘の上に建てた家が丈夫であることを願っています。",
+        "check": {
+          "question": "話し手は、何が丈夫であることを願っていますか？",
+          "choices": [
+            "彼が建てた橋",
+            "彼が建てた家",
+            "丘の上の木"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-59",
+        "chunks": [
+          "My mother thought",
+          "the man",
+          "who was waiting",
+          "for the bus",
+          "was my father."
+        ],
+        "meaning": "母は、バスを待っていた男性は父だと思いました。",
+        "check": {
+          "question": "母は、誰が父だと思いましたか？",
+          "choices": [
+            "バスを運転していた男性",
+            "電車を待っていた男性",
+            "バスを待っていた男性"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-60",
+        "chunks": [
+          "They say",
+          "the bread",
+          "that she makes",
+          "on Sunday",
+          "is the best."
+        ],
+        "meaning": "その人たちは、彼女が日曜日に作るパンが一番だと言っています。",
+        "check": {
+          "question": "一番だと言われているのは何ですか？",
+          "choices": [
+            "彼女が日曜日に作るパン",
+            "彼女が日曜日に作るスープ",
+            "彼女が毎日買うパン"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-7",
+    "title": "スプリント7",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-61",
+        "chunks": [
+          "The teacher thought",
+          "the girl",
+          "who was sleeping",
+          "by the window",
+          "didn't hear",
+          "the bell."
+        ],
+        "meaning": "先生は、窓のそばで眠っていた女の子はベルの音が聞こえなかったのだと思いました。",
+        "check": {
+          "question": "先生は、女の子についてどう思いましたか？",
+          "choices": [
+            "ベルの音が聞こえなかった",
+            "ベルの音で起きた",
+            "ベルを鳴らした"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-62",
+        "chunks": [
+          "I think",
+          "the man",
+          "who was running",
+          "in the rain",
+          "missed",
+          "the last bus."
+        ],
+        "meaning": "私は、雨の中を走っていた男性は最終バスに乗り遅れたのだと思います。",
+        "check": {
+          "question": "話し手は、誰が乗り遅れたと思っていますか？",
+          "choices": [
+            "話し手自身",
+            "雨の中を走っていた男性",
+            "バスの運転手"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-63",
+        "chunks": [
+          "She said",
+          "the boy",
+          "who was sitting",
+          "next to me",
+          "took",
+          "my pen."
+        ],
+        "meaning": "彼女は、私の隣に座っていた男の子が私のペンを持っていったと言いました。",
+        "check": {
+          "question": "彼女は、誰がペンを持っていったと言いましたか？",
+          "choices": [
+            "話し手",
+            "彼女の隣の男の子",
+            "話し手の隣の男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-64",
+        "chunks": [
+          "We know",
+          "the woman",
+          "who lives",
+          "near the station",
+          "teaches",
+          "English."
+        ],
+        "meaning": "私たちは、駅の近くに住んでいる女性が英語を教えていると知っています。",
+        "check": {
+          "question": "英語を教えているのは誰ですか？",
+          "choices": [
+            "駅の近くに住んでいる女性",
+            "話し手たち",
+            "駅で働いている女性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-65",
+        "chunks": [
+          "He thinks",
+          "the students",
+          "who were talking",
+          "in the hall",
+          "know",
+          "his secret."
+        ],
+        "meaning": "彼は、廊下で話していた学生たちが自分の秘密を知っていると思っています。",
+        "check": {
+          "question": "学生たちが知っていると思われているのは、誰の秘密ですか？",
+          "choices": [
+            "学生たちの秘密",
+            "彼の秘密",
+            "先生の秘密"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-66",
+        "chunks": [
+          "My father says",
+          "the old man",
+          "who sits",
+          "by the river",
+          "was",
+          "a famous singer."
+        ],
+        "meaning": "父は、川のそばに座るおじいさんは有名な歌手だったと言っています。",
+        "check": {
+          "question": "有名な歌手だったのは誰だと、父は言っていますか？",
+          "choices": [
+            "父自身",
+            "川で働く男性",
+            "川のそばに座るおじいさん"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-67",
+        "chunks": [
+          "I heard",
+          "the girl",
+          "who was dancing",
+          "on the stage",
+          "is",
+          "your sister."
+        ],
+        "meaning": "私は、舞台で踊っていた女の子はあなたの姉（妹）だと聞きました。",
+        "check": {
+          "question": "聞き手の姉（妹）は何をしていましたか？",
+          "choices": [
+            "舞台で踊っていた",
+            "舞台で歌っていた",
+            "舞台を見ていた"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-68",
+        "chunks": [
+          "They thought",
+          "the driver",
+          "who was sleeping",
+          "in his car",
+          "needed",
+          "a doctor."
+        ],
+        "meaning": "彼らは、車の中で眠っていた運転手には医師が必要だと思いました。",
+        "check": {
+          "question": "彼らは、誰に医師が必要だと思いましたか？",
+          "choices": [
+            "彼ら自身",
+            "車の中で眠っていた運転手",
+            "車の外にいた運転手"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-69",
+        "chunks": [
+          "The boy said",
+          "the cat",
+          "that was sleeping",
+          "on his bed",
+          "ate",
+          "the fish."
+        ],
+        "meaning": "男の子は、自分のベッドで眠っていた猫が魚を食べたと言いました。",
+        "check": {
+          "question": "男の子は、誰が魚を食べたと言いましたか？",
+          "choices": [
+            "男の子自身",
+            "ベッドの下の犬",
+            "ベッドで眠っていた猫"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-70",
+        "chunks": [
+          "I believe",
+          "the letter",
+          "that I sent",
+          "to my aunt",
+          "made",
+          "her happy."
+        ],
+        "meaning": "私は、おばに送った手紙がおばを喜ばせたと信じています。",
+        "check": {
+          "question": "話し手は、誰が喜んだと信じていますか？",
+          "choices": [
+            "話し手のおば",
+            "話し手",
+            "話し手の母"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-long-subject-8",
+    "title": "スプリント8",
+    "stage": 7,
+    "questions": [
+      {
+        "id": "starter-long-subject-71",
+        "chunks": [
+          "The man",
+          "by the door",
+          "thinks",
+          "the girl",
+          "is sick."
+        ],
+        "meaning": "ドアのそばの男性は、女の子は具合が悪いと思っています。",
+        "check": {
+          "question": "具合が悪いと思っているのは誰ですか？",
+          "choices": [
+            "ドアのそばの男性",
+            "女の子",
+            "話し手"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-72",
+        "chunks": [
+          "The girl",
+          "who was reading",
+          "said",
+          "the book",
+          "was sad."
+        ],
+        "meaning": "本を読んでいた女の子は、その本は悲しいと言いました。",
+        "check": {
+          "question": "悲しいと言われたのは何ですか？",
+          "choices": [
+            "女の子",
+            "本",
+            "歌"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-73",
+        "chunks": [
+          "The woman",
+          "in the kitchen",
+          "knows",
+          "the boy",
+          "broke the cup."
+        ],
+        "meaning": "台所の女性は、男の子がカップを割ったと知っています。",
+        "check": {
+          "question": "カップを割ったのは誰ですか？",
+          "choices": [
+            "台所の女性",
+            "女の子",
+            "男の子"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-74",
+        "chunks": [
+          "The teacher",
+          "who came late",
+          "thought",
+          "the students",
+          "were angry."
+        ],
+        "meaning": "遅れて来た先生は、学生たちは怒っていると思いました。",
+        "check": {
+          "question": "遅れて来たのは誰ですか？",
+          "choices": [
+            "先生",
+            "学生たち",
+            "学生の母親"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-75",
+        "chunks": [
+          "The boy",
+          "next to me",
+          "thinks",
+          "the man",
+          "with the dog",
+          "is a teacher."
+        ],
+        "meaning": "私の隣の男の子は、犬を連れた男性は先生だと思っています。",
+        "check": {
+          "question": "男の子は、誰が先生だと思っていますか？",
+          "choices": [
+            "話し手",
+            "犬を連れた男性",
+            "犬を連れた女性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-76",
+        "chunks": [
+          "The nurse",
+          "who helped me",
+          "said",
+          "the doctor",
+          "in this room",
+          "was very good."
+        ],
+        "meaning": "私を助けてくれた看護師は、この部屋の医師はとても良いと言いました。",
+        "check": {
+          "question": "とても良いと言ったのは誰ですか？",
+          "choices": [
+            "この部屋の医師",
+            "話し手",
+            "看護師"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-77",
+        "chunks": [
+          "The man",
+          "who lives next door",
+          "says",
+          "the dog",
+          "that chased me",
+          "is his."
+        ],
+        "meaning": "隣に住んでいる男性は、私を追いかけた犬は自分の犬だと言っています。",
+        "check": {
+          "question": "話し手を追いかけた犬は、誰の犬ですか？",
+          "choices": [
+            "隣に住んでいる男性",
+            "話し手",
+            "話し手の友達"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-long-subject-78",
+        "chunks": [
+          "The girl",
+          "who was crying",
+          "thought",
+          "the bus",
+          "that goes home",
+          "was gone."
+        ],
+        "meaning": "泣いていた女の子は、家に帰るバスは行ってしまったと思いました。",
+        "check": {
+          "question": "女の子は何が行ってしまったと思いましたか？",
+          "choices": [
+            "学校に行くバス",
+            "家に帰るバス",
+            "一緒にいた友達"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-long-subject-79",
+        "chunks": [
+          "My friend",
+          "who works at night",
+          "thinks",
+          "the people",
+          "who get up early",
+          "are happy."
+        ],
+        "meaning": "夜に働いている友達は、早起きの人々は幸せだと思っています。",
+        "check": {
+          "question": "幸せだと思われているのは誰ですか？",
+          "choices": [
+            "夜に働く人々",
+            "話し手",
+            "早起きの人々"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-long-subject-80",
+        "chunks": [
+          "The teacher",
+          "who was standing",
+          "by the door",
+          "thought",
+          "the girl",
+          "by the window",
+          "was sick."
+        ],
+        "meaning": "ドアのそばに立っていた先生は、窓のそばの女の子は具合が悪いと思いました。",
+        "check": {
+          "question": "先生はどこに立っていましたか？",
+          "choices": [
+            "ドアのそば",
+            "窓のそば",
+            "机のそば"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-1",
+    "title": "スプリント1",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-01",
+        "chunks": [
+          "I",
+          "opened",
+          "the window",
+          "in the kitchen",
+          "because it was hot."
+        ],
+        "meaning": "暑かったので、私は台所の窓を開けました。",
+        "check": {
+          "question": "なぜ窓を開けましたか？",
+          "choices": [
+            "暑かったから",
+            "暗かったから",
+            "うるさかったから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-02",
+        "chunks": [
+          "She",
+          "left",
+          "the party",
+          "at nine",
+          "because she was tired."
+        ],
+        "meaning": "疲れていたので、彼女は9時にパーティーを出ました。",
+        "check": {
+          "question": "彼女が9時にパーティーを出たのはなぜですか？",
+          "choices": [
+            "退屈だったから",
+            "疲れていたから",
+            "バスに遅れそうだったから"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-03",
+        "chunks": [
+          "We",
+          "ate",
+          "lunch",
+          "in the car",
+          "because it was raining."
+        ],
+        "meaning": "雨が降っていたので、私たちは車の中で昼食を食べました。",
+        "check": {
+          "question": "どこで昼食を食べましたか？",
+          "choices": [
+            "公園",
+            "台所",
+            "車の中"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-04",
+        "chunks": [
+          "My father",
+          "closed",
+          "the shop",
+          "at three",
+          "because he was sick."
+        ],
+        "meaning": "具合が悪かったので、父は3時に店を閉めました。",
+        "check": {
+          "question": "お父さんがしたことと理由の組み合わせはどれですか？",
+          "choices": [
+            "具合が悪かったので店を閉めた",
+            "具合が悪かったので店を休んだ",
+            "忙しかったので店を開けた"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-05",
+        "chunks": [
+          "The boy",
+          "slept",
+          "in the car",
+          "because the trip was long."
+        ],
+        "meaning": "旅が長かったので、男の子は車の中で眠りました。",
+        "check": {
+          "question": "男の子はどこで眠りましたか？",
+          "choices": [
+            "電車の中",
+            "車の中",
+            "ベッド"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-06",
+        "chunks": [
+          "They",
+          "went",
+          "to the park",
+          "to play a game",
+          "after school."
+        ],
+        "meaning": "ゲームをするために、彼らは放課後に公園へ行きました。",
+        "check": {
+          "question": "何のために公園へ行きましたか？",
+          "choices": [
+            "友達に会うため",
+            "犬を散歩させるため",
+            "ゲームをするため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-07",
+        "chunks": [
+          "I",
+          "went",
+          "to the station",
+          "to meet my aunt",
+          "this morning."
+        ],
+        "meaning": "おばを迎えるために、私は今朝駅へ行きました。",
+        "check": {
+          "question": "駅へ行ったのはいつですか？",
+          "choices": [
+            "今朝",
+            "昨夜",
+            "昨日の午後"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-08",
+        "chunks": [
+          "He",
+          "ran",
+          "to the shop",
+          "to buy milk",
+          "before breakfast."
+        ],
+        "meaning": "牛乳を買うために、彼は朝食の前に店へ走りました。",
+        "check": {
+          "question": "彼は何のために店へ走りましたか？",
+          "choices": [
+            "卵を買うため",
+            "牛乳を買うため",
+            "友達を迎えるため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-09",
+        "chunks": [
+          "My sister",
+          "sat",
+          "by the window",
+          "to read",
+          "after dinner."
+        ],
+        "meaning": "本を読むために、姉（妹）は夕食の後に窓のそばに座りました。",
+        "check": {
+          "question": "姉（妹）は窓のそばで何をするつもりでしたか？",
+          "choices": [
+            "外を見る",
+            "手紙を書く",
+            "本を読む"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-10",
+        "chunks": [
+          "The children",
+          "stayed",
+          "at school",
+          "to help the teacher",
+          "on Friday."
+        ],
+        "meaning": "先生を手伝うために、子どもたちは金曜日に学校に残りました。",
+        "check": {
+          "question": "子どもたちはなぜ学校に残りましたか？",
+          "choices": [
+            "先生を手伝うため",
+            "試験を受けるため",
+            "ゲームをするため"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-2",
+    "title": "スプリント2",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-11",
+        "chunks": [
+          "I think",
+          "he",
+          "went",
+          "to the shop",
+          "to buy milk."
+        ],
+        "meaning": "私は、彼は牛乳を買いに店へ行ったのだと思います。",
+        "check": {
+          "question": "話し手は、彼がどこへ行ったと思っていますか？",
+          "choices": [
+            "店",
+            "駅",
+            "学校"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-12",
+        "chunks": [
+          "She says",
+          "the boy",
+          "stayed",
+          "at home",
+          "because he was sick."
+        ],
+        "meaning": "彼女は、男の子は具合が悪かったので家にいたと言っています。",
+        "check": {
+          "question": "具合が悪かったのは誰ですか？",
+          "choices": [
+            "彼女",
+            "男の子",
+            "話し手"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-13",
+        "chunks": [
+          "My mother thinks",
+          "my brother",
+          "is",
+          "in the garden",
+          "to help my father."
+        ],
+        "meaning": "母は、兄（弟）は父を手伝うために庭にいると思っています。",
+        "check": {
+          "question": "母は、兄（弟）が何のために庭にいると思っていますか？",
+          "choices": [
+            "犬と遊ぶため",
+            "花を摘むため",
+            "父を手伝うため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-14",
+        "chunks": [
+          "We know",
+          "she",
+          "left",
+          "early",
+          "because her son was crying."
+        ],
+        "meaning": "私たちは、息子が泣いていたので彼女が早く帰ったと知っています。",
+        "check": {
+          "question": "泣いていたのは誰ですか？",
+          "choices": [
+            "彼女の息子",
+            "彼女",
+            "話し手たちの息子"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-15",
+        "chunks": [
+          "He said",
+          "the bus",
+          "stopped",
+          "on the bridge",
+          "because of the snow."
+        ],
+        "meaning": "彼は、バスが雪のために橋の上で止まったと言いました。",
+        "check": {
+          "question": "バスはどこで止まりましたか？",
+          "choices": [
+            "駅の前",
+            "橋の上",
+            "学校の前"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-16",
+        "chunks": [
+          "I heard",
+          "your sister",
+          "moved",
+          "to Canada",
+          "to study music."
+        ],
+        "meaning": "私は、あなたの姉（妹）が音楽を勉強するためにカナダへ引っ越したと聞きました。",
+        "check": {
+          "question": "聞き手の姉（妹）は何のために引っ越しましたか？",
+          "choices": [
+            "音楽を教えるため",
+            "家族に会うため",
+            "音楽を勉強するため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-17",
+        "chunks": [
+          "The teacher said",
+          "we",
+          "need",
+          "a bigger room",
+          "because many people are coming."
+        ],
+        "meaning": "先生は、多くの人が来るので、もっと大きい部屋が必要だと言いました。",
+        "check": {
+          "question": "なぜもっと大きい部屋が必要ですか？",
+          "choices": [
+            "多くの人が来るから",
+            "部屋が古いから",
+            "大きい机があるから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-18",
+        "chunks": [
+          "They think",
+          "the man",
+          "came",
+          "here",
+          "to buy the old house."
+        ],
+        "meaning": "彼らは、男性が古い家を買うためにここへ来たと思っています。",
+        "check": {
+          "question": "彼らは、男性が何のために来たと思っていますか？",
+          "choices": [
+            "古い家を売るため",
+            "古い家を買うため",
+            "古い車を買うため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-19",
+        "chunks": [
+          "My father said",
+          "the dog",
+          "ran",
+          "to the gate",
+          "to meet me."
+        ],
+        "meaning": "父は、犬が私を迎えるために門へ走ったと言いました。",
+        "check": {
+          "question": "犬は誰を迎えようとしましたか？",
+          "choices": [
+            "父",
+            "母",
+            "話し手"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-20",
+        "chunks": [
+          "I hope",
+          "you",
+          "come",
+          "to my house",
+          "to eat dinner."
+        ],
+        "meaning": "私は、あなたが夕食を食べに私の家へ来てくれるといいなと思っています。",
+        "check": {
+          "question": "話し手は、聞き手に何をしてほしいと思っていますか？",
+          "choices": [
+            "夕食を食べに来る",
+            "夕食を作りに来る",
+            "本を返しに来る"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-3",
+    "title": "スプリント3",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-21",
+        "chunks": [
+          "The girl",
+          "who was late",
+          "ran",
+          "to school",
+          "because she had a test."
+        ],
+        "meaning": "遅れていた女の子は、試験があったので学校へ走りました。",
+        "check": {
+          "question": "女の子はなぜ走りましたか？",
+          "choices": [
+            "試験があったから",
+            "雨が降っていたから",
+            "友達が待っていたから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-22",
+        "chunks": [
+          "The man",
+          "by the door",
+          "closed",
+          "his eyes",
+          "because the light was bright."
+        ],
+        "meaning": "ドアのそばの男性は、光がまぶしかったので目を閉じました。",
+        "check": {
+          "question": "目を閉じたのは誰ですか？",
+          "choices": [
+            "窓のそばの男性",
+            "ドアのそばの男性",
+            "ドアのそばの女性"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-23",
+        "chunks": [
+          "The boy",
+          "who lost his key",
+          "waited",
+          "at the gate",
+          "because his mother was out."
+        ],
+        "meaning": "鍵をなくした男の子は、お母さんが出かけていたので、門の所で待ちました。",
+        "check": {
+          "question": "男の子はどこで待ちましたか？",
+          "choices": [
+            "家の中",
+            "学校",
+            "門の所"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-24",
+        "chunks": [
+          "The woman",
+          "who lives next door",
+          "sold",
+          "her car",
+          "because she needed money."
+        ],
+        "meaning": "隣に住んでいる女性は、お金が必要だったので車を売りました。",
+        "check": {
+          "question": "車を売ったのは誰ですか？",
+          "choices": [
+            "隣に住んでいる女性",
+            "隣で働いている女性",
+            "話し手"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-25",
+        "chunks": [
+          "The students",
+          "in this room",
+          "like",
+          "the teacher",
+          "because he is kind."
+        ],
+        "meaning": "この部屋の学生たちは、優しいのでその先生が好きです。",
+        "check": {
+          "question": "優しいのは誰ですか？",
+          "choices": [
+            "学生たち",
+            "先生",
+            "学生の親"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-26",
+        "chunks": [
+          "The dog",
+          "that chased the cat",
+          "is",
+          "under the table",
+          "because it is afraid."
+        ],
+        "meaning": "猫を追いかけた犬は、怖がってテーブルの下にいます。",
+        "check": {
+          "question": "怖がっているのは誰ですか？",
+          "choices": [
+            "猫",
+            "男の子",
+            "犬"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-27",
+        "chunks": [
+          "The cake",
+          "that you made",
+          "was gone",
+          "by noon",
+          "because everyone loved it."
+        ],
+        "meaning": "あなたが作ったケーキは、みんなが気に入ったので、昼までになくなりました。",
+        "check": {
+          "question": "ケーキはなぜなくなりましたか？",
+          "choices": [
+            "みんなが気に入ったから",
+            "犬が食べたから",
+            "小さかったから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-28",
+        "chunks": [
+          "The nurse",
+          "who helped my son",
+          "works",
+          "at night",
+          "because she studies in the day."
+        ],
+        "meaning": "息子を助けてくれた看護師は、昼に勉強しているので夜に働いています。",
+        "check": {
+          "question": "看護師は昼に何をしていますか？",
+          "choices": [
+            "眠っている",
+            "勉強している",
+            "働いている"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-29",
+        "chunks": [
+          "The shop",
+          "near the station",
+          "closes",
+          "early",
+          "because few people come at night."
+        ],
+        "meaning": "駅の近くの店は、夜は人があまり来ないので早く閉まります。",
+        "check": {
+          "question": "店はなぜ早く閉まりますか？",
+          "choices": [
+            "店の人が忙しいから",
+            "朝早く開くから",
+            "夜は人があまり来ないから"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-30",
+        "chunks": [
+          "The boy",
+          "I met yesterday",
+          "speaks",
+          "French",
+          "because his mother is from Canada."
+        ],
+        "meaning": "私が昨日会った男の子は、お母さんがカナダ出身なのでフランス語を話します。",
+        "check": {
+          "question": "カナダ出身なのは誰ですか？",
+          "choices": [
+            "男の子の母",
+            "男の子",
+            "話し手の母"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-4",
+    "title": "スプリント4",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-31",
+        "chunks": [
+          "The man",
+          "who lives next door",
+          "went",
+          "to the river",
+          "to catch fish."
+        ],
+        "meaning": "隣に住んでいる男性は、魚を捕るために川へ行きました。",
+        "check": {
+          "question": "川へ行ったのは誰ですか？",
+          "choices": [
+            "隣に住んでいる男性",
+            "川のそばに住んでいる男性",
+            "隣に住んでいる女性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-32",
+        "chunks": [
+          "The girl",
+          "with the red bag",
+          "came",
+          "to my house",
+          "to return a book."
+        ],
+        "meaning": "赤いかばんの女の子は、本を返すために私の家へ来ました。",
+        "check": {
+          "question": "女の子は何のために来ましたか？",
+          "choices": [
+            "本を借りるため",
+            "本を返すため",
+            "かばんを返すため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-33",
+        "chunks": [
+          "The woman",
+          "who was waiting",
+          "at the station",
+          "bought",
+          "a map",
+          "to find the bank."
+        ],
+        "meaning": "駅で待っていた女性は、銀行を見つけるために地図を買いました。",
+        "check": {
+          "question": "女性が探していたのは何ですか？",
+          "choices": [
+            "駅",
+            "学校",
+            "銀行"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-34",
+        "chunks": [
+          "The students",
+          "who came early",
+          "moved",
+          "the chairs",
+          "to clean the floor."
+        ],
+        "meaning": "早く来た学生たちは、床を掃除するために椅子を動かしました。",
+        "check": {
+          "question": "椅子を動かした目的は何ですか？",
+          "choices": [
+            "床を掃除すること",
+            "椅子を洗うこと",
+            "ゲームをすること"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-35",
+        "chunks": [
+          "The boy",
+          "who was sleeping",
+          "by the window",
+          "got up",
+          "to answer the phone."
+        ],
+        "meaning": "窓のそばで眠っていた男の子は、電話に出るために起きました。",
+        "check": {
+          "question": "男の子は何のために起きましたか？",
+          "choices": [
+            "窓を閉めるため",
+            "電話に出るため",
+            "学校へ行くため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-36",
+        "chunks": [
+          "The doctor",
+          "who saw my mother",
+          "told",
+          "her",
+          "to stay in bed."
+        ],
+        "meaning": "母を診てくれた医師は、母に寝ているように言いました。",
+        "check": {
+          "question": "寝ているように言われたのは誰ですか？",
+          "choices": [
+            "医師",
+            "話し手",
+            "話し手の母"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-37",
+        "chunks": [
+          "The man",
+          "in the black car",
+          "stopped",
+          "at the shop",
+          "to buy some water."
+        ],
+        "meaning": "黒い車の男性は、水を買うために店の所で止まりました。",
+        "check": {
+          "question": "止まったのは誰ですか？",
+          "choices": [
+            "黒い車の男性",
+            "白い車の男性",
+            "店の人"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-38",
+        "chunks": [
+          "The friend",
+          "who works with me",
+          "gets up",
+          "at five",
+          "to run in the park."
+        ],
+        "meaning": "私と一緒に働いている友達は、公園で走るために5時に起きます。",
+        "check": {
+          "question": "友達は公園で何をしますか？",
+          "choices": [
+            "本を読む",
+            "走る",
+            "犬を散歩させる"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-39",
+        "chunks": [
+          "The bird",
+          "that lives",
+          "in our garden",
+          "comes",
+          "to the window",
+          "to eat bread."
+        ],
+        "meaning": "うちの庭に住んでいる鳥は、パンを食べるために窓へ来ます。",
+        "check": {
+          "question": "鳥は何のために窓へ来ますか？",
+          "choices": [
+            "水を飲むため",
+            "歌を歌うため",
+            "パンを食べるため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-40",
+        "chunks": [
+          "The teacher",
+          "we love",
+          "came",
+          "back to school",
+          "to say goodbye."
+        ],
+        "meaning": "私たちの大好きな先生は、さよならを言うために学校へ戻ってきました。",
+        "check": {
+          "question": "先生は何のために戻ってきましたか？",
+          "choices": [
+            "さよならを言うため",
+            "本を取るため",
+            "試験をするため"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-5",
+    "title": "スプリント5",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-41",
+        "chunks": [
+          "She said",
+          "the girl",
+          "by the window",
+          "went",
+          "home",
+          "because she was sick."
+        ],
+        "meaning": "彼女は、窓のそばの女の子は具合が悪かったので家に帰ったと言いました。",
+        "check": {
+          "question": "家に帰ったのは誰ですか？",
+          "choices": [
+            "窓のそばの女の子",
+            "彼女",
+            "話し手"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-42",
+        "chunks": [
+          "I think",
+          "the man",
+          "who called you",
+          "wants",
+          "to buy your car."
+        ],
+        "meaning": "私は、あなたに電話した男性はあなたの車を買いたいのだと思います。",
+        "check": {
+          "question": "話し手は、男性が何をしたいと思っていますか？",
+          "choices": [
+            "聞き手に車を売ること",
+            "聞き手の車を買うこと",
+            "聞き手の車を洗うこと"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-43",
+        "chunks": [
+          "My mother says",
+          "the boy",
+          "who lives next door",
+          "studies",
+          "at night",
+          "because he works in the day."
+        ],
+        "meaning": "母は、隣に住んでいる男の子は昼に働いているので夜に勉強していると言っています。",
+        "check": {
+          "question": "男の子は昼に何をしていますか？",
+          "choices": [
+            "勉強している",
+            "眠っている",
+            "働いている"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-44",
+        "chunks": [
+          "We heard",
+          "the woman",
+          "who helped us",
+          "moved",
+          "to Japan",
+          "to teach English."
+        ],
+        "meaning": "私たちは、助けてくれた女性が英語を教えるために日本へ引っ越したと聞きました。",
+        "check": {
+          "question": "女性は日本で何をするつもりですか？",
+          "choices": [
+            "英語を教える",
+            "日本語を習う",
+            "病院で働く"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-45",
+        "chunks": [
+          "He thinks",
+          "the dog",
+          "that was in the garden",
+          "ran",
+          "to the street",
+          "to follow me."
+        ],
+        "meaning": "彼は、庭にいた犬は私についていくために通りへ走ったのだと思っています。",
+        "check": {
+          "question": "犬は誰についていこうとしたと、彼は思っていますか？",
+          "choices": [
+            "彼",
+            "話し手",
+            "猫"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-46",
+        "chunks": [
+          "The teacher thought",
+          "the boy",
+          "who was late",
+          "missed",
+          "the bus",
+          "because of the rain."
+        ],
+        "meaning": "先生は、遅れた男の子は雨のせいでバスに乗り遅れたのだと思いました。",
+        "check": {
+          "question": "先生は、男の子が乗り遅れた原因は何だと思いましたか？",
+          "choices": [
+            "雪",
+            "寝坊",
+            "雨"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-47",
+        "chunks": [
+          "My father says",
+          "the house",
+          "that he built",
+          "is cold",
+          "in winter",
+          "because the windows are old."
+        ],
+        "meaning": "父は、自分が建てた家は窓が古いので冬に寒いと言っています。",
+        "check": {
+          "question": "家が寒いのはなぜだと、父は言っていますか？",
+          "choices": [
+            "窓が古いから",
+            "ドアが壊れているから",
+            "部屋が広いから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-48",
+        "chunks": [
+          "I know",
+          "the student",
+          "who sits by me",
+          "comes",
+          "early",
+          "to get a good seat."
+        ],
+        "meaning": "私は、隣に座っている学生が良い席を取るために早く来ると知っています。",
+        "check": {
+          "question": "その学生はなぜ早く来ますか？",
+          "choices": [
+            "先生と話すため",
+            "良い席を取るため",
+            "教室を掃除するため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-49",
+        "chunks": [
+          "They say",
+          "the old man",
+          "in that house",
+          "sings",
+          "every morning",
+          "to remember his wife."
+        ],
+        "meaning": "その人たちは、あの家のおじいさんは妻を思い出すために毎朝歌うと言っています。",
+        "check": {
+          "question": "おじいさんは何のために歌いますか？",
+          "choices": [
+            "妻を起こすため",
+            "有名になるため",
+            "妻を思い出すため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-50",
+        "chunks": [
+          "She thinks",
+          "the letter",
+          "that I sent",
+          "got wet",
+          "on the way",
+          "because it rained."
+        ],
+        "meaning": "彼女は、私が送った手紙は雨が降ったので途中でぬれたのだと思っています。",
+        "check": {
+          "question": "ぬれたと思われているのは何ですか？",
+          "choices": [
+            "話し手が送った手紙",
+            "彼女が送った手紙",
+            "話し手が送った服"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-6",
+    "title": "スプリント6",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-51",
+        "chunks": [
+          "The girl",
+          "who lives next door",
+          "said",
+          "she went",
+          "to the shop",
+          "to buy eggs."
+        ],
+        "meaning": "隣に住んでいる女の子は、卵を買いに店へ行ったと言いました。",
+        "check": {
+          "question": "店へ行ったのは誰ですか？",
+          "choices": [
+            "隣に住んでいる女の子",
+            "話し手",
+            "女の子の母"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-52",
+        "chunks": [
+          "The man",
+          "in the kitchen",
+          "thinks",
+          "the children",
+          "are",
+          "in the park",
+          "because it is sunny."
+        ],
+        "meaning": "台所の男性は、晴れているので子どもたちは公園にいると思っています。",
+        "check": {
+          "question": "男性は、子どもたちがどこにいると思っていますか？",
+          "choices": [
+            "台所",
+            "公園",
+            "学校"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-53",
+        "chunks": [
+          "The boy",
+          "who broke the cup",
+          "says",
+          "he was running",
+          "to answer the phone."
+        ],
+        "meaning": "カップを割った男の子は、電話に出るために走っていたと言っています。",
+        "check": {
+          "question": "男の子はなぜ走っていたと言っていますか？",
+          "choices": [
+            "カップを洗うため",
+            "犬から逃げるため",
+            "電話に出るため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-54",
+        "chunks": [
+          "The woman",
+          "who sold her house",
+          "told us",
+          "she needed",
+          "money",
+          "to help her son."
+        ],
+        "meaning": "家を売った女性は、息子を助けるためにお金が必要だったと私たちに言いました。",
+        "check": {
+          "question": "女性は誰を助けたかったのですか？",
+          "choices": [
+            "息子",
+            "話し手たち",
+            "娘"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-55",
+        "chunks": [
+          "The nurse",
+          "by the door",
+          "said",
+          "the doctor",
+          "went",
+          "home",
+          "because his wife was sick."
+        ],
+        "meaning": "ドアのそばの看護師は、医師は奥さんの具合が悪かったので家に帰ったと言いました。",
+        "check": {
+          "question": "具合が悪かったのは誰ですか？",
+          "choices": [
+            "医師",
+            "医師の妻",
+            "看護師"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-56",
+        "chunks": [
+          "My friend",
+          "who works at night",
+          "says",
+          "he drinks",
+          "coffee",
+          "to keep his eyes open."
+        ],
+        "meaning": "夜に働いている友達は、目を開けていられるようにコーヒーを飲むと言っています。",
+        "check": {
+          "question": "友達は何のためにコーヒーを飲みますか？",
+          "choices": [
+            "体を温めるため",
+            "早く眠るため",
+            "目を開けているため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-57",
+        "chunks": [
+          "The student",
+          "who came late",
+          "said",
+          "the train",
+          "stopped",
+          "because a cow was on the road."
+        ],
+        "meaning": "遅れて来た学生は、牛が道にいたので電車が止まったと言いました。",
+        "check": {
+          "question": "電車はなぜ止まったと言っていますか？",
+          "choices": [
+            "牛が道にいたから",
+            "車が道にあったから",
+            "雪が降ったから"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-58",
+        "chunks": [
+          "The teacher",
+          "with the blue hat",
+          "thinks",
+          "we stayed",
+          "at school",
+          "to play games."
+        ],
+        "meaning": "青い帽子の先生は、私たちがゲームをするために学校に残ったと思っています。",
+        "check": {
+          "question": "先生は、話し手たちが何のために残ったと思っていますか？",
+          "choices": [
+            "勉強するため",
+            "ゲームをするため",
+            "掃除をするため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-59",
+        "chunks": [
+          "The driver",
+          "who helped my sister",
+          "said",
+          "he stopped",
+          "because she was standing",
+          "in the rain."
+        ],
+        "meaning": "姉（妹）を助けてくれた運転手は、姉（妹）が雨の中に立っていたので止まったと言いました。",
+        "check": {
+          "question": "雨の中に立っていたのは誰ですか？",
+          "choices": [
+            "運転手",
+            "話し手",
+            "話し手の姉（妹）"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-60",
+        "chunks": [
+          "The boys",
+          "who were playing",
+          "in the street",
+          "knew",
+          "the man",
+          "was angry",
+          "because of the noise."
+        ],
+        "meaning": "通りで遊んでいた男の子たちは、男性が騒音のために怒っていると知っていました。",
+        "check": {
+          "question": "怒っていたのは誰ですか？",
+          "choices": [
+            "男性",
+            "男の子たち",
+            "話し手"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-7",
+    "title": "スプリント7",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-61",
+        "chunks": [
+          "The girl",
+          "by the window",
+          "says",
+          "the man",
+          "who sold the car",
+          "moved",
+          "to Japan",
+          "to find work."
+        ],
+        "meaning": "窓のそばの女の子は、車を売った男性は仕事を探すために日本へ引っ越したと言っています。",
+        "check": {
+          "question": "引っ越したのは誰ですか？",
+          "choices": [
+            "車を売った男性",
+            "窓のそばの女の子",
+            "車を買った男性"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-62",
+        "chunks": [
+          "My uncle",
+          "who lives in Canada",
+          "thinks",
+          "the house",
+          "by the sea",
+          "is cheap",
+          "because it is old."
+        ],
+        "meaning": "カナダに住んでいるおじは、海のそばの家は古いので安いと思っています。",
+        "check": {
+          "question": "おじは、家がなぜ安いと思っていますか？",
+          "choices": [
+            "小さいから",
+            "古いから",
+            "駅から遠いから"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-63",
+        "chunks": [
+          "The woman",
+          "who called me",
+          "said",
+          "the dog",
+          "that I lost",
+          "was sleeping",
+          "in her garden."
+        ],
+        "meaning": "私に電話してきた女性は、私がなくした犬が彼女の庭で眠っていると言いました。",
+        "check": {
+          "question": "犬はどこにいましたか？",
+          "choices": [
+            "話し手の庭",
+            "公園",
+            "電話してきた女性の庭"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-64",
+        "chunks": [
+          "The teacher",
+          "in the next room",
+          "thinks",
+          "the boy",
+          "who was crying",
+          "went home",
+          "to see his mother."
+        ],
+        "meaning": "隣の部屋の先生は、泣いていた男の子はお母さんに会うために家に帰ったと思っています。",
+        "check": {
+          "question": "先生は、誰が家に帰ったと思っていますか？",
+          "choices": [
+            "泣いていた男の子",
+            "男の子の母",
+            "隣の部屋の学生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-65",
+        "chunks": [
+          "The boy",
+          "who found the bag",
+          "said",
+          "the woman",
+          "on the bus",
+          "was happy",
+          "because her ring was in it."
+        ],
+        "meaning": "かばんを見つけた男の子は、バスの女性は指輪が中にあったので喜んでいたと言いました。",
+        "check": {
+          "question": "女性はなぜ喜んでいましたか？",
+          "choices": [
+            "新しいかばんをもらったから",
+            "指輪がかばんの中にあったから",
+            "バスに間に合ったから"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-66",
+        "chunks": [
+          "My sister",
+          "who studies music",
+          "says",
+          "the song",
+          "we heard",
+          "was written",
+          "to thank a teacher."
+        ],
+        "meaning": "音楽を勉強している姉（妹）は、私たちが聞いた歌は先生に感謝するために書かれたと言っています。",
+        "check": {
+          "question": "歌は何のために書かれましたか？",
+          "choices": [
+            "友達を笑わせるため",
+            "賞を取るため",
+            "先生に感謝するため"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-67",
+        "chunks": [
+          "The man",
+          "at the gate",
+          "knows",
+          "the girl",
+          "with two dogs",
+          "comes",
+          "every day",
+          "to see the horses."
+        ],
+        "meaning": "門の所の男性は、犬を2匹連れた女の子が馬を見るために毎日来ると知っています。",
+        "check": {
+          "question": "女の子は何を見に来ますか？",
+          "choices": [
+            "馬",
+            "犬",
+            "鳥"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-68",
+        "chunks": [
+          "The nurse",
+          "who was talking",
+          "with my father",
+          "said",
+          "the child",
+          "in the red coat",
+          "needed",
+          "help."
+        ],
+        "meaning": "父と話していた看護師は、赤いコートの子どもには助けが必要だと言いました。",
+        "check": {
+          "question": "助けが必要だったのは誰ですか？",
+          "choices": [
+            "話し手の父",
+            "赤いコートの子ども",
+            "看護師"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-69",
+        "chunks": [
+          "The students",
+          "who won the game",
+          "think",
+          "the man",
+          "who taught them",
+          "is sad",
+          "because they are leaving."
+        ],
+        "meaning": "試合に勝った学生たちは、教えてくれた男性は自分たちが去るので悲しんでいると思っています。",
+        "check": {
+          "question": "悲しんでいると思われているのは誰ですか？",
+          "choices": [
+            "学生たち",
+            "試合に負けた人たち",
+            "学生たちを教えた男性"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-70",
+        "chunks": [
+          "The old woman",
+          "by the river",
+          "said",
+          "the bridge",
+          "that we crossed",
+          "was built",
+          "to help the farmers."
+        ],
+        "meaning": "川のそばのおばあさんは、私たちが渡った橋は農家の人たちを助けるために造られたと言いました。",
+        "check": {
+          "question": "橋は誰のために造られましたか？",
+          "choices": [
+            "農家の人たち",
+            "学生たち",
+            "おばあさん"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "starter-all-together-8",
+    "title": "スプリント8",
+    "stage": 8,
+    "questions": [
+      {
+        "id": "starter-all-together-71",
+        "chunks": [
+          "The girl",
+          "who lives next door",
+          "said",
+          "she went",
+          "to the shop",
+          "to buy milk",
+          "because her mother was sick."
+        ],
+        "meaning": "隣に住んでいる女の子は、お母さんの具合が悪かったので、牛乳を買いに店へ行ったと言いました。",
+        "check": {
+          "question": "具合が悪かったのは誰ですか？",
+          "choices": [
+            "女の子の母",
+            "女の子",
+            "店の人"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-72",
+        "chunks": [
+          "The man",
+          "who was sitting",
+          "by the gate",
+          "thought",
+          "the boy",
+          "went",
+          "to the river",
+          "to swim",
+          "because it was hot."
+        ],
+        "meaning": "門のそばに座っていた男性は、男の子は暑かったので泳ぎに川へ行ったのだと思いました。",
+        "check": {
+          "question": "男性は、男の子が何のために川へ行ったと思いましたか？",
+          "choices": [
+            "魚を捕るため",
+            "泳ぐため",
+            "水をくむため"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-73",
+        "chunks": [
+          "My friend",
+          "who works",
+          "at the bank",
+          "says",
+          "she walks",
+          "to work",
+          "to save money",
+          "because she wants a car."
+        ],
+        "meaning": "銀行で働いている友達は、車が欲しいので、お金を節約するために歩いて仕事に行くと言っています。",
+        "check": {
+          "question": "友達が欲しいものは何ですか？",
+          "choices": [
+            "自転車",
+            "家",
+            "車"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-74",
+        "chunks": [
+          "The teacher",
+          "who came late",
+          "said",
+          "he stopped",
+          "at the station",
+          "to help a woman",
+          "because she was lost."
+        ],
+        "meaning": "遅れて来た先生は、女性が道に迷っていたので、助けるために駅で止まったと言いました。",
+        "check": {
+          "question": "道に迷っていたのは誰ですか？",
+          "choices": [
+            "女性",
+            "先生",
+            "学生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-75",
+        "chunks": [
+          "The boy",
+          "with the black hat",
+          "thinks",
+          "the shop",
+          "opens",
+          "at six",
+          "to sell bread",
+          "because people start work early."
+        ],
+        "meaning": "黒い帽子の男の子は、人々が早く仕事を始めるので、店はパンを売るために6時に開くと思っています。",
+        "check": {
+          "question": "店は6時に何を売りますか？",
+          "choices": [
+            "牛乳",
+            "パン",
+            "花"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-76",
+        "chunks": [
+          "The woman",
+          "who helped us",
+          "said",
+          "she came",
+          "to this town",
+          "to write a book",
+          "because it was quiet."
+        ],
+        "meaning": "私たちを助けてくれた女性は、静かなので、本を書くためにこの町へ来たと言いました。",
+        "check": {
+          "question": "女性はなぜこの町を選びましたか？",
+          "choices": [
+            "安いから",
+            "友達がいるから",
+            "静かだから"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-77",
+        "chunks": [
+          "The driver",
+          "in the red car",
+          "says",
+          "he waited",
+          "at the school",
+          "to take his son home",
+          "because it was dark."
+        ],
+        "meaning": "赤い車の運転手は、暗かったので、息子を連れて帰るために学校で待っていたと言っています。",
+        "check": {
+          "question": "運転手は誰を待っていましたか？",
+          "choices": [
+            "息子",
+            "妻",
+            "先生"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "id": "starter-all-together-78",
+        "chunks": [
+          "My brother",
+          "who hates rain",
+          "said",
+          "he ran",
+          "to the car",
+          "to get his coat",
+          "because the sky was black."
+        ],
+        "meaning": "雨が大嫌いな兄（弟）は、空が真っ黒だったので、コートを取りに車へ走ったと言いました。",
+        "check": {
+          "question": "兄（弟）は何を取りに行きましたか？",
+          "choices": [
+            "帽子",
+            "コート",
+            "鍵"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "id": "starter-all-together-79",
+        "chunks": [
+          "The girl",
+          "who was reading",
+          "by the window",
+          "knew",
+          "her father",
+          "went",
+          "to the garden",
+          "to call the dog",
+          "because dinner was ready."
+        ],
+        "meaning": "窓のそばで本を読んでいた女の子は、夕食の用意ができたので、お父さんが犬を呼びに庭へ行ったと知っていました。",
+        "check": {
+          "question": "庭へ行ったのは誰ですか？",
+          "choices": [
+            "女の子",
+            "女の子の母",
+            "女の子の父"
+          ],
+          "answer": 2
+        }
+      },
+      {
+        "id": "starter-all-together-80",
+        "chunks": [
+          "The doctor",
+          "who lives",
+          "near the park",
+          "thinks",
+          "people",
+          "should walk",
+          "in the morning",
+          "to stay well",
+          "because the air is clean."
+        ],
+        "meaning": "公園の近くに住んでいる医師は、空気がきれいなので、元気でいるために朝歩くとよいと思っています。",
+        "check": {
+          "question": "医師は、人々は朝に何をするとよいと思っていますか？",
+          "choices": [
+            "歩く",
+            "泳ぐ",
+            "よく眠る"
+          ],
+          "answer": 0
+        }
+      }
+    ]
+  }
+]

@@ -164,8 +164,8 @@ struct HomeView: View {
                 .minimumScaleFactor(0.6)
             ProgressView(value: level.progress).tint(mode.barColor)
             Group {
-                if level.answeredCount == 0 {
-                    Text("\(PracticeLevel.sourceLabel(level.current))はまだ0文")
+                if level.correctCount == 0 {
+                    Text("\(mode == .reading ? "読めた" : "正解した")\(PracticeLevel.sourceLabel(level.current))はまだ0文")
                 } else {
                     Text((level.answeredCount < PracticeLevel.windowSize ? "\(level.answeredCount)文" : "直近\(PracticeLevel.windowSize)文")
                          + "のうち\(level.correctCount)文\(mode == .reading ? "読めた" : "正解")")
@@ -263,8 +263,8 @@ struct HomeView: View {
                 if readingStage == nil && writingStage == nil {
                     Text("すべてのステージをクリアしました")
                 } else {
-                    Text("読む：\(readingStage?.title ?? "クリア済み")")
-                    Text("書く：\(writingStage?.title ?? "クリア済み")")
+                    Text("読む：\(readingStage?.titleText ?? Text("クリア済み"))")
+                    Text("書く：\(writingStage?.titleText ?? Text("クリア済み"))")
                 }
                 if reviewCount > 0 { Text("間違えた問題の復習：\(reviewCount)問") }
             }

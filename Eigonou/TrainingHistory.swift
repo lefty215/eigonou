@@ -443,7 +443,12 @@ struct LevelProgress: Identifiable {
 
     static func starterCounts(sprints: [StarterSprint], writing: [StarterWritingQuestion]) -> [String: Int] {
         let texts = sprints.flatMap(\.questions).map { ($0.id, $0.chunks) } + writing.map { ($0.id, $0.chunks) }
-        return Dictionary(texts.map { ($0.0, wordCount($0.1.joined(separator: " "))) }, uniquingKeysWith: { first, _ in first })
+        // 2〜3文の話は、一番長い1文の長さで数える。
+        func longestSentence(_ chunks: [String]) -> Int {
+            let endings = CharacterSet(charactersIn: ".?!")
+            return chunks.joined(separator: " ").components(separatedBy: endings).map(wordCount).max() ?? 0
+        }
+        return Dictionary(texts.map { ($0.0, longestSentence($0.1)) }, uniquingKeysWith: { first, _ in first })
     }
 
     static func answers(starter: [StarterAttempt], counts: [String: Int]) -> [Answer] {
@@ -461,6 +466,11 @@ struct LevelProgress: Identifiable {
                 }.sorted { $0.slot < $1.slot })
             }
             .sorted { $0.id < $1.id }
+    }
+
+    /// 区切りごとの取り組んだ文の数。レベルは分けない。
+    static func volumes(from answers: [Answer], unit: Unit, now: Date = .now, calendar: Calendar = .current) -> [Int: Int] {
+        slots(answers, unit: unit, now: now, calendar: calendar).mapValues(\.count)
     }
 
     private static func percent(_ answers: [Answer]) -> Int {
@@ -486,23 +496,23 @@ struct LevelProgress: Identifiable {
 }
 
 /// 練習の記録だけで上下する、読む・書くそれぞれのレベル。保存した記録を古い順に加えて求める。
+/// 長い文が読めたら、それより短いレベルも読めたと数える。読めなかった文は、その文のレベルだけに数える。
 struct PracticeLevel {
     /// 直近何文で見るか、上がる文数、下がる文数（いずれも仮）。
     static let windowSize = 50
     static let promotionCount = 45
     static let demotionCount = 35
-    /// 4語以下の文は、まとめて最初のレベルに数える。
+    /// 4語以下の文は、まとめて最初のレベルに数える。そのレベルには、読めた文がすべて入る。
     static let ids = Array(4...10) + [11, 16, 21]
 
     /// 数える文を表す言葉。
-    static func sourceLabel(_ id: Int) -> String { (id == ids[0] ? "\(id)語以下" : LevelProgress.label(id)) + "の文" }
+    static func sourceLabel(_ id: Int) -> String { id == ids[0] ? "英文" : "\(id)語以上の文" }
 
     struct Change: Identifiable {
         let id = UUID()
         let isPromotion: Bool
-        /// 変化のもとになった文のレベルと、直近の文数、そのうち読めた（正解した）文数。
+        /// 変化のもとになったレベルと、直近で読めた（正解した）文数。
         let sourceID: Int
-        let answeredCount: Int
         let correctCount: Int
         let level: PracticeLevel
     }
@@ -526,32 +536,36 @@ struct PracticeLevel {
 
     var next: Int? { Self.neighbor(of: current, by: 1) }
     var answeredCount: Int { recent[current, default: []].count }
-    var correctCount: Int { recent[current, default: []].count { $0 } }
+    var correctCount: Int { correctCount(at: current) }
     var progress: Double { min(1, Double(correctCount) / Double(Self.promotionCount)) }
 
     @discardableResult
     mutating func add(_ answer: LevelProgress.Answer) -> Change? {
         let id = max(Self.ids[0], LevelProgress.levelID(wordCount: answer.wordCount))
-        let window = Array((recent[id, default: []] + [answer.isCorrect]).suffix(Self.windowSize))
-        recent[id] = window
+        for level in answer.isCorrect ? Self.ids.filter({ $0 <= id }) : [id] {
+            recent[level] = Array((recent[level, default: []] + [answer.isCorrect]).suffix(Self.windowSize))
+        }
         sentencesSinceHighest += 1
-        let correct = window.count { $0 }
-        if answer.isCorrect, id >= current, correct >= Self.promotionCount, let next = Self.neighbor(of: id, by: 1) {
+        if answer.isCorrect,
+           let passed = Self.ids.last(where: { $0 >= current && $0 <= id && $0 != Self.ids.last && correctCount(at: $0) >= Self.promotionCount }),
+           let next = Self.neighbor(of: passed, by: 1) {
             current = next
             if next > highest {
                 promotions.append(Promotion(level: highest, sentences: sentencesSinceHighest))
                 sentencesSinceHighest = 0
                 highest = next
             }
-            return Change(isPromotion: true, sourceID: id, answeredCount: window.count, correctCount: correct, level: self)
+            return Change(isPromotion: true, sourceID: passed, correctCount: correctCount(at: passed), level: self)
         }
         // 合格したはずのレベルで読めなくなったときだけ下げる。
-        if !answer.isCorrect, id == Self.neighbor(of: current, by: -1), window.count == Self.windowSize, correct < Self.demotionCount {
+        if !answer.isCorrect, id == Self.neighbor(of: current, by: -1), recent[id]?.count == Self.windowSize, correctCount(at: id) < Self.demotionCount {
             current = id
-            return Change(isPromotion: false, sourceID: id, answeredCount: window.count, correctCount: correct, level: self)
+            return Change(isPromotion: false, sourceID: id, correctCount: correctCount(at: id), level: self)
         }
         return nil
     }
+
+    private func correctCount(at id: Int) -> Int { recent[id, default: []].count { $0 } }
 
     private static func neighbor(of id: Int, by offset: Int) -> Int? {
         guard let index = ids.firstIndex(of: id), ids.indices.contains(index + offset) else { return nil }

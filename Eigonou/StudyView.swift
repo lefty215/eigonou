@@ -606,7 +606,7 @@ struct LevelChangeView: View {
                 if change.isPromotion {
                     Text("昇格！").font(.title2.bold()).foregroundStyle(.green)
                     Text("\(current)レベル").font(.system(size: 44, weight: .heavy))
-                    Text("\(source)が、\(change.answeredCount)文のうち\(change.correctCount)文\(mode == .reading ? "読めました" : "正解でした")。")
+                    Text("\(source)\(mode == .reading ? "を\(change.correctCount)文読めました" : "に\(change.correctCount)文正解しました")。")
                 } else {
                     Text("\(current)レベルで固め直そう").font(.title.bold())
                     Text("\(source)が、直近\(PracticeLevel.windowSize)文のうち\(change.correctCount)文になりました。"
@@ -632,16 +632,18 @@ struct WritingExercise: View {
     private let history = TrainingHistoryRepository()
     let nextTitle: String
     let isStarter: Bool
+    let showsTranslation: Bool
     let onExplain: () -> Void
     let onFirstFinalCheck: (WritingAttempt) -> Void
     let onNext: (WritingAttempt) -> Void
 
-    init(sentence: Sentence, nextTitle: String, isStarter: Bool = false,
+    init(sentence: Sentence, nextTitle: String, isStarter: Bool = false, showsTranslation: Bool = true,
          onExplain: @escaping () -> Void, onFirstFinalCheck: @escaping (WritingAttempt) -> Void = { _ in },
          onNext: @escaping (WritingAttempt) -> Void) {
         _session = State(initialValue: WritingSession(sentence: sentence))
         self.nextTitle = nextTitle
         self.isStarter = isStarter
+        self.showsTranslation = showsTranslation
         self.onExplain = onExplain
         self.onFirstFinalCheck = onFirstFinalCheck
         self.onNext = onNext
@@ -649,9 +651,14 @@ struct WritingExercise: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(session.sentence.translation)
-                .font(.title2.weight(.semibold))
-                .studyCard()
+            if showsTranslation || session.attempt.isSolved {
+                Text(session.sentence.translation)
+                    .font(.title2.weight(.semibold))
+                    .studyCard()
+            } else {
+                Text("単語だけを見て、英文を作ってください。")
+                    .foregroundStyle(.secondary)
+            }
             WordRow {
                 ForEach(Array(session.selected.enumerated()), id: \.element.id) { index, word in
                     chip(word, position: index + 1) { session.remove(word) }

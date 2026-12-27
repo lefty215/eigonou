@@ -145,13 +145,11 @@ struct WritingSession {
 
     init(sentence: Sentence) {
         self.sentence = sentence
-        let original = sentence.text.split(whereSeparator: \.isWhitespace).enumerated().map {
-            Word(id: $0.offset, text: Self.trimPunctuation(String($0.element)))
-        }
+        let original = Self.words(in: sentence.text).enumerated().map { Word(id: $0.offset, text: $0.element) }
         let expected = original.map { $0.text.lowercased() }
         let expectedWords = expected.sorted()
         let alternatives = (sentence.acceptedAnswers ?? []).map {
-            $0.split(whereSeparator: \.isWhitespace).map { Self.trimPunctuation(String($0)).lowercased() }
+            Self.words(in: $0).map { $0.lowercased() }
         }.filter { $0.sorted() == expectedWords }
         answers = [expected] + alternatives
         attempt = WritingAttempt(sentenceID: sentence.id, wordCount: LevelProgress.wordCount(sentence.text))
@@ -205,6 +203,17 @@ struct WritingSession {
         attempt.record(check, isFinal: isFinal,
                        elapsedSeconds: Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18)
         feedback = Feedback(check: check, isFinal: isFinal)
+    }
+
+    /// 句読点を外す。文が2つ以上あるときは、文の終わりが分かるように、途中のピリオドなどを残す。
+    private static func words(in text: String) -> [String] {
+        let words = text.split(whereSeparator: \.isWhitespace).map(String.init)
+        return words.enumerated().map { index, word in
+            let trimmed = trimPunctuation(word)
+            guard index + 1 < words.count, words[index + 1].first?.isUppercase == true,
+                  let end = word.last, ".?!".contains(end) else { return trimmed }
+            return trimmed + String(end)
+        }
     }
 
     private static func trimPunctuation(_ word: String) -> String {
