@@ -21,6 +21,7 @@ struct HomeView: View {
     @State private var writingStage: StarterSprint.Stage?
     @State private var reviewCount = 0
     @State private var showingSettings = false
+    @State private var showingNotices = false
 
     enum Destination: Hashable {
         case practice(lessonID: String, seriesID: String?, mode: TrainingMode)
@@ -51,6 +52,19 @@ struct HomeView: View {
                             .font(.largeTitle.weight(.heavy))
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
+                        HeaderButton(label: NoticeCenter.shared.hasUnread ? "お知らせ、未読あり" : "お知らせ", icon: "bell") {
+                            showingNotices = true
+                        }
+                        .overlay(alignment: .topTrailing) {
+                            if NoticeCenter.shared.hasUnread {
+                                Circle()
+                                    .fill(.red)
+                                    .frame(width: 12, height: 12)
+                                    .overlay { Circle().strokeBorder(.white, lineWidth: 1.5) }
+                                    .allowsHitTesting(false)
+                                    .accessibilityHidden(true)
+                            }
+                        }
                         HeaderButton(label: "設定", icon: "gearshape") { showingSettings = true }
                     }
                     todayPlanCard
@@ -89,6 +103,7 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $showingSettings) { settingsSheet }
+        .sheet(isPresented: $showingNotices) { NoticeListView() }
         .foregroundStyle(ink)
         .tint(ink)
     }
@@ -350,6 +365,7 @@ struct HomeView: View {
         let history = TrainingHistoryRepository()
         LevelTracker.shared.load(sentences: repository.lessons.flatMap(repository.sentences(in:)), sprints: sprints, writing: writing)
         PromotionGuide.shared.sync()
+        Task { await NoticeCenter.shared.refresh() }
         if let lessons = try? history.load().attempts,
            let writing = try? history.loadWriting().attempts,
            let subject = try? history.loadSubject().attempts,
@@ -367,6 +383,55 @@ struct HomeView: View {
 
     private func open(_ lesson: Lesson, in series: LessonSeries?, mode: TrainingMode) {
         path.append(.practice(lessonID: lesson.id, seriesID: series?.id, mode: mode))
+    }
+}
+
+/// 公式からのお知らせの一覧。ホームのベルから開く。
+private struct NoticeListView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let notices = NoticeCenter.shared.notices
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(notices) { notice in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(notice.dateLabel)
+                                .font(.caption)
+                                .foregroundStyle(ink.opacity(0.75))
+                            Text(notice.title).font(.headline)
+                            Text(notice.body)
+                                .font(.subheadline)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let link = notice.link {
+                                Link(destination: link) {
+                                    Label("くわしく読む", systemImage: "arrow.up.right")
+                                        .font(.subheadline.weight(.semibold))
+                                        .frame(minHeight: 44)
+                                        .contentShape(Rectangle())
+                                }
+                            }
+                        }
+                        .homeCard()
+                    }
+                }
+                .frame(maxWidth: 680)
+                .padding(18)
+                .frame(maxWidth: .infinity)
+            }
+            .overlay {
+                if notices.isEmpty { Text("お知らせは、まだありません。").font(.subheadline) }
+            }
+            .background(paper.ignoresSafeArea())
+            .navigationTitle("お知らせ")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { Button("閉じる") { dismiss() } }
+        }
+        .foregroundStyle(ink)
+        .tint(ink)
+        // 開いている間に届いた分も、見たことにする。
+        .onChange(of: notices, initial: true) { NoticeCenter.shared.markAllSeen() }
     }
 }
 

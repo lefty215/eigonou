@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>お知らせ｜英語脳</title>
   <meta name="description" content="英語脳からのお知らせ">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#23513f">
   <meta property="og:title" content="お知らせ｜英語脳">
   <meta property="og:description" content="英語脳からのお知らせ">
   <meta property="og:type" content="website">
@@ -29,14 +29,37 @@
   <h1>お知らせ</h1>
   <p data-link="note" hidden>開発の話は、<a>note</a>に書いています。</p>
 
-  <!-- お知らせを足すときは、下の形を写して、新しいものを上に置き、「まだありません」の行を消します。
-  <article>
-    <time datetime="2027-01-01">2027年1月1日</time>
-    <h2>題名</h2>
-    <p>本文</p>
-  </article>
-  -->
-  <p>お知らせは、まだありません。</p>
+  <!-- お知らせは notices.json に書きます。アプリとこのページの両方に出ます。 -->
+  <div id="notices"><p>お知らせは、まだありません。</p></div>
+  <script>
+    (async () => {
+      const place = document.getElementById("notices");
+      const add = (parent, tag, text) => {
+        const item = document.createElement(tag);
+        item.textContent = text;
+        parent.append(item);
+        return item;
+      };
+      try {
+        const reply = await fetch("notices.json", { cache: "no-cache" });
+        if (!reply.ok) throw new Error(reply.status);
+        const articles = (await reply.json()).notices.map((notice) => {
+          const article = document.createElement("article");
+          const parts = notice.date.split("-").map(Number);
+          const time = add(article, "time", parts.length === 3 ? `${parts[0]}年${parts[1]}月${parts[2]}日` : notice.date);
+          time.dateTime = notice.date;
+          add(article, "h2", notice.title);
+          add(article, "p", notice.body).style.whiteSpace = "pre-line";
+          if (notice.url?.startsWith("https://")) add(add(article, "p", ""), "a", "くわしく読む").href = notice.url;
+          return article;
+        });
+        if (articles.length) place.replaceChildren(...articles);
+      } catch {
+        place.replaceChildren();
+        add(place, "p", "お知らせを読み込めませんでした。");
+      }
+    })();
+  </script>
 </main>
 
 <footer>

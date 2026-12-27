@@ -3,7 +3,7 @@
   --ink: #2b2b36;
   --soft: #62626e;
   --line: #e8e8ed;
-  --board: #23513f; /* 黒板の色。アイコンとストアへのリンクだけに使う */
+  --board: #23513f; /* 黒板の色。アイコン、ヘッダー、トップの黒板、ストアへのリンクに使う */
   --mint: #c8ead4;
   --sky: #c4e3f6;
   --lemon: #fbe9a0;
@@ -11,11 +11,18 @@
   --accent: #b0476a;
   --right: #1d7a3e;
   --wrong: #b3372c;
+  /* 見出しの下と、最後の区切りに引くチョークの線 */
+  --chalk-sky: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2214%22%20viewBox%3D%220%200%20600%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%22-2%25%22%20y%3D%22-60%25%22%20width%3D%22104%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.012%20.05%22%20numOctaves%3D%223%22%20seed%3D%222%22%20result%3D%22n%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%224%22%20result%3D%22d%22/%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.6%22%20numOctaves%3D%223%22%20seed%3D%225%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-4%202.9%22/%3E%3CfeComposite%20in%3D%22d%22%20operator%3D%22in%22/%3E%3C/filter%3E%3Cpath%20d%3D%22M6%208.0Q150%205.0%20300%207.0T594%206.0%22%20fill%3D%22none%22%20stroke%3D%22%238cc6ea%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E");
+  --chalk-pink: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2214%22%20viewBox%3D%220%200%20600%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%22-2%25%22%20y%3D%22-60%25%22%20width%3D%22104%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.012%20.05%22%20numOctaves%3D%223%22%20seed%3D%227%22%20result%3D%22n%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%224%22%20result%3D%22d%22/%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.6%22%20numOctaves%3D%223%22%20seed%3D%2210%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-4%202.9%22/%3E%3CfeComposite%20in%3D%22d%22%20operator%3D%22in%22/%3E%3C/filter%3E%3Cpath%20d%3D%22M6%208.0Q150%205.0%20300%207.0T594%206.0%22%20fill%3D%22none%22%20stroke%3D%22%23f0a9bd%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E");
+  --chalk-mint: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2214%22%20viewBox%3D%220%200%20600%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%22-2%25%22%20y%3D%22-60%25%22%20width%3D%22104%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.012%20.05%22%20numOctaves%3D%223%22%20seed%3D%2211%22%20result%3D%22n%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%224%22%20result%3D%22d%22/%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.6%22%20numOctaves%3D%223%22%20seed%3D%2214%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-4%202.9%22/%3E%3CfeComposite%20in%3D%22d%22%20operator%3D%22in%22/%3E%3C/filter%3E%3Cpath%20d%3D%22M6%208.0Q150%205.0%20300%207.0T594%206.0%22%20fill%3D%22none%22%20stroke%3D%22%238fd0a5%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E");
+  --chalk-lemon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2214%22%20viewBox%3D%220%200%20600%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%22-2%25%22%20y%3D%22-60%25%22%20width%3D%22104%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.012%20.05%22%20numOctaves%3D%223%22%20seed%3D%2216%22%20result%3D%22n%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%224%22%20result%3D%22d%22/%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.6%22%20numOctaves%3D%223%22%20seed%3D%2219%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-4%202.9%22/%3E%3CfeComposite%20in%3D%22d%22%20operator%3D%22in%22/%3E%3C/filter%3E%3Cpath%20d%3D%22M6%208.0Q150%205.0%20300%207.0T594%206.0%22%20fill%3D%22none%22%20stroke%3D%22%23f2d25c%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E");
+  --chalk-gray: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%2210%22%20viewBox%3D%220%200%20600%2010%22%20preserveAspectRatio%3D%22none%22%3E%3Cfilter%20id%3D%22c%22%20x%3D%22-2%25%22%20y%3D%22-60%25%22%20width%3D%22104%25%22%20height%3D%22220%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.012%20.05%22%20numOctaves%3D%223%22%20seed%3D%2221%22%20result%3D%22n%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%224%22%20result%3D%22d%22/%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%20.6%22%20numOctaves%3D%223%22%20seed%3D%2224%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20-4%202.9%22/%3E%3CfeComposite%20in%3D%22d%22%20operator%3D%22in%22/%3E%3C/filter%3E%3Cpath%20d%3D%22M6%206.0Q150%203.0%20300%205.0T594%204.0%22%20fill%3D%22none%22%20stroke%3D%22%23cfd6d2%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20filter%3D%22url%28%23c%29%22/%3E%3C/svg%3E");
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 28px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: #fff;
@@ -28,34 +35,87 @@ body {
 a { color: inherit; text-underline-offset: .2em; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, p, ul { margin: 0; }
+p { text-wrap: pretty; }
 h1, h2, h3 { line-height: 1.55; font-weight: 700; word-break: auto-phrase; }
 :focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
 .wrap { width: min(920px, 100% - 48px); margin-inline: auto; }
 .nb { display: inline-block; }
 
-.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration: none; }
-.brand img { width: 34px; height: 34px; border-radius: 8px; }
+/* 緑はアイコンの地と同じ色。アイコンの枠が消えて、黒板に描いた絵に見える */
+.top { background: var(--board); color: #fff; border-bottom: 8px solid #b98a55; }
+.top.home { border-bottom: 0; }
+.top :focus-visible, .board :focus-visible { outline-color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.brand img { width: 52px; height: 52px; }
 .top nav a { display: flex; align-items: center; min-height: 44px; font-size: .88rem; text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; }
 
 /* トップ */
-.hero { display: grid; gap: 40px; padding-top: 28px; }
-.hero h1 { font-size: clamp(1.6rem, 7vw, 2.3rem); }
+main { overflow-x: clip; }
+.hero { display: grid; gap: 44px; }
+/* 黒板。狭い画面では文と目次だけ、広い画面ではアプリの画面まで含める（下の800px以上の指定） */
+.board { position: relative; padding-block: 24px 62px; color: #fff; }
+.hero { isolation: isolate; }
+.board::before, .board::after { content: ""; position: absolute; z-index: -1; inset-inline: calc(50% - 50vw); }
+.board::before { inset-block: 0; background: radial-gradient(46% 26% at 78% 62%, #ffffff12, transparent), radial-gradient(38% 20% at 20% 84%, #ffffff10, transparent), radial-gradient(30% 16% at 48% 44%, #ffffff0c, transparent), var(--board); }
+/* 木の粉受けと、置いてあるチョーク */
+.board::after { bottom: 0; height: 21px; background: linear-gradient(#fff, #fff) 70% 0 / 40px 7px, linear-gradient(var(--pink), var(--pink)) 84% 0 / 28px 7px, linear-gradient(var(--lemon), var(--lemon)) 95% 0 / 34px 7px, linear-gradient(#cfa36c, #b98a55 40%, #9c7040) 0 100% / 100% 14px; background-repeat: no-repeat; }
+.hero h1 { width: fit-content; padding-bottom: 16px; background: var(--chalk-gray) 0 100% / 100% 12px no-repeat; font-size: clamp(1.75rem, 7.6vw, 2.5rem); }
 .hero p { margin-top: 18px; max-width: 32em; }
 .stores { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .stores a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 22px; padding: 0 22px; border-radius: 12px; background: var(--board); color: #fff; font-size: .95rem; font-weight: 600; text-decoration: none; }
-.text, .how, .try { margin-top: 88px; }
+.board .stores a { background: #fff; color: var(--board); }
+.toc { margin-top: 28px; }
+.hero .toc p { margin: 0; font-size: .85rem; }
+.toc ul { list-style: none; padding: 0; }
+.toc a { display: flex; align-items: center; gap: 12px; min-height: 44px; width: fit-content; font-weight: 600; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc ol { list-style: none; padding: 0; counter-reset: n; }
+.toc ol a { font-weight: 400; }
+/* 数字の色は、下の「欠点」の札と同じ */
+.toc ol a::before { counter-increment: n; content: counter(n); flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: var(--ink); font-size: .85rem; font-weight: 700; line-height: 1; }
+.toc ol li:nth-child(1), #point1 { --c: #a9d6f2; }
+.toc ol li:nth-child(2), #point2 { --c: #f6bccb; }
+.toc ol li:nth-child(3), #point3 { --c: #aadfbc; }
+.toc ol li:nth-child(4), #point4 { --c: #f7dd7c; }
+.toc ol li:nth-child(5), #point5 { --c: #d3c5ee; }
+.text, .worry, .points { margin-top: 72px; }
 .text > * { max-width: 36em; }
-main h2 { font-size: 1.32rem; }
-main h3 { font-size: 1.12rem; }
-.text p, .way p { margin-top: 16px; }
-.way { display: grid; gap: 26px; }
-.how .way { margin-top: 60px; }
-.how h2 + .way { margin-top: 36px; }
+.text p { margin-top: 16px; }
+.worry h2, .points h2 { width: fit-content; padding-bottom: 14px; font-size: 1.45rem; background: var(--chalk-sky) 0 100% / 100% 13px no-repeat; }
+.points h2 { background-image: var(--chalk-pink); }
+.points h2 + p { margin-top: 16px; }
+
+/* 悩みは吹き出し */
+.worry ul { display: flex; flex-wrap: wrap; gap: 22px 14px; margin-top: 30px; padding: 0; list-style: none; }
+.worry li { position: relative; padding: 11px 20px; border-radius: 22px; background: var(--c); font-weight: 600; line-height: 1.6; }
+.worry li::after { content: ""; position: absolute; left: 26px; bottom: -9px; border: solid transparent; border-width: 10px 12px 0 0; border-top-color: var(--c); }
+.worry li:nth-child(1) { --c: var(--sky); }
+.worry li:nth-child(2) { --c: var(--pink); }
+.worry li:nth-child(3) { --c: var(--mint); }
+.worry li:nth-child(4) { --c: var(--lemon); }
+.worry li:nth-child(5) { --c: #e2d9f5; }
+
+/* 欠点と、それに対する英語脳のやり方。欠点は紙、英語脳は黒板 */
+.pair { display: grid; gap: 0; margin-top: 60px; }
+.points p + .pair { margin-top: 36px; }
+.pair h3, .pair h4 { margin: 10px 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
+.pair p { margin-top: 6px; font-size: .95rem; line-height: 1.85; }
+.tag { display: inline-block; padding: 3px 13px; border-radius: 999px; background: var(--c); color: var(--ink); font-size: .84rem; font-weight: 700; line-height: 1.6; }
+.bad { padding: 20px 20px 34px; border-radius: 18px 18px 0 0; background: #f4f4f6; }
+.good { position: relative; padding: 26px 20px 22px; border-bottom: 9px solid #b98a55; border-radius: 0 0 6px 6px; background: var(--board); color: #fff; }
+.good::before { content: ""; position: absolute; top: -1px; left: 32px; border: solid transparent; border-width: 14px 14px 0; border-top-color: #f4f4f6; }
+.good .tag { background: #fff; color: var(--board); }
+.good a { display: inline-flex; align-items: center; min-height: 44px; }
+.good :focus-visible { outline-color: #fff; }
+.hint { display: block; margin-top: 6px; }
+.pair .screen { margin-top: 22px; }
+.pair .screen .card { min-height: 0; font-size: 1.4rem; }
 .note { color: var(--soft); font-size: .85rem; line-height: 1.9; }
 .caption { margin-top: 40px; }
 .way a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+.closing { padding-top: 60px; background: var(--chalk-gray) 0 0 / 100% 10px no-repeat; }
 .closing .last { font-size: 1.32rem; font-weight: 700; line-height: 1.7; }
 .closing .note { margin-top: 44px; }
 
@@ -112,10 +172,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0 24px; }
 footer a { display: flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 800px) {
-  .hero { grid-template-columns: 1fr 380px; gap: 72px; align-items: center; padding-top: 48px; }
-  .text, .how, .try, footer { margin-top: 128px; }
-  main h2, .closing .last { font-size: 1.6rem; }
-  main h3 { font-size: 1.22rem; }
-  .way { grid-template-columns: 1fr 380px; gap: 72px; align-items: center; }
-  .how .way { margin-top: 88px; }
+  .hero { grid-template-columns: 1fr 380px; gap: 72px; align-items: center; position: relative; padding-block: 32px 76px; }
+  .board { position: static; padding-block: 0; }
+  .hero .screen { color: var(--ink); box-shadow: none; }
+  .text, .worry, .points { margin-top: 104px; }
+  footer { margin-top: 128px; }
+  .worry h2, .points h2 { font-size: 1.75rem; }
+  .closing .last { font-size: 1.6rem; }
+  .pair { grid-template-columns: 1fr 380px; grid-template-rows: auto auto; column-gap: 56px; margin-top: 72px; }
+  .pair h3, .pair h4 { font-size: 1.35rem; }
+  .bad, .good { padding-inline: 28px; }
+  .bad { align-self: end; }
+  .good { align-self: start; }
+  .pair .screen { grid-column: 2; grid-row: 1 / 3; align-self: center; margin-top: 0; }
 }

@@ -4,7 +4,7 @@ import Foundation
 /// スターターとトレーニングは数えない。一度開いたレッスンは、ずっと開ける。
 struct LessonAllowance: Codable, Equatable {
     static let storageKey = "lessonAllowance"
-    static let freeLimit = 200
+    static let freeLimit = 70
     static let rewardSize = 5
 
     private(set) var opened: Set<String> = []

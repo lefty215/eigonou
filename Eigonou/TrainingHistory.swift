@@ -380,12 +380,12 @@ struct LevelProgress: Identifiable {
     }
 
     static let groupSize = 50
-    /// 週ごと・日ごとで、これより少ない区切りは率を出さない（仮）。
-    static let minimumPerSlot = 5
 
     /// そのレベルの最小の単語数。
     let id: Int
     let count: Int
+    /// 取り組んだ文すべての率。
+    let percent: Int
     let points: [Point]
 
     var label: String { Self.label(id) }
@@ -398,8 +398,6 @@ struct LevelProgress: Identifiable {
         default: "\(id)語"
         }
     }
-
-    var isNew: Bool { count < Self.groupSize || (points.count < 2 && count < Self.groupSize * 2) }
 
     /// 「—」のような記号だけの区切りは単語に数えない。
     static func wordCount(_ text: String) -> Int {
@@ -457,21 +455,23 @@ struct LevelProgress: Identifiable {
     static func levels(from answers: [Answer], unit: Unit, now: Date = .now, calendar: Calendar = .current) -> [Self] {
         Dictionary(grouping: answers) { levelID(wordCount: $0.wordCount) }
             .map { id, answers in
-                let slots = answers.count < groupSize ? [:] : slots(answers, unit: unit, now: now, calendar: calendar)
-                return Self(id: id, count: answers.count, points: slots.map { slot, group in
-                    let correct = group.count(where: \.isCorrect)
-                    return Point(slot: slot, percent: Int((Double(correct) / Double(group.count) * 100).rounded()))
+                let slots = slots(answers, unit: unit, now: now, calendar: calendar)
+                return Self(id: id, count: answers.count, percent: percent(answers), points: slots.map { slot, group in
+                    Point(slot: slot, percent: percent(group))
                 }.sorted { $0.slot < $1.slot })
             }
             .sorted { $0.id < $1.id }
     }
 
+    private static func percent(_ answers: [Answer]) -> Int {
+        Int((Double(answers.count(where: \.isCorrect)) / Double(answers.count) * 100).rounded())
+    }
+
     private static func slots(_ answers: [Answer], unit: Unit, now: Date, calendar: Calendar) -> [Int: [Answer]] {
         guard let slotCount = unit.slotCount else {
             let ordered = answers.sorted { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }
-            return (0..<ordered.count / groupSize).reduce(into: [:]) { slots, slot in
-                slots[slot] = Array(ordered[slot * groupSize..<(slot + 1) * groupSize])
-            }
+            // 最後の区切りは、50問に届いていなくても出す。
+            return Dictionary(grouping: ordered.indices) { $0 / groupSize }.mapValues { $0.map { ordered[$0] } }
         }
         func start(_ date: Date) -> Date {
             unit == .week ? calendar.dateInterval(of: .weekOfYear, for: date)?.start ?? date : calendar.startOfDay(for: date)
@@ -481,7 +481,7 @@ struct LevelProgress: Identifiable {
             let days = calendar.dateComponents([.day], from: start(answer.date ?? now), to: current).day ?? 0
             return slotCount - 1 - (unit == .week ? Int((Double(days) / 7).rounded()) : days)
         }
-        return slots.filter { (0..<slotCount).contains($0.key) && $0.value.count >= minimumPerSlot }
+        return slots.filter { (0..<slotCount).contains($0.key) }
     }
 }
 

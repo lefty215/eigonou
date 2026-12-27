@@ -47,6 +47,7 @@
 		A000000000000000000000F2 /* content/output/append-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000F3 /* content/output/append-questions.json */; };
 		A00000000000000000000100 /* Ads.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000101 /* Ads.swift */; };
 		A00000000000000000000102 /* LessonAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000103 /* LessonAccess.swift */; };
+		A00000000000000000000105 /* Notices.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000106 /* Notices.swift */; };
 		D1C2BFD330C823CD00E7F6B0 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = D1C2BFD030C8117000E7F6B0 /* GoogleMobileAds */; };
 /* End PBXBuildFile section */
 
@@ -92,6 +93,7 @@
 		A00000000000000000000101 /* Ads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ads.swift; sourceTree = "<group>"; };
 		A00000000000000000000103 /* LessonAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonAccess.swift; sourceTree = "<group>"; };
 		A00000000000000000000104 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A00000000000000000000106 /* Notices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notices.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +132,7 @@
 				A000000000000000000000C3 /* TodayPlan.swift */,
 				A000000000000000000000E1 /* PromotionGuide.swift */,
 				A00000000000000000000103 /* LessonAccess.swift */,
+				A00000000000000000000106 /* Notices.swift */,
 				A00000000000000000000101 /* Ads.swift */,
 				A000000000000000000000E4 /* Eigonou.entitlements */,
 				A00000000000000000000027 /* PracticeTabs.swift */,
@@ -289,6 +292,7 @@
 				A000000000000000000000C2 /* TodayPlan.swift in Sources */,
 				A000000000000000000000E0 /* PromotionGuide.swift in Sources */,
 				A00000000000000000000102 /* LessonAccess.swift in Sources */,
+				A00000000000000000000105 /* Notices.swift in Sources */,
 				A00000000000000000000100 /* Ads.swift in Sources */,
 				A00000000000000000000026 /* PracticeTabs.swift in Sources */,
 				A00000000000000000000003 /* Learning.swift in Sources */,
@@ -333,7 +337,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Debug;
@@ -342,7 +346,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A0000000000000000000001A /* Eigonou/App.xcconfig */;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_TEAM = 74W8EZLDMC;
 			};
 			name = Release;

@@ -517,14 +517,10 @@ private struct LevelProgressCard: View {
             } else if levels.isEmpty {
                 Text(emptyText).font(.subheadline)
             } else {
-                Text("単語数レベルごとの\(rateName)" + (selected.map { "（太い線：\($0.label)）" } ?? ""))
+                Text("単語数レベルごとの\(rateName)" + (selected.map { "（\($0.points.count > 1 ? "太い線" : "濃い点")：\($0.label)）" } ?? ""))
                     .font(.footnote)
                     .foregroundStyle(ink.opacity(0.72))
-                if let selected {
-                    chart(drawn, selected: selected)
-                } else {
-                    Text("同じレベルの文に\(LevelProgress.groupSize)問取り組むと、線が出ます。").font(.subheadline)
-                }
+                chart(drawn, selected: selected)
                 Picker("区切り", selection: $unit) {
                     ForEach(LevelProgress.Unit.allCases) { Text($0.rawValue).tag($0) }
                 }
@@ -536,13 +532,13 @@ private struct LevelProgressCard: View {
         .background(CardSurface(cornerRadius: 14))
     }
 
-    private func chart(_ levels: [LevelProgress], selected: LevelProgress) -> some View {
+    private func chart(_ levels: [LevelProgress], selected: LevelProgress?) -> some View {
         let slots = unit.slotCount ?? (levels.flatMap(\.points).map(\.slot).max() ?? 0) + 1
-        let others = levels.filter { $0.id != selected.id }
+        let others = levels.filter { $0.id != selected?.id }
         return VStack(spacing: 4) {
             Chart {
-                ForEach(others + [selected]) { level in
-                    let isSelected = level.id == selected.id
+                ForEach(others + [selected].compactMap(\.self)) { level in
+                    let isSelected = level.id == selected?.id
                     ForEach(level.points) { point in
                         LineMark(x: .value("区切り", point.slot), y: .value(rateName, point.percent),
                                  series: .value("レベル", level.id))
@@ -569,7 +565,7 @@ private struct LevelProgressCard: View {
                 Text(unit == .fifty ? "最初の50問" : unit == .week ? "5週前" : "6日前")
                 Spacer()
                 if unit != .fifty || slots > 1 {
-                    Text(unit == .fifty ? "\(slots * LevelProgress.groupSize)問" : unit == .week ? "今週" : "今日")
+                    Text(unit == .fifty ? "\(levels.map(\.count).max() ?? 0)問" : unit == .week ? "今週" : "今日")
                 }
             }
             .font(.caption)
@@ -580,7 +576,7 @@ private struct LevelProgressCard: View {
 
     private func table(_ levels: [LevelProgress], selected: LevelProgress?) -> some View {
         VStack(spacing: 0) {
-            row("レベル", "取り組んだ", "\(rateName)の変化")
+            row("レベル", "取り組んだ", rateName)
                 .font(.caption)
                 .foregroundStyle(ink.opacity(0.72))
             ForEach(levels) { level in
@@ -607,8 +603,7 @@ private struct LevelProgressCard: View {
     }
 
     private func change(_ level: LevelProgress) -> String {
-        if level.isNew { return "始めたばかり" }
-        guard let first = level.points.first, let last = level.points.last, first.slot != last.slot else { return "—" }
+        guard let first = level.points.first, let last = level.points.last, first.slot != last.slot else { return "\(level.percent)%" }
         let difference = last.percent - first.percent
         return "\(first.percent)% → \(last.percent)%（\(difference >= 0 ? "+" : "")\(difference)）"
     }
