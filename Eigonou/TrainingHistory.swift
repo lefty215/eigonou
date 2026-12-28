@@ -605,7 +605,10 @@ final class LevelTracker {
         for answer in answers {
             if let change = levels[mode]?.add(answer) { self.change = (mode, change) }
         }
-        if change?.change.isPromotion == true { PromotionGuide.shared.sync() }
+        if change?.change.isPromotion == true {
+            PromotionGuide.shared.sync()
+            ReviewRequest.shared.notePromotion(total: levels.values.reduce(0) { $0 + $1.promotions.count })
+        }
     }
 
     func add(_ attempt: StarterAttempt) {

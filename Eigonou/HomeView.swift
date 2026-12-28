@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// 起動画面。続き・今日の学習・各タブへの入口をまとめる。
@@ -10,18 +11,21 @@ struct HomeView: View {
     let onStarter: () -> Void
     let onTraining: () -> Void
     let onBook: (String?) -> Void
+    let onIntro: () -> Void
     @AppStorage("lessonID") private var lastLessonID: String?
     @AppStorage("lastSeriesID") private var lastSeriesID: String?
     @AppStorage("completedLessonID") private var completedLessonID: String?
     @AppStorage("lastPracticeMode") private var lastPracticeMode: TrainingMode = .reading
     @AppStorage(TodayPlan.storageKey) private var planData = Data()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @State private var today: DailyTrainingHistory.Day?
     @State private var readingStage: StarterSprint.Stage?
     @State private var writingStage: StarterSprint.Stage?
     @State private var reviewCount = 0
     @State private var showingSettings = false
     @State private var showingNotices = false
+    @State private var opensIntro = false
 
     enum Destination: Hashable {
         case practice(lessonID: String, seriesID: String?, mode: TrainingMode)
@@ -84,6 +88,7 @@ struct HomeView: View {
             }
             .background(paper.ignoresSafeArea())
             .onAppear(perform: reload)
+            .task { await askForReview() }
             .onChange(of: scenePhase) { if scenePhase == .active { reload() } }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destination.self) { destination in
@@ -102,7 +107,12 @@ struct HomeView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingSettings) { settingsSheet }
+        .sheet(isPresented: $showingSettings, onDismiss: {
+            // 設定が閉じ終わってから、案内に切り替える。
+            guard opensIntro else { return }
+            opensIntro = false
+            onIntro()
+        }) { settingsSheet }
         .sheet(isPresented: $showingNotices) { NoticeListView() }
         .foregroundStyle(ink)
         .tint(ink)
@@ -345,6 +355,10 @@ struct HomeView: View {
         NavigationStack {
             Form {
                 LabeledContent("自動で読む", value: "単語数に応じる（最低2秒）")
+                Button("はじめの案内を見る") {
+                    opensIntro = true
+                    showingSettings = false
+                }
                 if PromotionGuide.isAvailable { GuideSettingsSection() }
                 AdminLoginSection()
                 Section("基本語彙の出典") {
@@ -381,6 +395,15 @@ struct HomeView: View {
         writingStage = StarterSprint.Stage.allCases.first { !defaults.bool(forKey: $0.writingClearedKey) }
     }
 
+    /// ホームが落ち着いてから頼む。別の画面へ移ると取り消され、次にホームへ戻ったときにやり直す。
+    private func askForReview() async {
+        guard ReviewRequest.shared.isPending else { return }
+        try? await Task.sleep(for: .seconds(1))
+        guard !Task.isCancelled, path.isEmpty, !showingSettings, !showingNotices, LevelTracker.shared.change == nil,
+              UIApplication.shared.applicationState == .active, ReviewRequest.shared.take() else { return }
+        requestReview()
+    }
+
     private func open(_ lesson: Lesson, in series: LessonSeries?, mode: TrainingMode) {
         path.append(.practice(lessonID: lesson.id, seriesID: series?.id, mode: mode))
     }
@@ -395,6 +418,12 @@ private struct NoticeListView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    if notices.isEmpty {
+                        Text("お知らせは、まだありません。")
+                            .font(.subheadline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 40)
+                    }
                     ForEach(notices) { notice in
                         VStack(alignment: .leading, spacing: 6) {
                             Text(notice.dateLabel)
@@ -415,13 +444,12 @@ private struct NoticeListView: View {
                         }
                         .homeCard()
                     }
+                    feedback
+                        .padding(.top, 12)
                 }
                 .frame(maxWidth: 680)
                 .padding(18)
                 .frame(maxWidth: .infinity)
-            }
-            .overlay {
-                if notices.isEmpty { Text("お知らせは、まだありません。").font(.subheadline) }
             }
             .background(paper.ignoresSafeArea())
             .navigationTitle("お知らせ")
@@ -433,6 +461,34 @@ private struct NoticeListView: View {
         // 開いている間に届いた分も、見たことにする。
         .onChange(of: notices, initial: true) { NoticeCenter.shared.markAllSeen() }
     }
+
+    /// ご意見の入口。メールアプリが使えない端末でも送れるよう、宛先も文字で出す。
+    private var feedback: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("ご意見・ご要望").font(.headline)
+            Text("気づいたことや、困ったことをお送りください。").font(.subheadline)
+            Link(destination: Self.feedbackURL) {
+                Label("メールで送る", systemImage: "envelope")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            Text("宛先：\(Self.feedbackAddress)")
+                .font(.footnote)
+                .foregroundStyle(ink.opacity(0.75))
+                .textSelection(.enabled)
+        }
+        .homeCard()
+    }
+
+    private static let feedbackAddress = "eigonou-support@iteletta.jp"
+    private static let feedbackURL: URL = {
+        var parts = URLComponents()
+        parts.scheme = "mailto"
+        parts.path = feedbackAddress
+        parts.queryItems = [URLQueryItem(name: "subject", value: "英語脳へのご意見")]
+        return parts.url!
+    }()
 }
 
 struct HeaderButton: View {

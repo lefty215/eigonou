@@ -465,7 +465,7 @@ struct StudyView: View {
     }
 }
 
-private struct ReadingExercise<Header: View>: View {
+struct ReadingExercise<Header: View>: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var session: ReadingSession
     let paused: Bool
@@ -759,7 +759,7 @@ struct WritingExercise: View {
     }
 }
 
-private struct SentenceExplanation: View {
+struct SentenceExplanation: View {
     let sentence: Sentence
     var englishText: AttributedString? = nil
 
@@ -1186,7 +1186,7 @@ struct StudyButton: View {
     }
 }
 
-private struct WordRow: Layout {
+struct WordRow: Layout {
     var horizontalSpacing: CGFloat = 8
     var verticalSpacing: CGFloat = 8
 

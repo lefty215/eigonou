@@ -12,6 +12,10 @@ struct EigonouApp: App {
     @State private var homePath: [HomeView.Destination] = []
     @State private var bookPath: [BookView.Destination] = []
     @State private var selectedTab: AppTab = .home
+    @State private var showsOnboarding = OnboardingView.isNeeded
+    #if DEBUG
+    @State private var showsStoreScreens = StoreScreensView.isRequested
+    #endif
 
     private enum AppTab {
         case home, starter, training, book
@@ -21,25 +25,37 @@ struct EigonouApp: App {
         WindowGroup {
             switch content {
             case .success(let repository):
-                TabView(selection: $selectedTab) {
-                    HomeView(repository: repository, sprints: (try? starterSprints.get()) ?? [],
-                             writing: (try? starterWriting.get()) ?? [], path: $homePath, onHome: showHome,
-                             onStarter: { selectedTab = .starter },
-                             onTraining: { selectedTab = .training },
-                             onBook: showBook)
-                        .tabItem { Label("ホーム", systemImage: "house") }
-                        .tag(AppTab.home)
-                    StarterView(course: starterCourse, sprints: starterSprints, writing: starterWriting,
-                                assessments: starterAssessments, spinouts: starterSpinouts)
-                        .tabItem { Label("スターター", systemImage: "flag") }
-                        .tag(AppTab.starter)
-                    TrainingView(repository: repository, onHome: showHome)
-                        .tabItem { Label("トレーニング", systemImage: "dumbbell") }
-                        .tag(AppTab.training)
-                    BookView(repository: repository, path: $bookPath, onHome: showHome)
-                        .tabItem { Label("ブック", systemImage: "book") }
-                        .tag(AppTab.book)
+                ZStack {
+                    if showsOnboarding {
+                        OnboardingView(onFinish: finishOnboarding)
+                    } else {
+                        TabView(selection: $selectedTab) {
+                            HomeView(repository: repository, sprints: (try? starterSprints.get()) ?? [],
+                                     writing: (try? starterWriting.get()) ?? [], path: $homePath, onHome: showHome,
+                                     onStarter: { selectedTab = .starter },
+                                     onTraining: { selectedTab = .training },
+                                     onBook: showBook,
+                                     onIntro: { showsOnboarding = true })
+                                .tabItem { Label("ホーム", systemImage: "house") }
+                                .tag(AppTab.home)
+                            StarterView(course: starterCourse, sprints: starterSprints, writing: starterWriting,
+                                        assessments: starterAssessments, spinouts: starterSpinouts)
+                                .tabItem { Label("スターター", systemImage: "flag") }
+                                .tag(AppTab.starter)
+                            TrainingView(repository: repository, onHome: showHome)
+                                .tabItem { Label("トレーニング", systemImage: "dumbbell") }
+                                .tag(AppTab.training)
+                            BookView(repository: repository, path: $bookPath, onHome: showHome)
+                                .tabItem { Label("ブック", systemImage: "book") }
+                                .tag(AppTab.book)
+                        }
+                    }
                 }
+                #if DEBUG
+                .overlay {
+                    if showsStoreScreens { StoreScreensView { showsStoreScreens = false } }
+                }
+                #endif
                 .tint(ink)
                 .preferredColorScheme(.light)
                 .environment(admin)
@@ -56,6 +72,12 @@ struct EigonouApp: App {
                 ContentUnavailableView("教材を読み込めません", systemImage: "exclamationmark.triangle")
             }
         }
+    }
+
+    private func finishOnboarding(_ finish: OnboardingView.Finish) {
+        showHome()
+        if finish == .today { homePath = [.today] }
+        showsOnboarding = false
     }
 
     private func showHome() {
