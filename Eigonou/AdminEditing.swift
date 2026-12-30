@@ -15,6 +15,15 @@ final class AdminSession {
 
     let isConfigured: Bool
 
+    /// 教材を直す運営者用のログイン。配布用のビルドには出さず、前のログインも使わない。
+    static let isOffered: Bool = {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }()
+
     init() {
         if FirebaseApp.app() == nil,
            let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist",
@@ -27,7 +36,7 @@ final class AdminSession {
     }
 
     func restore() async {
-        guard isConfigured, !isBusy, let user = Auth.auth().currentUser else { return }
+        guard Self.isOffered, isConfigured, !isBusy, let user = Auth.auth().currentUser else { return }
         isSignedIn = true
         await authorize(uid: user.uid)
     }

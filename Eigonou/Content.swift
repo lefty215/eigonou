@@ -60,6 +60,14 @@ struct LessonSeries: Decodable, Identifiable {
     let cover: String
     let lessonIDs: [String]
     let latestLessonAddedAt: Date?
+
+    /// 出さないレッスンを除いたシリーズ。1本も残らなければ nil。
+    func removing(_ hidden: Set<String>) -> LessonSeries? {
+        let visible = lessonIDs.filter { !hidden.contains($0) }
+        guard !visible.isEmpty else { return nil }
+        return LessonSeries(id: id, title: title, summary: summary, genreID: genreID, cover: cover,
+                            lessonIDs: visible, latestLessonAddedAt: latestLessonAddedAt)
+    }
 }
 
 enum SeriesSortOrder: String, CaseIterable {
@@ -94,6 +102,8 @@ struct LessonSource: Decodable {
     }
 
     let id: String
+    /// true の出典から作ったレッスンは、教材に残したまま利用者に出さない。
+    let hidden: Bool?
     let title: String
     let publisher: String?
     let section: String
@@ -243,18 +253,23 @@ struct ContentRepository {
               }) else {
             throw Error.invalidContent
         }
+        let hiddenSourceIDs = Set(sources.filter { $0.hidden == true }.map(\.id))
+        let hiddenLessonIDs = Set(lessons.filter { $0.sourceID.map(hiddenSourceIDs.contains) == true }.map(\.id))
+        let visibleLessons = lessons.filter { !hiddenLessonIDs.contains($0.id) }
+        let visibleSeries = series.compactMap { $0.removing(hiddenLessonIDs) }
+        let visibleFeatured = featured.compactMap { $0.removing(hiddenLessonIDs) }
         self.sentences = sentences
         self.stories = stories
         self.categories = categories
         self.basicVocabulary = Set((vocabulary.lemmas + vocabulary.supplementaryLemmas).map { $0.lowercased() })
-        self.lessons = lessons
-        self.series = series
-        self.featured = featured
-        let lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
+        self.lessons = visibleLessons
+        self.series = visibleSeries
+        self.featured = visibleFeatured
+        let lessonsByID = Dictionary(uniqueKeysWithValues: visibleLessons.map { ($0.id, $0) })
         self.lessonsByID = lessonsByID
         self.lessonSentences = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, $0) })
         let wordCounts = Dictionary(uniqueKeysWithValues: lessonSentences.map { ($0.id, LevelProgress.wordCount($0.text)) })
-        self.averageWords = Dictionary(uniqueKeysWithValues: (series + featured).map { series in
+        self.averageWords = Dictionary(uniqueKeysWithValues: (visibleSeries + visibleFeatured).map { series in
             let counts = series.lessonIDs.flatMap { lessonsByID[$0]?.sentenceIDs ?? [] }.compactMap { wordCounts[$0] }
             return (series.id, Double(counts.reduce(0, +)) / Double(counts.count))
         })

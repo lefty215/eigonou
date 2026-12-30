@@ -347,7 +347,7 @@ struct AnalyticsView: View {
                 .accessibilityAddTraits(.isHeader)
             ForEach(attempts.prefix(10), id: \.id) { attempt in
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(repository.lesson(id: attempt.lessonID)?.title ?? attempt.lessonID)
+                    Text(repository.lesson(id: attempt.lessonID)?.title ?? "今は出していないレッスン")
                         .font(.subheadline.weight(.bold))
                     if let quiz = attempt.quiz {
                         Text("\(attempt.mode.label)・\(quiz.correctCount)/\(quiz.questionCount)問正解")

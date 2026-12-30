@@ -360,7 +360,8 @@ struct HomeView: View {
                     showingSettings = false
                 }
                 if PromotionGuide.isAvailable { GuideSettingsSection() }
-                AdminLoginSection()
+                Link("プライバシーポリシー", destination: URL(string: "https://eigonou.iteletta.jp/privacy.html")!)
+                if AdminSession.isOffered { AdminLoginSection() }
                 Section("基本語彙の出典") {
                     Link("New General Service List 1.2",
                          destination: URL(string: "https://www.newgeneralservicelist.com/new-general-service-list")!)
@@ -481,7 +482,7 @@ private struct NoticeListView: View {
         .homeCard()
     }
 
-    private static let feedbackAddress = "eigonou-support@iteletta.jp"
+    private static let feedbackAddress = "support@iteletta.jp"
     private static let feedbackURL: URL = {
         var parts = URLComponents()
         parts.scheme = "mailto"
